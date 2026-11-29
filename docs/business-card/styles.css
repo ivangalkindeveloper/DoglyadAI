@@ -1,0 +1,446 @@
+@font-face {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../legal/fonts/montserrat-400-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../legal/fonts/montserrat-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../legal/fonts/montserrat-600-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../legal/fonts/montserrat-600-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../legal/fonts/montserrat-700-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../legal/fonts/montserrat-700-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    color-scheme: light;
+    font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #14142b;
+    background: #f7f7fc;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    --accent: #610bef;
+    --text-secondary: #4e4b66;
+    --line: #d9dbe9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+h1, h2, h3, p, dl, dd {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+section, aside, main {
+    scroll-margin-top: 2rem;
+}
+
+.page {
+    width: min(100% - 5rem, 72rem);
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    transform: translateY(-200%);
+    background: #fff;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 7.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand-icon {
+    border-radius: 15px;
+}
+
+.brand-accent {
+    color: var(--accent);
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.navigation a {
+    padding-block: 0.65rem;
+    text-decoration: none;
+}
+
+.navigation a:hover, .legal-links a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4.5rem;
+    padding-block: 6rem;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+h1 {
+    max-width: 13em;
+    margin-top: 1.25rem;
+    font-size: clamp(2.1rem, 4.3vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+h1 span {
+    display: inline-block;
+    margin-top: 0.2em;
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 34rem;
+    margin-top: 1.75rem;
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 3.5rem;
+    margin-top: 2rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 16px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+}
+
+.button:hover {
+    background: #4700ab;
+}
+
+.platforms {
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.developer-card {
+    padding: 2rem;
+    border: 1px solid #e6e1f3;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 16px 56px -32px #4700ab40;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.card-icon {
+    flex-shrink: 0;
+    border-radius: 22px;
+}
+
+.product-name {
+    margin-top: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.developer-card h2 {
+    margin-top: 1.75rem;
+    font-size: 1.65rem;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+}
+
+.business-type {
+    margin-top: 0.65rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.business-details {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.75rem;
+}
+
+.business-details dt {
+    margin-bottom: 0.15rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.business-details dd {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.application {
+    padding-block: 3.5rem 4rem;
+    border-top: 1px solid var(--line);
+}
+
+.section-heading h2, .contact h2 {
+    margin-top: 0.8rem;
+    font-size: clamp(1.65rem, 2.7vw, 2.1rem);
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin-top: 2.75rem;
+}
+
+.feature {
+    padding-top: 1.25rem;
+    border-top: 3px solid #bfbeFC;
+}
+
+.feature h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.feature p, .contact p:not(.eyebrow) {
+    color: var(--text-secondary);
+}
+
+.application-note {
+    max-width: 55rem;
+    margin-top: 2.5rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.5rem;
+    border-radius: 24px;
+    background: #ece7fe;
+}
+
+.contact p:not(.eyebrow) {
+    max-width: 32rem;
+    margin-top: 0.75rem;
+}
+
+.contact-email {
+    color: #4700ab;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-block: 3rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.footer-developer p + p {
+    margin-top: 0.2rem;
+}
+
+.legal-links {
+    display: grid;
+    gap: 0.5rem;
+    text-align: right;
+}
+
+@media (max-width: 950px) {
+    .hero {
+        gap: 2.5rem;
+        padding-block: 4rem;
+    }
+
+    .developer-card {
+        padding: 1.5rem;
+    }
+
+    .card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .features {
+        gap: 1.5rem;
+    }
+
+    .contact {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 700px) {
+    .page {
+        width: calc(100% - 2.5rem);
+    }
+
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding-block: 1.5rem 1rem;
+    }
+
+    .navigation {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.25rem 0.75rem;
+    }
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.75rem;
+        padding-block: 2.75rem;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 7.8vw, 3rem);
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .card-heading {
+        align-items: center;
+        flex-direction: row;
+    }
+
+    .application {
+        padding-block: 2.75rem;
+    }
+
+    .features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+        margin-top: 2rem;
+    }
+
+    .contact {
+        padding: 1.5rem;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-block: 2rem;
+    }
+
+    .legal-links {
+        text-align: left;
+    }
+}
