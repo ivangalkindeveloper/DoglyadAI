@@ -1,6 +1,6 @@
 # SettingsAI
 
-Исходники: [ios/Doglyad/Application/Module/SettingsAI](../../../ios/Doglyad/Application/Module/SettingsAI).
+Исходники: [client/ios/DoglyadAI/Application/Module/SettingsAI](../../../client/ios/DoglyadAI/Application/Module/SettingsAI).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

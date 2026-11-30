@@ -1,0 +1,10 @@
+appId: com.medical.doglyad.ai.local
+name: android-network-offline
+---
+- extendedWaitUntil:
+    visible: {id: reportReceived.retryGeneration, enabled: true}
+    timeout: 65000
+- assertVisible: {id: reportReceived.generationFailure}
+- assertVisible: '(?s).*Протокол локального мокового режима.*'
+- assertNotVisible: {id: reportReceived.openReport}
+- takeScreenshot: Android-Report-Interrupted

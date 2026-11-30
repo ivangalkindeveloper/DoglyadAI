@@ -23,24 +23,28 @@ def verify_requests(events: list[dict], expected: dict, project: str) -> dict:
             if item["method"] == "POST"
             and item["path"] == "/v1/ultrasound/parse_transcript"
         ]
-        matches = [
-            item
-            for item in dictations
-            if item.get("request", {}).get("transcript") == expected["dictationText"]
-            and item["status"] == 200
-            and not item.get("unreadable")
-            and not item.get("truncated")
-        ]
+        original = json.loads(
+            (
+                Path(__file__).resolve().parents[2]
+                / "backend/main/mock/ru/voice_form.json"
+            ).read_text()
+        )["transcript"]
+        transcripts = [item.get("request", {}).get("transcript") for item in dictations]
         if (
             posts
-            or len(matches) != 1
+            or transcripts != [original, expected["dictationText"], original]
             or any(
-                not item.get("request", {}).get("transcript", "").strip()
+                item["status"] != 200 or item.get("unreadable") or item.get("truncated")
                 for item in dictations
+            )
+            or any(
+                item["method"] == "POST"
+                and item["path"] == "/v1/ultrasound/parse_audio"
+                for item in events
             )
         ):
             raise ValueError(
-                "The edited transcript did not reach the protected parsing endpoint exactly once"
+                "Expected successful parses of the original, edited and recorded-again transcripts in order"
             )
         return {
             "status": "passed",

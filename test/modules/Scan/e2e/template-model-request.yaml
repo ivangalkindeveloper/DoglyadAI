@@ -8,7 +8,9 @@ tags: [e2e, Scan, SelectTemplate, SettingsAI, SelectNeuralModel]
     element: {id: scan.patientName}
     direction: UP
     centerElement: true
-- tapOn: {id: scan.patientName, index: 1}
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: scan.patientName}
 - eraseText: 100
 - inputText: Regression template settings
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
@@ -42,7 +44,9 @@ tags: [e2e, Scan, SelectTemplate, SettingsAI, SelectNeuralModel]
     element: {id: settingsAI.temperature}
     direction: DOWN
     centerElement: true
-- tapOn: {id: settingsAI.temperature, index: 1}
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: settingsAI.temperature}
 - eraseText: 100
 - inputText: '0.7'
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
@@ -50,7 +54,9 @@ tags: [e2e, Scan, SelectTemplate, SettingsAI, SelectNeuralModel]
     element: {id: settingsAI.maxTokens}
     direction: DOWN
     centerElement: true
-- tapOn: {id: settingsAI.maxTokens, index: 1}
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: settingsAI.maxTokens}
 - eraseText: 100
 - inputText: '1024'
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

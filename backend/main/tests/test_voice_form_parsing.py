@@ -13,8 +13,8 @@ from app.core.configuration.configuration import Configuration
 from app.core.configuration.variables import Variables
 from app.core.localization.language_code import LanguageCode
 from app.error import ApiError
-from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
-from app.model.ultrasound.us_voice_form_parse_request import USVoiceFormParseRequest
+from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
+from app.model.ultrasound.ultrasound_voice_form_parse_request import UltrasoundVoiceFormParseRequest
 from app.service.dictation.transcript_parsing_service import TranscriptParsingService
 from app.service.dictation.voice_form_validator import VoiceFormValidator
 from tests.support.voice_form_parsing.fake_neural_model_service import FakeNeuralModelService
@@ -31,10 +31,10 @@ _CONFIG_BASE = _CONFIG_DIR.parent
 def test_voice_parsing_config_loads_for_both_environments(
     configuration: Configuration,
 ) -> None:
-    from app.model.ultrasound.us_voice_form_parsing_config import USVoiceFormParsingConfig
+    from app.model.ultrasound.ultrasound_voice_form_parsing_config import UltrasoundVoiceFormParsingConfig
 
     for environment in ("development", "production"):
-        config = USVoiceFormParsingConfig.model_validate(
+        config = UltrasoundVoiceFormParsingConfig.model_validate(
             json.loads(
                 (_CONFIG_BASE / environment / "server.json").read_text(
                     encoding="utf-8",
@@ -47,7 +47,7 @@ def test_voice_parsing_config_loads_for_both_environments(
 
 def test_validator_returns_sparse_supported_fields_and_rejects_bad_quotes() -> None:
     transcript = "Пациент Иванов Иван. Вес семьдесят два килограмма."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_name", "value": "Иванов Иван", "evidence": "Пациент Иванов Иван", "accuracy": "full"},
             {
@@ -77,7 +77,7 @@ def test_validator_returns_sparse_supported_fields_and_rejects_bad_quotes() -> N
 
 
 def test_validator_rejects_duplicate_field_without_choosing_one() -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_gender", "value": "male", "evidence": "male", "accuracy": "full"},
             {"field_id": "patient_gender", "value": "female", "evidence": "female", "accuracy": "full"},
@@ -103,7 +103,7 @@ def test_empty_generation_leaves_form_unchanged() -> None:
             "Никаких данных формы",
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         "Никаких данных формы",
@@ -112,7 +112,7 @@ def test_empty_generation_leaves_form_unchanged() -> None:
 
 
 def test_questionable_accuracy_survives_validation() -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "patient_name", "value": "Иванов", "evidence": "пациент Иванов", "accuracy": "questionable"}],
     )
     response = VoiceFormValidator(
@@ -150,7 +150,7 @@ def test_measurement_cannot_be_used_as_examination_number(
     evidence: str,
     value: str,
 ) -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "examination_number", "value": value, "evidence": evidence, "accuracy": "full"}],
     )
     response = VoiceFormValidator(
@@ -195,7 +195,7 @@ def test_explicit_study_identifier_is_kept(
     evidence: str,
     value: str,
 ) -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "examination_number", "value": value, "evidence": evidence, "accuracy": "full"}],
     )
     response = VoiceFormValidator(
@@ -212,7 +212,7 @@ def test_explicit_study_identifier_is_kept(
 
 def test_full_clinical_text_is_preserved_in_response() -> None:
     description = "Правый желудочек: 37 мм. Дополнительных изменений не выявлено. Выпота нет."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_complaints", "value": "Жалоб нет", "evidence": "Жалоб нет", "accuracy": "full"},
             {"field_id": "examination_description", "value": description, "evidence": description, "accuracy": "full"},
@@ -256,7 +256,7 @@ def test_labeled_clinical_sections_survive_model_omission(
             transcript,
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         transcript,
@@ -276,7 +276,7 @@ def test_labeled_clinical_sections_survive_model_omission(
 def test_shortened_model_values_are_retained_for_review_without_affecting_other_fields() -> None:
     description = "Правый желудочек: 37 мм. Дополнительных изменений не выявлено."
     transcript = f"Описание исследования: {description} Вес: 82 кг. Жалобы: Жалоб нет. Пациент: Иванов Иван."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {
                 "field_id": "examination_description",
@@ -320,7 +320,7 @@ def test_repeated_clinical_labels_are_not_chosen_automatically() -> None:
             "Жалобы: боль справа. Жалобы: боли нет.",
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         "Жалобы: боль справа. Жалобы: боли нет.",
@@ -334,7 +334,7 @@ def test_free_speech_with_later_explicit_labels_preserves_the_sections() -> None
             "На приёме Иванов. Жалобы: боль справа. Описание исследования: печень не увеличена.",
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         "На приёме Иванов. Жалобы: боль справа. Описание исследования: печень не увеличена.",
@@ -346,7 +346,7 @@ def test_free_speech_with_later_explicit_labels_preserves_the_sections() -> None
 
 
 def test_natural_ultrasound_cue_marks_model_omissions_for_review() -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {
                 "field_id": "examination_description",
@@ -372,7 +372,7 @@ def test_natural_ultrasound_cue_marks_model_omissions_for_review() -> None:
 def test_explicit_numeric_self_correction_keeps_the_model_normalization() -> None:
     source = "Левый желудочек: 54, нет, 51 мм. Дополнительных изменений не выявлено."
     value = "Левый желудочек: 51 мм. Дополнительных изменений не выявлено."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "examination_description", "value": value, "evidence": source, "accuracy": "questionable"}],
     )
     response = VoiceFormValidator(
@@ -398,7 +398,7 @@ def test_explicit_numeric_self_correction_keeps_the_model_normalization() -> Non
 def test_natural_birth_date_proposal_is_accepted(
     source: str,
 ) -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "patient_date_of_birth", "value": "1978-08-01", "evidence": source, "accuracy": "full"}],
     )
     response = VoiceFormValidator(
@@ -414,7 +414,7 @@ def test_natural_birth_date_proposal_is_accepted(
 
 
 def test_iso_birth_date_does_not_need_model_conversion() -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "patient_date_of_birth", "value": "1978-08-01", "evidence": "1978-08-01", "accuracy": "full"}],
     )
     response = VoiceFormValidator(
@@ -432,7 +432,7 @@ def test_boolean_measurement_is_not_accepted_as_one() -> None:
     with pytest.raises(
         ValueError,
     ):
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [{"field_id": "patient_weight_kg", "value": True, "evidence": "вес", "accuracy": "full"}],
         )
 
@@ -441,13 +441,13 @@ def test_string_measurement_is_rejected_by_generation_contract() -> None:
     with pytest.raises(
         ValueError,
     ):
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [{"field_id": "patient_weight_kg", "value": "72", "evidence": "вес 72 кг", "accuracy": "full"}],
         )
 
 
 def test_generation_schema_caps_repeated_items() -> None:
-    schema = USVoiceFormGeneration.model_json_schema()
+    schema = UltrasoundVoiceFormGeneration.model_json_schema()
     assert schema["type"] == "array"
     assert schema["maxItems"] == 9
     variants = [
@@ -533,9 +533,9 @@ def test_selected_report_model_is_used_for_server_parsing(
     ).parse
     asyncio.run(
         handler(
-            body=USVoiceFormParseRequest(
+            body=UltrasoundVoiceFormParseRequest(
                 selectedNeuralModelId=selected_id,
-                usExaminationTypeId="bladder",
+                ultrasoundExaminationTypeId="bladder",
                 transcript="Стенка 2 мм.",
             ),
             language=configuration.language(
@@ -585,9 +585,9 @@ def test_route_sends_text_only_to_gpu_and_returns_checked_proposals(
             "state": {"request_id": "b" * 32},
         },
     )
-    body = USVoiceFormParseRequest(
+    body = UltrasoundVoiceFormParseRequest(
         selectedNeuralModelId="google/medgemma-4b-it",
-        usExaminationTypeId="echocardiography",
+        ultrasoundExaminationTypeId="echocardiography",
         transcript=transcript,
     )
     handler: Any = TranscriptParsingService(
@@ -626,7 +626,7 @@ def test_route_sends_text_only_to_gpu_and_returns_checked_proposals(
     assert json.loads(
         service.request.prompt,
     )["contextualStrings"] == configuration.resolve_examination_contextual_strings(
-        body.usExaminationTypeId,
+        body.ultrasoundExaminationTypeId,
         LanguageCode(
             language[:2],
         ),
@@ -683,9 +683,9 @@ def test_route_rejects_unknown_examination_type(
     ) as error:
         asyncio.run(
             handler(
-                body=USVoiceFormParseRequest(
+                body=UltrasoundVoiceFormParseRequest(
                     selectedNeuralModelId="google/medgemma-4b-it",
-                    usExaminationTypeId="unknown",
+                    ultrasoundExaminationTypeId="unknown",
                     transcript="hello",
                 ),
                 language=configuration.language(

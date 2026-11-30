@@ -103,7 +103,6 @@ def container(service: str) -> dict:
 
 
 def values() -> dict[str, str]:
-    # Match the simple machine .env contract; do not execute/source this file.
     result = {}
     for line in Path(".env").read_text().splitlines():
         if line and not line.startswith("#") and "=" in line:
@@ -366,7 +365,6 @@ for url in mapping.values():
 
 
 def _companions_match(current: str | dict, expected: str | dict) -> bool:
-    # Old single-engine snapshots recorded only a container ID. Keep recovery possible.
     if isinstance(expected, str) and isinstance(current, dict):
         return len(current) == 1 and next(iter(current.values()))["id"] == expected
     return current == expected
@@ -417,7 +415,6 @@ def main(payload: dict) -> dict:
         if root.resolve() != root:
             raise ValueError("Deployment directory must not contain symbolic links")
     os.chdir(root)
-    # The machine file, not the SSH login environment, selects the image.
     os.environ.pop("TAG", None)
     if not re.fullmatch(r"[0-9a-f]{32}", release):
         raise ValueError("Invalid release identifier")
@@ -439,7 +436,6 @@ def main(payload: dict) -> dict:
             json.dumps(payload.get("models", [])),
         )
         return {"routes": "passed"}
-    # Advisory lock serializes remote operations even if a local SSH client dies.
     with Path(".infrastructure-operation-lock").open("a") as operation:
         fcntl.flock(operation, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if action == "prepare":
@@ -511,8 +507,6 @@ def main(payload: dict) -> dict:
             ):
                 raise ValueError("Invalid deployment image")
             run("docker", "pull", image, timeout=600)
-            # Existing installations used root-only credentials and root-owned
-            # logs. Prepare bind mounts before switching to the non-root image.
             run(
                 "docker",
                 "run",
@@ -533,7 +527,6 @@ def main(payload: dict) -> dict:
                 input_text=payload["storage_script"],
             )
             if service == "backend_main":
-                # Validate the new model catalog against this VM's existing mappings.
                 validation = """
 import json, sys
 models = json.load(open('/app/config/' + sys.argv[1] + '/ultrasound_examination_neural_models.json'))
@@ -578,8 +571,6 @@ visit(models)
             tag = sha + "@" + image.split("@", 1)[1]
             lines = Path(".env").read_text().splitlines()
             lines = [line for line in lines if not line.startswith("TAG=")]
-            # Spark can start with a locally verified ARM64 image. Subsequent
-            # fleet releases replace that explicit image with the published digest.
             if any(line.startswith("INFERENCE_BACKEND_IMAGE=") for line in lines):
                 lines = [
                     line
@@ -655,7 +646,6 @@ visit(models)
                         "Database migration changed the schema or its result is unknown; writers remain stopped. Inspect the snapshot and recover explicitly"
                     )
             shutil.copy2(snapshot / "env", ".env")
-            # Use the recorded local image ID, even if the old tag has moved.
             override = snapshot / "rollback.json"
             override.write_text(
                 json.dumps(
@@ -692,7 +682,6 @@ if __name__ == "__main__":
     try:
         print(json.dumps(main(json.loads(sys.argv[1]))))
     except Exception:
-        # Avoid leaking configuration or endpoint URLs in tracebacks.
         print(
             "Remote deployment operation failed; inspect snapshots and container state",
             file=sys.stderr,

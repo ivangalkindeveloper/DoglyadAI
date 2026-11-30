@@ -41,7 +41,7 @@
 Переводы для приложения присутствуют в `development` и `production`, для `en` и `ru`.
 
 Ключи `report*` в `l10n.json` содержат все инструкции и подписи промпта протокола,
-а также описания его structured output схемы из `app/schema/us_examination_report_structured_output.py`.
+а также описания его structured output схемы из `app/schema/ultrasound_examination_report_structured_output.py`.
 Точка замечания содержит координаты, краткий `title` и развёрнутый `description`.
 Ключ `voiceFormSystemPrompt` содержит системные инструкции серверного разбора
 диктовки из `PromptFactory.voice_system_prompt()`; `PromptFactory.voice_prompt()` упаковывает входные данные.
@@ -61,7 +61,7 @@ flowchart LR
     T4 --> C
     C --> UI["Views: @EnvironmentObject L10N"]
     C --> VM["View models: container.l10n"]
-    C --> Voice["VoiceLocalization → аргументы DoglyadSpeech / DoglyadNeuralModel"]
+    C --> Voice["VoiceLocalization → аргументы DoglyadAISpeech / DoglyadAINeuralModel"]
 ```
 
 Tier 4 — один `StepSet`, как и остальные уровни инициализации. Загрузка локализации
@@ -77,11 +77,11 @@ Backend читает каталоги один раз при запуске. П�
 появиться в ответе backend до запуска обновлённого клиента.
 
 Модели `Language`, `Localization` и вложенная `VoiceLocalization` находятся в
-`ios/Doglyad/Domain/Localization`. `VoiceLocalization` хранит языковые правила разбора
+`client/ios/DoglyadAI/Domain/Localization`. `VoiceLocalization` хранит языковые правила разбора
 и коррекции речи, а не подписи интерфейса. Они доступны через `container.l10n.voice`;
 отдельного геттера в контейнере нет.
 
-`L10N` и его расширения собраны в `ios/Doglyad/Application/Application/L10N/L10N.swift`.
+`L10N` и его расширения собраны в `client/ios/DoglyadAI/Application/Application/L10N/L10N.swift`.
 Расширение SwiftUI `View` для инъекции каталога находится в `Utility/Extension/View.swift`.
 Класс хранит неизменяемый каталог и проверяет все известные enum-ключи один раз.
 Backend-проверки требуют точного совпадения ключей каталогов и `L10NKey`. Приложение
@@ -113,7 +113,7 @@ let text = container.l10n.text(.scanPatientDefaultNameLabel, values: [.count: "1
 Вставленные данные остаются буквальным текстом: `%`, Unicode и фигурные
 скобки пациента не исполняются как формат/вложенный шаблон. `{{organ}}` внутри примера
 медицинского шаблона также остаётся текстом. `LocalizedStringResource` применяется
-только как адаптер к существующим компонентам DoglyadUI; перевод берётся из `L10N`.
+только как адаптер к существующим компонентам DoglyadAIUI; перевод берётся из `L10N`.
 
 ## Что остаётся в bundle
 
@@ -124,13 +124,13 @@ let text = container.l10n.text(.scanPatientDefaultNameLabel, values: [.count: "1
 `InfoPlist.xcstrings` обслуживает отдельную системную поверхность: название приложения
 и диалоги разрешений iOS. ОС читает установленный bundle, поэтому эти строки остаются
 локальными. Обязательные системные интерфейсы StoreKit также остаются за SDK. Экран выбора
-подписки и центр её управления составлены из DoglyadUI; их тексты приходят с backend,
+подписки и центр её управления составлены из DoglyadAIUI; их тексты приходят с backend,
 а локализованные цены — из данных продуктов App Store.
 
 SwiftUI previews отображают технические имена enum-ключей и используют неактивные
 технические паттерны. Переводы/словари для preview не встраиваются в приложение.
 Тестовые JSON — символьные ссылки на backend development-каталоги, копируемые только
-в `DoglyadTests.xctest`; они не входят в поставляемое приложение.
+в `DoglyadAITests.xctest`; они не входят в поставляемое приложение.
 
 ## Проверки и изменение переводов
 

@@ -17,18 +17,18 @@ class HarnessHookTests(unittest.TestCase):
         for payload in (
             {
                 "tool_input": {
-                    "file_path": str(post_edit.ROOT / "ios/Doglyad/View.swift")
+                    "file_path": str(post_edit.ROOT / "client/ios/DoglyadAI/View.swift")
                 }
             },
             {
                 "cwd": str(post_edit.ROOT),
                 "tool_input": {
-                    "input": "*** Begin Patch\n*** Update File: ios/Doglyad/View.swift\n@@\n-old\n+new\n*** End Patch"
+                    "input": "*** Begin Patch\n*** Update File: client/ios/DoglyadAI/View.swift\n@@\n-old\n+new\n*** End Patch"
                 },
             },
             {
                 "cwd": str(post_edit.ROOT),
-                "tool_input": "*** Begin Patch\n*** Add File: ios/Doglyad/New.swift\n+import SwiftUI\n*** End Patch",
+                "tool_input": "*** Begin Patch\n*** Add File: client/ios/DoglyadAI/New.swift\n+import SwiftUI\n*** End Patch",
             },
         ):
             with self.subTest(payload=payload):
@@ -39,12 +39,12 @@ class HarnessHookTests(unittest.TestCase):
     def test_non_swift_and_protected_or_external_files_do_not_trigger(self) -> None:
         for path in (
             "backend/main/secrets/example.py",
-            "ios/Config/Example.swift",
-            "ios/Firebase/Example.swift",
-            "ios/DoglyadNeuralModel/Resources/Example.swift",
-            "ios/DerivedData/SourcePackages/Example.swift",
-            "ios/Doglyad/Build/Generated.swift",
-            "ios/Pods/Dependency.swift",
+            "client/ios/Config/Example.swift",
+            "client/ios/Firebase/Example.swift",
+            "client/ios/DoglyadAINeuralModel/Resources/Example.swift",
+            "client/ios/DerivedData/SourcePackages/Example.swift",
+            "client/ios/DoglyadAI/Build/Generated.swift",
+            "client/ios/Pods/Dependency.swift",
             "../Other.swift",
             "/tmp/Other.swift",
         ):
@@ -53,7 +53,7 @@ class HarnessHookTests(unittest.TestCase):
 
     def test_format_hook_runs_only_ios_formatter_and_reports_failure(self) -> None:
         payload = json.dumps(
-            {"tool_input": {"file_path": "ios/DoglyadUI/Component/DViewProtocol.swift"}}
+            {"tool_input": {"file_path": "client/ios/DoglyadAIUI/Component/DViewProtocol.swift"}}
         )
         with (
             patch("sys.stdin", io.StringIO(payload)),
@@ -73,7 +73,7 @@ class HarnessHookTests(unittest.TestCase):
         self,
     ) -> None:
         payload = {
-            "tool_input": {"file_path": "ios/DoglyadUI/Component/DViewProtocol.swift"}
+            "tool_input": {"file_path": "client/ios/DoglyadAIUI/Component/DViewProtocol.swift"}
         }
         with (
             patch("sys.stdin", io.StringIO(json.dumps(payload))),
@@ -109,7 +109,7 @@ class HarnessHookTests(unittest.TestCase):
         self.assertIn("architecture.py", run.call_args.args[0][1])
 
     def test_deleted_and_unrelated_files_do_not_run_any_check(self) -> None:
-        for value in ("README.md", "ios/Doglyad/DoesNotExist.swift"):
+        for value in ("README.md", "client/ios/DoglyadAI/DoesNotExist.swift"):
             with (
                 patch(
                     "sys.stdin",
@@ -122,21 +122,20 @@ class HarnessHookTests(unittest.TestCase):
 
     def test_move_targets_and_paths_relative_to_hook_cwd(self) -> None:
         payload = {
-            "cwd": str(post_edit.ROOT / "ios"),
+            "cwd": str(post_edit.ROOT / "client/ios"),
             "tool_input": {
-                "patch": "*** Update File: Doglyad/Old.swift\n*** Move to: Doglyad/New.swift\n"
+                "patch": "*** Update File: DoglyadAI/Old.swift\n*** Move to: DoglyadAI/New.swift\n"
             },
         }
         self.assertEqual(
             post_edit.edited_paths(payload),
             [
-                post_edit.ROOT / "ios/Doglyad/New.swift",
-                post_edit.ROOT / "ios/Doglyad/Old.swift",
+                post_edit.ROOT / "client/ios/DoglyadAI/New.swift",
+                post_edit.ROOT / "client/ios/DoglyadAI/Old.swift",
             ],
         )
 
     def test_real_backend_hook_reports_violation(self) -> None:
-        # Real process and stdin contract, with no imports of the application or external services.
         folder = post_edit.ROOT / "backend/main/app/model"
         with tempfile.NamedTemporaryFile(suffix=".py", dir=folder) as file:
             file.write(b"from app.route.ultrasound import generate_report\n")
@@ -174,7 +173,9 @@ class HarnessHookTests(unittest.TestCase):
             "backend/main/secrets/inference_endpoints.json",
             "backend/inference/secrets/firebase.json",
             "deploy/secrets/inventory.json",
-            "ios/Firebase/GoogleService-Info.plist",
+            "client/ios/Firebase/GoogleService-Info.plist",
+            "client/android/config/local.properties",
+            "client/android/firebase/local/google-services.json",
         ):
             self.assertIsNotNone(security_check.matches_deny(value))
         self.assertIsNone(security_check.matches_deny("harness/mcp/servers.json"))

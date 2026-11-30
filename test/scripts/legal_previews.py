@@ -24,7 +24,7 @@ def generate() -> str:
     js = (directory / 'document.js').read_text().replace(
         'new URLSearchParams(window.location.search)', "new URLSearchParams('lang=ru')"
     )
-    lines = ['// Generated from docs/legal by test/scripts/catalog.py.', '#if DEBUG', '    import Foundation', '', '    enum LegalDocumentPreviewHTML {']
+    lines = ['#if DEBUG', '    import Foundation', '', '    enum LegalDocumentPreviewHTML {']
     for name, folder in [('privacyPolicy', 'privacy-policy'), ('termsAndConditions', 'terms-and-conditions')]:
         html = (directory / folder / 'index.html').read_text()
         stylesheet = '<link rel="stylesheet" href="../styles.css">'

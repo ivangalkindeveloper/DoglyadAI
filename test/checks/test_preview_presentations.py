@@ -20,7 +20,7 @@ class PreviewPresentationTests(unittest.TestCase):
             with self.subTest(title=preview["title"]):
                 self.assertRegex(preview["title"], r"^\d+ [A-Za-z]\w*State(?: [A-Za-z][A-Za-z0-9]*)+$")
                 state = preview["title"].split()[1]
-                self.assertTrue(list((ROOT / "ios/Doglyad").rglob(state + ".swift")), state)
+                self.assertTrue(list((ROOT / "client/ios/DoglyadAI").rglob(state + ".swift")), state)
                 direct = re.search(r"\bstate:\s*([A-Za-z]\w*State)\s*\(", preview["body"])
                 if direct:
                     self.assertEqual(direct[1], state)
@@ -37,7 +37,7 @@ class PreviewPresentationTests(unittest.TestCase):
                     self.assertEqual(re.sub(r"\s+", "", preview["body"].replace(".previewScrollToEnd()", "")), re.sub(r"\s+", "", previous["body"]))
                 modules.add(Path(preview["source"]).stem.removesuffix("Preview"))
             previous = preview
-        self.assertTrue({"Scan", "Menu", "History", "WebDocument", "SubscriptionPaywall", "SelectUSExaminationType", "ScanSpeech"} <= modules)
+        self.assertTrue({"Scan", "Menu", "History", "WebDocument", "SubscriptionPaywall", "SelectUltrasoundExaminationType", "ScanSpeech"} <= modules)
 
     def test_legal_loading_has_consent_and_checked_choice_exists(self):
         legal = [p for p in self.previews if Path(p["source"]).stem == "LegalUpdatePreview"]
@@ -45,7 +45,7 @@ class PreviewPresentationTests(unittest.TestCase):
         self.assertTrue(any("LegalUpdateAwaitingAcceptanceState ConsentSelected" in p["title"] and "isLegalAccepted: true" in p["body"] for p in legal))
 
     def test_first_examination_choice_precedes_maximum_recent_history(self):
-        choices = [p for p in self.previews if Path(p["source"]).stem == "SelectUSExaminationTypePreview" and not p["title"].endswith(" ScrollEnd")]
+        choices = [p for p in self.previews if Path(p["source"]).stem == "SelectUltrasoundExaminationTypePreview" and not p["title"].endswith(" ScrollEnd")]
         self.assertEqual([p["title"].split()[-1] for p in choices], ["FirstUse", "MaximumRecentTypes"])
         self.assertIn("isRecentSectionVisible: false", choices[0]["body"])
         self.assertIn("isRecentSectionVisible: true", choices[1]["body"])

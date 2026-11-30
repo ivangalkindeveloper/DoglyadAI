@@ -91,8 +91,6 @@ def compare_reports(baseline_path: Path, candidate_path: Path, output_path: Path
             },
         }
 
-    # Written-out numbers can preserve their meaning while failing a literal
-    # digit check. Side and negation losses are the hard ASR experiment gate.
     side_negation_gate = all(
         group["pairedRecognized"] == group["cases"]
         and not group["literalFactRegressions"]["side"]

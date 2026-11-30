@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: Scan
-source: ios/Doglyad/Application/Module/Scan/Scan
+source: client/ios/DoglyadAI/Application/Module/Scan/Scan
 cases:
 - id: Scan.patient-consent
   title: Проверить согласие до запуска генерации
@@ -55,14 +55,14 @@ cases:
   - onTapToolbarDown
   - onTapPatientGender
   - onTapPatientDateOfBirth
-  - onTapUSExaminationType
+  - onTapUltrasoundExaminationType
   automation:
     kind: mixed
     flows:
     - e2e-scan-draft-persistence
     - e2e-scan-gender-persistence
     - e2e-selectdateofbirth-confirm-cancel
-    - e2e-selectusexaminationtype-choose-persist
+    - e2e-selectultrasoundexaminationtype-choose-persist
     - e2e-selecttemplate-type-filter-failure
     nativeTests:
     - RegressionFormTests/testScanRejectsInvalidRestoredFieldsAndPreservesFocusOrder()
@@ -252,3 +252,19 @@ cases:
     - ScanDraftRestorationTests/restoredReadinessRemainsFalseUntilFormClear()
     - ScanPatientConsentTests/generationChecksPreferenceAndContinuesOnlyAfterConfirmation(isNeedPatientConsent:)
     - PatientReadinessTests/readinessRespectsSpeechConfidence(isReliable:)
+- id: Scan.reappearance
+  title: Повторное появление сохранённого экземпляра экрана
+  profiles:
+  - pro
+  preconditions:
+  - Экран создан; его ViewModel сохраняется при временном скрытии
+  steps:
+  - action: Скрыть экран, изменить наблюдаемые данные и вернуть тот же экземпляр
+    expect: Введённые данные сохранены; наблюдение корневого состояния восстановлено без дублирования. Отменённая подготовка не открывает генерацию поздним ответом.
+  covers:
+  - onDisappear
+  - onReappear
+  automation:
+    kind: manual
+    requires:
+    - Нужен E2E-сценарий с сохранением того же экземпляра ViewModel и контролируемым событием во время скрытия. Повторное создание экрана не проверяет onReappear.

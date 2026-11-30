@@ -1,6 +1,6 @@
 # StorageClearAll
 
-Исходники: [ios/Doglyad/Application/Module/Storage/StorageClearAll](../../../ios/Doglyad/Application/Module/Storage/StorageClearAll).
+Исходники: [client/ios/DoglyadAI/Application/Module/Storage/StorageClearAll](../../../client/ios/DoglyadAI/Application/Module/Storage/StorageClearAll).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

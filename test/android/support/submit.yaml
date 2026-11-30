@@ -1,0 +1,25 @@
+appId: com.medical.doglyad.ai.local
+---
+- launchApp
+- extendedWaitUntil:
+    visible: {id: scan.screen}
+    timeout: 60000
+- scrollUntilVisible:
+    element: {id: scan.examinationNumber}
+- tapOn: {id: scan.examinationNumber}
+- eraseText
+- inputText: ${NUMBER}
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: scan.patientName}
+- tapOn: {id: scan.patientName}
+- eraseText
+- inputText: ${PATIENT}
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: scan.examinationDescription}
+- tapOn: {id: scan.examinationDescription}
+- inputText: ${DESCRIPTION}
+- hideKeyboard
+- tapOn: {id: scan.generate}
+- tapOn: {id: patientConsent.confirm}

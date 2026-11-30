@@ -69,9 +69,11 @@ tags: [e2e, Menu]
     direction: DOWN
     centerElement: true
 - tapOn: ^Политика конфиденциальности$
-- extendedWaitUntil:
-    visible: .*Ответственный за обработку данных.*
-    timeout: 30000
+- runFlow:
+    file: ../../../maestro/support/assert-open-document.yaml
+    env:
+      FIRST_HEADING: '^1[.] Сведения о лице, осуществляющем обработку$'
+      DOCUMENT_TITLE: '^Догляд AI / Doglyad AI — Политика конфиденциальности / Privacy Policy$'
 - tapOn:
     id: bottomSheet.close
 - assertVisible: ^Настройки$
@@ -81,9 +83,11 @@ tags: [e2e, Menu]
     direction: DOWN
     centerElement: true
 - tapOn: ^Условия использования$
-- extendedWaitUntil:
-    visible: .*Сведения о Разработчике.*
-    timeout: 30000
+- runFlow:
+    file: ../../../maestro/support/assert-open-document.yaml
+    env:
+      FIRST_HEADING: '^1[.] Поставщик Приложения$'
+      DOCUMENT_TITLE: '^Догляд AI / Doglyad AI — Условия использования / Terms of Use$'
 - tapOn:
     id: bottomSheet.close
 - assertVisible: ^Настройки$

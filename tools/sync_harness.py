@@ -191,7 +191,6 @@ def synchronize(root: Path, *, check: bool = False, dry_run: bool = False) -> li
         previous = state["files"]
     changes = []
     conflicts = []
-    # Inspect every target before writing anything. Never infer ownership from a folder name.
     for name in sorted(outputs.keys() | previous.keys()):
         path = destination(root, name)
         current = (

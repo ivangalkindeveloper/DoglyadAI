@@ -2,10 +2,6 @@ from __future__ import annotations
 
 import os
 
-# `app.core.configuration.variables` instantiates `Variables()` at import time, which requires
-# ENVIRONMENT to be set (there is no default and no env_file is configured).
-# Provide it so the app package can be imported under pytest without a real
-# `backend/main/secrets/.env` present.
 os.environ.setdefault(
     "ENVIRONMENT",
     "development",
@@ -91,19 +87,19 @@ def report_jobs(
     from app.core.app_check.app_check import AppCheck
     from app.core.application.service_dependencies import ServiceDependencies
     from app.core.billing.billing_dependencies import BillingDependencies
-    from app.model.ultrasound.us_report_generation_response import USReportGenerationResponse
-    from app.model.ultrasound.us_report_generation_status import USReportGenerationStatus
-    from app.model.ultrasound.us_report_preview_response import USReportPreviewResponse
+    from app.model.ultrasound.ultrasound_report_generation_response import UltrasoundReportGenerationResponse
+    from app.model.ultrasound.ultrasound_report_generation_status import UltrasoundReportGenerationStatus
+    from app.model.ultrasound.ultrasound_report_preview_response import UltrasoundReportPreviewResponse
     from app.service.billing.subscription_service import SubscriptionService
     from app.service.report.report_generation_store import ReportGenerationStore
 
     store = AsyncMock(
         spec=ReportGenerationStore,
     )
-    store.create.return_value = USReportGenerationResponse(
+    store.create.return_value = UltrasoundReportGenerationResponse(
         modelId="google/medgemma-4b-it",
         generationId=uuid4(),
-        status=USReportGenerationStatus.QUEUED,
+        status=UltrasoundReportGenerationStatus.QUEUED,
         sequence=0,
         expiresAt=datetime.now(
             UTC,
@@ -111,7 +107,7 @@ def report_jobs(
         + timedelta(
             seconds=configuration.server.report_generation.retention_seconds,
         ),
-        partialReport=USReportPreviewResponse(),
+        partialReport=UltrasoundReportPreviewResponse(),
     )
     jobs = ReportGenerationJobs(
         store,

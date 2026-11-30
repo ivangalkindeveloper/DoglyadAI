@@ -13,4 +13,5 @@ tags:
     timeout: 15000
 - assertNotVisible:
     id: webDocument.retry
+- waitForAnimationToEnd
 - takeScreenshot: 01-WebDocument-8c7dd0d9f5

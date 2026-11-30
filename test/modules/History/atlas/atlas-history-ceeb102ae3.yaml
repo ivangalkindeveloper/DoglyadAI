@@ -15,4 +15,9 @@ tags:
     visible:
       id: message.error
     timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: message.presented
+    timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 08-History-ceeb102ae3

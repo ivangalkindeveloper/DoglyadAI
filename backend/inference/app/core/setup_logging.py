@@ -37,7 +37,6 @@ def setup_logging(
             encoding="utf-8",
             utc=True,
         )
-        # Files are named like inference_backend.log.2026-08-01.
         file_handler.suffix = "%Y-%m-%d"
         handlers.append(
             file_handler,

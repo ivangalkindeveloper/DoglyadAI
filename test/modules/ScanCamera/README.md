@@ -1,6 +1,6 @@
 # ScanCamera
 
-Исходники: [ios/Doglyad/Application/Module/Scan/ScanCamera](../../../ios/Doglyad/Application/Module/Scan/ScanCamera).
+Исходники: [client/ios/DoglyadAI/Application/Module/Scan/ScanCamera](../../../client/ios/DoglyadAI/Application/Module/Scan/ScanCamera).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

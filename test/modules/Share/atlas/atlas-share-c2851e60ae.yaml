@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: atlas-share-c2851e60ae
+tags:
+- atlas
+- Share
+---
+- launchApp:
+    arguments:
+      regressionPreview: atlas-share-c2851e60ae
+- extendedWaitUntil:
+    visible:
+      id: regression.atlas-share-c2851e60ae
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 04-Share-c2851e60ae

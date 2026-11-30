@@ -47,16 +47,23 @@ tags:
 - assertVisible: ^Условия и политика конфиденциальности$
 - tapOn: ^Политику конфиденциальности$
 - extendedWaitUntil:
-    visible: .*Ответственный за обработку данных.*
+    visible: '^1\. Сведения о лице, осуществляющем обработку$'
     timeout: 30000
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - waitForAnimationToEnd: {timeout: 8000}
 - takeScreenshot: WebDocument-onboarding-privacy
 - tapOn: {id: bottomSheet.close}
 - assertVisible: {id: onboarding.acceptLegal, selected: false}
-# The multiline link's AX rectangle overlaps the preceding privacy link.
 - tapOn: {id: terms, point: '10%,80%'}
 - extendedWaitUntil:
-    visible: .*Сведения о Разработчике.*
+    visible: '^1\. Поставщик Приложения$'
     timeout: 30000
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - waitForAnimationToEnd: {timeout: 8000}
 - takeScreenshot: WebDocument-onboarding-terms
 - tapOn: {id: bottomSheet.close}
 - assertVisible: {id: onboarding.acceptLegal, selected: false}

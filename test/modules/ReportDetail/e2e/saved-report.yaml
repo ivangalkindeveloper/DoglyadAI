@@ -12,48 +12,33 @@ tags:
     direction: DOWN
     centerElement: true
 - runFlow:
-    when:
-      visible:
-        id: userSettings.recommendations
-        selected: false
-    commands:
-    - tapOn:
-        id: userSettings.recommendations
-- assertVisible:
-    id: userSettings.recommendations
-    selected: true
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: userSettings.recommendations, TARGET_STATE: 'on'}
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.recommendations, TARGET_STATE: 'on'}
 - scrollUntilVisible:
     element:
       id: userSettings.photoRemarks
     direction: DOWN
     centerElement: true
 - runFlow:
-    when:
-      visible:
-        id: userSettings.photoRemarks
-        selected: false
-    commands:
-    - tapOn:
-        id: userSettings.photoRemarks
-- assertVisible:
-    id: userSettings.photoRemarks
-    selected: true
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: userSettings.photoRemarks, TARGET_STATE: 'on'}
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.photoRemarks, TARGET_STATE: 'on'}
 - scrollUntilVisible:
     element:
       id: userSettings.descriptionRemarks
     direction: DOWN
     centerElement: true
 - runFlow:
-    when:
-      visible:
-        id: userSettings.descriptionRemarks
-        selected: false
-    commands:
-    - tapOn:
-        id: userSettings.descriptionRemarks
-- assertVisible:
-    id: userSettings.descriptionRemarks
-    selected: true
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: userSettings.descriptionRemarks, TARGET_STATE: 'on'}
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.descriptionRemarks, TARGET_STATE: 'on'}
 - tapOn: ^Сохранить$
 - runFlow: ../../../maestro/support/one-photo.yaml
 - runFlow: ../../../maestro/support/fill-scan.yaml
@@ -91,7 +76,9 @@ tags:
     - tapOn:
         id: photoView.remarksVisible
 - assertVisible: ^Проверьте измерение$
-- tapOn: ^Проверьте измерение$
+- runFlow:
+    file: ../../../maestro/support/tap-photo-remark.yaml
+    env: {REMARK_TITLE: '^Проверьте измерение$'}
 - assertVisible: Демонстрационное замечание по снимку.*положение измерительных маркеров.*
 - tapOn: ^Назад$
 - tapOn:
@@ -121,6 +108,7 @@ tags:
     centerElement: true
 - tapOn:
     id: reportDetail.copy.google/medgemma-4b-it
+    waitToSettleTimeoutMs: 100
 - assertVisible:
     id: message.success
 - runFlow: ../../../maestro/support/menu.yaml
@@ -134,6 +122,7 @@ tags:
     centerElement: true
 - tapOn:
     id: reportDetail.copy.google/medgemma-4b-it
+    waitToSettleTimeoutMs: 100
 - assertVisible:
     id: message.success
 - takeScreenshot: ReportDetail-original-response-restored

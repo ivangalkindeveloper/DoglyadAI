@@ -1,0 +1,42 @@
+appId: ${APP_ID}
+name: support-scroll-to-document-end
+tags: [support]
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - scrollUntilVisible:
+        element: {text: '${LAST_HEADING}'}
+        direction: DOWN
+        timeout: 180000
+        speed: 100
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - repeat:
+        times: 50
+        while:
+          notVisible:
+            text: '${LAST_HEADING}'
+            height: 54
+            tolerance: 15
+            below: {id: bottomSheet.close}
+        commands:
+        - swipe:
+            start: '50%,80%'
+            end: '50%,40%'
+            duration: 350
+    - swipe:
+        start: '50%,80%'
+        end: '50%,40%'
+        duration: 350
+    - assertVisible:
+        text: '${LAST_HEADING}'
+        height: 54
+        tolerance: 15
+        below: {id: bottomSheet.close}
+    - assertVisible:
+        text: '^support@doglyad\.ru$'
+        height: 45
+        tolerance: 12
+        below: {id: bottomSheet.close}

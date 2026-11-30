@@ -1,4 +1,3 @@
-# The UI tree exposes only 512 characters here; request-parameters.yaml verifies the complete saved template at the backend.
 appId: ${APP_ID}
 name: e2e-readymadetemplatelist-ready-templates
 tags:
@@ -20,44 +19,41 @@ tags:
 - assertVisible:
     text: ^Готовые\ шаблоны$
 - takeScreenshot: 032-ReadyMadeTemplateList
-- tapOn:
-    id: readyMade.search
-    index: 1
+- runFlow: ../../../maestro/support/focus-ready-template-search.yaml
 - eraseText
 - inputText: NoSuchTemplateRegression
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
 - assertVisible:
     text: ^Подходящие\ шаблоны\ не\ найдены$
-- tapOn:
-    id: readyMade.search
-    index: 1
+- runFlow: ../../../maestro/support/focus-ready-template-search.yaml
 - eraseText
 - inputText: Щитовидная железа
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
 - assertVisible:
     text: ^УЗИ\ Щитовидной\ железы$
-- tapOn:
-    id: readyMade.search
-    index: 1
+- runFlow: ../../../maestro/support/focus-ready-template-search.yaml
 - eraseText
 - inputText: Толщина перешейка
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
 - assertVisible:
     text: ^УЗИ\ Щитовидной\ железы$
-- tapOn:
-    id: readyMade.search
-    index: 1
+- runFlow: ../../../maestro/support/focus-ready-template-search.yaml
 - eraseText
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
 - assertVisible:
     text: ^УЗИ\ Брюшной\ полости$
-- tapOn:
-    id: readyMade.search
-    index: 1
+- runFlow: ../../../maestro/support/focus-ready-template-search.yaml
 - inputText: УЗИ Щитовидной железы
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
-- tapOn:
-    text: ^УЗИ\ Щитовидной\ железы$
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: {text: '^УЗИ Щитовидной железы$'}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {text: '^УЗИ Щитовидной железы$', below: {id: readyMade.search}}
+    - assertVisible: {id: template.save}
 - assertVisible:
     text: ^УЗИ\ Щитовидной\ железы$
 - assertVisible:

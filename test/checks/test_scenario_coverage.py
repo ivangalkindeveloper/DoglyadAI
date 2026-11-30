@@ -24,7 +24,7 @@ class CoverageTests(unittest.TestCase):
         self.spec = {
             "schemaVersion": 1,
             "module": "Example",
-            "source": "ios/Example",
+            "source": "client/ios/Example",
             "cases": [
                 {
                     "id": "Example.save",
@@ -43,7 +43,7 @@ class CoverageTests(unittest.TestCase):
         )
         self.current = {
             "modules": [
-                {"module": "Example", "source": "ios/Example", "actions": ["onSave"]}
+                {"module": "Example", "source": "client/ios/Example", "actions": ["onSave"]}
             ]
         }
 
@@ -76,7 +76,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_missing_module_cannot_pass_review(self):
         self.current["modules"].append(
-            {"module": "New", "source": "ios/New", "actions": []}
+            {"module": "New", "source": "client/ios/New", "actions": []}
         )
         with self.assertRaisesRegex(ValueError, "Modules without specifications.*New"):
             self.inspect()

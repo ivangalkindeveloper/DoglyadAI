@@ -18,4 +18,5 @@ tags:
       id: preview.scrollEnd.ready
     timeout: 30000
 - waitForAnimationToEnd
+- waitForAnimationToEnd
 - takeScreenshot: 02-WebDocument-d973c83316

@@ -14,8 +14,6 @@ from evaluation.voice.runners.run_ios import copy_device_report
 
 
 def _is_token_fresh(path: Path) -> bool:
-    # This only schedules renewal. The real backends still verify the signature,
-    # application identity and expiry of every token independently.
     try:
         encoded = path.read_text(encoding="utf-8").strip().split(".")[1]
         payload = json.loads(base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)))
@@ -45,9 +43,9 @@ def refresh_matrix_app_check(*, device_id: str, token_file: Path, log_directory:
         "-quiet",
         "test",
         "-project",
-        "ios/Doglyad.xcodeproj",
+        "client/ios/DoglyadAI.xcodeproj",
         "-scheme",
-        "Doglyad-Debug-Development",
+        "DoglyadAI-Debug-Development",
         "-configuration",
         "Release-Development",
         "-destination",
@@ -56,7 +54,7 @@ def refresh_matrix_app_check(*, device_id: str, token_file: Path, log_directory:
         "NO",
         "-test-timeouts-enabled",
         "NO",
-        "-only-testing:DoglyadTests/VoiceMatrixAppCheckTests/testExportTokenForLocalBenchmark",
+        "-only-testing:DoglyadAITests/VoiceMatrixAppCheckTests/testExportTokenForLocalBenchmark",
         "ENABLE_TESTABILITY=YES",
     ]
     log = log_directory / f"app-check-{uuid.uuid4().hex}.log"

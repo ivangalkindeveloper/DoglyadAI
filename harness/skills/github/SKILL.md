@@ -1,9 +1,9 @@
 ---
 name: github
-description: Reference for Git and GitHub work in Doglyad, including available commands, branch and commit conventions, the remote repository, and related skills. Use to inspect status, history, or diffs and to understand how commits and pushes are handled.
+description: Reference for Git and GitHub work in DoglyadAI, including available commands, branch and commit conventions, the remote repository, and related skills. Use to inspect status, history, or diffs and to understand how commits and pushes are handled.
 ---
 
-# Work with Git in Doglyad
+# Work with Git in DoglyadAI
 
 Use this as the entry point for repository version-control conventions. This skill does not commit or push; use [git-push](../git-push/SKILL.md) to send changes.
 
@@ -51,9 +51,9 @@ When enabled and trusted by the agent, the shared security hook checks staging a
 
 - `backend/main/secrets/`
 - `backend/inference/secrets/`
-- `ios/Config/`
-- `ios/Firebase/`
-- `ios/DoglyadNeuralModel/Resources/`
+- `client/ios/Config/`
+- `client/ios/Firebase/`
+- `client/ios/DoglyadAINeuralModel/Resources/`
 - `*.xcuserstate` and `xcschememanagement.plist`
 - `*.pem`, `*.p8`, `*.p12`, `*.keystore`, `*.jks`, `id_rsa`, `secrets.*`, and `credentials.*`
 
@@ -64,3 +64,5 @@ If one is staged, run `git restore --staged <path>`.
 - Commit and push: [git-push](../git-push/SKILL.md)
 - Build and test: [build-verify](../build-verify/SKILL.md)
 - Pull requests and issues: `gh` CLI
+
+Android local configuration, Firebase files, signing keys, `local.properties`, `.gradle/` and module `build/` outputs must not enter commits.

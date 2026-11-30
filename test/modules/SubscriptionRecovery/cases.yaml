@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SubscriptionRecovery
-source: ios/Doglyad/Application/Module/Subscription/SubscriptionRecovery
+source: client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionRecovery
 cases:
 - id: SubscriptionRecovery.restore
   title: Восстановление на другом клиенте

@@ -26,4 +26,5 @@ tags:
 - assertVisible:
     id: scan.generate
     enabled: true
-- takeScreenshot: 09-Scan-53ce7b6acb
+- waitForAnimationToEnd
+- takeScreenshot: 15-Scan-53ce7b6acb

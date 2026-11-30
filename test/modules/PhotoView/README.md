@@ -1,6 +1,6 @@
 # PhotoView
 
-Исходники: [ios/Doglyad/Application/Module/PhotoView](../../../ios/Doglyad/Application/Module/PhotoView).
+Исходники: [client/ios/DoglyadAI/Application/Module/PhotoView](../../../client/ios/DoglyadAI/Application/Module/PhotoView).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

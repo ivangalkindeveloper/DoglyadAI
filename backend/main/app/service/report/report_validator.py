@@ -13,10 +13,10 @@ from app.error import (
     UnexpectedReportRemarksError,
     UnverifiedReportSectionError,
 )
-from app.model.ultrasound.us_examination_data import USExaminationData
-from app.model.ultrasound.us_examination_report import USExaminationReport
-from app.model.ultrasound.us_examination_request import USExaminationRequest
-from app.model.ultrasound.us_report_preview_response import USReportPreviewResponse
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
+from app.model.ultrasound.ultrasound_examination_report import UltrasoundExaminationReport
+from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
+from app.model.ultrasound.ultrasound_report_preview_response import UltrasoundReportPreviewResponse
 from app.service.dictation.clinical_value_is_supported import clinical_value_is_supported
 
 
@@ -33,7 +33,7 @@ class ReportValidator:
 
     def validate_output(
         self,
-        report: USExaminationReport | USReportPreviewResponse,
+        report: UltrasoundExaminationReport | UltrasoundReportPreviewResponse,
     ) -> None:
         self.validate_repetition(
             report,
@@ -41,8 +41,8 @@ class ReportValidator:
 
     def validate_content(
         self,
-        report: USExaminationReport,
-        examination: USExaminationData,
+        report: UltrasoundExaminationReport,
+        examination: UltrasoundExaminationData,
         *,
         language_code: LanguageCode,
     ) -> None:
@@ -85,8 +85,6 @@ class ReportValidator:
                         source_value,
                         flags=re.IGNORECASE,
                     )
-                # A section can contain multiple sentences. Try sentence boundaries,
-                # retaining any following findings such as the bladder volume.
                 ends = [
                     marker.end() + end.end()
                     for end in re.finditer(
@@ -132,7 +130,7 @@ class ReportValidator:
     @classmethod
     def validate_repetition(
         cls,
-        report: USExaminationReport | USReportPreviewResponse,
+        report: UltrasoundExaminationReport | UltrasoundReportPreviewResponse,
     ) -> None:
         """Reject repeated long sentences or consecutive blocks within one section.
 
@@ -204,8 +202,8 @@ class ReportValidator:
 
     @staticmethod
     def validate_remarks(
-        report: USExaminationReport,
-        request: USExaminationRequest,
+        report: UltrasoundExaminationReport,
+        request: UltrasoundExaminationRequest,
     ) -> None:
         if not request.isDescriptionRemarks and report.descriptionRemarks is not None:
             raise UnexpectedReportRemarksError()

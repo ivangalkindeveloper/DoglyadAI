@@ -26,13 +26,13 @@ def is_source(path: Path, root: Path = ROOT) -> bool:
         for part in parts
     ):
         return False
-    if parts[:1] == ("ios",) and path.suffix == ".swift":
+    if parts[:2] == ("client", "ios") and path.suffix == ".swift":
         return not any(
             path.is_relative_to(root / excluded)
             for excluded in (
-                "ios/Config",
-                "ios/Firebase",
-                "ios/DoglyadNeuralModel/Resources",
+                "client/ios/Config",
+                "client/ios/Firebase",
+                "client/ios/DoglyadAINeuralModel/Resources",
             )
         )
     return (
@@ -44,7 +44,7 @@ def is_source(path: Path, root: Path = ROOT) -> bool:
 
 
 def source_files(root: Path = ROOT) -> list[Path]:
-    folders = ("ios", "backend/main/app", "backend/inference/app")
+    folders = ("client/ios", "backend/main/app", "backend/inference/app")
     return sorted(
         path
         for folder in folders
@@ -59,7 +59,6 @@ def python_errors(path: Path, root: Path = ROOT) -> list[str]:
         tree = ast.parse(path.read_text(), filename=str(relative))
     except SyntaxError as error:
         return [f"{relative}:{error.lineno}: python.syntax: {error.msg}"]
-    # Each backend owns a separate 'app' package. Resolve relative imports in that package.
     module = list(relative.with_suffix("").parts[2:])
     package = module[:-1]
     layer = module[1] if len(module) > 2 else ""
@@ -102,7 +101,6 @@ def swift_checker() -> Path:
     ).hexdigest()[:20]
     BUILD.mkdir(parents=True, exist_ok=True)
     binary = BUILD / f"check-swift-{digest}"
-    # Concurrent edit hooks share the cached analyzer, never a partly written binary.
     with (BUILD / "compile.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if not binary.exists():

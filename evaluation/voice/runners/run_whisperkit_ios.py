@@ -42,16 +42,16 @@ def run_whisperkit_ios(
         "-quiet",
         "test",
         "-project",
-        "ios/Doglyad.xcodeproj",
+        "client/ios/DoglyadAI.xcodeproj",
         "-scheme",
-        "Doglyad-Debug-Development",
+        "DoglyadAI-Debug-Development",
         "-destination",
         f"platform=iOS,id={device_id}",
         "-parallel-testing-enabled",
         "NO",
         "-test-timeouts-enabled",
         "NO",
-        "-only-testing:DoglyadTests/VoiceWhisperKitTests/testBundledVoiceFiles",
+        "-only-testing:DoglyadAITests/VoiceWhisperKitTests/testBundledVoiceFiles",
     ]
     environment = os.environ.copy()
     environment["TEST_RUNNER_VOICE_WHISPERKIT_RUN"] = "1"

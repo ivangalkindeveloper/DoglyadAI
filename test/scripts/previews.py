@@ -58,7 +58,7 @@ def render(run: Path, config: dict, catalog: dict, workers: int) -> dict:
         "suiteHash": fingerprint,
         "catalogSha256": sha(run / "catalog.json"),
         "figmaFileKey": config.get("figmaFileKey", ""),
-        "figmaPageName": config.get("figmaPageName", "Doglyad Regression"),
+        "figmaPageName": config.get("figmaPageName", "DoglyadAI Regression"),
         "expectedCases": [case["id"] for case in cases],
         "expectedScreenshots": sum(len(case["screenshots"]) for case in cases),
         "results": [],
@@ -78,7 +78,7 @@ def render(run: Path, config: dict, catalog: dict, workers: int) -> dict:
                     "xcrun",
                     "simctl",
                     "create",
-                    f"Doglyad Preview {run.name} {index + 1}",
+                    f"DoglyadAI Preview {run.name} {index + 1}",
                     config["simulatorDeviceType"],
                     runtime(config),
                 ],
@@ -94,9 +94,9 @@ def render(run: Path, config: dict, catalog: dict, workers: int) -> dict:
                 "xcodebuild",
                 "build",
                 "-project",
-                "ios/Doglyad.xcodeproj",
+                "client/ios/DoglyadAI.xcodeproj",
                 "-scheme",
-                "Doglyad-Debug-Local",
+                "DoglyadAI-Debug-Local",
                 "-destination",
                 f"platform=iOS Simulator,id={devices[0]}",
                 "-derivedDataPath",
@@ -112,7 +112,7 @@ def render(run: Path, config: dict, catalog: dict, workers: int) -> dict:
         )
         app = (
             TEST
-            / "cache/DerivedData/Build/Products/Debug-Local-iphonesimulator/Doglyad.app"
+            / "cache/DerivedData/Build/Products/Debug-Local-iphonesimulator/DoglyadAI.app"
         )
         batches = [cases[index :: len(devices)] for index in range(len(devices))]
         ports = [
@@ -131,8 +131,6 @@ def render(run: Path, config: dict, catalog: dict, workers: int) -> dict:
                     TEST / case["flow"], flows / f"{position:03d}-{case['id']}.yaml"
                 )
             log = folder / "device.log"
-            # Fresh iOS devices share system migration services. Finish one boot
-            # before starting the next; Maestro batches still run concurrently.
             with boot_lock:
                 required(["xcrun", "simctl", "boot", device], log)
                 required(
@@ -276,7 +274,7 @@ def main() -> None:
     config = json.loads((TEST / "secrets/config.local.json").read_text())
     if (
         config.get("appId") != "com.medical.doglyad.local"
-        or config.get("scheme") != "Doglyad-Debug-Local"
+        or config.get("scheme") != "DoglyadAI-Debug-Local"
     ):
         raise ValueError("Preview capture uses the local regression app only")
     if args.publish and not config.get("figmaFileKey"):

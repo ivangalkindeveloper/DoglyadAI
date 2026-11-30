@@ -14,14 +14,16 @@ tags:
     text: ^Условия\ использования$
 - extendedWaitUntil:
     visible:
-      text: .*Сведения о Разработчике.*
+      text: '^1\. Поставщик Приложения$'
     timeout: 30000
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - waitForAnimationToEnd: {timeout: 8000}
 - takeScreenshot: WebDocument-terms
-- scrollUntilVisible:
-    element: {text: '^19\. Контактная информация$'}
-    direction: DOWN
-    timeout: 180000
-    speed: 100
+- runFlow:
+    file: ../../../maestro/support/scroll-to-document-end.yaml
+    env: {LAST_HEADING: '^19\. Контакты$'}
 - takeScreenshot: WebDocument-terms-end
 - tapOn: {id: bottomSheet.close}
 - runFlow: ../../../maestro/support/menu.yaml
@@ -33,4 +35,4 @@ tags:
 - tapOn:
     text: ^Условия\ использования$
 - assertVisible:
-    text: .*Сведения о Разработчике.*
+    text: '^1\. Поставщик Приложения$'

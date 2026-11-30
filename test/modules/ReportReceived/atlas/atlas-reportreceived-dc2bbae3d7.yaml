@@ -19,4 +19,5 @@ tags:
     id: reportReceived.sendEmail
 - assertNotVisible:
     id: reportReceived.retryGeneration
+- waitForAnimationToEnd
 - takeScreenshot: 03-ReportReceived-dc2bbae3d7

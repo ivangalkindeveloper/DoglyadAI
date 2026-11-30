@@ -2,6 +2,11 @@ appId: ${APP_ID}
 name: e2e-scancamera-capture-delete
 tags: [e2e, ScanCamera, PhotoView]
 ---
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - setPermissions:
+        permissions: {camera: allow}
 - runFlow: ../../../maestro/support/main.yaml
 - scrollUntilVisible:
     element: {id: scan.clear}
@@ -11,15 +16,13 @@ tags: [e2e, ScanCamera, PhotoView]
 - scrollUntilVisible:
     element: {id: scan.importMedia, below: {id: scan.type}}
     direction: UP
-    centerElement: true
+    centerElement: false
 - tapOn: {id: scan.importMedia}
 - tapOn: ^Камера$
 - extendedWaitUntil:
     visible: {id: scanCamera.capture, enabled: true}
     timeout: 20000
 - takeScreenshot: ScanCamera-ready
-# UIKit reports a doubled accessibility height for this SwiftUI sheet button.
-# Its visible circle occupies the upper half of that element.
 - tapOn: {id: scanCamera.capture, point: '50%,25%'}
 - assertVisible: {id: scanCamera.photoCount.1}
 - tapOn: {id: scanCamera.capture, point: '50%,25%'}

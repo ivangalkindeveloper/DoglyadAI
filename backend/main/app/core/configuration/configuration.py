@@ -12,13 +12,15 @@ from app.model.application_module_config import ApplicationModuleConfig
 from app.model.l10n import L10n
 from app.model.l10n_response import L10nResponse
 from app.model.main_server_config import MainServerConfig
-from app.model.ultrasound.us_examination_contextual_strings import USExaminationContextualStrings
-from app.model.ultrasound.us_examination_neural_model import USExaminationNeuralModel
-from app.model.ultrasound.us_examination_neural_model_accessibility import USExaminationNeuralModelAccessibility
-from app.model.ultrasound.us_examination_ready_made_template import USExaminationReadyMadeTemplate
-from app.model.ultrasound.us_examination_type import USExaminationType
-from app.model.ultrasound.us_examination_type_group import USExaminationTypeGroup
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_examination_contextual_strings import UltrasoundExaminationContextualStrings
+from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
+from app.model.ultrasound.ultrasound_examination_neural_model_accessibility import (
+    UltrasoundExaminationNeuralModelAccessibility,
+)
+from app.model.ultrasound.ultrasound_examination_ready_made_template import UltrasoundExaminationReadyMadeTemplate
+from app.model.ultrasound.ultrasound_examination_type import UltrasoundExaminationType
+from app.model.ultrasound.ultrasound_examination_type_group import UltrasoundExaminationTypeGroup
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 @dataclass(
@@ -30,20 +32,20 @@ class Configuration:
     locale: ApplicationLocaleConfig
     modules: ApplicationModuleConfig
     l10n: L10n
-    contextual_strings: USExaminationContextualStrings
-    neural_models: dict[str, USExaminationNeuralModel]
-    examination_types: dict[str, USExaminationType]
-    examination_type_groups: list[USExaminationTypeGroup]
-    ready_made_templates: list[USExaminationReadyMadeTemplate]
+    contextual_strings: UltrasoundExaminationContextualStrings
+    neural_models: dict[str, UltrasoundExaminationNeuralModel]
+    examination_types: dict[str, UltrasoundExaminationType]
+    examination_type_groups: list[UltrasoundExaminationTypeGroup]
+    ready_made_templates: list[UltrasoundExaminationReadyMadeTemplate]
     application_localizations: dict[LanguageCode, L10nResponse]
-    voice_source_localizations: dict[LanguageCode, USVoiceSourceLocalization]
+    voice_source_localizations: dict[LanguageCode, UltrasoundVoiceSourceLocalization]
 
     @property
     def legal_date(
         self,
     ) -> datetime:
         value = datetime.fromisoformat(
-            self.application["legalDate"],
+            self.application["legal"]["legalDate"],
         )
         if value.tzinfo is None:
             raise ValueError(
@@ -83,13 +85,13 @@ class Configuration:
     def voice_source_localization(
         self,
         language_code: LanguageCode,
-    ) -> USVoiceSourceLocalization:
+    ) -> UltrasoundVoiceSourceLocalization:
         return self.voice_source_localizations[language_code]
 
     def resolve_neural_model(
         self,
         selected_id: str | None,
-    ) -> USExaminationNeuralModel:
+    ) -> UltrasoundExaminationNeuralModel:
         if not selected_id:
             model = next(
                 iter(
@@ -104,7 +106,7 @@ class Configuration:
                 raise UnknownNeuralModelError()
             model = selected_model
 
-        if model.accessibility is not USExaminationNeuralModelAccessibility.AVAILABLE:
+        if model.accessibility is not UltrasoundExaminationNeuralModelAccessibility.AVAILABLE:
             raise NeuralModelUnavailableError()
         return model
 

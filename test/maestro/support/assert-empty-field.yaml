@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: support-assert-empty-field
+tags: [support]
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - assertVisible: {id: '${FIELD_ID}', text: '${PLACEHOLDER}'}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - assertVisible:
+        id: '${FIELD_ID}'
+        containsChild: {text: '${PLACEHOLDER}'}
+    - assertNotVisible: {id: '${FIELD_ID}', text: '(?s).+'}

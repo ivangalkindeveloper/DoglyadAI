@@ -24,9 +24,6 @@ def score(source: Path, output: Path) -> dict[str, Any]:
             raise ValueError("Duplicate case result")
         ids.add(case["id"])
         row = {**case}
-        # ASR completion is independent of parsing. Legacy rows persist rawText
-        # before the parser call, so its presence is evidence of that stage.
-        # Empty successful transcripts remain valid measurements.
         row["isASRMeasured"] = report.get("inputMode", "audio") == "audio" and isinstance(case.get("rawText"), str)
         if row["isASRMeasured"]:
             reference = case.get("spokenText", case["inputText"])

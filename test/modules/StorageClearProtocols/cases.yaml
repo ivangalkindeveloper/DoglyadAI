@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: StorageClearProtocols
-source: ios/Doglyad/Application/Module/Storage/StorageClearProtocols
+source: client/ios/DoglyadAI/Application/Module/Storage/StorageClearProtocols
 cases:
 - id: StorageClearProtocols.clear
   title: Удалить только историю

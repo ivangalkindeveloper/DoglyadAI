@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-subscriptionautorenewaldisabling-3cc00c77aa
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 01-SubscriptionAutoRenewalDisabling-3cc00c77aa

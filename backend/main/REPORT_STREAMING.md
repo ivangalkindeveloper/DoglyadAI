@@ -17,7 +17,7 @@
 | `POST /report_generations/{generation_id}/cancel` | Отмена задачи |
 
 Тело старта: `requestId` (UUID попытки), `examination` (прежний
-`USExaminationRequest`), необязательный `replacesGenerationId`.
+`UltrasoundExaminationRequest`), необязательный `replacesGenerationId`.
 Повтор тела с тем же `requestId` возвращает ту же задачу. Изменённое тело
 с тем же идентификатором вызывает `409`. Токен и язык не меняют принятую задачу.
 
@@ -77,7 +77,7 @@ JSON Schema, закрывает HTTP-поток к vLLM и освобождае�
   не подтверждает полноту или достоверность медицинского текста.
 - Ошибка локальной записи не запускает модель снова. Приложение сохраняет результат
   в памяти, записывает тип ошибки в журнал и повторяет запись автоматически.
-  Сбой записи не меняет статус генерации и не хранится в `USReportGeneration`.
+  Сбой записи не меняет статус генерации и не хранится в `UltrasoundReportGeneration`.
 
 При сворачивании клиент приостанавливает чтение SSE без ошибки. Сервер продолжает
 генерацию. При возврате в тот же процесс клиент запрашивает текущий снимок и снова
@@ -91,7 +91,12 @@ JSON Schema, закрывает HTTP-поток к vLLM и освобождае�
 Это также относится к завершению процесса самой iOS в фоне. Состояние сервера
 при этом может уже быть `completed`: клиентский статус описывает сохранённый ответ.
 
-Метаданные попытки находятся в `USReportGeneration` в домене и `USReportGenerationDB`
+На Android при выборе прерванного исследования в истории клиент запрашивает
+исходную задачу, если до остановки получил от сервера хотя бы один снимок.
+Экран показывает сохранённый текст и обновляет его, когда сервер вернёт результат.
+Открытие записи не запускает новую генерацию.
+
+Метаданные попытки находятся в `UltrasoundReportGeneration` в домене и `UltrasoundReportGenerationDB`
 в SwiftData. Модель ответа содержит одно поле `generation`.
 Версий схем и специального плана миграции нет: совместимость прежней тестовой БД
 в рамках этой дорелизной фичи не поддерживается.
@@ -170,9 +175,9 @@ Mock использует тот же жизненный цикл задачи, 
 | API задач | `app/route/ultrasound/report_generations/`: `start_report_generation.py`, `get_report_generation.py`, `stream_report_generation.py`, `cancel_report_generation.py` |
 | Хранение и обработка | `app/service/report/report_generation_{jobs,store,worker,cipher}.py`, `app/report_worker.py`, `migrations/versions/0001_initial.py` |
 | Поток от GPU | `app/service/neural_model/inference_service.py`, `../inference/app/route/generation_stream.py`, `../inference/app/service/vllm_service.py` |
-| Состояние iOS | `ios/Doglyad/Application/Application/Controller/ReportGenerationController.swift`, `Domain/Ultrasound/USReportGeneration*.swift` |
+| Состояние iOS | `client/ios/DoglyadAI/Application/Application/Controller/ReportGenerationController.swift`, `Domain/Ultrasound/UltrasoundReportGeneration*.swift` |
 | Экраны | `ScanViewModel.swift`, `ReportReceivedViewModel.swift`, `ReportReceivedBottomSheetView.swift`, `ReportDetailViewModel.swift`, `HistoryViewModel.swift` |
-| Сеть и БД iOS | `DHttpClient.swift`, `DServerEventDecoder.swift`, `UltrasoundReportRepository.swift`, `DExaminationReportsStore.swift`, `USExaminationModelReportDB.swift` |
+| Сеть и БД iOS | `DHttpClient.swift`, `DServerEventDecoder.swift`, `UltrasoundReportRepository.swift`, `DExaminationReportsStore.swift`, `UltrasoundExaminationModelReportDB.swift` |
 | Запуск | `docker-compose.yml`, `deploy/docker-compose.main.yml`, `deploy/docker-compose.database.yml`, `.vscode/launch.json` |
 
 Пути iOS, deploy и .vscode в таблице отсчитываются от корня репозитория.

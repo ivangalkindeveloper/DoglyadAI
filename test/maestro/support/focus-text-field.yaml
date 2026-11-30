@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: support-focus-text-field
+tags: [support]
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: {id: '${FIELD_ID}', index: 1}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {id: '${FIELD_ID}', point: '99%,80%'}

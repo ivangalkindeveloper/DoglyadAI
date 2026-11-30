@@ -1,0 +1,2 @@
+package com.medical.doglyad.ai.module.templatedelete
+sealed interface TemplateDeleteStateInterface

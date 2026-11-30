@@ -65,7 +65,7 @@ def configuration() -> dict:
     config["firebaseCredentials"] = str(credentials)
     if (
         config.get("appId") != "com.medical.doglyad.local"
-        or config.get("scheme") != "Doglyad-Debug-Local"
+        or config.get("scheme") != "DoglyadAI-Debug-Local"
     ):
         raise ValueError("Regression uses only the local app ID and local scheme")
     if (
@@ -73,7 +73,7 @@ def configuration() -> dict:
         and not _is_local_app_check_configured()
     ):
         raise ValueError(
-            "Set APP_CHECK_DEBUG_TOKEN in ios/Config/Config.Local.xcconfig, "
+            "Set APP_CHECK_DEBUG_TOKEN in client/ios/Config/Config.Local.xcconfig, "
             "or override it with REGRESSION_APP_CHECK_DEBUG_TOKEN in test/secrets/.env "
             "or the process environment. Register the token in Firebase development App Check."
         )
@@ -87,9 +87,9 @@ def _is_local_app_check_configured() -> bool:
             [
                 "xcodebuild",
                 "-project",
-                str(ROOT / "ios/Doglyad.xcodeproj"),
+                str(ROOT / "client/ios/DoglyadAI.xcodeproj"),
                 "-scheme",
-                "Doglyad-Debug-Local",
+                "DoglyadAI-Debug-Local",
                 "-showBuildSettings",
                 "-json",
                 "-derivedDataPath",
@@ -107,7 +107,7 @@ def _is_local_app_check_configured() -> bool:
             return False
         targets = json.loads(result.stdout)
         for target in targets:
-            if target.get("target") != "Doglyad":
+            if target.get("target") != "DoglyadAI":
                 continue
             settings = target["buildSettings"]
             token = settings.get("APP_CHECK_DEBUG_TOKEN", "").strip()
@@ -120,7 +120,6 @@ def _is_local_app_check_configured() -> bool:
                 and "${" not in token
             )
     except (OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError):
-        # Captured output and exception arguments can contain the token.
         return False
     return False
 
@@ -226,7 +225,6 @@ def run_command(
                 check=False,
             )
         except subprocess.TimeoutExpired:
-            # TimeoutExpired formats argv, which can include the App Check token.
             raise RuntimeError(
                 f"Command timed out after {timeout}s; inspect {log}"
             ) from None
@@ -265,16 +263,14 @@ def start_environment(
     )
 
 
-def wait_backend(timeout: float = 120) -> None:
-    # No unauthenticated health route or App Check bypass is introduced.
-    # An auth rejection confirms HTTP startup; bootstrap then checks real authenticated reads.
+def wait_backend(timeout: float = 120, *, port: int = 18765) -> None:
     deadline = time.monotonic() + timeout
     next_progress = time.monotonic() + PROGRESS_INTERVAL_SECONDS
     last_probe = "no HTTP response"
     while time.monotonic() < deadline:
         try:
             with urllib.request.urlopen(
-                "http://127.0.0.1:18765/v1/application_config", timeout=3
+                f"http://127.0.0.1:{port}/v1/application_config", timeout=3
             ) as response:
                 raise RuntimeError(
                     f"Unauthenticated configuration unexpectedly returned {response.status}"
@@ -288,8 +284,6 @@ def wait_backend(timeout: float = 120) -> None:
                 return
             last_probe = f"HTTP {error.code}"
         except (urllib.error.URLError, ConnectionError, TimeoutError) as error:
-            # Docker can publish the port before Uvicorn accepts HTTP requests.
-            # RemoteDisconnected inherits ConnectionResetError/ConnectionError.
             last_probe = type(error).__name__
         now = time.monotonic()
         if now >= next_progress:
@@ -326,7 +320,6 @@ def cleanup(device: str | None, compose: list[str], run: Path, env: dict) -> boo
             if mandatory and code:
                 clean = False
         except (RuntimeError, OSError, subprocess.SubprocessError, KeyboardInterrupt):
-            # Do not format the command: another operation can contain a secret.
             with (run / "cleanup.log").open("a") as output:
                 output.write(f"Cleanup action failed: {log}; required={mandatory}\n")
             if mandatory:
@@ -412,7 +405,7 @@ def execute(config: dict, publish: bool) -> int:
                 "xcrun",
                 "simctl",
                 "create",
-                "Doglyad Regression " + run_id,
+                "DoglyadAI Regression " + run_id,
                 config["simulatorDeviceType"],
                 runtime,
             ],
@@ -425,7 +418,6 @@ def execute(config: dict, publish: bool) -> int:
             timeout=240,
             progress="Booting iOS Simulator",
         )
-        # The token is never included in the report, YAML, screenshots, or command logs.
         if token := env.get("REGRESSION_APP_CHECK_DEBUG_TOKEN"):
             required(
                 [
@@ -497,7 +489,7 @@ def execute(config: dict, publish: bool) -> int:
                 "-disableAutomaticPackageResolution",
                 "-skipPackageUpdates",
                 "-project",
-                "ios/Doglyad.xcodeproj",
+                "client/ios/DoglyadAI.xcodeproj",
                 "-scheme",
                 config["scheme"],
                 "-destination",
@@ -517,7 +509,7 @@ def execute(config: dict, publish: bool) -> int:
             progress="Building regression iOS app and checking gestures",
         )
         collect_native_checks(run / "native-tests.xcresult", run / "native-checks.json")
-        app = derived / "Build/Products/Debug-Local-iphonesimulator/Doglyad.app"
+        app = derived / "Build/Products/Debug-Local-iphonesimulator/DoglyadAI.app"
         required(["xcrun", "simctl", "install", device, str(app)], run / "device.log")
         data_container = Path(
             subprocess.check_output(
@@ -545,7 +537,6 @@ def execute(config: dict, publish: bool) -> int:
             destination = gallery / name
             shutil.copyfile(source, destination)
             gallery_files.append(str(destination))
-        # Import individually: simctl's multi-file import does not preserve input order.
         for file in gallery_files:
             required(["xcrun", "simctl", "addmedia", device, file], run / "device.log")
         for number, case in enumerate(suite, 1):
@@ -841,7 +832,6 @@ def execute(config: dict, publish: bool) -> int:
             (run / "failure.txt").write_text(
                 error_message or "Environment cleanup failed"
             )
-        # A failure after the last UI case must also prohibit publication.
         effective = fingerprint if not error_message and clean else "invalid-run"
         report = finish(
             run, suite, results, effective, config, coverage, REQUIRED_TESTS

@@ -20,32 +20,15 @@ tags:
 - assertVisible:
     id: settingsAI.markdown
     enabled: false
-- scrollUntilVisible:
-    element:
-      id: settingsAI.temperature
-      index: 1
-      enabled: false
-    direction: DOWN
-    timeout: 15000
-- assertVisible:
-    id: settingsAI.temperature
-    index: 1
-    enabled: false
-# Move the form to its end so the fixed Save footer cannot cover maxTokens.
+- runFlow:
+    file: ../../../maestro/support/assert-disabled-field.yaml
+    env: {FIELD_ID: settingsAI.temperature}
 - swipe:
     start: 50%,70%
     end: 50%,30%
     duration: 600
 - waitForAnimationToEnd
-- scrollUntilVisible:
-    element:
-      id: settingsAI.maxTokens
-      index: 1
-      enabled: false
-    direction: DOWN
-    timeout: 15000
-- assertVisible:
-    id: settingsAI.maxTokens
-    index: 1
-    enabled: false
+- runFlow:
+    file: ../../../maestro/support/assert-disabled-field.yaml
+    env: {FIELD_ID: settingsAI.maxTokens}
 - takeScreenshot: SettingsAI-base-disabled

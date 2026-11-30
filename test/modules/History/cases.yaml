@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: History
-source: ios/Doglyad/Application/Module/History
+source: client/ios/DoglyadAI/Application/Module/History
 cases:
 - id: History.empty
   title: Пустая история
@@ -11,7 +11,7 @@ cases:
   steps:
   - action: Открыть историю
     expect: Показан текст пустого списка; карточек протоколов нет.
-  - action: Вернуться
+  - action: Нажать нижнюю кнопку Назад
     expect: Открываются настройки.
   covers:
   - onTapBack
@@ -48,7 +48,7 @@ cases:
   preconditions:
   - В истории есть готовый отчёт и отчёт с активной генерацией
   steps:
-  - action: Открыть готовую запись
+  - action: Перезапустить приложение и открыть готовую запись по имени пациента
     expect: ReportDetail показывает её номер, данные пациента и сохранённый ответ.
   - action: Открыть запись в процессе генерации
     expect: Открывается ReportReceived; завершение обновляет состояние этой же записи, без дубля.
@@ -67,14 +67,17 @@ cases:
   - Контролируемый сбой чтения репозитория
   steps:
   - action: Открыть пустой загруженный список при сбое
-    expect: В теле экрана показан ErrorBodyView с DoglyadQuestion и описанием; основная кнопка повтора находится
+    expect: В теле экрана показан ErrorBodyView с DoglyadAIQuestion и описанием; основная кнопка повтора находится
       в bottom DScreen. Ошибка также показана через DMessager.
   - action: Устранить сбой и повторить; затем вызвать сбой следующей страницы
     expect: Первая страница восстановлена. При сбое подгрузки записи остаются, под ними показан ErrorPaginationView
       с компактной кнопкой «Повторить»; DMessager сообщает об ошибке.
   - action: Повторить подгрузку
     expect: Нужная страница добавлена один раз.
+  - action: В нативной проверке скрыть экран и показать тот же экземпляр повторно
+    expect: Наблюдение прекращается при скрытии и восстанавливается один раз; список получает актуальные данные.
   covers:
+  - onReappear
   - onTapRetry
   - onDisappear
   automation:
@@ -86,3 +89,4 @@ cases:
     - LocalOperationTests/localWriteKeepsPresentationAndRejectsDuplicateActions()
     - LocalOperationTests/cancelledLocalWriteIgnoresLateResultAndCannotReplaceNewOperation(isFailure:)
     - LocalOperationTests/failureIsReportedWithoutInventingALoadingPresentation()
+    - HistoryLifecycleTests/reportObservationStopsAndRestartsWithoutDuplicateSubscriptions()

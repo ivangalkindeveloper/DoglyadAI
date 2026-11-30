@@ -2,7 +2,7 @@
 
 # Doglyad AI
 
-Doglyad helps ultrasound physicians prepare and review examination reports. The iOS
+DoglyadAI helps ultrasound physicians prepare and review examination reports. The iOS
 app combines examination notes, patient data and images, then receives a structured
 report from a selected model. Voice input reduces manual form entry. The physician
 reviews the generated content before using it in clinical work.
@@ -45,8 +45,8 @@ do not establish that a feature is configured, deployed or approved for release.
 The client targets iOS 18.6 or later. Foundation Models and SpeechAnalyzer require
 newer supported systems and hardware; they are optional capabilities. The project
 uses Swift 5 language mode, SwiftUI, Swift Concurrency, SwiftData and StoreKit 2.
-See [speech](ios/DoglyadSpeech/README.md) and
-[text extraction](ios/DoglyadNeuralModel/README.md) for their device and model flows.
+See [speech](client/ios/DoglyadAISpeech/README.md) and
+[text extraction](client/ios/DoglyadAINeuralModel/README.md) for their device and model flows.
 
 ## Architecture
 
@@ -81,7 +81,7 @@ prove that a particular purchase or report job belongs to the caller.
 
 On iOS, modules use SwiftUI and MVVM with immutable lifecycle states. View models
 publish new state instances, including `copyWith` updates within the same phase.
-Modules and root view models exchange data through closures. `DoglyadUI` supplies
+Modules and root view models exchange data through closures. `DoglyadAIUI` supplies
 visible application controls and styling. Application initialization composes
 repositories and shared services in ordered dependency tiers.
 
@@ -154,11 +154,12 @@ requires a reachable GPU host and an endpoint-map entry for each selected model.
 SMTP, localization, authentication and validation retain their normal behavior.
 
 The ordinary local profiles preserve database data. The two **Cold** profiles
-recreate only the dedicated local database. For a clean billing identity, pair them
-with `Doglyad-Debug-Local-Clean`. See the [local guide](backend/main/README.md).
+recreate only the dedicated local database. For clean client databases, pair them
+with `DoglyadAI-Debug-Local-Clean`. See the [local guide](backend/main/README.md).
 
-Before running iOS against the Mac, use `make init-ios-local`, then select
-`Doglyad-Debug-Local`. The explicit database commands are
+Before running either mobile client against the Mac, use `make init-client-local`.
+Select `DoglyadAI-Debug-Local` in Xcode, or `localDebug` and the matching local
+profile in Android Studio. The explicit database commands are
 `make start-local-database`, `make stop-local-database` and
 `make reset-local-database`; reset deletes local application data.
 
@@ -224,12 +225,12 @@ Voice and model-quality experiments live in [evaluation/](evaluation/voice/READM
 
 | Path | Purpose |
 |---|---|
-| `ios/Doglyad/` | App lifecycle, modules, domain, repositories and regression adapters |
-| `ios/DoglyadUI/` | Shared design system |
-| `ios/DoglyadDatabase/` | SwiftData, preferences and billing identity storage |
-| `ios/DoglyadNetwork/` | HTTP transport and SSE decoding |
-| `ios/DoglyadNeuralModel/` | On-device extraction and shared proposal validation |
-| `ios/DoglyadCamera/`, `ios/DoglyadSpeech/` | Camera and speech integrations |
+| `client/ios/DoglyadAI/` | App lifecycle, modules, domain, repositories and regression adapters |
+| `client/ios/DoglyadAIUI/` | Shared design system |
+| `client/ios/DoglyadAIDatabase/` | SwiftData, preferences and billing identity storage |
+| `client/ios/DoglyadAINetwork/` | HTTP transport and SSE decoding |
+| `client/ios/DoglyadAINeuralModel/` | On-device extraction and shared proposal validation |
+| `client/ios/DoglyadAICamera/`, `client/ios/DoglyadAISpeech/` | Camera and speech integrations |
 | `backend/main/` | Product API, configuration, jobs, billing, prompts and email |
 | `backend/inference/` | Protected GPU transport and local engine routing |
 | `deploy/` | Provisioning, deployment, database operations and model-host profiles |
@@ -242,18 +243,32 @@ Voice and model-quality experiments live in [evaluation/](evaluation/voice/READM
 
 ## License
 
-Doglyad is **proprietary source-available software**, not open-source software. Copyright © 2026 Ivan Galkin. All rights reserved.
+DoglyadAI is **proprietary source-available software**, not open-source software. Copyright © 2026 Ivan Galkin. All rights reserved.
 
 Except for the limited rights provided by GitHub's Terms of Service to access, view, and fork a public repository through GitHub, no permission is granted to use, run, copy, modify, build, deploy, publish, distribute, sublicense, or commercialize any part of this project without prior explicit written authorization from the copyright holder. This restriction applies to personal, educational, research, evaluation, non-commercial, and commercial use.
 
-The names **Doglyad** and **Догляд**, the logo, application icon, mascot, and associated visual assets are proprietary brand assets. No trademark or brand-use rights are granted.
+The names **DoglyadAI** and **Догляд**, the logo, application icon, mascot, and associated visual assets are proprietary brand assets. No trademark or brand-use rights are granted.
 
-See the [Doglyad Proprietary License](LICENSE) for the complete terms. Permission requests may be sent to [support@doglyad.ru](mailto:support@doglyad.ru).
+See the [DoglyadAI Proprietary License](LICENSE) for the complete terms. Permission requests may be sent to [support@doglyad.ru](mailto:support@doglyad.ru).
 
 ## Legal notice and contact
 
-Doglyad assists physicians with preparing documentation. It does not replace professional clinical judgment, provide a final diagnosis, or remove the physician's responsibility to validate generated content.
+DoglyadAI assists physicians with preparing documentation. It does not replace professional clinical judgment, provide a final diagnosis, or remove the physician's responsibility to validate generated content.
 
 - [Privacy Policy](https://ivangalkindeveloper.github.io/DoglyadAI/legal/privacy-policy)
 - [Terms and Conditions](https://ivangalkindeveloper.github.io/DoglyadAI/legal/terms-and-conditions)
 - Contact: [support@doglyad.ru](mailto:support@doglyad.ru)
+
+## Мобильные клиенты
+
+- iOS: `client/ios/`, существующий SwiftUI/Xcode-проект.
+- Android: [`client/android/`](client/android/README.md), Kotlin/Jetpack Compose.
+- [Проверки Android](test/android/README.md) и [матрица соответствия](client/parity.json).
+- `make check-client-parity` и навык `client-parity` проверяют изменения обоих клиентов.
+
+Серверные API и локализация общие. Платформенные SDK, способы оплаты и локальные
+данные имеют явно описанные различия.
+
+После клонирования или обновления репозитория выполните
+`git submodule update --init --recursive`: Android собирает Kotlin-пакеты
+из закреплённых Git-подмодулей в `client/android/dependencies/`.

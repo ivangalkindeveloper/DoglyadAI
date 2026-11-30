@@ -9,11 +9,25 @@ tags: [e2e, Share]
 - tapOn: {id: share.workEmail}
 - runFlow: ../../../maestro/support/paywall-ready.yaml
 - takeScreenshot: Share-base-work-email-gate
-- tapOn: ^Back$
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: ^Back$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - pressKey: Back
 - assertVisible: ^Протокол$
 - tapOn: {id: reportDetail.share}
 - tapOn: ^Отправить e-mail$
 - runFlow: ../../../maestro/support/paywall-ready.yaml
 - takeScreenshot: Share-base-custom-email-gate
-- tapOn: ^Back$
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: ^Back$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - pressKey: Back
 - assertVisible: ^Протокол$

@@ -1,6 +1,6 @@
 # TemplateDelete
 
-Исходники: [ios/Doglyad/Application/Module/Template/TempalteDelete](../../../ios/Doglyad/Application/Module/Template/TempalteDelete).
+Исходники: [client/ios/DoglyadAI/Application/Module/Template/TempalteDelete](../../../client/ios/DoglyadAI/Application/Module/Template/TempalteDelete).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

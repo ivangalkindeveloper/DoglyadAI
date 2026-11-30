@@ -15,6 +15,7 @@ tags:
     centerElement: true
 - tapOn:
     id: reportDetail.copy.google/medgemma-4b-it
+    waitToSettleTimeoutMs: 100
 - assertVisible:
     id: message.success
 - takeScreenshot: ReportDetail-previous-response-copied

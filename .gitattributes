@@ -1,2 +1,3 @@
-# Preserve the recorded CSV bytes and their checksums, including standard CRLF.
 evaluation/**/*.csv -text whitespace=cr-at-eol
+client/android/gradlew.bat -text whitespace=cr-at-eol
+client/android/doglyadaispeech/native/whisperkit.patch whitespace=-blank-at-eol

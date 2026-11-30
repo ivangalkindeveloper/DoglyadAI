@@ -1,6 +1,6 @@
 # NewVersion
 
-Исходники: [ios/Doglyad/Application/Module/NewVersion](../../../ios/Doglyad/Application/Module/NewVersion).
+Исходники: [client/ios/DoglyadAI/Application/Module/NewVersion](../../../client/ios/DoglyadAI/Application/Module/NewVersion).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

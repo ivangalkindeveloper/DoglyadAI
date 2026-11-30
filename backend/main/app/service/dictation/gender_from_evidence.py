@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 def gender_from_evidence(
     evidence: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> str | None:
     """A patient's sex cannot be inferred from their name or anatomy."""
     if localization.pattern(

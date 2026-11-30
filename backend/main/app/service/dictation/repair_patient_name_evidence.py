@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 def repair_patient_name_evidence(
     transcript: str,
     value: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> str | None:
     """Repair a model's paraphrased quote only for a literal, uniquely labelled name."""
     occurrences = list(
@@ -47,7 +47,6 @@ def repair_patient_name_evidence(
         )
     ):
         return None
-    # Do not validate a shortened name when another name word immediately follows.
     suffix = transcript[occurrence.end() :]
     if (
         suffix

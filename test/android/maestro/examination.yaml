@@ -1,0 +1,12 @@
+appId: com.medical.doglyad.ai.local
+name: android-examination
+env:
+  NUMBER: Android-001
+  PATIENT: Test Patient
+  DESCRIPTION: The thyroid gland is not enlarged
+---
+- runFlow: ../support/submit.yaml
+- runFlow: ../support/ready.yaml
+- takeScreenshot: Android-Report-Received
+- tapOn: {id: reportReceived.openReport}
+- runFlow: ../support/detail.yaml

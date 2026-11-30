@@ -15,14 +15,25 @@ tags: [e2e, WebDocument]
 - scrollUntilVisible:
     element: {text: '^Политика конфиденциальности$'}
     direction: DOWN
-- tapOn: ^Политика конфиденциальности$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - setAirplaneMode: enabled
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: ^Политика конфиденциальности$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {text: '^Политика конфиденциальности$', waitToSettleTimeoutMs: 100}
 - extendedWaitUntil:
     visible: {id: webDocument.failed}
     timeout: 30000
+- assertVisible: {id: message.error}
 - assertNotVisible: {id: webDocument.loading}
 - assertVisible: Произошла неизвестная ошибка.*
 - assertVisible: ^Повторить$
-- assertVisible: {id: message.error}
 - takeScreenshot: WebDocument-network-failed
 - tapOn: ^Повторить$
 - extendedWaitUntil:
@@ -31,14 +42,35 @@ tags: [e2e, WebDocument]
 - assertVisible: ^Повторить$
 - tapOn: {id: bottomSheet.close}
 - assertVisible: ^Политика конфиденциальности$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - setAirplaneMode: disabled
 - runFlow: ../../../maestro/support/menu.yaml
 - scrollUntilVisible:
     element: {text: '^Политика конфиденциальности$'}
     direction: DOWN
 - tapOn: ^Политика конфиденциальности$
-- extendedWaitUntil:
-    visible: {id: webDocument.loaded}
-    timeout: 30000
-- assertVisible: .*Ответственный за обработку данных.*
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - extendedWaitUntil:
+        visible: {id: webDocument.loaded}
+        timeout: 30000
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - extendedWaitUntil:
+        visible:
+          text: '^1\. Сведения о лице, осуществляющем обработку$'
+          height: 100
+          tolerance: 50
+          below: {id: bottomSheet.close}
+        timeout: 30000
+- assertVisible: '^1\. Сведения о лице, осуществляющем обработку$'
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - waitForAnimationToEnd: {timeout: 8000}
 - takeScreenshot: WebDocument-network-recovered
 - tapOn: {id: bottomSheet.close}

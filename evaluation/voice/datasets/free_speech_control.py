@@ -14,7 +14,7 @@ def prepare(output: Path, fixtures: Path) -> None:
     from app.core.localization.language_code import LanguageCode
     from app.core.configuration.configuration_loader import ConfigurationLoader
     from app.core.configuration.variables import Variables
-    from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
+    from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
     from app.prompt.prompt_factory import PromptFactory
 
     configuration = ConfigurationLoader(Variables().configuration_directory).load()
@@ -33,7 +33,7 @@ def prepare(output: Path, fixtures: Path) -> None:
                     case["inputText"],
                     [],
                 ),
-                "schema": json.loads(USVoiceFormGeneration.structured_output()),
+                "schema": json.loads(UltrasoundVoiceFormGeneration.structured_output()),
             }
         )
     if len({row["id"] for row in rows}) != len(rows):

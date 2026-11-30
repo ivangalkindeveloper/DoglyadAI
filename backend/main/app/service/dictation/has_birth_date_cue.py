@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 def has_birth_date_cue(
     transcript: str,
     evidence: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> bool:
     if localization.pattern(
         "birthLabel",

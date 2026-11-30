@@ -5,7 +5,7 @@ import json
 from app.core.configuration.configuration import Configuration
 from app.core.localization.language_code import LanguageCode
 from app.model.settings_ai import SettingsAI
-from app.model.ultrasound.us_examination_data import USExaminationData
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
 from app.service.dictation.split_dictated_report_sections import split_dictated_report_sections
 
 
@@ -66,7 +66,7 @@ class PromptFactory:
 
     def build_prompt(
         self,
-        examination: USExaminationData,
+        examination: UltrasoundExaminationData,
         examination_title: str,
         template: str | None = None,
     ) -> str:

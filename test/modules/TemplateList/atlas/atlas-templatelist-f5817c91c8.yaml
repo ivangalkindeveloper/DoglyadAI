@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-templatelist-f5817c91c8
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 02-TemplateList-f5817c91c8

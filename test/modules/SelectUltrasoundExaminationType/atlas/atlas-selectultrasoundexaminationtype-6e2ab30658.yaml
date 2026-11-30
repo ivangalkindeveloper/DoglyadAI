@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: atlas-selectultrasoundexaminationtype-6e2ab30658
+tags:
+- atlas
+- SelectUltrasoundExaminationType
+---
+- launchApp:
+    arguments:
+      regressionPreview: atlas-selectultrasoundexaminationtype-6e2ab30658
+- extendedWaitUntil:
+    visible:
+      id: regression.atlas-selectultrasoundexaminationtype-6e2ab30658
+    timeout: 15000
+- assertNotVisible:
+    id: message.error
+- assertNotVisible: ^Недавние$
+- waitForAnimationToEnd
+- takeScreenshot: 01-SelectUltrasoundExaminationType-6e2ab30658

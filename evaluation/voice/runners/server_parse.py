@@ -219,7 +219,7 @@ async def run(
                             headers={"X-Firebase-AppCheck": token, "Accept-Language": case["locale"]},
                             json={
                                 "selectedNeuralModelId": model_id,
-                                "usExaminationTypeId": case["examinationTypeId"],
+                                "ultrasoundExaminationTypeId": case["examinationTypeId"],
                                 "transcript": case["inputText"],
                             },
                         )
@@ -252,7 +252,6 @@ async def run(
             os.replace(temporary, output_path)
             output_path.with_suffix(".md").write_text(summary_markdown(report), encoding="utf-8")
             print(f"{len(report['results'])}/{len(cases)} {case['id']}: {row['status']}", flush=True)
-            # The protected endpoint is limited to 30 requests per minute.
             await asyncio.sleep(2.1)
     output_path.with_suffix(".md").write_text(summary_markdown(report), encoding="utf-8")
     return report

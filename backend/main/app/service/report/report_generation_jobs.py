@@ -4,8 +4,8 @@ import asyncio
 from collections.abc import AsyncIterator
 
 from app.core.localization.language_code import LanguageCode
-from app.model.ultrasound.us_report_generation_request import USReportGenerationRequest
-from app.model.ultrasound.us_report_generation_response import USReportGenerationResponse
+from app.model.ultrasound.ultrasound_report_generation_request import UltrasoundReportGenerationRequest
+from app.model.ultrasound.ultrasound_report_generation_response import UltrasoundReportGenerationResponse
 from app.service.billing.subscription_service import SubscriptionService
 from app.service.report.report_generation_service import ReportGenerationService
 from app.service.report.report_generation_store import ReportGenerationStore
@@ -25,12 +25,12 @@ class ReportGenerationJobs:
     async def start(
         self,
         owner_id: str,
-        body: USReportGenerationRequest,
+        body: UltrasoundReportGenerationRequest,
         *,
         language: LanguageCode,
         app_check_token: str | None,
         request_id: str,
-    ) -> USReportGenerationResponse:
+    ) -> UltrasoundReportGenerationResponse:
         prepared = self._reports.prepare(
             body.examination,
             language_code=language,
@@ -67,7 +67,6 @@ class ReportGenerationJobs:
         owner_id: str,
         generation_id: str,
     ) -> AsyncIterator[str]:
-        # Every data event is an authoritative snapshot. Reconnects need no token replay.
         previous = -1
         last_sent = asyncio.get_running_loop().time()
         while True:

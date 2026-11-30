@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-share-bb9f8b8182
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 02-Share-bb9f8b8182

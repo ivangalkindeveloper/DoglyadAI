@@ -14,16 +14,11 @@ tags:
     direction: DOWN
     centerElement: true
 - runFlow:
-    when:
-      visible:
-        id: settingsAI.markdown
-        selected: false
-    commands:
-    - tapOn:
-        id: settingsAI.markdown
-- assertVisible:
-    id: settingsAI.markdown
-    selected: true
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: settingsAI.markdown, TARGET_STATE: 'on'}
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: settingsAI.markdown, TARGET_STATE: 'on'}
 - tapOn: ^Сохранить$
 - runFlow: ../../../maestro/support/main.yaml
 - runFlow: ../../../maestro/support/fill-scan.yaml

@@ -2,8 +2,6 @@ appId: ${APP_ID}
 name: e2e-templateedit-failures
 tags: [e2e, TemplateEdit]
 ---
-# The root also reads a selected template during startup. Keep it selected to
-# verify that only TemplateEdit consumes the injected read failure.
 - runFlow: ../../../maestro/support/main.yaml
 - scrollUntilVisible:
     element: {id: scan.template}
@@ -21,7 +19,14 @@ tags: [e2e, TemplateEdit]
 - tapOn: ^Retry template$
 - assertVisible: {id: message.error}
 - assertVisible: ^Обновить$
-- assertVisible: ^Название$
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - assertVisible: ^Название$
+- runFlow:
+    when: {platform: Android}
+    file: ../../../maestro/support/assert-empty-field.yaml
+    env: {FIELD_ID: template.name, PLACEHOLDER: '^Название шаблона$'}
 - takeScreenshot: TemplateEdit-load-failed
 - tapOn: ^Обновить$
 - assertVisible: ^Retry template$
@@ -32,7 +37,14 @@ tags: [e2e, TemplateEdit]
       REPOSITORY_FAULT: templateRepository.saveTemplate
 - tapOn: ^Шаблоны протоколов$
 - tapOn: ^Retry template$
-- tapOn: Retained description and conclusion
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: Retained description and conclusion
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {id: template.content, point: '99%,80%'}
 - eraseText
 - inputText: Changed after retry
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

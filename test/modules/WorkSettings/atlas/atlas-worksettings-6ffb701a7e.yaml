@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: atlas-worksettings-6ffb701a7e
+tags:
+- atlas
+- WorkSettings
+---
+- launchApp:
+    arguments:
+      regressionPreview: atlas-worksettings-6ffb701a7e
+- extendedWaitUntil:
+    visible:
+      id: regression.atlas-worksettings-6ffb701a7e
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: preview.focus.ready
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible:
+        text: (?s)^Speed up your typing.*compose a word\.$
+    commands:
+    - tapOn:
+        text: ^Continue$
+- assertNotVisible:
+    text: (?s)^Speed up your typing.*compose a word\.$
+- assertVisible:
+    id: keyboard.done
+- assertNotVisible:
+    id: keyboard.previous
+- assertNotVisible:
+    id: keyboard.next
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- takeScreenshot: 03-WorkSettings-6ffb701a7e

@@ -1,0 +1,18 @@
+<resources>
+    <string name="button_retry">Повторить</string>
+    <string name="button_update">Обновить</string>
+    <string name="error_no_internet_connection_description">Пожалуйста, проверьте подключение к интернету и попробуйте снова</string>
+    <string name="error_no_internet_connection_title">Нет подключения к интернету</string>
+    <string name="error_unknown_description">Произошла неизвестная ошибка.
+Пожалуйста, попробуйте позже.</string>
+    <string name="error_unknown_title">Неизвестная ошибка</string>
+    <string name="new_version_availability_description">Новая версия содержит улучшения, исправления критических ошибок и новые удобства</string>
+    <string name="new_version_google_play_button">Google Play</string>
+    <string name="new_version_ru_store_button">RuStore</string>
+    <string name="new_version_title">Новая версия</string>
+    <string name="new_version_update_description">Доступна новая версия приложения.
+Пожалуйста, обновите приложение, чтобы продолжить использовать сервис.</string>
+    <string name="service_unavailable_description">В скором времени мы продолжим работу.
+В случае возникновения вопросов, пожалуйста, свяжитесь с нами:</string>
+    <string name="service_unavailable_title">Сервис сейчас недоступен</string>
+</resources>

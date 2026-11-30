@@ -18,4 +18,5 @@ tags:
 - waitForAnimationToEnd
 - assertNotVisible:
     id: webDocument.retry
+- waitForAnimationToEnd
 - takeScreenshot: 03-WebDocument-886db8ec5f

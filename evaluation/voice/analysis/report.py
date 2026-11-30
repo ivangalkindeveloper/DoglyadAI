@@ -331,14 +331,14 @@ def build_report() -> dict[str, Any]:
                 ROOT / "evaluation/voice/analysis/comparison.py",
                 ROOT / "evaluation/voice/scoring/score_candidate.py",
                 ROOT / "evaluation/voice/scoring/score_ios.py",
-                ROOT / "ios/DoglyadNeuralModel/UltrasoundExamination/Contract/DNeuralUltrasoundDictationProposal.swift",
-                ROOT / "ios/DoglyadSpeech/SFSpeechRecognizer/DSpeechControllerSFSpeechRecognizer.swift",
-                ROOT / "ios/DoglyadSpeech/SpeechAnalyzer/DSpeechControllerAnalyzer.swift",
-                ROOT / "ios/DoglyadSpeech/SpeechAnalyzer/DSpeechFileTranscriber.swift",
-                ROOT / "ios/DoglyadSpeech/SFSpeechRecognizer/DSpeechFileRecognizerSFSpeechRecognizer.swift",
+                ROOT / "client/ios/DoglyadAINeuralModel/UltrasoundExamination/Contract/DNeuralUltrasoundDictationProposal.swift",
+                ROOT / "client/ios/DoglyadAISpeech/SFSpeechRecognizer/DSpeechControllerSFSpeechRecognizer.swift",
+                ROOT / "client/ios/DoglyadAISpeech/SpeechAnalyzer/DSpeechControllerAnalyzer.swift",
+                ROOT / "client/ios/DoglyadAISpeech/SpeechAnalyzer/DSpeechFileTranscriber.swift",
+                ROOT / "client/ios/DoglyadAISpeech/SFSpeechRecognizer/DSpeechFileRecognizerSFSpeechRecognizer.swift",
                 ROOT
-                / "ios/DoglyadNeuralModel/UltrasoundExamination/Validation/DNeuralUltrasoundDictationProposalValidator.swift",
-                ROOT / "ios/Doglyad/Application/Module/Scan/ScanSpeech/ScanSpeechViewModel.swift",
+                / "client/ios/DoglyadAINeuralModel/UltrasoundExamination/Validation/DNeuralUltrasoundDictationProposalValidator.swift",
+                ROOT / "client/ios/DoglyadAI/Application/Module/Scan/ScanSpeech/ScanSpeechViewModel.swift",
             )
         },
         "artifacts": {

@@ -40,9 +40,6 @@ def _load_model(name: str, revision: str, cache: Path, device: str) -> tuple[Cal
         model = AutoModel.from_pretrained(model_id, trust_remote_code=True, **arguments).to(device).eval()
 
         def transcribe(audio: Any, locale: str, audio_path: str) -> str:
-            # V3's short-form API is limited to 25 seconds. Split only longer
-            # files at the quietest 200 ms window between 15 and 20 seconds.
-            # The segmentation is acoustic-only and never sees the reference.
             import numpy as np
             import soundfile as sf
             import tempfile
@@ -125,7 +122,6 @@ def run_server_asr(
     if locale:
         cases = [row for row in cases if row["locale"] == locale]
     if limit is not None:
-        # Spread the pilot over both languages, styles, durations and variants.
         cases = [cases[round(i * (len(cases) - 1) / max(limit - 1, 1))] for i in range(min(limit, len(cases)))]
     output.parent.mkdir(parents=True, exist_ok=True)
     settings_path = output.with_suffix(".settings.json")

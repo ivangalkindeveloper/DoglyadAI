@@ -22,12 +22,12 @@ from app.model.mock.mock_voice_form_fixture import MockVoiceFormFixture
 from app.model.neural_model.neural_model_service_operation import NeuralModelServiceOperation
 from app.model.neural_model.neural_model_service_request import NeuralModelServiceRequest
 from app.model.settings_ai import SettingsAI
-from app.model.ultrasound.us_examination_data import USExaminationData
-from app.model.ultrasound.us_examination_request import USExaminationRequest
-from app.model.ultrasound.us_examination_scan_photo import USExaminationScanPhoto
-from app.model.ultrasound.us_voice_field_id import USVoiceFieldId
-from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
-from app.model.ultrasound.us_voice_form_parse_response import USVoiceFormParseResponse
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
+from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
+from app.model.ultrasound.ultrasound_examination_scan_photo import UltrasoundExaminationScanPhoto
+from app.model.ultrasound.ultrasound_voice_field_id import UltrasoundVoiceFieldId
+from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
+from app.model.ultrasound.ultrasound_voice_form_parse_response import UltrasoundVoiceFormParseResponse
 from app.prompt.prompt_factory import PromptFactory
 from app.service.neural_model.mock_neural_model_service import MockNeuralModelService
 from app.service.report.report_generation_jobs import ReportGenerationJobs
@@ -134,15 +134,15 @@ def _report_request(
     is_description_remarks: bool,
     is_recommendations: bool,
     is_photos_available: bool = True,
-) -> USExaminationRequest:
-    return USExaminationRequest(
+) -> UltrasoundExaminationRequest:
+    return UltrasoundExaminationRequest(
         settingsAI=SettingsAI(
             selectedNeuralModelId=_MODEL_ID,
         ),
-        examinationData=USExaminationData(
-            usExaminationTypeId="echocardiography",
+        examinationData=UltrasoundExaminationData(
+            ultrasoundExaminationTypeId="echocardiography",
             photos=[
-                USExaminationScanPhoto(
+                UltrasoundExaminationScanPhoto(
                     id=photo_id,
                     data="QUJD",
                 )
@@ -313,7 +313,7 @@ def test_mock_report_preserves_source_measurements_without_copying_template_valu
     body.template = template
     if is_photos_available:
         body.examinationData.photos.append(
-            USExaminationScanPhoto(
+            UltrasoundExaminationScanPhoto(
                 id=UUID(
                     int=789,
                 ),
@@ -375,7 +375,7 @@ def test_mock_report_accepts_client_settings_ai(
 
     report = asyncio.run(
         client.app.state.container.report_generation_service.generate(
-            USExaminationRequest.model_validate(
+            UltrasoundExaminationRequest.model_validate(
                 body,
             ),
             language_code=LanguageCode.EN,
@@ -442,25 +442,25 @@ def test_mock_voice_scenario_passes_the_real_source_validator(
         headers={"Accept-Language": language.value},
         json={
             "selectedNeuralModelId": _MODEL_ID,
-            "usExaminationTypeId": "abdominalCavity",
+            "ultrasoundExaminationTypeId": "abdominalCavity",
             "transcript": fixture.transcript,
         },
     )
 
     assert response.status_code == 200, response.text
-    result = USVoiceFormParseResponse.model_validate(
+    result = UltrasoundVoiceFormParseResponse.model_validate(
         response.json(),
     )
     assert {item.fieldId for item in result.proposals} == set(
-        USVoiceFieldId,
+        UltrasoundVoiceFieldId,
     )
 
     values = {item.fieldId: item.value for item in result.proposals}
-    assert values[USVoiceFieldId.PATIENT_NAME] == fixture.generation.root[1].value
-    assert values[USVoiceFieldId.PATIENT_DATE_OF_BIRTH] == "1985-01-15"
-    assert values[USVoiceFieldId.PATIENT_GENDER] == "male"
-    assert values[USVoiceFieldId.PATIENT_HEIGHT_CM] == 180
-    assert values[USVoiceFieldId.PATIENT_WEIGHT_KG] == 75
+    assert values[UltrasoundVoiceFieldId.PATIENT_NAME] == fixture.generation.root[1].value
+    assert values[UltrasoundVoiceFieldId.PATIENT_DATE_OF_BIRTH] == "1985-01-15"
+    assert values[UltrasoundVoiceFieldId.PATIENT_GENDER] == "male"
+    assert values[UltrasoundVoiceFieldId.PATIENT_HEIGHT_CM] == 180
+    assert values[UltrasoundVoiceFieldId.PATIENT_WEIGHT_KG] == 75
 
 
 @pytest.mark.parametrize(
@@ -491,7 +491,7 @@ def test_mock_voice_does_not_return_missing_or_ambiguous_evidence(
             transcript,
             [],
         ),
-        structured_output=USVoiceFormGeneration.structured_output(),
+        structured_output=UltrasoundVoiceFormGeneration.structured_output(),
     )
 
     generated = asyncio.run(
@@ -501,7 +501,7 @@ def test_mock_voice_does_not_return_missing_or_ambiguous_evidence(
     )
 
     assert (
-        USVoiceFormGeneration.model_validate_json(
+        UltrasoundVoiceFormGeneration.model_validate_json(
             generated,
         ).root
         == []

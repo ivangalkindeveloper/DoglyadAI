@@ -20,4 +20,9 @@ tags:
       id: preview.scrollEnd.ready
     timeout: 30000
 - waitForAnimationToEnd
-- takeScreenshot: 12-Scan-a1ffa711d4
+- extendedWaitUntil:
+    visible:
+      id: message.presented
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 18-Scan-a1ffa711d4

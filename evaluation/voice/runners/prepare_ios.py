@@ -13,8 +13,8 @@ from evaluation.voice.common import CONFIG_DIR, ROOT, load_catalog, load_examina
 from evaluation.voice.datasets.generate import OUTPUT_DIR as TEXT_OUTPUT_DIR
 from evaluation.voice.datasets.generate import file_sha256
 
-FIXTURE_DIR = ROOT / "ios/DoglyadTests/VoiceFixtures"
-NEURAL_SOURCE_DIR = ROOT / "ios/DoglyadNeuralModel"
+FIXTURE_DIR = ROOT / "client/ios/DoglyadAITests/VoiceFixtures"
+NEURAL_SOURCE_DIR = ROOT / "client/ios/DoglyadAINeuralModel"
 NEURAL_SOURCE_FILES = tuple(
     sorted(
         path
@@ -26,26 +26,26 @@ SOURCE_FILES = (
     CONFIG_DIR / "ultrasound_examination_types.json",
     CONFIG_DIR / "en/l10n_voice_parsing.json",
     CONFIG_DIR / "ru/l10n_voice_parsing.json",
-    ROOT / "ios/Doglyad/Domain/Localization/VoiceLocalization.swift",
+    ROOT / "client/ios/DoglyadAI/Domain/Localization/VoiceLocalization.swift",
     *NEURAL_SOURCE_FILES,
-    ROOT / "ios/DoglyadSpeech/Audio/DSpeechLexiconLocalization.swift",
-    ROOT / "ios/DoglyadSpeech/DSpeechCompletion.swift",
-    ROOT / "ios/DoglyadSpeech/DSpeechEngine.swift",
-    ROOT / "ios/DoglyadSpeech/Span/DSpeechConfidenceSpan.swift",
-    ROOT / "ios/DoglyadSpeech/SpeechAnalyzer/DSpeechControllerAnalyzer.swift",
-    ROOT / "ios/DoglyadSpeech/SpeechAnalyzer/DSpeechAnalyzerConfiguration.swift",
-    ROOT / "ios/DoglyadSpeech/SFSpeechRecognizer/DSpeechControllerSFSpeechRecognizer.swift",
-    ROOT / "ios/DoglyadSpeech/SpeechAnalyzer/DSpeechFileTranscriber.swift",
-    ROOT / "ios/DoglyadSpeech/SFSpeechRecognizer/DSpeechFileRecognizerSFSpeechRecognizer.swift",
-    ROOT / "ios/DoglyadSpeech/Audio/DSpeechLexiconCorrector.swift",
-    ROOT / "ios/DoglyadTests/VoiceBaselineTests.swift",
-    ROOT / "ios/DoglyadTests/VoiceCandidateTests.swift",
-    ROOT / "ios/DoglyadTests/DictationLabeledFormParserTests.swift",
-    ROOT / "ios/DoglyadTests/VoiceSupport/NaturalLanguage/DNeuralUltrasoundDictationNaturalLanguageParser.swift",
-    ROOT / "ios/Doglyad/Application/Module/Scan/Scan/ViewModel/ScanViewModel.swift",
-    ROOT / "ios/Doglyad/Application/Module/Scan/ScanSpeech/ViewModel/ScanSpeechViewModel.swift",
-    ROOT / "ios/Doglyad/Application/Module/Scan/ScanSpeech/ViewModel/ScanSpeechConfidencePolicy.swift",
-    ROOT / "ios/Doglyad/Application/Module/Scan/Scan/ScanFormPatch.swift",
+    ROOT / "client/ios/DoglyadAISpeech/Audio/DSpeechLexiconLocalization.swift",
+    ROOT / "client/ios/DoglyadAISpeech/DSpeechCompletion.swift",
+    ROOT / "client/ios/DoglyadAISpeech/DSpeechEngine.swift",
+    ROOT / "client/ios/DoglyadAISpeech/Span/DSpeechConfidenceSpan.swift",
+    ROOT / "client/ios/DoglyadAISpeech/SpeechAnalyzer/DSpeechControllerAnalyzer.swift",
+    ROOT / "client/ios/DoglyadAISpeech/SpeechAnalyzer/DSpeechAnalyzerConfiguration.swift",
+    ROOT / "client/ios/DoglyadAISpeech/SFSpeechRecognizer/DSpeechControllerSFSpeechRecognizer.swift",
+    ROOT / "client/ios/DoglyadAISpeech/SpeechAnalyzer/DSpeechFileTranscriber.swift",
+    ROOT / "client/ios/DoglyadAISpeech/SFSpeechRecognizer/DSpeechFileRecognizerSFSpeechRecognizer.swift",
+    ROOT / "client/ios/DoglyadAISpeech/Audio/DSpeechLexiconCorrector.swift",
+    ROOT / "client/ios/DoglyadAITests/VoiceBaselineTests.swift",
+    ROOT / "client/ios/DoglyadAITests/VoiceCandidateTests.swift",
+    ROOT / "client/ios/DoglyadAITests/DictationLabeledFormParserTests.swift",
+    ROOT / "client/ios/DoglyadAITests/VoiceSupport/NaturalLanguage/DNeuralUltrasoundDictationNaturalLanguageParser.swift",
+    ROOT / "client/ios/DoglyadAI/Application/Module/Scan/Scan/ViewModel/ScanViewModel.swift",
+    ROOT / "client/ios/DoglyadAI/Application/Module/Scan/ScanSpeech/ViewModel/ScanSpeechViewModel.swift",
+    ROOT / "client/ios/DoglyadAI/Application/Module/Scan/ScanSpeech/ViewModel/ScanSpeechConfidencePolicy.swift",
+    ROOT / "client/ios/DoglyadAI/Application/Module/Scan/Scan/ScanFormPatch.swift",
 )
 
 
@@ -252,8 +252,6 @@ def prepare_fixtures(
     previous_stamp = fixture_path.stat().st_mtime_ns if fixture_path.exists() else 0
     temporary.write_text(json.dumps(fixture, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(temporary, fixture_path)
-    # Xcode can check either the source file or its containing folder when
-    # copying resources. Advance both, even across back-to-back test runs.
     stamp = max(time.time_ns(), previous_stamp + 1_000_000_000, destination.stat().st_mtime_ns + 1_000_000_000)
     os.utime(fixture_path, ns=(stamp, stamp))
     os.utime(destination, ns=(stamp, stamp))

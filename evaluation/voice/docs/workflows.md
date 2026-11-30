@@ -172,11 +172,11 @@ ENVIRONMENT=development PYTHONPATH=backend/main:. .venv311/bin/python \
 ```bash
 .venv311/bin/python -m evaluation.voice.audio.end_to_end
 TEST_RUNNER_VOICE_END_TO_END_RUN=1 TEST_RUNNER_VOICE_END_TO_END_MODEL_ID=google/medgemma-4b-it TEST_RUNNER_VOICE_REPORT_ID=audio-run \
-xcodebuild -quiet test -project ios/Doglyad.xcodeproj \
-  -scheme Doglyad-Debug-Development -configuration Release-Development \
+xcodebuild -quiet test -project client/ios/DoglyadAI.xcodeproj \
+  -scheme DoglyadAI-Debug-Development -configuration Release-Development \
   -destination 'platform=iOS,id=<UDID>' \
   -parallel-testing-enabled NO -test-timeouts-enabled NO \
-  -only-testing:DoglyadTests/VoiceEndToEndTests/testReadyAudioThroughProductionPipeline \
+  -only-testing:DoglyadAITests/VoiceEndToEndTests/testReadyAudioThroughProductionPipeline \
   ENABLE_TESTABILITY=YES
 ```
 
@@ -258,7 +258,7 @@ ASR параметр `TEST_RUNNER_VOICE_ASR_CHECKPOINT` использует т�
 декодера и совпадение двух расшифровок не являются вероятностью правильности.
 
 После отключения телефона скопируйте его последний JSON в
-`ios/DoglyadTests/VoiceFixtures/<checkpoint>.json` и пересоберите тест с
+`client/ios/DoglyadAITests/VoiceFixtures/<checkpoint>.json` и пересоберите тест с
 `TEST_RUNNER_VOICE_ASR_CHECKPOINT=<checkpoint>`. Проверяются SHA-256 фикстуры,
 аудио, исходный текст и эталон каждого случая. Повторно используются только
 реальные ASR-транскрипты и диагностика; разбор, валидация и применение формы
@@ -284,8 +284,9 @@ ASR и без него на одинаковых сохранённых пред
 Для отдельного воспроизведения коррекции без iPhone:
 
 ```bash
-swiftc -parse-as-library ios/DoglyadSpeech/Audio/DSpeechLexiconCorrector.swift \
-  ios/DoglyadSpeech/Audio/DSpeechLexiconLocalization.swift \
+swiftc -parse-as-library client/ios/DoglyadAISpeech/Audio/DSpeechLexiconCorrector.swift \
+  client/ios/DoglyadAISpeech/Audio/DSpeechLexiconLocalization.swift \
+  client/ios/DoglyadAISpeech/Span/DSpeechDecodingSpan.swift \
   evaluation/voice/audio/swift/LexiconReplay.swift -o build/voice-eval/lexicon-replay
 build/voice-eval/lexicon-replay device-results.json \
   backend/main/config/development lexicon-replay.json
@@ -721,7 +722,7 @@ WER нормализует регистр через Unicode `casefold` и за�
 ## Файловый iOS baseline
 
 `make voice-eval-ios` проверяет все 62 WAV в iOS Simulator. Команда копирует
-синтетические фикстуры в игнорируемую папку `ios/DoglyadTests/VoiceFixtures/`,
+синтетические фикстуры в игнорируемую папку `client/ios/DoglyadAITests/VoiceFixtures/`,
 запускает `VoiceBaselineTests` и сохраняет `build/voice-eval/ios/results.json`,
 `summary.json`, `summary.md` и `xcodebuild.log`. Для одного случая:
 
@@ -731,7 +732,7 @@ python3 -m evaluation.voice.runners.run_ios --locale ru --limit 1
 
 Тестовый runner использует те же параметры `DictationTranscriber`, контекстный
 словарь и `DSpeechLexiconCorrector`, что и запись с микрофона. Он отдельно
-вызывает исторический `parseSpeech` из `DoglyadTests/VoiceSupport/Legacy/` с исходным текстом и с распознанным текстом,
+вызывает исторический `parseSpeech` из `DoglyadAITests/VoiceSupport/Legacy/` с исходным текстом и с распознанным текстом,
 сохраняет время, результат либо причину отказа. Номер исследования отмечает
 как неподдерживаемый текущей моделью ответа. Подробности первого прогона — в
 [`IOS_BASELINE_STATUS.md`](reports/IOS_BASELINE_STATUS.md).

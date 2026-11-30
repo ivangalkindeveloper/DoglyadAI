@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SelectDateOfBirth
-source: ios/Doglyad/Application/Module/Select/SelectDateOfBirth
+source: client/ios/DoglyadAI/Application/Module/Select/SelectDateOfBirth
 cases:
 - id: SelectDateOfBirth.date
   title: Выбор даты рождения

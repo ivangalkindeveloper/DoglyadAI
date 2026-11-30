@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 1,
+  "scope": "Native functional captures. Only registered steps are paired; missing iOS flows remain uncovered.",
+  "images": [
+    {
+      "id": "android-regression-001-OnBoarding-welcome",
+      "filename": "001-OnBoarding-welcome.png",
+      "module": "OnBoarding",
+      "state": "001-OnBoarding-welcome",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "bootstrap-onboarding",
+        "module": "OnBoarding",
+        "state": "001-OnBoarding-welcome"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.OnBoardingInstrumentedTest#legalLinksDoNotAcceptConsentAndReturningToTheLegalPageRequiresANewChoice"
+    },
+    {
+      "id": "android-regression-002-OnBoarding-legal",
+      "filename": "002-OnBoarding-legal.png",
+      "module": "OnBoarding",
+      "state": "002-OnBoarding-legal",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "bootstrap-onboarding",
+        "module": "OnBoarding",
+        "state": "002-OnBoarding-legal"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.OnBoardingInstrumentedTest#legalLinksDoNotAcceptConsentAndReturningToTheLegalPageRequiresANewChoice"
+    },
+    {
+      "id": "android-regression-010-History-empty",
+      "filename": "010-History-empty.png",
+      "module": "History",
+      "state": "010-History-empty",
+      "nativeCase": "com.medical.doglyad.ai.tests.HistoryRegressionInstrumentedTest#firstVisitReadsAnEmptyHistoryWithoutAnyPreviousFailure",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-history-history-empty",
+        "module": "History",
+        "state": "010-History-empty"
+      },
+      "verification": "Native Compose UI actions with controlled repository results. No live backend or process-restart evidence."
+    },
+    {
+      "id": "android-regression-History-page-one",
+      "filename": "History-page-one.png",
+      "module": "History",
+      "state": "History-page-one",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-history-pagination",
+        "module": "History",
+        "state": "History-page-one"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.HistoryRegressionInstrumentedTest#readsThreePagesAndReloadsThePersistedReportsOnANewVisit"
+    },
+    {
+      "id": "android-regression-History-yesterday",
+      "filename": "History-yesterday.png",
+      "module": "History",
+      "state": "History-yesterday",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-history-pagination",
+        "module": "History",
+        "state": "History-yesterday"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.HistoryRegressionInstrumentedTest#readsThreePagesAndReloadsThePersistedReportsOnANewVisit"
+    },
+    {
+      "id": "android-regression-History-page-two",
+      "filename": "History-page-two.png",
+      "module": "History",
+      "state": "History-page-two",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-history-pagination",
+        "module": "History",
+        "state": "History-page-two"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.HistoryRegressionInstrumentedTest#readsThreePagesAndReloadsThePersistedReportsOnANewVisit"
+    },
+    {
+      "id": "android-regression-History-page-three",
+      "filename": "History-page-three.png",
+      "module": "History",
+      "state": "History-page-three",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-history-pagination",
+        "module": "History",
+        "state": "History-page-three"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.HistoryRegressionInstrumentedTest#readsThreePagesAndReloadsThePersistedReportsOnANewVisit"
+    },
+    {
+      "id": "android-regression-History-first-page-failed",
+      "filename": "History-first-page-failed.png",
+      "module": "History",
+      "state": "History-first-page-failed",
+      "nativeCase": "com.medical.doglyad.ai.tests.HistoryRegressionInstrumentedTest#failedReadsRetainThePageAndRetryDisplaysTheNextTwentyReports",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-history-load-failures",
+        "module": "History",
+        "state": "History-first-page-failed"
+      },
+      "verification": "Native Compose UI actions with controlled repository results. No live backend or process-restart evidence."
+    },
+    {
+      "id": "android-regression-History-next-page-failed",
+      "filename": "History-next-page-failed.png",
+      "module": "History",
+      "state": "History-next-page-failed",
+      "nativeCase": "com.medical.doglyad.ai.tests.HistoryRegressionInstrumentedTest#failedReadsRetainThePageAndRetryDisplaysTheNextTwentyReports",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-history-load-failures",
+        "module": "History",
+        "state": "History-next-page-failed"
+      },
+      "verification": "Native Compose UI actions with controlled repository results. No live backend or process-restart evidence."
+    },
+    {
+      "id": "android-regression-History-next-page-retried",
+      "filename": "History-next-page-retried.png",
+      "module": "History",
+      "state": "History-next-page-retried",
+      "nativeCase": "com.medical.doglyad.ai.tests.HistoryRegressionInstrumentedTest#failedReadsRetainThePageAndRetryDisplaysTheNextTwentyReports",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-history-load-failures",
+        "module": "History",
+        "state": "History-next-page-retried"
+      },
+      "verification": "Native Compose UI actions with controlled repository results. No live backend or process-restart evidence."
+    },
+    {
+      "id": "android-regression-ReadyMadeTemplateList-empty-catalog",
+      "filename": "ReadyMadeTemplateList-empty-catalog.png",
+      "module": "ReadyMadeTemplateList",
+      "state": "ReadyMadeTemplateList-empty-catalog",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-readymadetemplatelist-empty-failure-cancel",
+        "module": "ReadyMadeTemplateList",
+        "state": "ReadyMadeTemplateList-empty-catalog"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateModuleInstrumentedTest#anEmptyRemoteCatalogReturnsToTheUnsavedTemplate"
+    },
+    {
+      "id": "android-regression-ReadyMadeTemplateList-catalog-failed",
+      "filename": "ReadyMadeTemplateList-catalog-failed.png",
+      "module": "ReadyMadeTemplateList",
+      "state": "ReadyMadeTemplateList-catalog-failed",
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateModuleInstrumentedTest#readyMadeRetryFiltersByLocalizedTypeAndReturnsSelectionAfterPop",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-readymadetemplatelist-empty-failure-cancel",
+        "module": "ReadyMadeTemplateList",
+        "state": "ReadyMadeTemplateList-catalog-failed"
+      },
+      "verification": "Native Compose UI actions with controlled repository results. No live backend or process-restart evidence."
+    },
+    {
+      "id": "android-regression-ReadyMadeTemplateList-catalog-recovered",
+      "filename": "ReadyMadeTemplateList-catalog-recovered.png",
+      "module": "ReadyMadeTemplateList",
+      "state": "ReadyMadeTemplateList-catalog-recovered",
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateModuleInstrumentedTest#readyMadeRetryFiltersByLocalizedTypeAndReturnsSelectionAfterPop",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-readymadetemplatelist-empty-failure-cancel",
+        "module": "ReadyMadeTemplateList",
+        "state": "ReadyMadeTemplateList-catalog-recovered"
+      },
+      "verification": "Native Compose UI actions with controlled repository results. No live backend or process-restart evidence."
+    },
+    {
+      "id": "android-regression-WorkSettings-email-error",
+      "filename": "WorkSettings-email-error.png",
+      "module": "WorkSettings",
+      "state": "WorkSettings-email-error",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-worksettings-invalid-email",
+        "module": "WorkSettings",
+        "state": "WorkSettings-email-error"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ClientFormsInstrumentedTest#invalidEmailDoesNotWriteOrDiscardInput"
+    },
+    {
+      "id": "android-regression-SettingsAI-parameters-0-1",
+      "filename": "SettingsAI-parameters-0-1.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-parameters-0-1",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-parameters-0-1",
+        "module": "SettingsAI",
+        "state": "SettingsAI-parameters-0-1"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#savesAndReopensTheMinimumGenerationParameters"
+    },
+    {
+      "id": "android-regression-SettingsAI-parameters-0_7-1024",
+      "filename": "SettingsAI-parameters-0_7-1024.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-parameters-0_7-1024",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-parameters-0_7-1024",
+        "module": "SettingsAI",
+        "state": "SettingsAI-parameters-0_7-1024"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#savesAndReopensTheIntermediateGenerationParameters"
+    },
+    {
+      "id": "android-regression-SettingsAI-parameters-2-4096",
+      "filename": "SettingsAI-parameters-2-4096.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-parameters-2-4096",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-parameters-2-4096",
+        "module": "SettingsAI",
+        "state": "SettingsAI-parameters-2-4096"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#savesAndReopensTheMaximumGenerationParameters"
+    },
+    {
+      "id": "android-regression-SettingsAI-temperature-high",
+      "filename": "SettingsAI-temperature-high.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-temperature-high",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-temperature-high",
+        "module": "SettingsAI",
+        "state": "SettingsAI-temperature-high"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#rejectsTemperatureAboveTwo"
+    },
+    {
+      "id": "android-regression-SettingsAI-tokens-zero",
+      "filename": "SettingsAI-tokens-zero.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-tokens-zero",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-tokens-zero",
+        "module": "SettingsAI",
+        "state": "SettingsAI-tokens-zero"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#rejectsZeroMaxTokens"
+    },
+    {
+      "id": "android-regression-SettingsAI-tokens-high",
+      "filename": "SettingsAI-tokens-high.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-tokens-high",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-tokens-high",
+        "module": "SettingsAI",
+        "state": "SettingsAI-tokens-high"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#rejectsMoreThan4096Tokens"
+    },
+    {
+      "id": "android-regression-SettingsAI-markdown-false",
+      "filename": "SettingsAI-markdown-false.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-markdown-false",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-markdown-false",
+        "module": "SettingsAI",
+        "state": "SettingsAI-markdown-false"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#disablesMarkdownAndReopensTheSavedChoice"
+    },
+    {
+      "id": "android-regression-SettingsAI-markdown-true",
+      "filename": "SettingsAI-markdown-true.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-markdown-true",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-markdown-true",
+        "module": "SettingsAI",
+        "state": "SettingsAI-markdown-true"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#enablesMarkdownAndReopensTheSavedChoice"
+    },
+    {
+      "id": "android-regression-LegalUpdate-consent-required",
+      "filename": "LegalUpdate-consent-required.png",
+      "module": "LegalUpdate",
+      "state": "LegalUpdate-consent-required",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-legalupdate-accept-retry",
+        "module": "LegalUpdate",
+        "state": "LegalUpdate-consent-required"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.LegalUpdateInstrumentedTest#consentFailureRetainsTheChoiceAndRetryOpensScanOnlyAfterPersistence"
+    },
+    {
+      "id": "android-regression-LegalUpdate-save-failed",
+      "filename": "LegalUpdate-save-failed.png",
+      "module": "LegalUpdate",
+      "state": "LegalUpdate-save-failed",
+      "verification": "Native Compose UI actions with controlled dependencies. No live backend or process-restart evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-legalupdate-accept-retry",
+        "module": "LegalUpdate",
+        "state": "LegalUpdate-save-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.LegalUpdateInstrumentedTest#consentFailureRetainsTheChoiceAndRetryOpensScanOnlyAfterPersistence"
+    },
+    {
+      "id": "android-regression-WorkSettings-save-failed",
+      "filename": "WorkSettings-save-failed.png",
+      "module": "WorkSettings",
+      "state": "WorkSettings-save-failed",
+      "verification": "Native Compose actions with a failed write, a successful retry and a reopened module reading the saved value.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-worksettings-save-failure",
+        "module": "WorkSettings",
+        "state": "WorkSettings-save-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ClientFormsInstrumentedTest#failedEmailWritePreservesSavedValueAndRetryReopensTheEditedEmail"
+    },
+    {
+      "id": "android-regression-WorkSettings-retry-saved",
+      "filename": "WorkSettings-retry-saved.png",
+      "module": "WorkSettings",
+      "state": "WorkSettings-retry-saved",
+      "verification": "Native Compose actions with a failed write, a successful retry and a reopened module reading the saved value.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-worksettings-save-failure",
+        "module": "WorkSettings",
+        "state": "WorkSettings-retry-saved"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ClientFormsInstrumentedTest#failedEmailWritePreservesSavedValueAndRetryReopensTheEditedEmail"
+    },
+    {
+      "id": "android-regression-SettingsAI-save-failed",
+      "filename": "SettingsAI-save-failed.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-save-failed",
+      "verification": "Native Compose actions with a failed write, a successful retry and a reopened module reading the saved value.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-save-failure",
+        "module": "SettingsAI",
+        "state": "SettingsAI-save-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#failedTemperatureWriteKeepsTheEditAndRetryPersistsIt"
+    },
+    {
+      "id": "android-regression-SettingsAI-save-retried",
+      "filename": "SettingsAI-save-retried.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-save-retried",
+      "verification": "Native Compose actions with a failed write, a successful retry and a reopened module reading the saved value.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-save-failure",
+        "module": "SettingsAI",
+        "state": "SettingsAI-save-retried"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.SettingsAIRegressionInstrumentedTest#failedTemperatureWriteKeepsTheEditAndRetryPersistsIt"
+    },
+    {
+      "id": "android-regression-TemplateAdd-save-failed",
+      "filename": "TemplateAdd-save-failed.png",
+      "module": "TemplateAdd",
+      "state": "TemplateAdd-save-failed",
+      "verification": "Native Compose interaction with an injected repository error, a real retry and verification of the stored template.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-templateadd-save-failure",
+        "module": "TemplateAdd",
+        "state": "TemplateAdd-save-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateRecoveryInstrumentedTest#failedCreationKeepsBothFieldsAndOneRetryAddsExactlyOneTemplate"
+    },
+    {
+      "id": "android-regression-TemplateList-retry-saved",
+      "filename": "TemplateList-retry-saved.png",
+      "module": "TemplateList",
+      "state": "TemplateList-retry-saved",
+      "verification": "Native Compose interaction with an injected repository error, a real retry and verification of the stored template.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-templateadd-save-failure",
+        "module": "TemplateList",
+        "state": "TemplateList-retry-saved"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateRecoveryInstrumentedTest#failedCreationKeepsBothFieldsAndOneRetryAddsExactlyOneTemplate"
+    },
+    {
+      "id": "android-regression-TemplateList-load-failed",
+      "filename": "TemplateList-load-failed.png",
+      "module": "TemplateList",
+      "state": "TemplateList-load-failed",
+      "verification": "Native Compose interaction with an injected repository error, a real retry and verification of the stored template.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-templatelist-load-failure",
+        "module": "TemplateList",
+        "state": "TemplateList-load-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateRecoveryInstrumentedTest#listReadFailureShowsAnErrorAndRetryRestoresTheStoredTemplate"
+    },
+    {
+      "id": "android-regression-TemplateList-load-retried",
+      "filename": "TemplateList-load-retried.png",
+      "module": "TemplateList",
+      "state": "TemplateList-load-retried",
+      "verification": "Native Compose interaction with an injected repository error, a real retry and verification of the stored template.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-templatelist-load-failure",
+        "module": "TemplateList",
+        "state": "TemplateList-load-retried"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateRecoveryInstrumentedTest#listReadFailureShowsAnErrorAndRetryRestoresTheStoredTemplate"
+    },
+    {
+      "id": "android-regression-TemplateEdit-load-failed",
+      "filename": "TemplateEdit-load-failed.png",
+      "module": "TemplateEdit",
+      "state": "TemplateEdit-load-failed",
+      "verification": "Native Compose interaction with an injected repository error, a real retry and verification of the stored template.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-templateedit-failures",
+        "module": "TemplateEdit",
+        "state": "TemplateEdit-load-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateRecoveryInstrumentedTest#failedEditReadAndWriteRecoverWithoutReplacingOrDuplicatingTheTemplate"
+    },
+    {
+      "id": "android-regression-TemplateEdit-save-failed",
+      "filename": "TemplateEdit-save-failed.png",
+      "module": "TemplateEdit",
+      "state": "TemplateEdit-save-failed",
+      "verification": "Native Compose interaction with an injected repository error, a real retry and verification of the stored template.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-templateedit-failures",
+        "module": "TemplateEdit",
+        "state": "TemplateEdit-save-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateRecoveryInstrumentedTest#failedEditReadAndWriteRecoverWithoutReplacingOrDuplicatingTheTemplate"
+    },
+    {
+      "id": "android-regression-TemplateEdit-retry-saved",
+      "filename": "TemplateEdit-retry-saved.png",
+      "module": "TemplateEdit",
+      "state": "TemplateEdit-retry-saved",
+      "verification": "Native Compose interaction with an injected repository error, a real retry and verification of the stored template.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-templateedit-failures",
+        "module": "TemplateEdit",
+        "state": "TemplateEdit-retry-saved"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.TemplateRecoveryInstrumentedTest#failedEditReadAndWriteRecoverWithoutReplacingOrDuplicatingTheTemplate"
+    },
+    {
+      "id": "android-regression-OnBoarding-completion-failed",
+      "filename": "OnBoarding-completion-failed.png",
+      "module": "OnBoarding",
+      "state": "OnBoarding-completion-failed",
+      "verification": "Actual onboarding actions, examination type selection, controlled completion-write failure and successful retry.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "bootstrap-onboarding",
+        "module": "OnBoarding",
+        "state": "OnBoarding-completion-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.OnBoardingInstrumentedTest#enteredOnboardingKeepsTheFinalPageOnACompletionWriteFailureAndRetries"
+    },
+    {
+      "id": "android-regression-ScanSpeech-model-preparation-failed",
+      "filename": "ScanSpeech-model-preparation-failed.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-model-preparation-failed",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-record-review",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-model-preparation-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#preparationRetryStartsRecordingAndAppliesOnlyTheSelectedName"
+    },
+    {
+      "id": "android-regression-ScanSpeech-model-ready",
+      "filename": "ScanSpeech-model-ready.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-model-ready",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-record-review",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-model-ready"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#preparationRetryStartsRecordingAndAppliesOnlyTheSelectedName"
+    },
+    {
+      "id": "android-regression-ScanSpeech-recording",
+      "filename": "ScanSpeech-recording.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-recording",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-record-review",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-recording"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#preparationRetryStartsRecordingAndAppliesOnlyTheSelectedName"
+    },
+    {
+      "id": "android-regression-ScanSpeech-selected-name",
+      "filename": "ScanSpeech-selected-name.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-selected-name",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-record-review",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-selected-name"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#preparationRetryStartsRecordingAndAppliesOnlyTheSelectedName"
+    },
+    {
+      "id": "android-regression-ScanSpeech-parsing-failed-transcript-kept",
+      "filename": "ScanSpeech-parsing-failed-transcript-kept.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-parsing-failed-transcript-kept",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-parsing-retry",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-parsing-failed-transcript-kept"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#failedParserRetainsTheTranscriptAndParsesTheRetryAndEachEditOnce"
+    },
+    {
+      "id": "android-regression-ScanSpeech-parsing-retried",
+      "filename": "ScanSpeech-parsing-retried.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-parsing-retried",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-parsing-retry",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-parsing-retried"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#failedParserRetainsTheTranscriptAndParsesTheRetryAndEachEditOnce"
+    },
+    {
+      "id": "android-regression-ScanSpeech-empty-transcript",
+      "filename": "ScanSpeech-empty-transcript.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-empty-transcript",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-parsing-retry",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-empty-transcript"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#failedParserRetainsTheTranscriptAndParsesTheRetryAndEachEditOnce"
+    },
+    {
+      "id": "android-regression-ScanSpeech-edited-transcript-parsed",
+      "filename": "ScanSpeech-edited-transcript-parsed.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-edited-transcript-parsed",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-parsing-retry",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-edited-transcript-parsed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#failedParserRetainsTheTranscriptAndParsesTheRetryAndEachEditOnce"
+    },
+    {
+      "id": "android-regression-ScanSpeech-cancel-recording",
+      "filename": "ScanSpeech-cancel-recording.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-cancel-recording",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-cancel",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-cancel-recording"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#closingRecordingOrPendingParsingDiscardsTheLateResult"
+    },
+    {
+      "id": "android-regression-ScanSpeech-cancel-parsing",
+      "filename": "ScanSpeech-cancel-parsing.png",
+      "module": "ScanSpeech",
+      "state": "ScanSpeech-cancel-parsing",
+      "verification": "Native Compose UI using the shared Russian regression dictation and controlled speech and parser adapters. No hardware or model-quality claim.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scanspeech-cancel",
+        "module": "ScanSpeech",
+        "state": "ScanSpeech-cancel-parsing"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanSpeechCaptureInstrumentedTest#closingRecordingOrPendingParsingDiscardsTheLateResult"
+    },
+    {
+      "id": "android-regression-SelectUltrasoundExaminationType-recent-types-unavailable",
+      "filename": "SelectUltrasoundExaminationType-recent-types-unavailable.png",
+      "module": "SelectUltrasoundExaminationType",
+      "state": "SelectUltrasoundExaminationType-recent-types-unavailable",
+      "verification": "Native navigation, observed local repository failure, persisted result and retained user controls.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-selectultrasoundexaminationtype-failures",
+        "module": "SelectUltrasoundExaminationType",
+        "state": "SelectUltrasoundExaminationType-recent-types-unavailable"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.LocalNavigationCaptureInstrumentedTest#optionalRecentReadAndWriteFailuresKeepTheFullCatalogAndTheSelectedType"
+    },
+    {
+      "id": "android-regression-SelectUltrasoundExaminationType-selection-without-recents",
+      "filename": "SelectUltrasoundExaminationType-selection-without-recents.png",
+      "module": "SelectUltrasoundExaminationType",
+      "state": "SelectUltrasoundExaminationType-selection-without-recents",
+      "verification": "Native navigation, observed local repository failure, persisted result and retained user controls.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-selectultrasoundexaminationtype-failures",
+        "module": "SelectUltrasoundExaminationType",
+        "state": "SelectUltrasoundExaminationType-selection-without-recents"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.LocalNavigationCaptureInstrumentedTest#optionalRecentReadAndWriteFailuresKeepTheFullCatalogAndTheSelectedType"
+    },
+    {
+      "id": "android-regression-Storage-clear-failed",
+      "filename": "Storage-clear-failed.png",
+      "module": "Storage",
+      "state": "Storage-clear-failed",
+      "verification": "Native navigation, observed local repository failure, persisted result and retained user controls.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-storage-confirmed-clear-after-back",
+        "module": "Storage",
+        "state": "Storage-clear-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.LocalNavigationCaptureInstrumentedTest#failedClearPreservesHistoryAndConfirmedDeletionFinishesAfterLeavingStorage"
+    },
+    {
+      "id": "android-regression-History-confirmed-clear-after-leaving",
+      "filename": "History-confirmed-clear-after-leaving.png",
+      "module": "History",
+      "state": "History-confirmed-clear-after-leaving",
+      "verification": "Native navigation, observed local repository failure, persisted result and retained user controls.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-storage-confirmed-clear-after-back",
+        "module": "History",
+        "state": "History-confirmed-clear-after-leaving"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.LocalNavigationCaptureInstrumentedTest#failedClearPreservesHistoryAndConfirmedDeletionFinishesAfterLeavingStorage"
+    },
+    {
+      "id": "android-regression-Scan-initialization-failed",
+      "filename": "Scan-initialization-failed.png",
+      "module": "Scan",
+      "state": "Scan-initialization-failed",
+      "verification": "Actual Scan navigation, shared synthetic photo, interrupted persistence and verified recovery. Native testing uses a controlled terminal generation response.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scan-initialization-retry",
+        "module": "Scan",
+        "state": "Scan-initialization-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanPersistenceCaptureInstrumentedTest#unreadableDraftKeepsTheFormUsableAndReappearingRestoresTheSamePatientAndPhoto"
+    },
+    {
+      "id": "android-regression-Scan-initialization-restored-draft",
+      "filename": "Scan-initialization-restored-draft.png",
+      "module": "Scan",
+      "state": "Scan-initialization-restored-draft",
+      "verification": "Actual Scan navigation, shared synthetic photo, interrupted persistence and verified recovery. Native testing uses a controlled terminal generation response.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scan-initialization-retry",
+        "module": "Scan",
+        "state": "Scan-initialization-restored-draft"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanPersistenceCaptureInstrumentedTest#unreadableDraftKeepsTheFormUsableAndReappearingRestoresTheSamePatientAndPhoto"
+    },
+    {
+      "id": "android-regression-Scan-draft-save-failed",
+      "filename": "Scan-draft-save-failed.png",
+      "module": "Scan",
+      "state": "Scan-draft-save-failed",
+      "verification": "Actual Scan navigation, shared synthetic photo, interrupted persistence and verified recovery. Native testing uses a controlled terminal generation response.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scan-draft-save-retry",
+        "module": "Scan",
+        "state": "Scan-draft-save-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanPersistenceCaptureInstrumentedTest#failedAutosaveRetainsTheEditAndTheNextEditSurvivesAReopenedForm"
+    },
+    {
+      "id": "android-regression-Scan-draft-save-retried",
+      "filename": "Scan-draft-save-retried.png",
+      "module": "Scan",
+      "state": "Scan-draft-save-retried",
+      "verification": "Actual Scan navigation, shared synthetic photo, interrupted persistence and verified recovery. Native testing uses a controlled terminal generation response.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scan-draft-save-retry",
+        "module": "Scan",
+        "state": "Scan-draft-save-retried"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanPersistenceCaptureInstrumentedTest#failedAutosaveRetainsTheEditAndTheNextEditSurvivesAReopenedForm"
+    },
+    {
+      "id": "android-regression-Scan-report-save-failed",
+      "filename": "Scan-report-save-failed.png",
+      "module": "Scan",
+      "state": "Scan-report-save-failed",
+      "verification": "Actual Scan navigation, shared synthetic photo, interrupted persistence and verified recovery. Native testing uses a controlled terminal generation response.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scan-generation-save-retry",
+        "module": "Scan",
+        "state": "Scan-report-save-failed"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanPersistenceCaptureInstrumentedTest#failedReportSaveStartsNoJobAndRetryStoresExactlyOneCompletedReport"
+    },
+    {
+      "id": "android-regression-Scan-report-save-retried",
+      "filename": "Scan-report-save-retried.png",
+      "module": "Scan",
+      "state": "Scan-report-save-retried",
+      "verification": "Actual Scan navigation, shared synthetic photo, interrupted persistence and verified recovery. Native testing uses a controlled terminal generation response.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-scan-generation-save-retry",
+        "module": "Scan",
+        "state": "Scan-report-save-retried"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.ScanPersistenceCaptureInstrumentedTest#failedReportSaveStartsNoJobAndRetryStoresExactlyOneCompletedReport"
+    },
+    {
+      "id": "android-regression-SettingsAI-providers-saved",
+      "filename": "SettingsAI-providers-saved.png",
+      "module": "SettingsAI",
+      "state": "SettingsAI-providers-saved",
+      "verification": "Actual Android provider selection, persistence and reopened settings with controlled local speech capability. No physical recognition or Gemini execution.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-settingsai-providers",
+        "module": "SettingsAI",
+        "state": "SettingsAI-providers-saved"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.LocalNavigationCaptureInstrumentedTest#selectingTheLocalTranscriberAndServerParserPersistsBothAcrossNavigation"
+    },
+    {
+      "id": "android-regression-NewVersion-required-major-update",
+      "filename": "NewVersion-required-major-update.png",
+      "module": "NewVersion",
+      "state": "NewVersion-required-major-update",
+      "verification": "Native bootstrap update actions with server-shaped configuration and an unreadable install source; both exact destinations are asserted. No live store evidence.",
+      "iosAnchor": {
+        "kind": "functional",
+        "caseId": "e2e-newversion-required-update",
+        "module": "NewVersion",
+        "state": "NewVersion-required-major-update"
+      },
+      "nativeCase": "com.medical.doglyad.ai.tests.NewVersionInstrumentedTest#bootstrapUpdateWorksWithoutTheLocalizationCatalogAndUsesTheErrorPayload"
+    }
+  ]
+}

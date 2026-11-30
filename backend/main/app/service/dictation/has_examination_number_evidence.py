@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 from app.service.dictation.has_examination_identifier_evidence import has_examination_identifier_evidence
 
 
@@ -11,7 +11,7 @@ def has_examination_number_evidence(
     evidence: str,
     value: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> bool:
     labels_in_quote = list(
         localization.pattern(
@@ -28,8 +28,6 @@ def has_examination_number_evidence(
             value,
             localization=localization,
         )
-    # The model may quote only the identifier. Accept it when its label occurs
-    # immediately before the quote; a label elsewhere in the text is no proof.
     occurrence = re.search(
         re.escape(
             evidence,

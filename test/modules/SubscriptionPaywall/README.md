@@ -1,6 +1,6 @@
 # SubscriptionPaywall
 
-Исходники: [ios/Doglyad/Application/Module/Subscription/SubscriptionPaywall](../../../ios/Doglyad/Application/Module/Subscription/SubscriptionPaywall).
+Исходники: [client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionPaywall](../../../client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionPaywall).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

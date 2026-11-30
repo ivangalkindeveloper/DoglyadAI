@@ -142,7 +142,6 @@ class ReportEmailService:
             try:
                 server.quit()
             except (OSError, smtplib.SMTPException):
-                # Failure to end the session does not undo an accepted message.
                 with suppress(
                     OSError,
                     smtplib.SMTPException,

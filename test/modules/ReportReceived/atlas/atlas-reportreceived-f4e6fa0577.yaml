@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-reportreceived-f4e6fa0577
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 15-ReportReceived-f4e6fa0577

@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: OnBoarding
-source: ios/Doglyad/Application/Module/OnBoarding
+source: client/ios/DoglyadAI/Application/Module/OnBoarding
 cases:
 - id: OnBoarding.first-launch
   title: Первый запуск и завершение onboarding
@@ -55,7 +55,8 @@ cases:
     expect: Показана ошибка; приложение не считает onboarding завершённым.
   - action: Устранить сбой и повторить
     expect: Согласие и выбранный тип сохранены; после перезапуска открывается SubscriptionPaywall.
-  covers: []
+  covers:
+  - onCompletionFailed
   automation:
     kind: maestro
     flows:

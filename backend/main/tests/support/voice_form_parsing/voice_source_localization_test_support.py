@@ -5,12 +5,12 @@ import re
 from app.core.configuration.configuration_loader import ConfigurationLoader
 from app.core.configuration.variables import Variables
 from app.core.localization.language_code import LanguageCode
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 def voice_source_localization_test_support(
     text: str,
-) -> USVoiceSourceLocalization:
+) -> UltrasoundVoiceSourceLocalization:
     configuration = ConfigurationLoader(
         Variables(
             environment="development",

@@ -4,7 +4,6 @@ import json
 import signal
 from pathlib import Path
 
-# These scripts also run as a standalone group copied to the benchmark VM.
 if __package__:
     from .gpu_remote_orchestrator import BASE, command, restore, run_cases, switch_model
 else:

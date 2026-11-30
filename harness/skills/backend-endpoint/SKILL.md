@@ -1,6 +1,6 @@
 ---
 name: backend-endpoint
-description: Add a new HTTP endpoint to the Doglyad FastAPI backend with camelCase models, App Check, configured request limits, and dependency-injected services.
+description: Add a new HTTP endpoint to the DoglyadAI FastAPI backend with camelCase models, App Check, configured request limits, and dependency-injected services.
 ---
 
 # Add a FastAPI backend endpoint

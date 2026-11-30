@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SelectTranscriptParser
-source: ios/Doglyad/Application/Module/Select/SelectTranscriptParser
+source: client/ios/DoglyadAI/Application/Module/Select/SelectTranscriptParser
 cases:
 - id: SelectTranscriptParser.server
   title: Серверный парсер и сохранение

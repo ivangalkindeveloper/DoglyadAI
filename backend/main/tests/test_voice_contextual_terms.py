@@ -11,8 +11,8 @@ from starlette.requests import Request
 from app.core.configuration.configuration import Configuration
 from app.core.configuration.variables import Variables
 from app.core.localization.language_code import LanguageCode
-from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
-from app.model.ultrasound.us_voice_form_parse_request import USVoiceFormParseRequest
+from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
+from app.model.ultrasound.ultrasound_voice_form_parse_request import UltrasoundVoiceFormParseRequest
 from app.service.dictation.transcript_parsing_service import TranscriptParsingService
 from app.service.dictation.voice_form_validator import VoiceFormValidator
 from tests.support.voice_form_parsing.fake_neural_model_service import FakeNeuralModelService
@@ -64,9 +64,9 @@ def test_route_sends_selected_vocabulary_and_retains_corrected_value_with_verbat
     ).parse
     response = asyncio.run(
         handler(
-            body=USVoiceFormParseRequest(
+            body=UltrasoundVoiceFormParseRequest(
                 selectedNeuralModelId="google/medgemma-4b-it",
-                usExaminationTypeId="bladder",
+                ultrasoundExaminationTypeId="bladder",
                 transcript=raw,
             ),
             language=configuration.language(
@@ -103,7 +103,7 @@ def test_labeled_source_does_not_override_a_model_term_correction() -> None:
     raw = "содержимое анофагенное стенка 2,3 мм включений нет"
     corrected = "Содержимое анэхогенное. Стенка 2,3 мм. Включений нет."
     transcript = f"Жалобы: жалоб нет. Описание исследования: {raw}"
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "examination_description", "value": corrected, "evidence": raw, "accuracy": "full"}],
     )
     response = VoiceFormValidator(
@@ -140,7 +140,7 @@ def test_every_clinical_difference_remains_visible_for_physician_review(
 ) -> None:
     raw = "содержимое анофагенное слева стенка 2,3 мм включений нет"
     transcript = f"Жалобы: жалоб нет. Описание исследования: {raw}"
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "examination_description", "value": corrected, "evidence": raw, "accuracy": "full"}],
     )
     response = VoiceFormValidator(
@@ -161,7 +161,7 @@ def test_every_clinical_difference_remains_visible_for_physician_review(
 
 def test_a_new_model_correction_does_not_require_a_predefined_pair() -> None:
     raw = "содержимое анофагенное"
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {
                 "field_id": "examination_description",
@@ -185,7 +185,7 @@ def test_a_new_model_correction_does_not_require_a_predefined_pair() -> None:
 
 def test_generated_canonical_evidence_cannot_replace_the_actual_transcript() -> None:
     raw = "содержимое анофагенное"
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {
                 "field_id": "examination_description",

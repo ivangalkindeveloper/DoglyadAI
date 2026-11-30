@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-subscriptionpaywall-04d9d85ad2
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 08-SubscriptionPaywall-04d9d85ad2

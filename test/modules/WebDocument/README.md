@@ -1,6 +1,6 @@
 # WebDocument
 
-Исходники: [ios/Doglyad/Application/Module/WebDocument](../../../ios/Doglyad/Application/Module/WebDocument).
+Исходники: [client/ios/DoglyadAI/Application/Module/WebDocument](../../../client/ios/DoglyadAI/Application/Module/WebDocument).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

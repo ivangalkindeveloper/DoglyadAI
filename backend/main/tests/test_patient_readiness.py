@@ -9,9 +9,9 @@ from pydantic import ValidationError
 from app.core.configuration.configuration import Configuration
 from app.core.localization.language_code import LanguageCode
 from app.model.settings_ai import SettingsAI
-from app.model.ultrasound.us_examination_data import USExaminationData
-from app.model.ultrasound.us_voice_field_id import USVoiceFieldId
-from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
+from app.model.ultrasound.ultrasound_voice_field_id import UltrasoundVoiceFieldId
+from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
 from app.prompt import PromptFactory
 from app.service.dictation.voice_form_validator import VoiceFormValidator
 from tests.support.voice_form_parsing.voice_source_localization_test_support import (
@@ -43,8 +43,7 @@ def test_voice_readiness_requires_explicit_source(
     text: str,
     is_ready: bool | None,
 ) -> None:
-    # Even a confident model cannot invent this flag or invert spoken negation.
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "is_patient_prepared_for_examination", "value": "true", "evidence": text, "accuracy": "full"}],
     )
     response = VoiceFormValidator(
@@ -55,7 +54,9 @@ def test_voice_readiness_requires_explicit_source(
         generated,
         text,
     )
-    readiness = [p for p in response.proposals if p.fieldId is USVoiceFieldId.IS_PATIENT_PREPARED_FOR_EXAMINATION]
+    readiness = [
+        p for p in response.proposals if p.fieldId is UltrasoundVoiceFieldId.IS_PATIENT_PREPARED_FOR_EXAMINATION
+    ]
     assert [p.value for p in readiness] == ([] if is_ready is None else ["true" if is_ready else "false"])
 
 
@@ -72,8 +73,8 @@ def test_report_prompt_carries_readiness_without_inventing_findings(
     is_ready: bool,
     language: LanguageCode,
 ) -> None:
-    examination = USExaminationData(
-        usExaminationTypeId="bladder",
+    examination = UltrasoundExaminationData(
+        ultrasoundExaminationTypeId="bladder",
         photos=[],
         examinationNumber="R-001",
         patientName="Test",
@@ -165,7 +166,7 @@ def test_report_prompt_carries_readiness_without_inventing_findings(
     with pytest.raises(
         ValidationError,
     ):
-        USExaminationData.model_validate(
+        UltrasoundExaminationData.model_validate(
             payload,
         )
 
@@ -177,15 +178,15 @@ def test_readiness_does_not_become_an_ultrasound_finding() -> None:
             text,
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         text,
     )
     values = {p.fieldId: p.value for p in response.proposals}
-    assert values[USVoiceFieldId.EXAMINATION_DESCRIPTION] == "стенка ровная."
-    assert values[USVoiceFieldId.IS_PATIENT_PREPARED_FOR_EXAMINATION] == "false"
+    assert values[UltrasoundVoiceFieldId.EXAMINATION_DESCRIPTION] == "стенка ровная."
+    assert values[UltrasoundVoiceFieldId.IS_PATIENT_PREPARED_FOR_EXAMINATION] == "false"
     assert [p.fieldId for p in response.proposals][-2:] == [
-        USVoiceFieldId.EXAMINATION_DESCRIPTION,
-        USVoiceFieldId.IS_PATIENT_PREPARED_FOR_EXAMINATION,
+        UltrasoundVoiceFieldId.EXAMINATION_DESCRIPTION,
+        UltrasoundVoiceFieldId.IS_PATIENT_PREPARED_FOR_EXAMINATION,
     ]

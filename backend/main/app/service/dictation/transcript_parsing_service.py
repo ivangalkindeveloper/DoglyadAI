@@ -9,9 +9,9 @@ from app.core.localization.language_code import LanguageCode
 from app.error import InvalidDictationResponseError
 from app.model.neural_model.neural_model_service_operation import NeuralModelServiceOperation
 from app.model.neural_model.neural_model_service_request import NeuralModelServiceRequest
-from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
-from app.model.ultrasound.us_voice_form_parse_request import USVoiceFormParseRequest
-from app.model.ultrasound.us_voice_form_parse_response import USVoiceFormParseResponse
+from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
+from app.model.ultrasound.ultrasound_voice_form_parse_request import UltrasoundVoiceFormParseRequest
+from app.model.ultrasound.ultrasound_voice_form_parse_response import UltrasoundVoiceFormParseResponse
 from app.prompt.prompt_factory import PromptFactory
 from app.service.dictation.voice_form_validator import VoiceFormValidator
 from app.service.neural_model.neural_model_service import NeuralModelService
@@ -33,12 +33,12 @@ class TranscriptParsingService:
 
     async def parse(
         self,
-        body: USVoiceFormParseRequest,
+        body: UltrasoundVoiceFormParseRequest,
         *,
         language: LanguageCode,
         app_check_token: str | None = None,
         request_id: str | None = None,
-    ) -> USVoiceFormParseResponse:
+    ) -> UltrasoundVoiceFormParseResponse:
         TextLengthValidator.validate(
             body.transcript,
             self._configuration.modules.scanSpeech.transcriptMaxLength,
@@ -49,11 +49,11 @@ class TranscriptParsingService:
             self._configuration,
         )
         title = self._configuration.resolve_examination_title(
-            body.usExaminationTypeId,
+            body.ultrasoundExaminationTypeId,
             language,
         )
         contextual_strings = self._configuration.resolve_examination_contextual_strings(
-            body.usExaminationTypeId,
+            body.ultrasoundExaminationTypeId,
             language,
         )
         config = self._configuration.server.voice_form_parsing
@@ -64,7 +64,7 @@ class TranscriptParsingService:
             "Voice parse request: model=%s, language=%s, examination_type=%s, transcript_chars=%d",
             model.id,
             language.value,
-            body.usExaminationTypeId,
+            body.ultrasoundExaminationTypeId,
             len(
                 body.transcript,
             ),
@@ -81,7 +81,7 @@ class TranscriptParsingService:
                     body.transcript,
                     contextual_strings,
                 ),
-                structured_output=USVoiceFormGeneration.structured_output(),
+                structured_output=UltrasoundVoiceFormGeneration.structured_output(),
                 temperature=0,
                 max_tokens=config.maxTokens,
                 app_check_token=app_check_token,
@@ -89,7 +89,7 @@ class TranscriptParsingService:
             ),
         )
         try:
-            generated = USVoiceFormGeneration.model_validate_json(
+            generated = UltrasoundVoiceFormGeneration.model_validate_json(
                 response_text,
             )
         except ValidationError as error:

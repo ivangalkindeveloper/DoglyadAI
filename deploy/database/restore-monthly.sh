@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Install this job only on an isolated restore host.
 set -euo pipefail
 cd /opt/doglyad
 : "${DATABASE_RESTORE_CONFIG_PATH:?Set the read-only pgBackRest configuration path}"

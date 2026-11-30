@@ -1,0 +1,18 @@
+<resources>
+    <string name="button_retry">Retry</string>
+    <string name="button_update">Update</string>
+    <string name="error_no_internet_connection_description">Please check your internet connection and try again</string>
+    <string name="error_no_internet_connection_title">No internet connection</string>
+    <string name="error_unknown_description">An unknown error has occurred.
+Please try again later.</string>
+    <string name="error_unknown_title">Unknown error</string>
+    <string name="new_version_availability_description">The new version contains improvements, critical bug fixes, and new features</string>
+    <string name="new_version_google_play_button">Google Play</string>
+    <string name="new_version_ru_store_button">RuStore</string>
+    <string name="new_version_title">New version</string>
+    <string name="new_version_update_description">A new version of the app is available.
+Please update application, to continue using service.</string>
+    <string name="service_unavailable_description">We will resume operation shortly.
+If you have any questions, please contact us at:</string>
+    <string name="service_unavailable_title">The service is currently unavailable</string>
+</resources>

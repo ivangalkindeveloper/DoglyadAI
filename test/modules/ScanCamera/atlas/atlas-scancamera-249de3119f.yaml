@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-scancamera-249de3119f
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 05-ScanCamera-249de3119f

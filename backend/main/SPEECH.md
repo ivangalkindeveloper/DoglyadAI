@@ -6,7 +6,7 @@ remains the default transcription engine.
 
 ## HTTP flow
 
-1. `POST /v1/ultrasound/parse_audio?usExaminationTypeId=...&selectedNeuralModelId=...`:
+1. `POST /v1/ultrasound/parse_audio?ultrasoundExaminationTypeId=...&selectedNeuralModelId=...`:
    binary, headerless mono PCM16 LE at 8000 Hz, `Content-Type: application/octet-stream`,
    `Accept-Language: ru`. Both the selected model ID and the examination type are required.
    Main validates the IDs, runs T-one, then calls the existing transcript parser once.
@@ -16,7 +16,7 @@ remains the default transcription engine.
    speech engines is retained. The returned transcript is not rewritten by a local
    lexicon corrector after server parsing.
 3. `POST /v1/ultrasound/parse_transcript` still accepts `selectedNeuralModelId`,
-   `usExaminationTypeId` and `transcript` for device transcripts or manual edits.
+   `ultrasoundExaminationTypeId` and `transcript` for device transcripts or manual edits.
    The model ID is required here as well; missing or blank IDs return 422.
    Unchanged T-one text reuses the returned result. `/parse_dictation` and
    `/transcribe_audio` do not exist.

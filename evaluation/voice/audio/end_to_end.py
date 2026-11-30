@@ -165,7 +165,6 @@ def prepare() -> None:
                         "inputText": formatted_text(case["expectedFields"], case["locale"], reordered),
                     }
                 )
-    # Interleave packs and languages so a small pilot covers every route and input style.
     rows.sort(key=lambda row: (int(row["id"].rsplit("-", 1)[1]), row["pack"], row["locale"]))
     synthesize_rows(rows, output=OUTPUT, fixture=FIXTURE, manifest_name="end-to-end")
 

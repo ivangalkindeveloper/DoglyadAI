@@ -229,7 +229,6 @@ class VLLMService:
             raise InferenceUnavailableError() from error
         except (ValueError, TypeError, KeyError, RecursionError) as error:
             raise InvalidInferenceResponseError() from error
-        # The final delta is published only after closing HTTP and releasing capacity.
         if completed_content is not None:
             yield completed_content
 
@@ -237,7 +236,6 @@ class VLLMService:
         self,
         request: GenerationRequest,
     ) -> tuple[str, dict[str, Any]]:
-        # Endpoints come only from trusted host configuration, never from callers.
         base_url = self._endpoints.get(
             request.modelId,
         )
@@ -280,7 +278,6 @@ class VLLMService:
                     "schema": structured_output_schema,
                 },
             }
-        # Omit rather than send nulls: unset means "use the engine default".
         if request.temperature is not None:
             payload["temperature"] = request.temperature
         if request.maxTokens is not None:
@@ -288,7 +285,6 @@ class VLLMService:
         if request.repetitionPenalty is not None:
             payload["repetition_penalty"] = request.repetitionPenalty
 
-        # Never log payload contents because prompts and images may be sensitive.
         logger.info(
             "vLLM request: model=%s, images=%d, prompt_chars=%d, schema_chars=%d",
             request.modelId,

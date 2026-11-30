@@ -26,16 +26,16 @@ tags:
       id: scan.patientComplaints
     direction: DOWN
     timeout: 20000
-- assertVisible:
-    id: scan.patientComplaints
-    text: ^Пациент\ жалуется\ на\ боли\ в\ области\.\.\.$
+- runFlow:
+    file: ../../../maestro/support/assert-empty-field.yaml
+    env: {FIELD_ID: 'scan.patientComplaints', PLACEHOLDER: '^Пациент жалуется на боли в области\.\.\.$'}
 - runFlow: ../../../maestro/support/main.yaml
 - scrollUntilVisible:
     element:
       id: scan.examinationDescription
     direction: DOWN
     timeout: 20000
-- assertVisible:
-    id: scan.examinationDescription
-    text: ^Объем\ и\ форма\ исследуемых\ объектов,\ состояние\ кривизны\ показывает\.\.\.$
+- runFlow:
+    file: ../../../maestro/support/assert-empty-field.yaml
+    env: {FIELD_ID: 'scan.examinationDescription', PLACEHOLDER: '^Объем и форма исследуемых объектов, состояние кривизны показывает\.\.\.$'}
 - takeScreenshot: Scan-cleared-draft

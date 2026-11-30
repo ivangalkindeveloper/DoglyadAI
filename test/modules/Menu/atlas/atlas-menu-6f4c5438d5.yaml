@@ -13,4 +13,5 @@ tags:
     timeout: 15000
 - assertNotVisible:
     id: message.error
+- waitForAnimationToEnd
 - takeScreenshot: 05-Menu-6f4c5438d5

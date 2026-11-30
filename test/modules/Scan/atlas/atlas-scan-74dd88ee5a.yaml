@@ -21,9 +21,10 @@ tags:
     id: scan.type
     enabled: true
 - assertVisible:
-    id: scan.patientName
-    enabled: true
-- assertVisible:
     id: scan.speech
     enabled: true
+- assertVisible:
+    id: scan.patientName
+    enabled: true
+- waitForAnimationToEnd
 - takeScreenshot: 01-Scan-74dd88ee5a

@@ -1,6 +1,6 @@
 # SelectTemplate
 
-Исходники: [ios/Doglyad/Application/Module/Select/SelectTemplate](../../../ios/Doglyad/Application/Module/Select/SelectTemplate).
+Исходники: [client/ios/DoglyadAI/Application/Module/Select/SelectTemplate](../../../client/ios/DoglyadAI/Application/Module/Select/SelectTemplate).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

@@ -41,7 +41,7 @@ window.onmessage = event => {
 async function request(path, options = {}) {
   const response = await fetch(base + path, { ...options, headers: {
     Authorization: 'Bearer ' + bridgeKey,
-    'X-Doglyad-Regression-Protocol': '10',
+    'X-DoglyadAI-Regression-Protocol': '13',
     ...(options.headers || {})
   }});
   if (response.status === 426) throw new Error('Закройте и заново откройте Doglyad AI Regression: код плагина обновлён.');
@@ -71,7 +71,6 @@ async function sync() {
         send({ type: 'image', id: image.id, bytes: Array.from(new Uint8Array(bytes)) });
         await received;
       }
-      // Recheck the successful-run manifest immediately before replacing old screenshots.
       const verified = await (await request('/manifest')).json();
       if (JSON.stringify(verified) !== JSON.stringify(manifest)) throw new Error('Прогон изменился во время импорта.');
       const done = expect('done');

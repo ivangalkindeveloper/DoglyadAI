@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: TemplateEdit
-source: ios/Doglyad/Application/Module/Template/TemplateEdit
+source: client/ios/DoglyadAI/Application/Module/Template/TemplateEdit
 cases:
 - id: TemplateEdit.edit
   title: Изменение и сохранение шаблона
@@ -73,3 +73,20 @@ cases:
     - e2e-templateedit-failures
     nativeTests:
     - ContentDesignTests/templateInitializationRetryMergesLoadedDataWithoutReplacingEdits()
+- id: TemplateEdit.reappearance
+  title: Повторное появление во время чтения шаблона
+  profiles:
+  - pro
+  preconditions:
+  - Открыть существующий шаблон с задержанным чтением и изменить поле, в том числе очистить его
+  steps:
+  - action: Уйти со страницы, вернуться и завершить старое и новое чтения в обратном порядке
+    expect: Возобновляется незавершённое чтение. Старый ответ игнорируется; изменённые поля и контроллеры
+      сохраняются
+  covers:
+  - onReappear
+  automation:
+    kind: manual
+    requires:
+    - Проверить точную последовательность ухода и возвращения в iOS с управляемыми задержками. Android
+      native-проверки описаны отдельно в test/android; они не доказывают исполнение iOS-сценария.

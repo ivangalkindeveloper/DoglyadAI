@@ -1,0 +1,11 @@
+appId: com.medical.doglyad.ai.local
+name: android-network-recovered
+---
+- tapOn: {id: reportReceived.retryGeneration}
+- runFlow: ../support/ready.yaml
+- tapOn: {id: reportReceived.openReport}
+- runFlow: ../support/detail.yaml
+- takeScreenshot: Android-Report-Reconnected
+- stopApp
+- launchApp
+- runFlow: ../support/open-saved.yaml

@@ -88,8 +88,6 @@ def _critical_retention(case: dict[str, Any], actual: str) -> dict[str, bool | N
         if measurements
         else None
     )
-    # ASR often joins a measurement and its unit ("5mm", "50см/с").
-    # Split only that digit-to-letter boundary before checking literal units.
     unit_text = re.sub(r"(?<=\d)(?=[^\W\d_])", " ", actual)
     normalized_text = f" {' '.join(words(unit_text))} "
     unit_retained = (

@@ -56,7 +56,7 @@ build/voice-eval/tone-2026-11-15/venv/bin/python \
   --manifest build/voice-eval/tone-2026-11-15/corpus-ru.json \
   --model-dir build/voice-eval/tone-2026-11-15/model \
   --model-revision 106f3b0b32a9e107eb613312e4ebc61ff3d53926 \
-  --audio-dir ios/DoglyadTests/VoiceFixtures \
+  --audio-dir client/ios/DoglyadAITests/VoiceFixtures \
   --threads 4 \
   --output build/voice-eval/tone-2026-11-15/run
 ```

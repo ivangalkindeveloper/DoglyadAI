@@ -1,24 +1,17 @@
 #!/usr/bin/env bash
-#
-# Ships a service's secrets to its VM and applies them.
-#
-# Secrets are in neither git nor the image: they live on this machine and reach a
-# VM only through this script.
-#
-#   deploy/sync-secrets.sh main USER@HOST
-#   deploy/sync-secrets.sh inference USER@HOST [DIRECTORY]
-#
-# No host defaults on purpose: sending secrets to a guessed machine is not a
-# mistake worth making convenient, and this file carries no addresses of its own.
-#
-# The ssh key comes from the agent or ~/.ssh/config. To point at a file:
-#   DOGLYAD_SSH_KEY=~/.ssh/<key> deploy/sync-secrets.sh main USER@HOST
 
 set -euo pipefail
 
 usage() {
-    # Prints the header block above, so the two cannot drift apart.
-    awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "${BASH_SOURCE[0]}" >&2
+    cat >&2 <<'USAGE'
+Usage:
+  deploy/sync-secrets.sh main USER@HOST
+  deploy/sync-secrets.sh inference USER@HOST [DIRECTORY]
+
+Copy local service secrets to the specified VM and apply them.
+An SSH config host alias is also accepted. DIRECTORY defaults to /opt/doglyad.
+Set DOGLYAD_SSH_KEY to use a specific SSH private key.
+USAGE
     exit 1
 }
 
@@ -43,22 +36,13 @@ if [ "$ROLE" != inference ] && [ "$REMOTE_DIR" != /opt/doglyad ]; then
     exit 1
 fi
 
-# Everything that differs between the two deployments. The service names are
-# symmetrical on purpose, so only the checks really diverge.
 case "$ROLE" in
 main)
-    # The one container to recreate. Caddy holds the certificates and has no
-    # reason to be disturbed.
     SERVICE="backend_main"
-    # Reachable over HTTPS, so the result can be checked end to end.
     HAS_PUBLIC_ENDPOINT=yes
     ;;
 inference)
-    # Deliberately not `vllm`: recreating it reloads the model, which costs
-    # minutes even with the weights already on disk.
     SERVICE="backend_inference"
-    # No Caddy, no domain, port reachable only over the private network — there
-    # is nothing to check from here.
     HAS_PUBLIC_ENDPOINT=no
     ;;
 *)
@@ -97,10 +81,6 @@ for secret_file in "$LOCAL_SECRETS"/.[!.]* "$LOCAL_SECRETS"/*; do
     [[ -e "$secret_file" ]] && printf '      %s\n' "${secret_file##*/}"
 done
 
-# tar over ssh rather than `scp -r`: scp switched to the SFTP protocol in OpenSSH 9
-# and now nests the directory when the target already exists, so repeat runs would
-# quietly produce /opt/doglyad/secrets/secrets. tar also carries dotfiles, which is
-# most of what is being copied here.
 package_secrets() {
     if [ "$ROLE" = main ]; then
         python3 "$REPO_ROOT/deploy/package_main_secrets.py" "$LOCAL_SECRETS" "$MAIN_ENVIRONMENT"
@@ -125,8 +105,6 @@ if [ "$ROLE" = main ]; then
     COMPOSE="bash main-compose.sh"
     "${SSH_COMMAND[@]}" "$TARGET" "cd '$REMOTE_DIR' && python3 configure_main.py --check-config"
 fi
-# The application runs as UID/GID 10001. A short-lived root helper adjusts the
-# mounted directories; the backend itself never starts with root privileges.
 if [ "$ROLE" = inference ]; then
 "${SSH_COMMAND[@]}" "$TARGET" "
     set -e

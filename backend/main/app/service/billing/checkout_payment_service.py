@@ -201,7 +201,7 @@ class CheckoutPaymentService:
                     currency=plan.price.currencyIso2Code,
                     interval_months=plan.period.interval_months,
                     interval_days=plan.period.interval_days,
-                    receipt_description="Doglyad " + plan.title,
+                    receipt_description="DoglyadAI " + plan.title,
                     channel="redirect",
                     status="created",
                     legal_date=legal_date,

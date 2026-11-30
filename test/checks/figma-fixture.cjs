@@ -4,7 +4,31 @@ const vm = require('node:vm');
 function environment({ managed = true, pageLimit = false } = {}) {
   let serial = 0;
   function node() {
-    return { id: String(++serial), children: [], removed: false, data: {}, x: 0, y: 0,
+    return { id: String(++serial), children: [], removed: false, data: {}, storedX: 0, storedY: 0,
+      get width() { return this.storedWidth ?? Math.max(0, ...this.children.map(n => n.width || 0)); },
+      set width(value) { this.storedWidth = value; },
+      get height() {
+        if (this.storedHeight !== undefined) return this.storedHeight;
+        const children = this.children.filter(n => n.visible !== false);
+        return (this.paddingTop || 0) + (this.paddingBottom || 0) + (this.layoutMode === 'VERTICAL'
+          ? children.reduce((total, n) => total + n.height, 0) + Math.max(0, children.length - 1) * (this.itemSpacing || 0)
+          : Math.max(0, ...children.map(n => n.height)));
+      },
+      set height(value) { this.storedHeight = value; },
+      get x() {
+        if (this.parent?.layoutMode !== 'HORIZONTAL') return this.storedX;
+        return this.parent.children.slice(0, this.parent.children.indexOf(this))
+          .filter(n => n.visible !== false)
+          .reduce((total, n) => total + (n.width || 0) + (this.parent.itemSpacing || 0), this.parent.paddingTop || 0);
+      },
+      set x(value) { this.storedX = value; },
+      get y() {
+        if (this.parent?.layoutMode !== 'VERTICAL') return this.storedY;
+        const siblings = this.parent.children;
+        return siblings.slice(0, siblings.indexOf(this)).filter(n => n.visible !== false)
+          .reduce((total, n) => total + (n.height || 0) + (this.parent.itemSpacing || 0), this.parent.paddingTop || 0);
+      },
+      set y(value) { this.storedY = value; },
       getPluginData(key) { return this.data[key] || ''; },
       setPluginData(key, value) { this.data[key] = value; },
       appendChild(child) {

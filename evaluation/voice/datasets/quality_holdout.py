@@ -5,8 +5,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-# Authored before model responses. Truth is explicit and never computed by the
-# production normalisers. These phrasings are separate from the old audio corpus.
 PROFILES: dict[str, list[dict[str, Any]]] = {
     "ru": [
         dict(
@@ -191,7 +189,7 @@ def prepare(output: Path, *, confirmation: bool = False) -> None:
     from app.core.localization.language_code import LanguageCode
     from app.core.configuration.configuration_loader import ConfigurationLoader
     from app.core.configuration.variables import Variables
-    from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
+    from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
     from app.prompt.prompt_factory import PromptFactory
 
     configuration = ConfigurationLoader(Variables().configuration_directory).load()
@@ -268,7 +266,7 @@ def prepare(output: Path, *, confirmation: bool = False) -> None:
                         inputVersion="quality-holdout-v3" if not confirmation else "quality-confirmation",
                         inputText=text,
                         expectedFields=fields,
-                        schema=json.loads(USVoiceFormGeneration.structured_output()),
+                        schema=json.loads(UltrasoundVoiceFormGeneration.structured_output()),
                         systemPrompt=PromptFactory(LanguageCode(locale), configuration).voice_system_prompt(),
                         prompt=PromptFactory(LanguageCode.EN, configuration).voice_prompt(
                             "Ultrasound examination" if locale == "en" else "Ультразвуковое исследование", text, []
@@ -286,7 +284,6 @@ def free_text(locale: str, index: int, profile: dict[str, Any]) -> str:
         if locale == "en"
         else f"Жалуется на {profile['complaints']} При УЗИ {profile['description']}"
     )
-    # Denial needs its own construction rather than 'complains of no complaints'.
     if profile["complaints"] in ("No complaints.", "Жалоб нет."):
         clinical = (
             f"Complaints: {profile['complaints']} Ultrasound shows {profile['description']}"
@@ -316,7 +313,6 @@ def free_text(locale: str, index: int, profile: dict[str, Any]) -> str:
     if index % 3 == 0:
         return clinical + " " + identity + metadata
     if index % 3 == 1:
-        # No introductory clinical cue: the model must locate a long paragraph.
         complaint = f"Complaints: {profile['complaints']} " if locale == "en" else f"Жалобы: {profile['complaints']} "
         return identity + metadata + complaint + profile["description"]
     return identity + metadata + clinical

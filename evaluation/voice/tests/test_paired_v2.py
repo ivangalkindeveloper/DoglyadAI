@@ -69,7 +69,7 @@ def test_paired_v2_reports_only_identical_audio_and_case_ids(tmp_path: Path, mon
     assert result["byLocale"]["ru"]["candidateFullFormExact"] == 1
     assert result["byLocale"]["ru"]["candidateEquivalentFullFormExact"] == 1
     assert result["byLocale"]["ru"]["candidateEquivalentUnnoticedWrongFields"] == 0
-    assert result["releaseGate"] is None  # one case is not a 124-case release measurement
+    assert result["releaseGate"] is None
 
     candidate.write_text(json.dumps(_summary(candidate=True, audio_hash="different")), encoding="utf-8")
     with pytest.raises(ValueError, match="different audioManifestSha256"):

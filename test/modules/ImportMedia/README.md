@@ -1,6 +1,6 @@
 # ImportMedia
 
-Исходники: [ios/Doglyad/Application/Module/ImportMedia](../../../ios/Doglyad/Application/Module/ImportMedia).
+Исходники: [client/ios/DoglyadAI/Application/Module/ImportMedia](../../../client/ios/DoglyadAI/Application/Module/ImportMedia).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

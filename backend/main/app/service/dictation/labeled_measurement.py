@@ -2,23 +2,23 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_field_id import USVoiceFieldId
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_field_id import UltrasoundVoiceFieldId
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 from app.service.dictation.source_number import source_number
 
 
 def labeled_measurement(
     transcript: str,
-    field: USVoiceFieldId,
+    field: UltrasoundVoiceFieldId,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> tuple[float, str] | None:
     match field:
-        case USVoiceFieldId.PATIENT_HEIGHT_CM:
+        case UltrasoundVoiceFieldId.PATIENT_HEIGHT_CM:
             pattern = localization.pattern(
                 "height",
             )
-        case USVoiceFieldId.PATIENT_WEIGHT_KG:
+        case UltrasoundVoiceFieldId.PATIENT_WEIGHT_KG:
             pattern = localization.pattern(
                 "weight",
             )
@@ -55,7 +55,7 @@ def labeled_measurement(
         if value is None or value <= 0:
             return None
         unit = "" if tall else (match["unit"] or "").casefold()
-        if field is USVoiceFieldId.PATIENT_HEIGHT_CM and localization.pattern(
+        if field is UltrasoundVoiceFieldId.PATIENT_HEIGHT_CM and localization.pattern(
             "meters",
         ).fullmatch(
             unit,
@@ -65,7 +65,7 @@ def labeled_measurement(
             localization.pattern(
                 "centimeters",
             )
-            if field is USVoiceFieldId.PATIENT_HEIGHT_CM
+            if field is UltrasoundVoiceFieldId.PATIENT_HEIGHT_CM
             else localization.pattern(
                 "kilograms",
             )

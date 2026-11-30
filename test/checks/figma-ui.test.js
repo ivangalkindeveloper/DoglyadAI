@@ -27,7 +27,7 @@ function browser({ corruptImage = false, changeManifest = false, rejectAck = fal
   let timerId = 0;
   const controls = { offline };
   const context = vm.createContext({
-    crypto: {}, // Figma's sandbox has no crypto.subtle.
+    crypto: {},
     setTimeout: (callback, delay) => {
       if (delay === 60000) return setTimeout(callback, delay);
       const id = ++timerId;
@@ -40,7 +40,7 @@ function browser({ corruptImage = false, changeManifest = false, rejectAck = fal
     fetch: async (url, options) => {
       if (controls.offline) throw new TypeError('Failed to fetch');
       assert.equal(options.headers.Authorization, 'Bearer test-token');
-      assert.equal(options.headers['X-Doglyad-Regression-Protocol'], '10');
+      assert.equal(options.headers['X-DoglyadAI-Regression-Protocol'], '13');
       assert.ok(url.startsWith('http://localhost:8765/'));
       requests.push(url);
       if (url.endsWith('/manifest')) {

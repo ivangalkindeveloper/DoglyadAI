@@ -19,7 +19,7 @@ Each profile's prelaunch task merges the existing shared `secrets/.env` and sele
 
 For a clean billing test, use `Backend: Local Mock (Cold)` or
 `Backend: Local Inference (Cold)` with the iOS
-`Doglyad-Debug-Local-Clean` scheme. Stop the existing local backend before starting
+`DoglyadAI-Debug-Local-Clean` scheme. Stop the existing local backend before starting
 this profile. See [BILLING_LOCAL.md](BILLING_LOCAL.md#чистый-локальный-запуск).
 
 `ENVIRONMENT` selects configuration documents and the Robokassa payment mode: `development` accepts only test shops/payments, `production` accepts only live shops/payments. The selected profile supplies the matching merchant credentials; there is no separate payment-mode switch. `MODEL_SERVICE_TYPE` independently selects `inference` or `mock`; the default is `inference`. The launch profiles set this value explicitly so switching back to Development or Production restores real inference.
@@ -38,7 +38,7 @@ To use local fixture generation:
    Local profiles now run both the API and the report worker through `app.local_main`.
    The launcher creates and reuses a private local encryption key automatically.
    Restart an already running debug session after updating these profiles.
-3. Run the iOS app with `Doglyad-Debug-Local`. Run `make init-ios-local` again if the Mac's local IP address has changed.
+3. Run `make init-client-local` to point both mobile clients at the Mac, then select `DoglyadAI-Debug-Local` in Xcode or the Android `localDebug` variant. Run the command again if the Mac's local IP address changes.
 
 Startup logs contain `Model service type: mock` and `Mock model service configured; GPU inference is not used`.
 
@@ -83,7 +83,7 @@ The fixtures affect server-side parsing only. If the iOS app selects Apple Found
 
 The current client/report contract uses `settingsAI` (`SettingsAI`), including report generation parameters, `transcriberType` and `transcriptParserType`. The iOS `SettingsAIRepository` persists the complete settings as one encoded value. Transcription defaults to WhisperKit; the initial parser is FoundationModels when available for the current device and locale, otherwise server parsing. Subsequent runs honor the saved choice.
 
-`POST /v1/ultrasound/parse_transcript` accepts `selectedNeuralModelId` alongside `usExaminationTypeId` and `transcript`. It resolves that model through the same published model catalog as report generation. The selected model ID is required; missing, null or blank values return 422. The server-only `server.json` contains the parsing token limit under `voice_form_parsing`; parsing keeps its own prompt, schema and temperature of zero. This endpoint accepts only a transcript; T-one audio uses `/v1/ultrasound/parse_audio`.
+`POST /v1/ultrasound/parse_transcript` accepts `selectedNeuralModelId` alongside `ultrasoundExaminationTypeId` and `transcript`. It resolves that model through the same published model catalog as report generation. The selected model ID is required; missing, null or blank values return 422. The server-only `server.json` contains the parsing token limit under `voice_form_parsing`; parsing keeps its own prompt, schema and temperature of zero. This endpoint accepts only a transcript; T-one audio uses `/v1/ultrasound/parse_audio`.
 
 The SettingsAI screen and its entry cards are available independently of Pro. In iOS, `entitlement.settingsAI` applies only to report-generation controls: Markdown, temperature and token limit require an active Pro subscription with this entitlement available. Speech choices stay editable. Saving speech choices without Pro preserves stored report-generation preferences; generation uses the default report parameters until Pro access is available. Mapping `SettingsAIDB` to the domain trims speech identifiers and defaults missing, blank or unknown values to WhisperKit and server parsing without throwing.
 
@@ -129,6 +129,20 @@ The report and email body limit is 40 MiB. Six images of up to 4 MiB occupy abou
 ## Module configuration and input lengths
 
 Both environments publish independent `scan`, `scanSpeech`, `templateAdd`, `templateEdit`, `readyMadeTemplateList`, `userSettings` and `settingsAI` sections in `application.json`. These sections belong to their modules and may gain other settings. `ApplicationModuleConfig` validates this subset without creating a second model for the complete application document. Every configured maximum is a required positive integer; there are no runtime fallbacks for missing module sections.
+
+The `update` object immediately after `isServiceAvailable` supplies complete HTTPS
+destinations through `appleUpdateUrl`, `ruStoreUpdateUrl` and `googlePlayUpdateUrl`.
+`UpdateConfig` validates all three at startup. `/v1/application_config` preserves
+these URLs unchanged. iOS decodes only `appleUpdateUrl`; Android decodes only
+`ruStoreUpdateUrl` and `googlePlayUpdateUrl`. Clients do not append identifiers or store update links in
+build configuration. The former top-level `androidPackage`, `appStoreId` and
+`appleUpdateUrl` fields are removed. Deploy the matching backend and clients together.
+
+The required `legal` object contains `legalDate`, `privacyPolicyUrl` and
+`termsAndConditionsUrl`. `LegalConfig` validates the timezone-aware revision date
+and document URLs at startup. Billing reads the current revision from
+`legal.legalDate`; purchase requests still carry the user's accepted `legalDate`.
+Moving these fields does not change the document revision or stored consent.
 
 | Module | Maximum characters |
 |---|---|

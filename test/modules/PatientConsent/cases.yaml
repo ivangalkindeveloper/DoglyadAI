@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: PatientConsent
-source: ios/Doglyad/Application/Module/PatientConsent
+source: client/ios/DoglyadAI/Application/Module/PatientConsent
 cases:
 - id: PatientConsent.confirmation
   title: Подтверждение согласия до генерации

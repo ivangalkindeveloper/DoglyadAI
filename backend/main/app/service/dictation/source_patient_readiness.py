@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 def source_patient_readiness(
     transcript: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> tuple[str, str] | None:
     """Accept one explicit readiness statement, preserving its negation and quote."""
     matches = [

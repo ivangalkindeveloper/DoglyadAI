@@ -531,7 +531,6 @@ def test_checkout_and_renewal_keep_paid_period_and_price_snapshot(
                 owner,
             )
             assert status is not None and status.expiresAt == first_until
-            # Changing the catalog cannot alter a previously agreed renewal period or amount.
             changed_catalog = catalog_for(
                 BillingPeriod.ANNUAL,
             )

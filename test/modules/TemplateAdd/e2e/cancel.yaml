@@ -20,11 +20,13 @@ tags:
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
 - tapOn:
     id: navigation.back
+- assertVisible: ^Regression template$
 - assertNotVisible:
     text: ^Unsaved\ template$
 - runFlow: ../../../maestro/support/menu.yaml
 - tapOn:
     text: ^Шаблоны\ протоколов$
+- assertVisible: ^Regression template$
 - assertNotVisible:
     text: ^Unsaved\ template$
 - takeScreenshot: TemplateAdd-cancelled

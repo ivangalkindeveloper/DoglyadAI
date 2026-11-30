@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends
 
 from app.core.application.service_dependencies import ServiceDependencies
 from app.core.billing.billing_dependencies import BillingDependencies
-from app.model.ultrasound.us_report_generation_response import USReportGenerationResponse
+from app.model.ultrasound.ultrasound_report_generation_response import UltrasoundReportGenerationResponse
 from app.service.report.report_generation_jobs import ReportGenerationJobs
 
 router = APIRouter()
@@ -15,7 +15,7 @@ router = APIRouter()
 
 @router.get(
     "/{generation_id}",
-    response_model=USReportGenerationResponse,
+    response_model=UltrasoundReportGenerationResponse,
 )
 async def get_report_generation(
     generation_id: UUID,
@@ -31,7 +31,7 @@ async def get_report_generation(
             ServiceDependencies.report_jobs,
         ),
     ],
-) -> USReportGenerationResponse:
+) -> UltrasoundReportGenerationResponse:
     return await jobs.store.get(
         owner,
         str(

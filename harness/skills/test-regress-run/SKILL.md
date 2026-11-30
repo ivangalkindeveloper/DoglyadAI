@@ -1,20 +1,66 @@
 ---
 name: test-regress-run
-description: Run Doglyad's complete clean-environment iOS regression and update its screen collection in Figma only after every case passes. Use when asked to run the mobile regression or refresh Figma screenshots from a successful regression.
+description: Run DoglyadAI iOS regression or isolated Android native captures and publish verified screenshots to Figma. Use for mobile regression and paired iOS/Android screen updates.
 ---
 
 # Run regression and update Figma
 
 Read `test/README.md`. Cases and orchestration belong in `test/`; results belong
-in `build/regression/runs/`. iOS support lives in `ios/Doglyad/Regression/`, with
+in `build/regression/runs/`. iOS support lives in `client/ios/DoglyadAI/Regression/`, with
 native tests in the existing iOS test targets. Shared skill sources belong in
-`harness/skills/`. Android has no implementation yet.
+`harness/skills/`. Android native tests and captures live in `test/android/`.
 Read `test/COVERAGE.md` before execution. Module specifications marked `partial`
 or `manual` remain coverage gaps; never mark them passed just to publish.
 Publication requires every registered executable case and expected screenshot
 to pass, unchanged run artifacts and successful environment cleanup. Coverage
 gaps remain visible in the report and Figma collection, but do not block an
 otherwise successful execution. Preview screenshots do not prove missing E2E behavior.
+
+Finish edits before starting capture. The iOS run fingerprints the complete
+maintained `test/` tree, including Android and Figma tooling. Do not edit those
+files while it runs. Android fingerprints its client, test resources, legal
+documents and capture scripts. Preserve an invalidated run as failed evidence
+and rerun on fixed sources; never rewrite its fingerprints or success status.
+On a resource-constrained Mac, use `previews.py --workers 1` and run Android and
+iOS captures sequentially. Check free disk space before creating devices. Remove
+only regenerable build caches or devices owned by the failed run; preserve test
+reports, screenshots and user simulators. A disk-full cleanup failure needs an
+explicit cleanup record and remains a failed run.
+
+## Android captures and paired publication
+
+Use `make android-captures` for the complete registered native Android suite on
+a new disposable emulator, or `make android-figma` to publish after it passes.
+The runner keeps an immutable catalog, source hashes, JUnit and PNG files under
+`build/android/runs/`, then removes only its emulator. Any failed/skipped/missing
+case, changed source, incomplete capture or cleanup failure prevents publication.
+Reuse a verified run with `make android-publish RUN=build/android/runs/<run-id>`.
+
+Android Preview captures and functional captures have separate registrations.
+Functional captures come from asserted native actions in `test/android/screenshots.json`.
+They use controlled offline dependencies and do not establish backend E2E, SMTP,
+payments, physical recording or successful Gemini Nano inference. Keep these
+limits visible and do not replace missing functional captures with previews.
+
+Android publication preserves existing iOS frames and unrelated objects. Each
+Android image goes immediately below its semantic iOS counterpart with a 20 px
+gap. Additional registered Android Preview variants follow the base horizontally,
+aligned at its top edge with 20 px gaps. Keep all scenarios of a module in the
+same horizontal sequence; do not create extra variant rows. Pair by section,
+module and state/scenario, never by array position. Missing
+or ambiguous anchors abort the transfer before changing the existing collection.
+Keep the Android aspect ratio and use the recorded device's outer screen outline.
+The current runner records Pixel 7 at 1080 x 2400; the plugin uses its Android SDK
+skin contour, excluding the camera hole. Reject unknown profiles or dimensions
+instead of applying a guessed mask. Do not apply an iPhone mask to Android captures.
+The user's instruction to retain iOS frames overrides the legacy full-page
+replacement described below. Do not run that replacement for an Android update.
+When a new Android state has no existing iOS anchor, first capture the complete
+iOS Preview catalog and run `make previews-supplement RUN=build/previews/runs/<run-id>`.
+This adds only missing iOS states and preserves both platforms. It does not create
+missing functional/E2E evidence.
+Restart the existing development plugin after updating its source. Require the
+matching `figma-receipt.json` before reporting successful publication.
 
 ## Explicit Preview-only requests
 

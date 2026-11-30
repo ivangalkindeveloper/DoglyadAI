@@ -34,7 +34,7 @@ from app.model.api_error_response import ApiErrorResponse
 _PATH = "/v1/ultrasound/parse_transcript"
 _BODY = {
     "selectedNeuralModelId": "google/medgemma-4b-it",
-    "usExaminationTypeId": "bladder",
+    "ultrasoundExaminationTypeId": "bladder",
     "transcript": "Synthetic findings",
 }
 _VALIDATION_PATH = "/v1/ultrasound/parse_transcript"
@@ -148,7 +148,6 @@ def test_unexpected_error_does_not_escape_to_server_or_expose_patient_data(
             secret,
         ),
     )
-    # The default client re-raises escaping application errors, like an ASGI server would.
     client = TestClient(
         app,
     )
@@ -180,7 +179,7 @@ def test_input_validation_preserves_fields_without_echoing_values(
     app: FastAPI,
 ) -> None:
     secret = "Sensitive patient details in request"
-    body = {"usExaminationTypeId": "bladder", "transcript": {"patient": secret}, secret: secret}
+    body = {"ultrasoundExaminationTypeId": "bladder", "transcript": {"patient": secret}, secret: secret}
     _install_failure(
         app,
         AssertionError(

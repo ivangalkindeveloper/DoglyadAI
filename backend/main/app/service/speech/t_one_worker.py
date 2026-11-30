@@ -78,7 +78,6 @@ class TOneWorker:
             raise RuntimeError(
                 "T-one worker is not initialized",
             )
-        # The public transport is headerless mono PCM16 little-endian at 8 kHz.
         samples = np.frombuffer(
             audio,
             dtype="<i2",

@@ -1,14 +1,4 @@
 #!/usr/bin/env bash
-#
-# Initializes a VM from the local repository without opening an interactive SSH
-# shell. Uploads the current bootstrap over stdin, reboots the VM, waits for it to
-# return, verifies the installed stack, and starts the interactive Tailscale login.
-#
-#   deploy/init-vm.sh main USER@HOST
-#   deploy/init-vm.sh inference USER@HOST
-#
-# The SSH key comes from the agent or ~/.ssh/config. To point at a file:
-#   DOGLYAD_SSH_KEY=~/.ssh/<key> deploy/init-vm.sh inference USER@HOST
 
 set -euo pipefail
 
@@ -43,8 +33,6 @@ if [ -n "${DOGLYAD_SSH_KEY:-}" ]; then
 fi
 
 run_bootstrap() {
-    # ROLE is restricted by the exhaustive case above before it is inserted into
-    # the remote command. The script body itself travels over stdin.
     # shellcheck disable=SC2029
     "${SSH_COMMAND[@]}" "$TARGET" \
         "if [ \"\$(id -u)\" -eq 0 ]; then bash -s -- '$ROLE'; else sudo bash -s -- '$ROLE'; fi" \

@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 def clinical_value_is_supported(
     value: str,
     evidence: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
     is_complete: bool = False,
 ) -> bool:
     """Compare literal clinical tokens, ignoring case and punctuation."""

@@ -152,7 +152,6 @@ class RemoteTransactionTests(unittest.TestCase):
             patch.object(remote, "wait_ready", return_value={}) as ready,
         ):
             self.action("update", image=image, sha="d" * 40)
-            # Recovery can use the stored normalized profile target, without a local profile file.
             self.target = {"role": "inference", "ssh": "gpu"}
             self.action("rollback")
         self.assertEqual((self.root / ".env").read_bytes(), original)

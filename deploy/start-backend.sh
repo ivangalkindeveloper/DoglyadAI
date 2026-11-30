@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Local/source-based startup; fleet updates use update-infrastructure instead.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

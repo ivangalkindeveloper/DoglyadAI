@@ -10,7 +10,6 @@ class PythonArgumentTransformer(cst.CSTTransformer):
         self,
         node: cst.FormattedString,
     ) -> bool:
-        # Python 3.11 cannot freely wrap expressions inside f-string literals.
         return False
 
     def leave_ClassDef(
@@ -57,7 +56,6 @@ class PythonArgumentTransformer(cst.CSTTransformer):
             )
             and not value.lpar
         ):
-            # call(x for x in items,) is invalid; keep it a generator argument.
             value = value.with_changes(
                 lpar=[cst.LeftParen()],
                 rpar=[cst.RightParen()],

@@ -105,7 +105,6 @@ class BillingSubscriptionDB(ApplicationBase):
             254,
         ),
     )
-    # Robokassa parent invoice for recurring operations, never a card token.
     payment_method_id: Mapped[str | None] = mapped_column(
         String(
             128,

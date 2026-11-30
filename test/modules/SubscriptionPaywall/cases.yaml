@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SubscriptionPaywall
-source: ios/Doglyad/Application/Module/Subscription/SubscriptionPaywall
+source: client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionPaywall
 cases:
 - id: SubscriptionPaywall.catalog
   title: Тарифы, периоды и выбор
@@ -95,6 +95,11 @@ cases:
   - action: В обязательных native-тестах сменить storefront во время ожидания и восстановить доступ другого владельца
     expect: Контекст продолжает проверять исходный платеж после смены storefront. Ответ или ошибка старой проверки
       после смены владельца отклоняется и не меняет восстановленную подписку.
+  - action: В native-тестах пересоздать Keychain-хранилище и root с сохранённым платежом, затем проверить ошибки чтения,
+      записи, удаления и смену владельца
+    expect: На обеих платформах восстанавливается точный paymentId и выбранный planId без новой подготовки и браузера.
+      Ошибка хранилища сохраняет запись и возможность повтора; чужой владелец не проверяет старый платёж.
+      Удаление сравнивает прочитанное значение и не удаляет конкурентно сохранённую новую запись.
   - action: Передать контексту проверенную транзакцию Apple с прежним ID, другой датой или другим продуктом
     expect: Старая или посторонняя транзакция не завершает покупку. Проверенная новая транзакция выбранного продукта
       принимается; события Apple не подтверждают платеж Robokassa.
@@ -122,6 +127,19 @@ cases:
     - SubscriptionPurchaseVerificationTests/retryingAPendingPurchaseUsesItsContextsContinuationRule(source:)
     - SubscriptionRepositoryFactoryTests/pendingExternalPaymentSurvivesSwitchToAppleStorefront()
     - SubscriptionRepositoryFactoryTests/recoveryStopsCheckingThePreviousOwnersPendingPayment()
+    - PendingPaymentRestorationTests/purchaseIsPersistedBeforeCallbackAndBrowserAndRestoredByANewRoot()
+    - PendingPaymentRestorationTests/recreatedKeychainAndRootRestoreExactPaymentWithoutPreparingAnOrder()
+    - PendingPaymentRestorationTests/storageFailureOrOwnerChangePreventsBrowserLaunch(isOwnerChanged:)
+    - PendingPaymentRestorationTests/existingAccessDoesNotCompleteRestoredUnconfirmedPayment(state:)
+    - PendingPaymentRestorationTests/confirmedPaymentRetainsRecordUntilAccessRefreshSucceedsWithoutRecheckingPayment()
+    - PendingPaymentRestorationTests/terminalRestoredPaymentClearsItsRecord(state:)
+    - PendingPaymentRestorationTests/anotherOwnersPaymentIsDiscardedWithoutVerification()
+    - PendingPaymentRestorationTests/restoredPaymentRejectsDifferentPaymentOrPlan(isDifferentPlan:)
+    - PendingPaymentRestorationTests/corruptDataOrReadFailureIsRetainedAndRetryable(isReadFailed:)
+    - PendingPaymentRestorationTests/cleanupFailurePreservesConfirmedContextForRetry()
+    - PendingPaymentRestorationTests/concurrentRestorationSharesOneReadAndOwnerLookup()
+    - PendingPaymentRestorationTests/replacementDuringForeignOwnerCleanupIsPreservedAndRestoredOnRetry()
+    - PendingPaymentRestorationTests/ownerRecoveryDuringVerificationCannotDeleteNewOwnersPaymentOrPublishOldAccess()
     requires:
     - Тестовый магазин Робокассы, доступный HTTPS ResultURL и проверенные селекторы браузерной страницы/банковского
       подтверждения; старые сценарии SDK удалены
@@ -152,7 +170,10 @@ cases:
   - action: Открыть ссылки Политики конфиденциальности и Условий использования в описании автопродления
     expect: Обе ссылки оформлены как на онбординге и открывают соответствующий WebDocument. Ниже находится текстовая
       кнопка «Восстановить доступ».
+  - action: Скрыть экран и вернуться к тому же экземпляру
+    expect: Наблюдение подписки восстановлено; скрытый экран не реагирует на прежние уведомления.
   covers:
+  - onReappear
   - onTapRetry
   - onTapRestore
   - onTapPrivacyPolicy
@@ -163,6 +184,7 @@ cases:
     flows:
     - e2e-paywall-documents
     nativeTests:
+    - SubscriptionPaywallTests/hiddenSubscriptionPaywallIgnoresSubscriptionChangesAndReobservesOnReturn()
     - SubscriptionPaywallTests/recoveryWaitsForTheCatalogAndUsesItsProvider(source:)
     - SubscriptionPaywallTests/copyingSelectionPreservesItsConcretePhaseAndOriginalSnapshot(isPending:)
     - SubscriptionPaywallTests/recoveryAvailabilityDuringPurchaseDependsOnTheProvider(source:)
@@ -175,6 +197,7 @@ cases:
     requires:
     - Тестовый магазин Робокассы, доступный HTTPS ResultURL и проверенные селекторы браузерной страницы/банковского
       подтверждения; старые сценарии SDK удалены
+
 - id: SubscriptionPaywall.return-navigation
   title: Возврат после оплаты и восстановления
   profiles:

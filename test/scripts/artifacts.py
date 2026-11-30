@@ -27,6 +27,11 @@ def cases() -> list[dict]:
     return [functional["bootstrap"], *functional["cases"], *atlas]
 
 
+def screenshot_module(case: dict, step: str) -> str:
+    screen = re.match(r"^(?:\d+-)?([A-Za-z][A-Za-z0-9_]+)-", step)
+    return screen[1] if screen else case.get("screen", case["id"])
+
+
 def suite_hash() -> str:
     values = [
         (str(p.relative_to(TEST)), sha(p))
@@ -66,7 +71,11 @@ def flow_commands(path: Path, ancestors: tuple[Path, ...] = ()) -> list[dict | s
             if len(command) != 1:
                 raise ValueError(f"Each step needs one command: {path}")
             for name, value in command.items():
-                if name == "launchApp" and isinstance(value, dict):
+                if (
+                    name == "launchApp"
+                    and isinstance(value, dict)
+                    and not path.is_relative_to(TEST / "android")
+                ):
                     if any(
                         not isinstance(argument, str)
                         for argument in value.get("arguments", {}).values()
@@ -95,7 +104,7 @@ def validate_suite() -> list[dict]:
     suite = cases()
     validate_preview_references(
         [case for case in suite if case.get("kind") == "render"],
-        TEST.parent / "ios/DoglyadUITests",
+        TEST.parent / "client/ios/DoglyadAIUITests",
     )
     ids = [c["id"] for c in suite]
     if not suite or len(set(ids)) != len(ids):
@@ -298,6 +307,10 @@ def finish(
                 if (
                     evidence.get("status") != "passed"
                     or evidence.get("generationRequests") != count
+                    or (
+                        case["backendAssertions"].get("dictationText")
+                        and evidence.get("dictationRequests") != 3
+                    )
                     or evidence.get("expected") != case["backendAssertions"]
                 ):
                     raise ValueError("Invalid backend request evidence")
@@ -477,12 +490,7 @@ def finish(
             target = run / "screenshots" / f"{case['id']}--{screenshot}.png"
             target.parent.mkdir(exist_ok=True)
             shutil.copyfile(path, target)
-            named_screen = re.match(r"^(?:\d+-)?([A-Za-z][A-Za-z0-9_]+)-", screenshot)
-            screen = (
-                named_screen.group(1)
-                if named_screen
-                else case.get("screen", case["id"])
-            )
+            screen = screenshot_module(case, screenshot)
             images.append(
                 {
                     "id": f"{case['id']}--{screenshot}",
@@ -537,7 +545,7 @@ def finish(
         ],
         "externalEvidence": external_evidence,
         "figmaFileKey": config.get("figmaFileKey", ""),
-        "figmaPageName": config.get("figmaPageName", "Doglyad Regression"),
+        "figmaPageName": config.get("figmaPageName", "DoglyadAI Regression"),
     }
     if coverage is not None:
         report["coverage"] = coverage
@@ -615,9 +623,6 @@ def write_index(run: Path, report: dict) -> None:
 
 
 def publication(run: Path) -> dict:
-    # Keep the execution report immutable, including historical coverage gaps.
-    # Earlier successful runs have no publication manifest because coverage used
-    # to be an additional gate. Revalidate their evidence before deriving one.
     report = json.loads((run / "report.json").read_text())
     if (
         report.get("executionStatus", report["status"]) != "passed"
@@ -751,7 +756,6 @@ def publication(run: Path) -> dict:
     manifest = run / "publication.json"
     if manifest.exists():
         previous = json.loads(manifest.read_text())
-        # Accept the original manifest shape of older successful runs too.
         if previous not in (report, data):
             raise ValueError("Publication manifest differs from the execution report")
     else:

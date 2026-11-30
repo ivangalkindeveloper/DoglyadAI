@@ -1,6 +1,6 @@
 # SelectTranscriber
 
-Исходники: [ios/Doglyad/Application/Module/Select/SelectTranscriber](../../../ios/Doglyad/Application/Module/Select/SelectTranscriber).
+Исходники: [client/ios/DoglyadAI/Application/Module/Select/SelectTranscriber](../../../client/ios/DoglyadAI/Application/Module/Select/SelectTranscriber).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

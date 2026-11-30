@@ -16,9 +16,9 @@ from app.database.application_database import ApplicationDatabase
 from app.database.report_generation_db import ReportGenerationDB
 from app.error.api_error import ApiError
 from app.error.report_generation_unavailable_error import ReportGenerationUnavailableError
-from app.model.ultrasound.us_examination_model_report_response import USExaminationModelReportResponse
-from app.model.ultrasound.us_examination_request import USExaminationRequest
-from app.model.ultrasound.us_report_preview_response import USReportPreviewResponse
+from app.model.ultrasound.ultrasound_examination_model_report_response import UltrasoundExaminationModelReportResponse
+from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
+from app.model.ultrasound.ultrasound_report_preview_response import UltrasoundReportPreviewResponse
 from app.service.billing.subscription_service import SubscriptionService
 from app.service.neural_model.neural_model_service import NeuralModelService
 from app.service.report.report_generation_service import ReportGenerationService
@@ -131,7 +131,7 @@ class ReportGenerationWorker:
         subscriptions: SubscriptionService,
         timeout: float,
     ) -> None:
-        generation: asyncio.Task[USExaminationModelReportResponse] | None = None
+        generation: asyncio.Task[UltrasoundExaminationModelReportResponse] | None = None
         cancellation: asyncio.Task[None] | None = None
         request_context: Token[str] | None = None
         try:
@@ -145,7 +145,7 @@ class ReportGenerationWorker:
             request_context = current_request_id.set(
                 payload["requestId"],
             )
-            body = USExaminationRequest.model_validate(
+            body = UltrasoundExaminationRequest.model_validate(
                 payload["examination"],
             )
             language = LanguageCode(
@@ -175,10 +175,10 @@ class ReportGenerationWorker:
                 request_id=payload["requestId"],
             )
 
-            async def generate() -> USExaminationModelReportResponse:
+            async def generate() -> UltrasoundExaminationModelReportResponse:
                 buffer = ""
                 last_publish = 0.0
-                previous = USReportPreviewResponse()
+                previous = UltrasoundReportPreviewResponse()
                 async with aclosing(
                     model_service.stream(
                         prepared,

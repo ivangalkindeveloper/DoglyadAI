@@ -17,4 +17,9 @@ tags:
     timeout: 15000
 - assertVisible:
     id: webDocument.retry
+- extendedWaitUntil:
+    visible:
+      id: message.presented
+    timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 07-WebDocument-715cffe822

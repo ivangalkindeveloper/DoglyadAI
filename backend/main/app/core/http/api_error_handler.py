@@ -126,8 +126,6 @@ class ApiErrorHandler:
         )
         try:
             source = cause if cause is not None else error.__cause__
-            # Never render an exception, its arguments, validation input or local variables.
-            # Traceback locations retain useful diagnostics without exception text or source lines.
             locations = (
                 [
                     f"{frame.filename}:{frame.lineno}:{frame.name}"
@@ -198,7 +196,6 @@ class ApiErrorHandler:
             issue["loc"],
         )
         if code == "extra_forbidden":
-            # An unknown key is arbitrary client text, rather than a declared field name.
             location = location[:-1]
         return ApiValidationIssueResponse(
             location=location,

@@ -1,6 +1,7 @@
 """Regression-only ASGI observer. The real application retains every auth/policy check."""
 
 from pathlib import Path
+import hashlib
 import json
 import re
 import time
@@ -76,7 +77,6 @@ class RegressionObserver:
                     status=status,
                     truncated=truncated,
                 )
-                # No headers, bearer secrets, App Check tokens, billing bodies or image bytes.
                 try:
                     body = json.loads(incoming) if incoming else {}
                     examination = body.get("examination", {})
@@ -97,11 +97,15 @@ class RegressionObserver:
                         for key in (
                             "patientName",
                             "examinationNumber",
-                            "usExaminationTypeId",
+                            "ultrasoundExaminationTypeId",
                             "isPatientPreparedForExamination",
                         )
                         if key in data
                     }
+                    if isinstance(description := data.get("examinationDescription"), str):
+                        event["request"]["examinationData"]["descriptionSha256"] = (
+                            hashlib.sha256(description.encode()).hexdigest()
+                        )
                     event["request"]["photoCount"] = len(data.get("photos", []))
                     if "requestId" in body:
                         event["request"]["requestId"] = body["requestId"]
@@ -111,7 +115,7 @@ class RegressionObserver:
                             for key in (
                                 "transcript",
                                 "selectedNeuralModelId",
-                                "usExaminationTypeId",
+                                "ultrasoundExaminationTypeId",
                             "isPatientPreparedForExamination",
                             )
                             if key in body
@@ -157,7 +161,9 @@ class RegressionObserver:
                     event["unreadable"] = True
                 DIRECTORY.mkdir(exist_ok=True)
                 destination = DIRECTORY / f"{time.time_ns()}-{uuid.uuid4().hex}.json"
-                destination.write_text(json.dumps(event, ensure_ascii=False))
+                pending = destination.with_suffix(".tmp")
+                pending.write_text(json.dumps(event, ensure_ascii=False))
+                pending.replace(destination)
 
 
 app = RegressionObserver(backend)

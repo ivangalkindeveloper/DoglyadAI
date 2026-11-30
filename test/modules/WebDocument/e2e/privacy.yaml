@@ -14,14 +14,16 @@ tags:
     text: ^Политика\ конфиденциальности$
 - extendedWaitUntil:
     visible:
-      text: .*Ответственный за обработку данных.*
+      text: '^1\. Сведения о лице, осуществляющем обработку$'
     timeout: 30000
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - waitForAnimationToEnd: {timeout: 8000}
 - takeScreenshot: WebDocument-privacy
-- scrollUntilVisible:
-    element: {text: '^16\. Контактная информация$'}
-    direction: DOWN
-    timeout: 180000
-    speed: 100
+- runFlow:
+    file: ../../../maestro/support/scroll-to-document-end.yaml
+    env: {LAST_HEADING: '^16\. Контакты$'}
 - takeScreenshot: WebDocument-privacy-end
 - tapOn: {id: bottomSheet.close}
 - runFlow: ../../../maestro/support/menu.yaml
@@ -33,4 +35,4 @@ tags:
 - tapOn:
     text: ^Политика\ конфиденциальности$
 - assertVisible:
-    text: .*Ответственный за обработку данных.*
+    text: '^1\. Сведения о лице, осуществляющем обработку$'

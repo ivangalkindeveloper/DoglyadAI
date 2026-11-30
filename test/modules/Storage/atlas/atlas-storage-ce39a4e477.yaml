@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-storage-ce39a4e477
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 03-Storage-ce39a4e477

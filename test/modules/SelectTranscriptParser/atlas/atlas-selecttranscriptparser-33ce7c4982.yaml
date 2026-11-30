@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: atlas-selecttranscriptparser-33ce7c4982
+tags:
+- atlas
+- SelectTranscriptParser
+---
+- launchApp:
+    arguments:
+      regressionPreview: atlas-selecttranscriptparser-33ce7c4982
+- extendedWaitUntil:
+    visible:
+      id: regression.atlas-selecttranscriptparser-33ce7c4982
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 03-SelectTranscriptParser-33ce7c4982

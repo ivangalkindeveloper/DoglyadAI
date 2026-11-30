@@ -7,9 +7,9 @@ import pytest
 from app.core.configuration.configuration import Configuration
 from app.core.localization.language_code import LanguageCode
 from app.error import InvalidReportResponseError, ReportMeasurementsMismatchError, UnverifiedReportSectionError
-from app.model.ultrasound.us_examination_data import USExaminationData
-from app.model.ultrasound.us_examination_report import USExaminationReport
-from app.model.ultrasound.us_report_preview_response import USReportPreviewResponse
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
+from app.model.ultrasound.ultrasound_examination_report import UltrasoundExaminationReport
+from app.model.ultrasound.ultrasound_report_preview_response import UltrasoundReportPreviewResponse
 from app.prompt import PromptFactory
 from app.service.report.report_validator import ReportValidator
 
@@ -35,7 +35,7 @@ def test_report_rejects_three_copies_of_a_complete_sentence(
             )
         ),
     )
-    report = USReportPreviewResponse.model_validate(
+    report = UltrasoundReportPreviewResponse.model_validate(
         {field: text},
     )
     with pytest.raises(
@@ -49,7 +49,7 @@ def test_report_rejects_three_copies_of_a_complete_sentence(
 def test_repetition_validation_accepts_two_sentences_and_an_unfinished_third() -> None:
     sentence = "Необходима консультация уролога для исключения урологических заболеваний."
     ReportValidator.validate_repetition(
-        USReportPreviewResponse(
+        UltrasoundReportPreviewResponse(
             descriptionRemarks="\n".join(
                 [sentence, sentence, sentence[:-1]],
             ),
@@ -58,7 +58,7 @@ def test_repetition_validation_accepts_two_sentences_and_an_unfinished_third() -
 
 
 def test_repetition_validation_preserves_short_findings_and_decimal_measurements() -> None:
-    report = USExaminationReport(
+    report = UltrasoundExaminationReport(
         description="\n".join(
             (
                 f"Segment {index}: No focal lesion. The measured length is {index}.5 mm."
@@ -85,10 +85,10 @@ def test_report_rejects_repeated_sentence_pair_in_each_streamed_section(
     field: str,
 ) -> None:
     block = (
-        "В описании не указана информация о размере левой доли щитовидной железы. "  # noqa: RUF001 — Russian regression input
+        "В описании не указана информация о размере левой доли щитовидной железы. "  # noqa: RUF001
         "Необходимо указать размер левой доли щитовидной железы."
     )
-    report = USReportPreviewResponse.model_validate(
+    report = UltrasoundReportPreviewResponse.model_validate(
         {
             field: "Initial text. "
             + "\n".join(
@@ -113,7 +113,7 @@ def test_repetition_validation_preserves_measurements_and_cross_section_findings
             for value in [50, 51, 52]
         ),
     )
-    report = USExaminationReport(
+    report = UltrasoundExaminationReport(
         description=measurements,
         conclusion=finding,
         recommendations=finding,
@@ -129,9 +129,9 @@ def test_repetition_validation_preserves_measurements_and_cross_section_findings
 def _examination(
     description: str,
     complaints: str | None = None,
-) -> USExaminationData:
-    return USExaminationData(
-        usExaminationTypeId="bladder",
+) -> UltrasoundExaminationData:
+    return UltrasoundExaminationData(
+        ultrasoundExaminationTypeId="bladder",
         photos=[],
         examinationNumber="UNIT-42",
         patientName="Test Patient",
@@ -176,7 +176,7 @@ def test_proven_misplaced_sections_are_removed_without_losing_following_findings
     complaints: str,
     source: str,
 ) -> None:
-    report = USExaminationReport(
+    report = UltrasoundExaminationReport(
         description=description,
         conclusion=conclusion,
     )
@@ -202,7 +202,7 @@ def test_proven_misplaced_sections_are_removed_without_losing_following_findings
 def test_findings_can_be_mentioned_in_description_and_conclusion(
     configuration: Configuration,
 ) -> None:
-    report = USExaminationReport(
+    report = UltrasoundExaminationReport(
         description="Suspension present. Wall 2.7 mm.",
         conclusion="Suspension present.",
     )
@@ -221,7 +221,7 @@ def test_findings_can_be_mentioned_in_description_and_conclusion(
 def test_complaint_framing_is_removed_when_the_form_value_keeps_the_preposition(
     configuration: Configuration,
 ) -> None:
-    report = USExaminationReport(
+    report = UltrasoundExaminationReport(
         description="Стенка 2,7 мм. Жалобы на дискомфорт.",
         conclusion="Взвесь.",
     )
@@ -246,7 +246,7 @@ def test_report_cannot_change_or_drop_explicit_measurements(
     configuration: Configuration,
     description: str,
 ) -> None:
-    report = USExaminationReport(
+    report = UltrasoundExaminationReport(
         description=description,
         conclusion="Suspension present.",
     )
@@ -267,7 +267,7 @@ def test_report_cannot_change_or_drop_explicit_measurements(
 def test_unverified_conclusion_is_not_silently_deleted(
     configuration: Configuration,
 ) -> None:
-    report = USExaminationReport(
+    report = UltrasoundExaminationReport(
         description="Wall 2.7 mm. Conclusion: An additional finding.",
         conclusion="Suspension.",
     )

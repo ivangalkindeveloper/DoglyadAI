@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-subscriptionrecovery-8ad400f52a
     timeout: 15000
-- takeScreenshot: 03-SubscriptionRecovery-8ad400f52a
+- waitForAnimationToEnd
+- takeScreenshot: 04-SubscriptionRecovery-8ad400f52a

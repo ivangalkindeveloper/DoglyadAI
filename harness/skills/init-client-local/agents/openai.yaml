@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prepare local clients"
+  short_description: "Prepare iOS and Android for the local backend"

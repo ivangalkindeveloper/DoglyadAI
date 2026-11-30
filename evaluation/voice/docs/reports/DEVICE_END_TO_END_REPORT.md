@@ -147,7 +147,7 @@ WER здесь — среднее по случаям относительно *
 
 ## Артефакты и повторение
 
-Исходники: `end_to_end.py`, `score_end_to_end.py`, `ios/DoglyadTests/VoiceEndToEndTests.swift`. Команды приведены в [README](../../README.md#сквозная-проверка-текущего-рабочего-пути-на-iphone).
+Исходники: `end_to_end.py`, `score_end_to_end.py`, `client/ios/DoglyadAITests/VoiceEndToEndTests.swift`. Команды приведены в [README](../../README.md#сквозная-проверка-текущего-рабочего-пути-на-iphone).
 
 Артефакты в `build/voice-eval/device-end-to-end/` (Git-ignored):
 

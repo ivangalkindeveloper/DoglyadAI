@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: About
-source: ios/Doglyad/Application/Module/About
+source: client/ios/DoglyadAI/Application/Module/About
 cases:
 - id: About.content-email
   title: Описание, версия и контакт

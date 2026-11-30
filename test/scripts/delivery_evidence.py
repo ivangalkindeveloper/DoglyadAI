@@ -17,6 +17,15 @@ def mail_status(compose: list[str], environment: dict) -> dict:
 
 
 def verify_delivery(before: dict, after: dict, clipboard: str, expected: dict) -> dict:
+    normalized = clipboard.replace("\r\n", "\n").rstrip("\n")
+    return verify_delivery_digest(
+        before, after, hashlib.sha256(normalized.encode()).hexdigest(), expected
+    )
+
+
+def verify_delivery_digest(
+    before: dict, after: dict, clipboard_sha256: str, expected: dict
+) -> dict:
     previous = {message["id"] for message in before["messages"]}
     messages = [
         message for message in after["messages"] if message["id"] not in previous
@@ -27,7 +36,6 @@ def verify_delivery(before: dict, after: dict, clipboard: str, expected: dict) -
         raise ValueError("The expected SMTP failure was not exercised")
     message = messages[0]
     body = message["body"].replace("\r\n", "\n").rstrip("\n")
-    clipboard = clipboard.replace("\r\n", "\n").rstrip("\n")
     fixture = json.loads(
         (
             Path(__file__).resolve().parents[2] / "backend/main/mock/ru/report.json"
@@ -35,12 +43,22 @@ def verify_delivery(before: dict, after: dict, clipboard: str, expected: dict) -
     )["report"]
     mode = expected.get("clipboardMode", "full-report")
     if mode == "model-report":
-        catalog = json.loads((Path(__file__).resolve().parents[2] / "backend/main/config/development/ru/l10n_application.json").read_text())
+        catalog = json.loads(
+            (
+                Path(__file__).resolve().parents[2]
+                / "backend/main/config/development/ru/l10n_application.json"
+            ).read_text()
+        )
         separator = catalog["reportActualModelResponseTitle"] + "\n"
         model_text = body.split(separator, 1)[1] if separator in body else ""
-        clipboard_matches = bool(model_text) and clipboard == model_text
+        clipboard_matches = (
+            bool(model_text)
+            and hashlib.sha256(model_text.encode()).hexdigest() == clipboard_sha256
+        )
     elif mode == "full-report":
-        clipboard_matches = body == clipboard
+        clipboard_matches = (
+            hashlib.sha256(body.encode()).hexdigest() == clipboard_sha256
+        )
     else:
         raise ValueError("Unknown clipboard content contract")
     if (

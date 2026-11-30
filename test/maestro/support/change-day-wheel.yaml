@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: support-change-day-wheel
+tags: [support]
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - swipe: {start: '23%,70%', end: '23%,78%', duration: 500}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - swipe: {start: '31%,67%', end: '31%,76%', duration: 500}

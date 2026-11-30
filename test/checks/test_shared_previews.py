@@ -76,7 +76,7 @@ class ModulePreviewScopeTests(unittest.TestCase):
         self.assertFalse(any(key.startswith("components/") for key in output))
         self.assertNotIn(
             "ExampleCardView()",
-            output["../ios/Doglyad/Regression/RegressionScreens.swift"],
+            output["../client/ios/DoglyadAI/Regression/RegressionScreens.swift"],
         )
 
     def test_component_previews_cannot_replace_full_module_coverage(self):

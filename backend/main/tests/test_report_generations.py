@@ -29,10 +29,10 @@ from app.error.invalid_report_response_error import InvalidReportResponseError
 from app.error.report_generation_conflict_error import ReportGenerationConflictError
 from app.error.report_generation_not_found_error import ReportGenerationNotFoundError
 from app.model.neural_model.neural_model_service_request import NeuralModelServiceRequest
-from app.model.ultrasound.us_examination_model_report_response import USExaminationModelReportResponse
-from app.model.ultrasound.us_report_generation_config import USReportGenerationConfig
-from app.model.ultrasound.us_report_generation_request import USReportGenerationRequest
-from app.model.ultrasound.us_report_preview_response import USReportPreviewResponse
+from app.model.ultrasound.ultrasound_examination_model_report_response import UltrasoundExaminationModelReportResponse
+from app.model.ultrasound.ultrasound_report_generation_config import UltrasoundReportGenerationConfig
+from app.model.ultrasound.ultrasound_report_generation_request import UltrasoundReportGenerationRequest
+from app.model.ultrasound.ultrasound_report_preview_response import UltrasoundReportPreviewResponse
 from app.service.billing.subscription_service import SubscriptionService
 from app.service.report.report_generation_cipher import ReportGenerationCipher
 from app.service.report.report_generation_jobs import ReportGenerationJobs
@@ -76,7 +76,7 @@ def repeating_report_text(
 
 def test_complete_rejects_repetition_even_without_intermediate_previews(
     configuration: Configuration,
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
     repeating_report_text: str,
 ) -> None:
     service = ReportGenerationService(
@@ -104,7 +104,7 @@ def test_complete_rejects_repetition_even_without_intermediate_previews(
 def test_repetition_stops_upstream_and_preserves_incomplete_snapshot_without_charging(
     tmp_path: Path,
     configuration: Configuration,
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
     monkeypatch: pytest.MonkeyPatch,
     repeating_report_text: str,
 ) -> None:
@@ -174,7 +174,7 @@ def test_repetition_stops_upstream_and_preserves_incomplete_snapshot_without_cha
                 ReportGenerationCipher(
                     Fernet.generate_key().decode(),
                 ),
-                USReportGenerationConfig(
+                UltrasoundReportGenerationConfig(
                     preview_interval_seconds=0.001,
                     poll_interval_seconds=0.01,
                 ),
@@ -236,7 +236,6 @@ def isolated_job_connections(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    # In-memory SQLite shares one connection and cannot model concurrent worker/read transactions.
     if not os.environ.get(
         "DOGLYAD_TEST_POSTGRES_URL",
     ):
@@ -247,8 +246,8 @@ def isolated_job_connections(
 
 
 @pytest.fixture
-def request_body() -> USReportGenerationRequest:
-    return USReportGenerationRequest.model_validate(
+def request_body() -> UltrasoundReportGenerationRequest:
+    return UltrasoundReportGenerationRequest.model_validate(
         {
             "requestId": str(
                 uuid4(),
@@ -256,7 +255,7 @@ def request_body() -> USReportGenerationRequest:
             "examination": {
                 "settingsAI": {"selectedNeuralModelId": "google/medgemma-4b-it"},
                 "examinationData": {
-                    "usExaminationTypeId": "bladder",
+                    "ultrasoundExaminationTypeId": "bladder",
                     "photos": [],
                     "examinationNumber": "STREAM-1",
                     "patientName": "Synthetic Patient",
@@ -275,7 +274,7 @@ def request_body() -> USReportGenerationRequest:
 def test_idempotency_owner_isolation_encryption_and_snapshot_recovery(
     tmp_path: Path,
     configuration: Configuration,
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
 ) -> None:
     async def run() -> None:
         async with BillingTestContext(
@@ -316,7 +315,7 @@ def test_idempotency_owner_isolation_encryption_and_snapshot_recovery(
                 ReportGenerationCipher(
                     Fernet.generate_key().decode(),
                 ),
-                USReportGenerationConfig(),
+                UltrasoundReportGenerationConfig(),
             )
             first = await store.create(
                 owner,
@@ -382,7 +381,7 @@ def test_idempotency_owner_isolation_encryption_and_snapshot_recovery(
             )
             await store.preview(
                 job.id,
-                USReportPreviewResponse(
+                UltrasoundReportPreviewResponse(
                     description="Partial synthetic text",
                 ),
             )
@@ -392,7 +391,7 @@ def test_idempotency_owner_isolation_encryption_and_snapshot_recovery(
                     job.id,
                 )
             ).partialReport.description == "Partial synthetic text"
-            final = USExaminationModelReportResponse(
+            final = UltrasoundExaminationModelReportResponse(
                 date=datetime.now(
                     UTC,
                 ),
@@ -461,7 +460,7 @@ def test_idempotency_owner_isolation_encryption_and_snapshot_recovery(
 def test_cancel_and_deadline_release_usage_and_keep_partial(
     tmp_path: Path,
     configuration: Configuration,
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
 ) -> None:
     async def run() -> None:
         async with BillingTestContext(
@@ -499,7 +498,7 @@ def test_cancel_and_deadline_release_usage_and_keep_partial(
                 ReportGenerationCipher(
                     Fernet.generate_key().decode(),
                 ),
-                USReportGenerationConfig(),
+                UltrasoundReportGenerationConfig(),
             )
             await store.create(
                 owner,
@@ -517,7 +516,7 @@ def test_cancel_and_deadline_release_usage_and_keep_partial(
             )
             await store.preview(
                 job.id,
-                USReportPreviewResponse(
+                UltrasoundReportPreviewResponse(
                     description="Unfinished",
                 ),
             )
@@ -573,7 +572,7 @@ def test_cancel_and_deadline_release_usage_and_keep_partial(
 def test_worker_continues_after_subscriber_disconnect_and_reserves_once(
     tmp_path: Path,
     configuration: Configuration,
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
 ) -> None:
     async def run() -> None:
         async with BillingTestContext(
@@ -606,7 +605,6 @@ def test_worker_continues_after_subscriber_disconnect_and_reserves_once(
                     ),
                 )
 
-            # Subscription access is tested separately; this test uses synthetic generation.
             ctx.service.require_report = AsyncMock()
             model = ControlledReportModel()
             reports = ReportGenerationService(
@@ -618,7 +616,7 @@ def test_worker_continues_after_subscriber_disconnect_and_reserves_once(
                 ReportGenerationCipher(
                     Fernet.generate_key().decode(),
                 ),
-                USReportGenerationConfig(
+                UltrasoundReportGenerationConfig(
                     preview_interval_seconds=0.001,
                     poll_interval_seconds=0.01,
                 ),
@@ -711,13 +709,13 @@ def test_worker_continues_after_subscriber_disconnect_and_reserves_once(
 
 
 def test_partial_json_retains_decoded_text_without_requiring_final_schema() -> None:
-    partial = USReportPreviewResponse.parse_partial(
+    partial = UltrasoundReportPreviewResponse.parse_partial(
         '{"description":"Текст \\u0430", "conclusion":"Начало',
     )
     assert partial.description == "Текст \u0430"
     assert partial.conclusion == "Начало"
     assert (
-        USReportPreviewResponse.parse_partial(
+        UltrasoundReportPreviewResponse.parse_partial(
             "[",
         ).description
         is None
@@ -727,7 +725,7 @@ def test_partial_json_retains_decoded_text_without_requiring_final_schema() -> N
 def test_http_jobs_require_app_check_and_owner_and_use_dynamic_policies(
     tmp_path: Path,
     configuration: Configuration,
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
     app: FastAPI,
 ) -> None:
     async def run() -> None:
@@ -743,7 +741,7 @@ def test_http_jobs_require_app_check_and_owner_and_use_dynamic_policies(
                 ReportGenerationCipher(
                     Fernet.generate_key().decode(),
                 ),
-                USReportGenerationConfig(),
+                UltrasoundReportGenerationConfig(),
             )
             jobs = ReportGenerationJobs(
                 store,
@@ -819,7 +817,7 @@ def test_http_jobs_require_app_check_and_owner_and_use_dynamic_policies(
 def test_running_cancellation_stops_worker_and_refunds_reservation(
     tmp_path: Path,
     configuration: Configuration,
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
 ) -> None:
     async def run() -> None:
         async with BillingTestContext(
@@ -862,7 +860,7 @@ def test_running_cancellation_stops_worker_and_refunds_reservation(
                 ReportGenerationCipher(
                     Fernet.generate_key().decode(),
                 ),
-                USReportGenerationConfig(
+                UltrasoundReportGenerationConfig(
                     poll_interval_seconds=0.01,
                 ),
             )
@@ -939,7 +937,7 @@ def test_running_cancellation_stops_worker_and_refunds_reservation(
 def test_postgres_serializes_duplicate_starts_and_claims(
     tmp_path: Path,
     configuration: Configuration,
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
 ) -> None:
     async def run() -> None:
         async with BillingTestContext(
@@ -954,7 +952,7 @@ def test_postgres_serializes_duplicate_starts_and_claims(
                 ReportGenerationCipher(
                     Fernet.generate_key().decode(),
                 ),
-                USReportGenerationConfig(),
+                UltrasoundReportGenerationConfig(),
             )
             responses = await asyncio.gather(
                 *(
@@ -1028,7 +1026,7 @@ def test_postgres_serializes_duplicate_starts_and_claims(
 
 
 def test_worker_logs_failure_code_and_request_id_without_private_payload(
-    request_body: USReportGenerationRequest,
+    request_body: UltrasoundReportGenerationRequest,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     async def run() -> None:

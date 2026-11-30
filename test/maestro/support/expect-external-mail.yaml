@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: support-expect-external-mail
+tags: [support]
+---
+- runFlow:
+    when:
+      platform: Android
+      visible: '^Регрессионная почта$'
+    commands:
+    - tapOn: '^Регрессионная почта$'
+    - runFlow:
+        when: {visible: '(?i)^Just once$'}
+        commands:
+        - tapOn: '(?i)^Just once$'
+- runFlow:
+    when:
+      platform: Android
+      visible:
+        id: 'android:id/title'
+        text: '.*com\.medical\.doglyad\.ai\.local\.test.*'
+    commands:
+    - tapOn: {id: 'android:id/button_once'}
+- extendedWaitUntil:
+    visible: '^Почтовый клиент$'
+    timeout: 15000

@@ -17,7 +17,6 @@ from app.service.speech.t_one_worker import TOneWorker
 
 
 class TOneTranscriptionService:
-    # Fixed transport contract shared with DSpeechTOneAudioCapture: five minutes.
     max_audio_bytes = 8000 * 2 * 300
 
     def __init__(
@@ -111,8 +110,6 @@ class TOneTranscriptionService:
             self._slot.release()
             self._pending -= 1
             raise SpeechUnavailableError() from error
-        # Cancellation/HTTP timeout does not stop a CPU job. Hold capacity until
-        # the actual work ends; otherwise retries accumulate unbounded jobs.
         future.add_done_callback(
             self._release_slot,
         )

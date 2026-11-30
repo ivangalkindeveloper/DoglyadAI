@@ -6,7 +6,9 @@ name: support-controlled-generation
     element: {id: scan.examinationNumber}
     direction: UP
     centerElement: true
-- tapOn: {id: scan.examinationNumber, index: 1}
+- runFlow:
+    file: focus-text-field.yaml
+    env: {FIELD_ID: scan.examinationNumber}
 - eraseText
 - inputText: ${EXAMINATION_NUMBER}
 - runFlow: hide-keyboard.yaml
@@ -14,7 +16,9 @@ name: support-controlled-generation
     element: {id: scan.patientName}
     direction: DOWN
     centerElement: true
-- tapOn: {id: scan.patientName, index: 1}
+- runFlow:
+    file: focus-text-field.yaml
+    env: {FIELD_ID: scan.patientName}
 - eraseText
 - inputText: Regression ${EXAMINATION_NUMBER}
 - runFlow: hide-keyboard.yaml

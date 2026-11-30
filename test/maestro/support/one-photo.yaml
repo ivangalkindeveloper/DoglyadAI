@@ -1,6 +1,11 @@
 appId: ${APP_ID}
 name: support-one-photo
 ---
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - setPermissions:
+        permissions: {camera: allow}
 - runFlow: main.yaml
 - scrollUntilVisible:
     element: {id: scan.clear}
@@ -10,7 +15,7 @@ name: support-one-photo
 - scrollUntilVisible:
     element: {id: scan.importMedia, below: {id: scan.type}}
     direction: UP
-    centerElement: true
+    centerElement: false
 - tapOn: {id: scan.importMedia, below: {id: scan.type}}
 - tapOn: ^Камера$
 - extendedWaitUntil:

@@ -8,11 +8,11 @@ tags: [e2e, PhotoView, PhotoRemark, ReportDetail]
     element: {id: userSettings.photoRemarks}
     direction: DOWN
 - runFlow:
-    when:
-      visible: {id: userSettings.photoRemarks, selected: false}
-    commands:
-    - tapOn: {id: userSettings.photoRemarks}
-- assertVisible: {id: userSettings.photoRemarks, selected: true}
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: userSettings.photoRemarks, TARGET_STATE: 'on'}
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.photoRemarks, TARGET_STATE: 'on'}
 - tapOn: ^Сохранить$
 - runFlow: ../../../maestro/support/one-photo.yaml
 - runFlow: ../../../maestro/support/fill-scan.yaml
@@ -20,7 +20,9 @@ tags: [e2e, PhotoView, PhotoRemark, ReportDetail]
     element: {id: scan.patientName}
     direction: UP
     centerElement: true
-- tapOn: {id: scan.patientName, index: 1}
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: scan.patientName}
 - eraseText
 - inputText: Photo regression
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
@@ -28,6 +30,10 @@ tags: [e2e, PhotoView, PhotoRemark, ReportDetail]
     element: {text: '^Сгенерировать протокол$'}
     direction: DOWN
 - tapOn: ^Сгенерировать протокол$
+- runFlow:
+    when: {visible: {id: patientConsent.confirm}}
+    commands:
+    - tapOn: {id: patientConsent.confirm}
 - extendedWaitUntil:
     visible: {text: '^К протоколу$'}
     timeout: 180000
@@ -47,12 +53,13 @@ tags: [e2e, PhotoView, PhotoRemark, ReportDetail]
 - assertVisible: {text: '^Проверьте измерение$'}
 - assertVisible: {text: '^Уточните границы области$'}
 - takeScreenshot: PhotoView-backend-remarks
-- tapOn: ^Проверьте измерение$
+- runFlow:
+    file: ../../../maestro/support/tap-photo-remark.yaml
+    env: {REMARK_TITLE: '^Проверьте измерение$'}
 - assertVisible: Демонстрационное замечание по снимку.*положение измерительных маркеров.*
 - takeScreenshot: PhotoRemark-measurement
 - tapOn: ^Назад$
 - assertVisible: ^1 из 1$
-# Double tap and pinch are mandatory native XCTest checks (test/scripts/native_checks.py).
 - tapOn: {id: photoView.remarksVisible}
 - assertVisible: {id: photoView.remarksVisible, checked: false}
 - assertNotVisible: {id: 'photoView.remark\..*'}
@@ -68,7 +75,9 @@ tags: [e2e, PhotoView, PhotoRemark, ReportDetail]
 - takeScreenshot: PhotoView-hidden-remarks-restored
 - tapOn: {id: photoView.remarksVisible}
 - assertVisible: ^Проверьте измерение$
-- tapOn: ^Уточните границы области$
+- runFlow:
+    file: ../../../maestro/support/tap-photo-remark.yaml
+    env: {REMARK_TITLE: '^Уточните границы области$'}
 - assertVisible: Демонстрационное замечание по снимку.*исследуемая область полностью.*
 - takeScreenshot: PhotoRemark-boundary
 - tapOn: ^Назад$

@@ -9,8 +9,8 @@ from app.core.billing.billing_dependencies import BillingDependencies
 from app.core.http.http_header import HttpHeader
 from app.core.localization.language_code import LanguageCode
 from app.core.localization.localization_dependencies import LocalizationDependencies
-from app.model.ultrasound.us_audio_parse_request import USAudioParseRequest
-from app.model.ultrasound.us_audio_parse_response import USAudioParseResponse
+from app.model.ultrasound.ultrasound_audio_parse_request import UltrasoundAudioParseRequest
+from app.model.ultrasound.ultrasound_audio_parse_response import UltrasoundAudioParseResponse
 from app.service.dictation.audio_parsing_service import AudioParsingService
 
 router = APIRouter(
@@ -24,10 +24,10 @@ router = APIRouter(
 
 @router.post(
     "/parse_audio",
-    response_model=USAudioParseResponse,
+    response_model=UltrasoundAudioParseResponse,
 )
 async def parse_audio(
-    parameters: Annotated[USAudioParseRequest, Query()],
+    parameters: Annotated[UltrasoundAudioParseRequest, Query()],
     request: Request,
     service: Annotated[
         AudioParsingService,
@@ -41,7 +41,7 @@ async def parse_audio(
             LocalizationDependencies.language,
         ),
     ],
-) -> USAudioParseResponse:
+) -> UltrasoundAudioParseResponse:
     return await service.parse(
         await request.body(),
         parameters,

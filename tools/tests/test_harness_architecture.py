@@ -114,9 +114,9 @@ struct Model { let accessibility: Int; let contextLength: Int }
 
     def test_native_disabled_is_confined_to_the_design_system(self) -> None:
         source = 'struct Control: View { var body: some View { Button("Tap", action: {}).disabled(true) } }'
-        application = self.run_source(source, relative_path="ios/Doglyad/Control.swift")
+        application = self.run_source(source, relative_path="client/ios/DoglyadAI/Control.swift")
         self.assertIn("swift.explicit-disabled", application.stdout)
-        component = self.run_source(source, relative_path="Doglyad/ios/DoglyadUI/Control.swift")
+        component = self.run_source(source, relative_path="DoglyadAI/ios/DoglyadAIUI/Control.swift")
         self.assertEqual(component.returncode, 0, component.stdout + component.stderr)
 
     def test_view_methods_fragments_protocol_names_and_extensions(self) -> None:
@@ -305,30 +305,30 @@ struct Value {
         foreign = self.run_source(
             "extension Foreign { func helper() {} }",
             "class Foreign {}",
-            relative_path="ios/Doglyad/Adapter.swift",
+            relative_path="client/ios/DoglyadAI/Adapter.swift",
         )
         self.assertEqual(foreign.returncode, 0, foreign.stdout + foreign.stderr)
 
     def test_initialization_step_exception_is_restricted_to_its_folder(self) -> None:
         source = "class InitializationProcess {}\nextension InitializationProcess { func build() {} }"
-        allowed = self.run_source(source, relative_path="ios/Doglyad/Core/Initialization/Steps/Step.swift")
+        allowed = self.run_source(source, relative_path="client/ios/DoglyadAI/Core/Initialization/Steps/Step.swift")
         self.assertEqual(allowed.returncode, 0, allowed.stdout + allowed.stderr)
-        rejected = self.run_source(source, relative_path="ios/Doglyad/Other.swift")
+        rejected = self.run_source(source, relative_path="client/ios/DoglyadAI/Other.swift")
         self.assertIn("swift.class-extension", rejected.stdout)
 
     def test_preview_declarations_require_debug_not_only_a_debug_body(self) -> None:
         source = "struct ExamplePreviewView {}\nfunc previewable() {\n#if DEBUG\nprint(1)\n#endif\n}"
-        rejected = self.run_source(source, relative_path="ios/Doglyad/Preview.swift")
+        rejected = self.run_source(source, relative_path="client/ios/DoglyadAI/Preview.swift")
         self.assertEqual(rejected.stdout.count("swift.preview-debug"), 2)
-        allowed = self.run_source("#if DEBUG\n" + source + "\n#endif", relative_path="ios/Doglyad/Preview.swift")
+        allowed = self.run_source("#if DEBUG\n" + source + "\n#endif", relative_path="client/ios/DoglyadAI/Preview.swift")
         self.assertEqual(allowed.returncode, 0, allowed.stdout + allowed.stderr)
-        release = self.run_source("#if DEBUG\n#else\nstruct ExamplePreviewView {}\n#endif", relative_path="ios/Doglyad/Preview.swift")
+        release = self.run_source("#if DEBUG\n#else\nstruct ExamplePreviewView {}\n#endif", relative_path="client/ios/DoglyadAI/Preview.swift")
         self.assertIn("swift.preview-debug", release.stdout)
 
     def test_production_preview_payload_is_not_a_ui_preview_fixture(self) -> None:
-        result = self.run_source("struct USReportPreviewResponse {}", relative_path="ios/Doglyad/Domain/Payload.swift")
+        result = self.run_source("struct UltrasoundReportPreviewResponse {}", relative_path="client/ios/DoglyadAI/Domain/Payload.swift")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        guarded = self.run_source("#if DEBUG_TOOLS && ENABLED\nstruct ExamplePreviewView {}\n#endif", relative_path="ios/Doglyad/Preview.swift")
+        guarded = self.run_source("#if DEBUG_TOOLS && ENABLED\nstruct ExamplePreviewView {}\n#endif", relative_path="client/ios/DoglyadAI/Preview.swift")
         self.assertIn("swift.preview-debug", guarded.stdout)
 
     def test_view_model_dismissal_flag_is_rejected(self) -> None:
@@ -351,6 +351,48 @@ class ExampleViewModel: DModuleViewModel {
         self.assertEqual(result.stdout.count("swift.single-state-data"), 1)
         shared = self.run_source(source + "\nclass ExampleErrorState: ExampleStateProtocol {}")
         self.assertNotIn("swift.single-state-data", shared.stdout)
+
+    def test_owned_functions_initializers_and_overrides_require_labels(self) -> None:
+        result = self.run_source("""
+        struct Example {
+            init(_ value: Int) {}
+            func run(_ value: Int, completion: () -> Void) {}
+            func unused(value _: Int) {}
+            static func == (_ lhs: Example, _ rhs: Example) -> Bool { true }
+        }
+        class Base { func consume(_ value: Int) {} }
+        class Child: Base { override func consume(_ value: Int) {} }
+        """)
+        self.assertEqual(result.stdout.count("swift.explicit-argument-label"), 4)
+
+    def test_external_labels_require_matching_conformance_and_signature(self) -> None:
+        result = self.run_source("""
+        struct Native: UIViewRepresentable {
+            func updateUIView(_ view: UIView, context: Context) {}
+        }
+        class Browser: WKNavigationDelegate {
+            func webView(_ view: WKWebView, didFinish navigation: WKNavigation!) {}
+            func webView(_ value: String) {}
+        }
+        class NativeController: UIViewController {
+            override func viewDidAppear(_ animated: Bool) {}
+        }
+        class Ordinary { func updateUIView(_ value: String, context: String) {} }
+        """)
+        self.assertEqual(result.stdout.count("swift.explicit-argument-label"), 2)
+
+    def test_photo_capture_final_callback_keeps_framework_argument_labels(self) -> None:
+        result = self.run_source("""
+        class Capture: AVCapturePhotoCaptureDelegate {
+            func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {}
+            func photoOutput(_ output: AVCapturePhotoOutput, didFinishCaptureFor settings: AVCaptureResolvedPhotoSettings, error: Error?) {}
+            func photoOutput(_ value: String) {}
+        }
+        class Ordinary {
+            func photoOutput(_ output: AVCapturePhotoOutput, didFinishCaptureFor settings: AVCaptureResolvedPhotoSettings, error: Error?) {}
+        }
+        """)
+        self.assertEqual(result.stdout.count("swift.explicit-argument-label"), 2)
 
     def test_invalid_swift_is_not_silently_skipped(self) -> None:
         result = self.run_source("struct Broken: View { var body: some View {")

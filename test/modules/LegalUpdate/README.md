@@ -1,6 +1,6 @@
 # LegalUpdate
 
-Исходники: [ios/Doglyad/Application/Module/LegalUpdate](../../../ios/Doglyad/Application/Module/LegalUpdate).
+Исходники: [client/ios/DoglyadAI/Application/Module/LegalUpdate](../../../client/ios/DoglyadAI/Application/Module/LegalUpdate).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

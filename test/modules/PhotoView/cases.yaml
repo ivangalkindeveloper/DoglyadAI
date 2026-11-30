@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: PhotoView
-source: ios/Doglyad/Application/Module/PhotoView
+source: client/ios/DoglyadAI/Application/Module/PhotoView
 cases:
 - id: PhotoView.navigation-zoom
   title: Выбор фото и масштабирование

@@ -166,7 +166,6 @@ class InferenceRolloutTests(unittest.TestCase):
         )
 
     def test_engine_probe_rejects_foreign_routes_and_wrong_served_model(self) -> None:
-        # Execute the actual remote probe, supplying lightweight app/HTTP modules.
         program = """
 import contextlib, io, json, sys, types
 from unittest.mock import patch

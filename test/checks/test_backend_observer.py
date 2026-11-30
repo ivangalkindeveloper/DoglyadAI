@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -29,8 +30,9 @@ class BackendObserverTests(unittest.TestCase):
                 "template": "template text",
                 "examinationData": {
                     "patientName": "Regression",
-                    "photos": [{"data": "PRIVATE_IMAGE_BYTES"}],"isPatientPreparedForExamination": False,
-
+                    "photos": [{"data": "PRIVATE_IMAGE_BYTES"}],
+                    "isPatientPreparedForExamination": False,
+                    "examinationDescription": "PRIVATE_DESCRIPTION",
                 },
             },
         }
@@ -77,6 +79,10 @@ class BackendObserverTests(unittest.TestCase):
             raw = files[0].read_text()
             event = json.loads(raw)
             self.assertEqual(event["request"]["photoCount"], 1)
+            self.assertEqual(
+                event["request"]["examinationData"]["descriptionSha256"],
+                hashlib.sha256(b"PRIVATE_DESCRIPTION").hexdigest(),
+            )
             self.assertIs(event["request"]["examinationData"]["isPatientPreparedForExamination"], False)
             self.assertEqual(event["response"]["generationId"], "job")
             self.assertNotIn("PRIVATE_", raw)

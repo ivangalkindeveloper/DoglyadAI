@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: e2e-selectultrasoundexaminationtype-choose-persist
+tags:
+- e2e
+- SelectUltrasoundExaminationType
+---
+- runFlow: ../../../maestro/support/main.yaml
+- tapOn:
+    id: scan.type
+- scrollUntilVisible:
+    element:
+      id: examinationType.echocardiography
+    direction: UP
+    timeout: 20000
+- tapOn:
+    id: examinationType.echocardiography
+- runFlow:
+    file: ../../../maestro/support/assert-scan-type.yaml
+    env: {TYPE_TEXT: '^Эхокардиография$'}
+- runFlow: ../../../maestro/support/main.yaml
+- runFlow:
+    file: ../../../maestro/support/assert-scan-type.yaml
+    env: {TYPE_TEXT: '^Эхокардиография$'}
+- takeScreenshot: SelectUltrasoundExaminationType-restored
+- runFlow: ../../../maestro/support/fill-scan.yaml
+- runFlow:
+    file: ../../../maestro/support/assert-scan-type.yaml
+    env: {TYPE_TEXT: '^Щитовидная железа$'}

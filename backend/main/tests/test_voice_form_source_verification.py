@@ -3,8 +3,8 @@ from __future__ import annotations
 # ruff: noqa: RUF001
 import pytest
 
-from app.model.ultrasound.us_voice_field_id import USVoiceFieldId
-from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
+from app.model.ultrasound.ultrasound_voice_field_id import UltrasoundVoiceFieldId
+from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
 from app.service.dictation.source_birth_date import source_birth_date
 from app.service.dictation.source_number import source_number
 from app.service.dictation.voice_form_validator import VoiceFormValidator
@@ -80,7 +80,7 @@ def test_birth_date_components_are_independently_checked(
 
 def test_wrong_model_year_is_corrected_from_source() -> None:
     text = "Дата рождения: девятнадцатое июня тысяча девятьсот восемьдесят восьмого года."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_date_of_birth", "value": "1968-06-19", "evidence": text, "accuracy": "full"},
         ],
@@ -104,7 +104,7 @@ def test_wrong_model_year_is_corrected_from_source() -> None:
 
 def test_examination_date_is_not_a_birth_date() -> None:
     text = "Исследование выполнено 12 марта 1980 года."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_date_of_birth", "value": "1980-03-12", "evidence": text, "accuracy": "full"},
         ],
@@ -148,7 +148,7 @@ def test_source_measurements_have_correct_field_and_unit(
             text,
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         text,
@@ -166,7 +166,7 @@ def test_clinical_copy_preserves_duration_and_all_negative_sentences() -> None:
             text,
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         text,
@@ -181,7 +181,7 @@ def test_clinical_copy_preserves_duration_and_all_negative_sentences() -> None:
 
 def test_repeated_sections_and_unlabelled_text_keep_model_review() -> None:
     text = "Liver not enlarged. No focal lesions."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "examination_description", "value": text, "evidence": text, "accuracy": "full"},
         ],
@@ -209,7 +209,7 @@ def test_corrected_numeric_finding_retains_all_surrounding_text_and_source() -> 
             text,
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         text,
@@ -226,7 +226,7 @@ def test_alternative_study_numbers_are_not_automatically_selected() -> None:
             "Study number: 007 or 008.",
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         "Study number: 007 or 008.",
@@ -248,7 +248,7 @@ def test_natural_clinical_section_stops_before_numeric_metadata_without_colon(
             transcript,
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         transcript,
@@ -272,7 +272,7 @@ def test_explicit_patient_sex_is_recovered_without_model_guessing(
             text,
         ),
     ).validate(
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [],
         ),
         text,
@@ -288,14 +288,14 @@ def test_explicit_patient_sex_is_recovered_without_model_guessing(
 def test_patient_sex_requires_source_support_and_is_not_fetal_sex(
     text: str,
 ) -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_gender", "value": "male", "evidence": text, "accuracy": "full"},
         ],
     )
     assert all(
         (
-            item.fieldId is not USVoiceFieldId.PATIENT_GENDER
+            item.fieldId is not UltrasoundVoiceFieldId.PATIENT_GENDER
             for item in VoiceFormValidator(
                 voice_source_localization_test_support(
                     text,
@@ -325,7 +325,7 @@ def test_final_complaint_model_shortening_is_retained_for_review(
 ) -> None:
     description = "No pleural fluid. Diaphragm moves on both sides."
     text = f"{description} {intro} {complaints}"
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {
                 "field_id": "examination_description",
@@ -354,10 +354,10 @@ def test_final_complaint_model_shortening_is_retained_for_review(
         )
         .proposals
     }
-    assert fields[USVoiceFieldId.PATIENT_COMPLAINTS].value == "Dry cough"
-    assert fields[USVoiceFieldId.PATIENT_COMPLAINTS].evidence == f"{intro} {complaints}"
-    assert fields[USVoiceFieldId.PATIENT_COMPLAINTS].accuracy.value == "questionable"
-    assert fields[USVoiceFieldId.EXAMINATION_DESCRIPTION].value == description
+    assert fields[UltrasoundVoiceFieldId.PATIENT_COMPLAINTS].value == "Dry cough"
+    assert fields[UltrasoundVoiceFieldId.PATIENT_COMPLAINTS].evidence == f"{intro} {complaints}"
+    assert fields[UltrasoundVoiceFieldId.PATIENT_COMPLAINTS].accuracy.value == "questionable"
+    assert fields[UltrasoundVoiceFieldId.EXAMINATION_DESCRIPTION].value == description
 
 
 @pytest.mark.parametrize(
@@ -368,7 +368,7 @@ def test_patient_metadata_is_not_an_examination_description(
     value: str,
 ) -> None:
     text = "Height 170 cm. Weight 60 kg. Patient: Lucy Shaw."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_name", "value": "Lucy Shaw", "evidence": text, "accuracy": "full"},
             {"field_id": "examination_description", "value": value, "evidence": text, "accuracy": "full"},
@@ -387,7 +387,11 @@ def test_patient_metadata_is_not_an_examination_description(
         )
         .proposals
     }
-    assert fields == {USVoiceFieldId.PATIENT_NAME, USVoiceFieldId.PATIENT_HEIGHT_CM, USVoiceFieldId.PATIENT_WEIGHT_KG}
+    assert fields == {
+        UltrasoundVoiceFieldId.PATIENT_NAME,
+        UltrasoundVoiceFieldId.PATIENT_HEIGHT_CM,
+        UltrasoundVoiceFieldId.PATIENT_WEIGHT_KG,
+    }
 
 
 @pytest.mark.parametrize(
@@ -401,7 +405,7 @@ def test_patient_introduction_is_metadata_and_not_a_clinical_finding(
     text: str,
     name: str,
 ) -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_name", "value": name, "evidence": name, "accuracy": "full"},
             {"field_id": "examination_description", "value": text, "evidence": text, "accuracy": "questionable"},
@@ -420,14 +424,14 @@ def test_patient_introduction_is_metadata_and_not_a_clinical_finding(
         )
         .proposals
     }
-    assert USVoiceFieldId.EXAMINATION_DESCRIPTION not in fields
-    assert USVoiceFieldId.PATIENT_NAME in fields
+    assert UltrasoundVoiceFieldId.EXAMINATION_DESCRIPTION not in fields
+    assert UltrasoundVoiceFieldId.PATIENT_NAME in fields
 
 
 def test_whole_transcript_quote_does_not_hide_findings_as_complaints() -> None:
     description = "Aorta is 20 mm. No aneurysm."
     text = f"No complaints. {description}"
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_complaints", "value": "No complaints.", "evidence": text, "accuracy": "full"},
             {"field_id": "examination_description", "value": description, "evidence": text, "accuracy": "full"},
@@ -446,14 +450,14 @@ def test_whole_transcript_quote_does_not_hide_findings_as_complaints() -> None:
         )
         .proposals
     }
-    assert fields[USVoiceFieldId.EXAMINATION_DESCRIPTION] == description
+    assert fields[UltrasoundVoiceFieldId.EXAMINATION_DESCRIPTION] == description
 
 
 def test_model_complaint_value_is_retained_with_separately_cited_findings() -> None:
     complaints = "Dry cough. No hemoptysis."
     description = "No pleural fluid. Diaphragm moves on both sides."
     text = f"Complaints: {complaints} {description}"
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_complaints", "value": "Dry cough", "evidence": "Dry cough", "accuracy": "full"},
             {"field_id": "examination_description", "value": description, "evidence": description, "accuracy": "full"},
@@ -472,13 +476,13 @@ def test_model_complaint_value_is_retained_with_separately_cited_findings() -> N
         )
         .proposals
     }
-    assert fields[USVoiceFieldId.PATIENT_COMPLAINTS] == "Dry cough"
-    assert fields[USVoiceFieldId.EXAMINATION_DESCRIPTION] == description
+    assert fields[UltrasoundVoiceFieldId.PATIENT_COMPLAINTS] == "Dry cough"
+    assert fields[UltrasoundVoiceFieldId.EXAMINATION_DESCRIPTION] == description
 
 
 def test_complaint_only_recording_cannot_duplicate_the_text_as_findings() -> None:
     text = "Complaints: Left calf pain after exercise. No redness or fever."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_complaints", "value": text, "evidence": text, "accuracy": "full"},
             {"field_id": "examination_description", "value": text, "evidence": text, "accuracy": "full"},
@@ -498,7 +502,7 @@ def test_complaint_only_recording_cannot_duplicate_the_text_as_findings() -> Non
         )
         == 1
     )
-    assert response.proposals[0].fieldId is USVoiceFieldId.PATIENT_COMPLAINTS
+    assert response.proposals[0].fieldId is UltrasoundVoiceFieldId.PATIENT_COMPLAINTS
     assert response.proposals[0].value == text
     assert response.proposals[0].evidence == text
     assert response.proposals[0].accuracy.value == "questionable"
@@ -506,7 +510,7 @@ def test_complaint_only_recording_cannot_duplicate_the_text_as_findings() -> Non
 
 def test_name_quote_is_repaired_only_from_a_literal_labelled_name() -> None:
     text = "Сегодня обследуем пациента Валентина Фролова. Пол: женщина."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {
                 "field_id": "patient_name",
@@ -549,7 +553,7 @@ def test_invalid_name_quote_is_not_repaired_without_unique_full_name(
     text: str,
     value: str,
 ) -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "patient_name", "value": value, "evidence": "a rewritten quote", "accuracy": "full"},
         ],
@@ -582,7 +586,7 @@ def test_identifier_is_not_rejected_because_other_fields_have_units(
     text: str,
     number: str,
 ) -> None:
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {"field_id": "examination_number", "value": number, "evidence": text, "accuracy": "full"},
         ],

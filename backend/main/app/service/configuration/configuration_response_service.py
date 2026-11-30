@@ -6,10 +6,12 @@ from typing import Any
 
 from app.core.configuration.configuration import Configuration
 from app.core.localization.language_code import LanguageCode
-from app.model.ultrasound.us_examination_neural_model_response import USExaminationNeuralModelResponse
-from app.model.ultrasound.us_examination_ready_made_template_response import USExaminationReadyMadeTemplateResponse
-from app.model.ultrasound.us_examination_type_group_response import USExaminationTypeGroupResponse
-from app.model.ultrasound.us_examination_type_response import USExaminationTypeResponse
+from app.model.ultrasound.ultrasound_examination_neural_model_response import UltrasoundExaminationNeuralModelResponse
+from app.model.ultrasound.ultrasound_examination_ready_made_template_response import (
+    UltrasoundExaminationReadyMadeTemplateResponse,
+)
+from app.model.ultrasound.ultrasound_examination_type_group_response import UltrasoundExaminationTypeGroupResponse
+from app.model.ultrasound.ultrasound_examination_type_response import UltrasoundExaminationTypeResponse
 from app.service.validation.text_length_validator import TextLengthValidator
 
 
@@ -132,16 +134,16 @@ class ConfigurationResponseService:
     def examination_types(
         self,
         language: LanguageCode,
-    ) -> list[USExaminationTypeGroupResponse]:
+    ) -> list[UltrasoundExaminationTypeGroupResponse]:
         return [
-            USExaminationTypeGroupResponse(
+            UltrasoundExaminationTypeGroupResponse(
                 id=group.id,
                 title=self._configuration.l10n.text(
                     language,
                     group.titleLocaleKey,
                 ),
                 examinationTypes=[
-                    USExaminationTypeResponse(
+                    UltrasoundExaminationTypeResponse(
                         id=item.id,
                         title=self._configuration.l10n.text(
                             language,
@@ -161,9 +163,9 @@ class ConfigurationResponseService:
     def neural_models(
         self,
         language: LanguageCode,
-    ) -> list[USExaminationNeuralModelResponse]:
+    ) -> list[UltrasoundExaminationNeuralModelResponse]:
         return [
-            USExaminationNeuralModelResponse(
+            UltrasoundExaminationNeuralModelResponse(
                 **model.model_dump(
                     mode="json",
                     exclude={"descriptionLocaleKey"},
@@ -181,9 +183,9 @@ class ConfigurationResponseService:
     def ready_made_templates(
         self,
         language: LanguageCode,
-    ) -> list[USExaminationReadyMadeTemplateResponse]:
+    ) -> list[UltrasoundExaminationReadyMadeTemplateResponse]:
         return [
-            USExaminationReadyMadeTemplateResponse(
+            UltrasoundExaminationReadyMadeTemplateResponse(
                 id=template.id,
                 examinationType=template.examinationType,
                 title=self._configuration.l10n.text(

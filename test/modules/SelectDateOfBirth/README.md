@@ -1,6 +1,6 @@
 # SelectDateOfBirth
 
-Исходники: [ios/Doglyad/Application/Module/Select/SelectDateOfBirth](../../../ios/Doglyad/Application/Module/Select/SelectDateOfBirth).
+Исходники: [client/ios/DoglyadAI/Application/Module/Select/SelectDateOfBirth](../../../client/ios/DoglyadAI/Application/Module/Select/SelectDateOfBirth).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

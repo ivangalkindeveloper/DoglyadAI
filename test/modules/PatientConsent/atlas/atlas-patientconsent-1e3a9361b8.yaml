@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-patientconsent-1e3a9361b8
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 02-PatientConsent-1e3a9361b8

@@ -16,4 +16,5 @@ tags:
       id: preview.scrollEnd.ready
     timeout: 30000
 - waitForAnimationToEnd
+- waitForAnimationToEnd
 - takeScreenshot: 07-History-2ca79bb37a

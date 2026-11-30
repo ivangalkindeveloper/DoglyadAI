@@ -1,6 +1,3 @@
-# Main application processes and public ingress. Used together with the required
-# docker-compose.database.yml overlay through main-compose.sh on both main VMs.
-# The machine .env selects TAG, ENV_FILE, DOMAIN and the pinned DATABASE_IMAGE.
 x-main-app: &main-app
   image: ghcr.io/ivangalkindeveloper/doglyad-main:${TAG:-latest}
   volumes:
@@ -25,7 +22,6 @@ x-main-app: &main-app
 services:
   backend_main:
     <<: *main-app
-    # Only Caddy reaches the API. No host API port is published.
     expose: ["8000"]
     environment:
       <<: *main-environment

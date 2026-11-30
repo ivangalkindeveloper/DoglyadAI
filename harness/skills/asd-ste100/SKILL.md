@@ -2,7 +2,7 @@
 name: asd-ste100
 description: >-
   Apply ASD-STE100 clarity principles to English and a mandatory Russian adaptation
-  to Russian. Use throughout Doglyad sessions for progress updates, plans,
+  to Russian. Use throughout DoglyadAI sessions for progress updates, plans,
   questions, explanations, reviews, and final answers. Also use for requested
   technical text rewrites. Preserve meaning, uncertainty, and technical terms.
 license: MIT
@@ -14,7 +14,7 @@ metadata:
 
 # Clear session communication in Russian and English
 
-Use this skill throughout each Doglyad session, as required by `AGENTS.md`.
+Use this skill throughout each DoglyadAI session, as required by `AGENTS.md`.
 It applies to ordinary conversation as well as requested text rewrites.
 Use Russian by default. Follow the user's explicit language choice.
 
@@ -113,7 +113,7 @@ Use the user's language for those explanations.
 Adapted from [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill/tree/c7b11cd9258708909d8574c8176d4c70969c8b29),
 upstream version 0.4.0. The [MIT license](LICENSE) retains the author's notice.
 The upstream English rule summary is included unchanged.
-The session workflow and Russian adaptation are Doglyad additions.
+The session workflow and Russian adaptation are DoglyadAI additions.
 
 The [official ASD-STE100 overview](https://www.asd-ste100.org/about_STE.html)
 describes the English writing rules and controlled dictionary.

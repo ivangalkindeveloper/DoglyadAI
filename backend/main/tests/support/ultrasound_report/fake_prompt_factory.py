@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from app.core.localization.language_code import LanguageCode
 from app.model.settings_ai import SettingsAI
-from app.model.ultrasound.us_examination_data import USExaminationData
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
 
 
 class FakePromptFactory:
@@ -29,7 +29,7 @@ class FakePromptFactory:
 
     def build_prompt(
         self,
-        examination: USExaminationData,
+        examination: UltrasoundExaminationData,
         examination_title: str,
         template: str | None = None,
     ) -> str:

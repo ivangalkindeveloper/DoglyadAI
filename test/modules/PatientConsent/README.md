@@ -1,6 +1,6 @@
 # PatientConsent
 
-Исходники: [ios/Doglyad/Application/Module/PatientConsent](../../../ios/Doglyad/Application/Module/PatientConsent).
+Исходники: [client/ios/DoglyadAI/Application/Module/PatientConsent](../../../client/ios/DoglyadAI/Application/Module/PatientConsent).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-requestlimitexceeded-741f51e813
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 01-RequestLimitExceeded-741f51e813

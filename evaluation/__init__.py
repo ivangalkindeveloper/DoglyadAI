@@ -1,1 +1,1 @@
-"""Reproducible evaluation tools for Doglyad."""
+"""Reproducible evaluation tools for DoglyadAI."""

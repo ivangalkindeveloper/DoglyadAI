@@ -4,7 +4,6 @@ tags:
 - e2e
 - Scan
 ---
-# iOS exposes only the first 512 characters of these multiline fields to Maestro.
 - runFlow: ../../../maestro/support/fill-scan.yaml
 - scrollUntilVisible:
     element:

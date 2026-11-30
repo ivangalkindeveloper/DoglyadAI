@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: Permission
-source: ios/Doglyad/Application/Module/Permission
+source: client/ios/DoglyadAI/Application/Module/Permission
 cases:
 - id: Permission.denied-settings
   title: Разрешение камеры, речи и медиатеки

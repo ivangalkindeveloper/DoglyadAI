@@ -28,8 +28,6 @@ def tts_script(case: dict[str, Any]) -> str:
     text = case["spokenText"]
     locale = case["locale"]
     sources: dict[str, str] = case["expectedSourceQuotes"]
-    # Replace whole source quotes once; expected values were fixed before this
-    # phonetic rendering and are never inferred from the synthesized output.
     for field in (
         "examinationDescription",
         "patientDateOfBirth",

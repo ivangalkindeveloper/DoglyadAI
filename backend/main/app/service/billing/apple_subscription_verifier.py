@@ -66,7 +66,6 @@ class AppleSubscriptionVerifier:
                 )
                 return transaction, environment
             except VerificationException:
-                # Never log a signed transaction or provider exception text.
                 continue
         if not self._verifiers:
             raise BillingUnavailableError()

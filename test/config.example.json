@@ -3,9 +3,9 @@
   "backendBuildTimeoutSeconds": 3600,
   "simulatorDeviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
   "simulatorRuntime": "",
-  "scheme": "Doglyad-Debug-Local",
+  "scheme": "DoglyadAI-Debug-Local",
   "appId": "com.medical.doglyad.local",
   "robokassaCredentialsFile": "backend/main/secrets/.env.development",
   "figmaFileKey": "",
-  "figmaPageName": "Doglyad Regression"
+  "figmaPageName": "DoglyadAI Regression"
 }

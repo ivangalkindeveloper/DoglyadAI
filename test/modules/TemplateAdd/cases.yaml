@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: TemplateAdd
-source: ios/Doglyad/Application/Module/Template/TemplateAdd
+source: client/ios/DoglyadAI/Application/Module/Template/TemplateAdd
 cases:
 - id: TemplateAdd.create
   title: Создать и сохранить шаблон
@@ -58,10 +58,10 @@ cases:
   profiles:
   - pro
   preconditions:
-  - Новая форма; для второй ветки сбой записи шаблона
+  - В списке есть Regression template. Для второй ветки настроен сбой записи шаблона.
   steps:
   - action: Ввести данные и выйти назад без сохранения
-    expect: Новая запись не появляется в списке.
+    expect: Существующий шаблон виден после выхода и перезапуска. Новая запись отсутствует, содержимое таблицы шаблонов сохраняется.
   - action: Повторить ввод, вызвать сбой записи и сохранить
     expect: Показана ошибка; введённые значения остаются; нет ложного уведомления об успехе.
   - action: Устранить сбой и сохранить

@@ -66,7 +66,7 @@ def test_invoice_uses_server_signature_and_environment_credentials(
                 additional["IsTest"] = "1"
             assert payload["AdditionalParameters"] == additional
             assert payload["Aliases"] == ["BankCard"]
-            assert payload["InvoiceItems"][0]["Name"] == "Doglyad Pro monthly"
+            assert payload["InvoiceItems"][0]["Name"] == "DoglyadAI Pro monthly"
             return httpx.Response(
                 200,
                 json={
@@ -97,7 +97,7 @@ def test_invoice_uses_server_signature_and_environment_credentials(
                 {
                     "invoice_id": "123",
                     "amount": {"value": "100.25", "currency": "RUB"},
-                    "description": "Doglyad Pro monthly",
+                    "description": "DoglyadAI Pro monthly",
                     "email": "buyer@example.com",
                     "expires_at": "2026-11-20T10:00:00+00:00",
                 },
@@ -120,7 +120,7 @@ def test_invoice_uses_server_signature_and_environment_credentials(
                     requests,
                 )
                 == 1
-            )  # Test payments must never query production OpStateExt.
+            )
 
     asyncio.run(
         run(),

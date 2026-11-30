@@ -17,12 +17,12 @@ from app.core.configuration.variables import Variables
 from app.core.localization.language_code import LanguageCode
 from app.error import ApiError
 from app.model.settings_ai import SettingsAI
-from app.model.ultrasound.us_examination_data import USExaminationData
-from app.model.ultrasound.us_examination_report import USExaminationReport
-from app.model.ultrasound.us_examination_request import USExaminationRequest
-from app.model.ultrasound.us_examination_scan_photo import USExaminationScanPhoto
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
+from app.model.ultrasound.ultrasound_examination_report import UltrasoundExaminationReport
+from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
+from app.model.ultrasound.ultrasound_examination_scan_photo import UltrasoundExaminationScanPhoto
 from app.prompt import PromptFactory
-from app.schema.us_examination_report_structured_output import us_examination_report_structured_output
+from app.schema.ultrasound_examination_report_structured_output import ultrasound_examination_report_structured_output
 from app.service.report.report_generation_service import ReportGenerationService
 from tests.support.report_remarks.fake_remarks_service import FakeRemarksService
 
@@ -33,11 +33,11 @@ _PHOTO_ID = UUID(
 
 def _examination(
     is_photos_available: bool = True,
-) -> USExaminationData:
-    return USExaminationData(
-        usExaminationTypeId="echocardiography",
+) -> UltrasoundExaminationData:
+    return UltrasoundExaminationData(
+        ultrasoundExaminationTypeId="echocardiography",
         photos=[
-            USExaminationScanPhoto(
+            UltrasoundExaminationScanPhoto(
                 id=_PHOTO_ID,
                 data="QUJD",
             )
@@ -99,7 +99,7 @@ def test_schema_and_prompt_match_requested_remarks(
         is_photos_available,
     )
     schema = json.loads(
-        us_examination_report_structured_output(
+        ultrasound_examination_report_structured_output(
             is_recommendations_included=False,
             is_photo_remarks=is_photo_remarks,
             is_description_remarks=is_description_remarks,
@@ -145,7 +145,7 @@ def test_schema_and_prompt_match_requested_remarks(
             schema,
         )
     if is_photo_remarks and is_photos_available:
-        point = schema["$defs"]["USExaminationPhotoRemarkPoint"]
+        point = schema["$defs"]["UltrasoundExaminationPhotoRemarkPoint"]
         assert point["additionalProperties"] is False
         assert set(
             point["required"],
@@ -154,7 +154,7 @@ def test_schema_and_prompt_match_requested_remarks(
         for coordinate in ("x", "y"):
             assert point["properties"][coordinate]["minimum"] == 0
             assert point["properties"][coordinate]["maximum"] == 1
-        assert schema["$defs"]["USExaminationPhotoRemarks"]["properties"]["photoId"]["enum"] == [
+        assert schema["$defs"]["UltrasoundExaminationPhotoRemarks"]["properties"]["photoId"]["enum"] == [
             str(
                 _PHOTO_ID,
             )
@@ -181,7 +181,7 @@ def test_long_unicode_remarks_are_preserved_in_partial_and_final_report(
             {},
         ),
     )
-    body = USExaminationRequest(
+    body = UltrasoundExaminationRequest(
         settingsAI=SettingsAI(
             selectedNeuralModelId="google/medgemma-4b-it",
         ),
@@ -255,7 +255,7 @@ def test_prompt_binds_supplied_ids_to_image_order(
         int=2,
     )
     examination.photos.append(
-        USExaminationScanPhoto(
+        UltrasoundExaminationScanPhoto(
             id=second_id,
             data="REVG",
         ),
@@ -358,7 +358,7 @@ def test_request_rejects_duplicate_photo_ids() -> None:
     with pytest.raises(
         ValidationError,
     ):
-        USExaminationData.model_validate(
+        UltrasoundExaminationData.model_validate(
             {**examination.model_dump(), "photos": examination.photos + examination.photos},
         )
 
@@ -371,7 +371,7 @@ def test_blank_optional_template_is_omitted_from_prompt(
     configuration: Configuration,
     value: str | None,
 ) -> None:
-    request = USExaminationRequest(
+    request = UltrasoundExaminationRequest(
         settingsAI=SettingsAI(),
         examinationData=_examination(),
         template=value,
@@ -394,13 +394,13 @@ def _generate(
     is_photo_remarks: bool = True,
     is_description_remarks: bool = True,
     is_photos_available: bool = True,
-) -> tuple[USExaminationReport, FakeRemarksService]:
+) -> tuple[UltrasoundExaminationReport, FakeRemarksService]:
     configuration = ConfigurationLoader(
         Variables(
             environment="development",
         ).configuration_directory,
     ).load()
-    body = USExaminationRequest(
+    body = UltrasoundExaminationRequest(
         settingsAI=SettingsAI(
             selectedNeuralModelId="google/medgemma-4b-it",
         ),

@@ -1,7 +1,7 @@
 import Foundation
 
-/// Runs the production corrector against frozen device transcripts, without
-/// decoding audio, calling a model, or replacing the recorded form results.
+
+
 @main
 enum LexiconReplay {
     private struct LocalizationCatalog: Decodable {
@@ -28,9 +28,8 @@ enum LexiconReplay {
             guard let terms = catalog[typeId] else {
                 throw NSError(domain: "LexiconReplay", code: 2, userInfo: [NSLocalizedDescriptionKey: "Missing examination vocabulary: \(typeId)"])
             }
-            let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            let localizationURL = root.appendingPathComponent("ios/Doglyad/Resources/Localization")
-                .appendingPathComponent("\(locale).lproj/VoiceParsing.json")
+            let localizationURL = config.appendingPathComponent(locale)
+                .appendingPathComponent("l10n_voice_parsing.json")
             let localization = try JSONDecoder().decode(LocalizationCatalog.self, from: Data(contentsOf: localizationURL))
             let corrector = DSpeechLexiconCorrector(terms: terms, localization: localization.speech)
             let raw = row["rawText"] as! String
@@ -38,8 +37,8 @@ enum LexiconReplay {
             results.append([
                 "id": row["id"]!, "locale": locale, "examinationTypeId": typeId,
                 "rawText": raw, "recordedCorrectedText": row["correctedText"]!,
-                "replayedCorrectedText": corrector.correct(raw),
-                "idealInputText": ideal, "replayedIdealText": corrector.correct(ideal),
+                "replayedCorrectedText": corrector.correct(text: raw),
+                "idealInputText": ideal, "replayedIdealText": corrector.correct(text: ideal),
             ])
         }
         let output: [String: Any] = [

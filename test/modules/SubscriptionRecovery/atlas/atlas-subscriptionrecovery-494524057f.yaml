@@ -15,4 +15,9 @@ tags:
     visible:
       id: message.error
     timeout: 15000
-- takeScreenshot: 05-SubscriptionRecovery-494524057f
+- extendedWaitUntil:
+    visible:
+      id: message.presented
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 06-SubscriptionRecovery-494524057f

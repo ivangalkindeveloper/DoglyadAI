@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-worksettings-c6fac5aeb8
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 01-WorkSettings-c6fac5aeb8

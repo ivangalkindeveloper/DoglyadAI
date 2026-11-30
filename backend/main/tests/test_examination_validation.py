@@ -7,14 +7,14 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from app.model.ultrasound.us_examination_data import USExaminationData
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
 from app.service.report.report_generation_jobs import ReportGenerationJobs
 
 
 @pytest.fixture
 def examination() -> dict[str, Any]:
     return {
-        "usExaminationTypeId": "bladder",
+        "ultrasoundExaminationTypeId": "bladder",
         "photos": [],
         "examinationNumber": "TEST-1",
         "patientName": "Test Patient",
@@ -35,7 +35,7 @@ def test_patient_consent_round_trip_is_explicit(
     is_patient_consent: bool,
 ) -> None:
     examination["isPatientConsent"] = is_patient_consent
-    value = USExaminationData.model_validate(
+    value = UltrasoundExaminationData.model_validate(
         examination,
     )
     assert value.isPatientConsent is is_patient_consent
@@ -51,7 +51,7 @@ def test_patient_consent_cannot_be_invented_for_a_missing_value(
     with pytest.raises(
         ValidationError,
     ):
-        USExaminationData.model_validate(
+        UltrasoundExaminationData.model_validate(
             examination,
         )
 
@@ -74,7 +74,7 @@ def test_supported_gender_and_positive_optional_measurements(
         patientHeight=measurement,
         patientWeight=measurement,
     )
-    value = USExaminationData.model_validate(
+    value = UltrasoundExaminationData.model_validate(
         examination,
     )
     assert value.patientGender == gender
@@ -114,7 +114,7 @@ def test_measurements_reject_non_positive_non_finite_and_non_numeric_values(
     with pytest.raises(
         ValidationError,
     ) as raised:
-        USExaminationData.model_validate(
+        UltrasoundExaminationData.model_validate(
             examination,
         )
     assert raised.value.errors()[0]["loc"] == (field,)

@@ -43,7 +43,6 @@ def test_worker_retries_safely_and_cancellation_closes_resources(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     async def run() -> None:
-        # No Firebase credentials or GPU route map: neither is needed by this process.
         variables = Variables(
             environment="development",
             database_url="postgresql+asyncpg://unused",

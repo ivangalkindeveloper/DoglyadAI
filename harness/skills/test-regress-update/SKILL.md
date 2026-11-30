@@ -1,6 +1,6 @@
 ---
 name: test-regress-update
-description: Review Doglyad's current screens, presentation states, navigation and backend behavior, then update the short Maestro regression cases and screenshot inventory under test/. Use after product changes or when asked to refresh regression coverage.
+description: Review DoglyadAI's current screens, presentation states, navigation and backend behavior, then update the short Maestro regression cases and screenshot inventory under test/. Use after product changes or when asked to refresh regression coverage.
 ---
 
 # Update regression coverage
@@ -59,9 +59,9 @@ The catalog is evidence of the reviewed code, not proof of test execution.
   a retry button or screenshot alone does not prove successful recovery.
   Register only full-module Preview states: screens, bottom sheets and the application splash.
   Keep component-only Preview declarations in Xcode Canvas, including the shared catalogs in
-  `ios/Doglyad/Application/Application/View/Preview/`, but exclude them from atlas YAML,
+  `client/ios/DoglyadAI/Application/Application/View/Preview/`, but exclude them from atlas YAML,
   regression execution and Figma publication. Do not add `sharedPreviewOrder` or component flows.
-  It regenerates module-state YAML and `ios/Doglyad/Regression/RegressionScreens.swift` from
+  It regenerates module-state YAML and `client/ios/DoglyadAI/Regression/RegressionScreens.swift` from
   named module previews, preserving stable IDs for unchanged names. It updates
   the source inventory and removes only obsolete generated atlas cases.
   Do not edit generated atlas YAML or Swift directly. If a new state lacks a
@@ -78,6 +78,13 @@ The catalog is evidence of the reviewed code, not proof of test execution.
   Updating cases does not create a successful run or authorize replacing Figma
   images. Use `test-regress-run` for execution and publication. After changes to
   shared skills, run `make sync-harness` and `make check-harness`.
+
+For Android, update the actual Compose test registrations and
+`test/android/screenshots.json` together. `test/scripts/android_catalog.py` checks
+their native test identities and semantic iOS anchors. Capture functional UI only
+after its real action assertions, never by installing a Preview state. Keep
+offline native checks separate from backend/provider E2E. Paired Figma publication
+must preserve iOS images and use a 20 px gap below each matching iOS image.
 
 - For saved reports, verify the exact copied response version against the local database.
   Regeneration must retain examination data, photos and earlier model responses.

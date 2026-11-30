@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 def _group(
     words: list[str],
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> int | None:
     if not words:
         return 0
@@ -57,7 +57,6 @@ def _group(
         == 1
     ):
         return values[0]
-    # hundreds + tens + units, or hundreds + teens/units, or tens + units.
     if values[0] >= 100:
         if values[0] % 100 or values[0] > 900:
             return None
@@ -84,7 +83,7 @@ def _group(
 def source_number(
     text: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> float | None:
     """Parse a complete RU/EN cardinal/ordinal phrase; never skip unknown text."""
     text = localization.normalize(
@@ -159,7 +158,6 @@ def source_number(
             word,
         )
     ]
-    # Canonicalise the two spellings of the Russian vowel, preserving unknown words.
     canonical = {
         localization.normalize(
             key,

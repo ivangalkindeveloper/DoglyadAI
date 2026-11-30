@@ -20,4 +20,5 @@ tags:
 - assertVisible:
     id: reportReceived.sendEmail
     enabled: true
+- waitForAnimationToEnd
 - takeScreenshot: 21-ReportReceived-73e6563b25

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.model.ultrasound.us_examination_photo_remark_point import USExaminationPhotoRemarkPoint
-from app.model.ultrasound.us_examination_report import USExaminationReport
+from app.model.ultrasound.ultrasound_examination_photo_remark_point import UltrasoundExaminationPhotoRemarkPoint
+from app.model.ultrasound.ultrasound_examination_report import UltrasoundExaminationReport
 
 
 class MockReportFixture(BaseModel):
@@ -11,7 +11,7 @@ class MockReportFixture(BaseModel):
         extra="forbid",
     )
 
-    report: USExaminationReport
-    photoRemarkPoints: list[USExaminationPhotoRemarkPoint] = Field(
+    report: UltrasoundExaminationReport
+    photoRemarkPoints: list[UltrasoundExaminationPhotoRemarkPoint] = Field(
         min_length=1,
     )

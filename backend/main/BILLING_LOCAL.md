@@ -38,11 +38,14 @@ make stop-local-database
 запуске Cold-профиля. Сброс отклоняется, если порт API `8000` занят или Docker
 использует удалённый контекст.
 
-Затем запусти iOS схемой `Doglyad-Debug-Local-Clean`. Перед обращением к backend
-она удалит только запись `billing_identity` из Keychain локального приложения.
-Клиент зарегистрирует нового анонимного владельца без подписки. Firebase App Check
-сохранит свою настройку. Схема сбрасывает billing-идентификатор при каждом запуске;
-для обычной работы используй `Doglyad-Debug-Local`.
+Затем запусти iOS схемой `DoglyadAI-Debug-Local-Clean`. Перед обращением к backend
+она очистит все записи и настройки `DDatabase`, затем все записи `DSecurityDatabase`
+в Keychain-сервисе локального приложения, включая billing-идентификатор и ожидающий
+платёж. Клиент зарегистрирует нового анонимного владельца без подписки. Firebase
+App Check сохранит свою настройку. Схема очищает обе БД при каждом запуске;
+для обычной работы используй `DoglyadAI-Debug-Local`. На Android профиль
+`DoglyadAI-Debug-Local-Clean` с вариантом сборки `localDebug` выполняет такой же
+сброс обычного и защищённого хранилищ.
 
 Сброс можно выполнить отдельно из корня проекта:
 
@@ -51,9 +54,10 @@ make reset-local-database
 ```
 
 Обычные профили `Backend: Local Mock` и `Backend: Local Inference` сохраняют БД.
-Development и Production не используют эту задачу. В iOS сброс разрешён только
-для debug-сборки локального bundle ID в development-окружении с явным аргументом
-`--reset-local-billing-identity`.
+Development и Production не используют эту задачу. На обеих платформах сброс
+разрешён только для debug-сборки локального идентификатора приложения в
+development-окружении с явным аргументом `--reset-local-data`. Android передаёт
+его через launch extra `resetLocalData`; восстановление Activity не повторяет сброс.
 Локальная БД использует опубликованные тестовые реквизиты из
 `docker-compose.local-database.yml` и слушает только loopback-интерфейс.
 Скрипт миграций всегда выбирает development и эту локальную БД.

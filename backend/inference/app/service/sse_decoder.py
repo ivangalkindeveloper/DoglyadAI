@@ -38,7 +38,6 @@ class SSEDecoder:
             buffer += decoder.decode(
                 chunk,
             )
-            # CRLF can span chunks. Normalize only complete lines.
             while "\n" in buffer:
                 line, buffer = buffer.split(
                     "\n",

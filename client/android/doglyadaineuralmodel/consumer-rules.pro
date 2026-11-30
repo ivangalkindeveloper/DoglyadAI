@@ -1,0 +1,2 @@
+-keep class com.medical.doglyad.ai.neuralmodel.DNeuralUltrasoundGeminiNanoProposalItem { *; }
+-keep class com.medical.doglyad.ai.neuralmodel.DNeuralUltrasoundGeminiNanoProposalResponse { *; }

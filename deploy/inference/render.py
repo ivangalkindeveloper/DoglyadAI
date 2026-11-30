@@ -36,7 +36,6 @@ def main() -> int:
     for name in ("start.py", "host_profile.py", "compose_document.py", "start.sh"):
         files[name] = (source / name).read_text()
     files[".env.example"] = (
-        "# Machine settings only; credentials belong in secrets/.\n"
         "INFERENCE_BACKEND_IMAGE=\nINFERENCE_BACKEND_BIND=\nINFERENCE_BACKEND_PORT=8100\n"
     )
     if args.is_check:
@@ -46,7 +45,6 @@ def main() -> int:
                 raise ValueError(f"Generated file is missing or differs: {name}")
         print("Generated deployment matches profile.")
         return 0
-    # Never overwrite operational .env, secrets, logs or downloaded weights.
     for name in files:
         path = args.output / name
         if path.is_symlink() or any(

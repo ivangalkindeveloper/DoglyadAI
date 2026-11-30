@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: PhotoRemark
-source: ios/Doglyad/Application/Module/PhotoRemark
+source: client/ios/DoglyadAI/Application/Module/PhotoRemark
 cases:
 - id: PhotoRemark.content-close
   title: Просмотр замечания и возврат

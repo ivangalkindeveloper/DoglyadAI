@@ -44,12 +44,12 @@ private final class Writer {
     func close() {
         lock.lock()
         defer { lock.unlock() }
-        // AVAudioFile writes the final WAV header when its last reference goes away.
-        // The synthesizer callback may retain Writer after this function returns.
+
+
         file = nil
     }
 
-    func receive(_ buffer: AVAudioBuffer, at url: URL) {
+    func receive(buffer: AVAudioBuffer, at url: URL) {
         lock.lock()
         defer { lock.unlock() }
         guard let buffer = buffer as? AVAudioPCMBuffer else {
@@ -85,7 +85,7 @@ private final class Writer {
     }
 }
 
-private func synthesize(_ job: Job) -> Result {
+private func synthesize(job: Job) -> Result {
     let language = job.locale == "ru" ? "ru-RU" : "en-US"
     let availableVoices = AVSpeechSynthesisVoice.speechVoices()
     guard let voice = availableVoices.first(where: { $0.identifier == job.voiceIdentifier })
@@ -113,7 +113,7 @@ private func synthesize(_ job: Job) -> Result {
     let writer = Writer()
     let synthesizer = AVSpeechSynthesizer()
     synthesizer.write(utterance) { buffer in
-        writer.receive(buffer, at: url)
+        writer.receive(buffer: buffer, at: url)
     }
 
     let deadline = Date().addingTimeInterval(120)
@@ -149,7 +149,7 @@ do {
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.sortedKeys]
     for (index, job) in jobs.enumerated() {
-        let result = synthesize(job)
+        let result = synthesize(job: job)
         var data = try encoder.encode(result)
         data.append(0x0A)
         try handle.write(contentsOf: data)

@@ -1,7 +1,9 @@
 """Compare a copied model response with the exact version persisted on the owned Simulator."""
 
+from contextlib import closing
 from pathlib import Path
 import json
+import hashlib
 import sqlite3
 import subprocess
 
@@ -16,13 +18,16 @@ def snapshot(device: str, app_id: str, patient: str) -> dict | None:
             ["xcrun", "simctl", "get_app_container", device, app_id, "data"], text=True
         ).strip()
     )
-    with sqlite3.connect(
-        (container / "Library/Application Support/default.store").as_uri() + "?mode=ro",
-        uri=True,
+    with closing(
+        sqlite3.connect(
+            (container / "Library/Application Support/default.store").as_uri()
+            + "?mode=ro",
+            uri=True,
+        )
     ) as db:
         db.row_factory = sqlite3.Row
         reports = db.execute(
-            "SELECT r.* FROM ZUSEXAMINATIONREPORTDB r JOIN ZUSEXAMINATIONDATADB d ON d.Z_PK=r.ZEXAMINATIONDATA WHERE d.ZPATIENTNAME=?",
+            "SELECT r.* FROM ZULTRASOUNDEXAMINATIONREPORTDB r JOIN ZULTRASOUNDEXAMINATIONDATADB d ON d.Z_PK=r.ZEXAMINATIONDATA WHERE d.ZPATIENTNAME=?",
             (patient,),
         ).fetchall()
         if not reports:
@@ -32,28 +37,32 @@ def snapshot(device: str, app_id: str, patient: str) -> dict | None:
         report = reports[0]
         relation = next(
             row[1]
-            for row in db.execute("PRAGMA table_info(ZUSEXAMINATIONMODELREPORTDB)")
+            for row in db.execute(
+                "PRAGMA table_info(ZULTRASOUNDEXAMINATIONMODELREPORTDB)"
+            )
             if row[1].endswith("PREVIOUSMODELREPORTS")
         )
         versions = db.execute(
-            f'SELECT m.*, g.ZSTATUS AS STATUS FROM ZUSEXAMINATIONMODELREPORTDB m LEFT JOIN ZUSREPORTGENERATIONDB g ON g.Z_PK=m.ZGENERATION WHERE m.Z_PK=? OR m."{relation}"=? ORDER BY m.ZDATE,m.Z_PK',
+            f'SELECT m.*, g.ZSTATUS AS STATUS FROM ZULTRASOUNDEXAMINATIONMODELREPORTDB m LEFT JOIN ZULTRASOUNDREPORTGENERATIONDB g ON g.Z_PK=m.ZGENERATION WHERE m.Z_PK=? OR m."{relation}"=? ORDER BY m.ZDATE,m.Z_PK',
             (report["ZACTUALMODELREPORT"], report["Z_PK"]),
         ).fetchall()
         photo_relation = next(
             row[1]
-            for row in db.execute("PRAGMA table_info(ZUSEXAMINATIONSCANPHOTODB)")
+            for row in db.execute(
+                "PRAGMA table_info(ZULTRASOUNDEXAMINATIONSCANPHOTODB)"
+            )
             if row[1].endswith("PHOTOS")
         )
         photos = [
             dict(row)
             for row in db.execute(
-                f'SELECT ZID,ZDATA FROM ZUSEXAMINATIONSCANPHOTODB WHERE "{photo_relation}"=? ORDER BY ZID',
+                f'SELECT ZID,ZDATA FROM ZULTRASOUNDEXAMINATIONSCANPHOTODB WHERE "{photo_relation}"=? ORDER BY ZID',
                 (report["ZEXAMINATIONDATA"],),
             )
         ]
         data = dict(
             db.execute(
-                "SELECT * FROM ZUSEXAMINATIONDATADB WHERE Z_PK=?",
+                "SELECT * FROM ZULTRASOUNDEXAMINATIONDATADB WHERE Z_PK=?",
                 (report["ZEXAMINATIONDATA"],),
             ).fetchone()
         )
@@ -81,6 +90,14 @@ def snapshot(device: str, app_id: str, patient: str) -> dict | None:
 
 def verify(
     before: dict | None, after: dict | None, expected: dict, clipboard: str
+) -> dict:
+    return verify_digest(
+        before, after, expected, hashlib.sha256(clipboard.encode()).hexdigest()
+    )
+
+
+def verify_digest(
+    before: dict | None, after: dict | None, expected: dict, clipboard_sha256: str
 ) -> dict:
     if after is None:
         raise ValueError("The saved report is missing")
@@ -160,7 +177,10 @@ def verify(
         if selected[0][field] is not None
         and (selected[0][field] or field in {"recommendations", "descriptionRemarks"})
     )
-    if not full_text or clipboard != full_text:
+    if (
+        not full_text
+        or clipboard_sha256 != hashlib.sha256(full_text.encode()).hexdigest()
+    ):
         raise ValueError("Clipboard differs from the exact saved response version")
     return dict(
         status="passed",
@@ -168,7 +188,7 @@ def verify(
         reportId=after["id"],
         examinationSha256=after["examinationSha256"],
         photoCount=after["photoCount"],
-        clipboardSha256=digest(clipboard),
+        clipboardSha256=digest(full_text),
         copiedVersionId=selected[0]["id"],
         versions=[
             {key: item[key] for key in ["id", "actual", "modelId", "status"]}

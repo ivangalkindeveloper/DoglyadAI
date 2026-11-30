@@ -122,7 +122,6 @@ class PythonFormatter:
         *,
         is_check: bool,
     ) -> int:
-        # Validate every result before changing any file.
         updates: list[tuple[Path, bytes]] = []
         files = self._files(
             paths,

@@ -50,7 +50,6 @@ class DiskBackup:
         self.disk.mkdir()
         previous = self._generations()
         self.disk.mkdir(generation)
-        # pgBackRest has already encrypted each file. No application/backup keys enter the tar.
         with tempfile.TemporaryDirectory(dir=self.state.parent) as directory:
             work = Path(directory)
             archive = work / "snapshot.tar.gz"
@@ -103,7 +102,6 @@ class DiskBackup:
             self._upload_json(manifest, generation + "/manifest.json")
         self._sync_wal(manifest)
         self._save_state(manifest)
-        # Keep the old remote generation until every part and the WAL checkpoint are verified.
         for old in previous:
             self.disk.delete(old)
         print("Published encrypted database backup: " + generation)
@@ -183,7 +181,6 @@ class DiskBackup:
                 raise ValueError("WAL repository must not contain symlinks")
             if not path.is_file() or path.name in {"archive.info", "archive.info.copy"}:
                 continue
-            # archive-push installs complete files atomically; its temporary files are not WAL.
             if not re.fullmatch(
                 r"(?:[0-9A-F]{24}-[0-9a-f]{40}(?:\.[a-z0-9]+)?|[0-9A-F]{8}\.history)",
                 path.name,

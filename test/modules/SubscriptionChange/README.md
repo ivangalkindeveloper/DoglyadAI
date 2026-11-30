@@ -1,6 +1,6 @@
 # SubscriptionChange
 
-Исходники: [ios/Doglyad/Application/Module/Subscription/SubscriptionChange](../../../ios/Doglyad/Application/Module/Subscription/SubscriptionChange).
+Исходники: [client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionChange](../../../client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionChange).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

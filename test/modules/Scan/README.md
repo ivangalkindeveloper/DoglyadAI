@@ -1,6 +1,6 @@
 # Scan
 
-Исходники: [ios/Doglyad/Application/Module/Scan/Scan](../../../ios/Doglyad/Application/Module/Scan/Scan).
+Исходники: [client/ios/DoglyadAI/Application/Module/Scan/Scan](../../../client/ios/DoglyadAI/Application/Module/Scan/Scan).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 
@@ -16,5 +16,6 @@
 | `Scan.errors` | Ошибки загрузки, черновика и генерации | mixed |
 | `Scan.settings-dev` | Переход в настройки и DEV-заполнение | maestro |
 | `Scan.patient-readiness` | Готовность пациента: форма, черновик, диктовка и запрос | mixed |
+| `Scan.reappearance` | Повторное появление сохранённого экземпляра экрана | manual |
 
 Сначала выполните предусловия сценария. Каждый шаг содержит действие и наблюдаемый результат. Не считайте наличие YAML или Preview успешным прохождением.

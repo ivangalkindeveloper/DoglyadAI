@@ -1,6 +1,6 @@
 # PhotoLibraryPicker
 
-Исходники: [ios/Doglyad/Application/Module/Permission/Library](../../../ios/Doglyad/Application/Module/Permission/Library).
+Исходники: [client/ios/DoglyadAI/Application/Module/Permission/Library](../../../client/ios/DoglyadAI/Application/Module/Permission/Library).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

@@ -6,7 +6,6 @@ services:
     environment:
       POSTGRES_DB: doglyad_database
       POSTGRES_USER: doglyad_local
-      # Public credentials for this loopback-only development database.
       POSTGRES_PASSWORD: doglyad_local_only
       POSTGRES_INITDB_ARGS: --data-checksums --auth-host=scram-sha-256
     ports:

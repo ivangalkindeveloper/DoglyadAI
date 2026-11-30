@@ -12,4 +12,5 @@ tags:
       id: regression.atlas-subscriptionmanage-8938124c4b
     timeout: 15000
 - waitForAnimationToEnd
+- waitForAnimationToEnd
 - takeScreenshot: 12-SubscriptionManage-8938124c4b

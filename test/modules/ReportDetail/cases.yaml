@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: ReportDetail
-source: ios/Doglyad/Application/Module/Report/ReportDetail
+source: client/ios/DoglyadAI/Application/Module/Report/ReportDetail
 cases:
 - id: ReportDetail.saved
   title: Просмотр сохранённого отчёта
@@ -65,3 +65,21 @@ cases:
     flows:
     - e2e-reportdetail-regenerate-retry
     - e2e-reportdetail-copy-previous
+- id: ReportDetail.reappearance
+  title: Восстановление наблюдения после возвращения
+  profiles:
+  - pro
+  preconditions:
+  - Открыть сохранённый отчёт с обновляемым состоянием генерации
+  steps:
+  - action: Уйти со страницы, обновить отчёт через корневую модель и вернуться
+    expect: После ухода наблюдение прекращается. При возвращении приходит актуальный отчёт и создаётся
+      ровно одно наблюдение; отменённая операция не оставляет зависший индикатор
+  covers:
+  - onDisappear
+  - onReappear
+  automation:
+    kind: manual
+    requires:
+    - Проверить точную последовательность ухода и возвращения в iOS с управляемыми задержками. Android
+      native-проверки описаны отдельно в test/android; они не доказывают исполнение iOS-сценария.

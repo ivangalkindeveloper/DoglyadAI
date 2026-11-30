@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: ReportReceived
-source: ios/Doglyad/Application/Module/Report/ReportReceived
+source: client/ios/DoglyadAI/Application/Module/Report/ReportReceived
 cases:
 - id: ReportReceived.completed
   title: Получить и открыть готовый протокол

@@ -1,23 +1,6 @@
 #cloud-config
-#
-# THIS LINE IS MANDATORY AND MUST COME FIRST. cloud-init decides from it whether
-# the payload is a config at all; without it the file is silently ignored and the
-# machine comes up bare.
-#
-# Pasted into user-data when the GPU VM is created. Runs once, as root, on first
-# boot, and reboots at the end — the NVIDIA kernel module wants a clean start.
-#
-# All the work lives in deploy/bootstrap.sh, which this only fetches and runs. A
-# provider that accepts user-data and one that does not therefore produce the same
-# machine; without user-data, run that script yourself:
-#
-#   curl -fsSL --retry 10 --retry-all-errors --retry-delay 3 \
-#     -o /tmp/doglyad-bootstrap.sh \
-#     https://raw.githubusercontent.com/ivangalkindeveloper/DoglyadAI/master/deploy/bootstrap.sh
-#   sudo bash /tmp/doglyad-bootstrap.sh inference
-#
-# Knows nothing about this particular machine: no login, no address, no model.
-# Those arrive afterwards — see the final message.
+
+
 
 package_update: true
 packages:

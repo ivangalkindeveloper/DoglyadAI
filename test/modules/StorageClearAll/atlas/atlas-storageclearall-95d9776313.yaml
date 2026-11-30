@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-storageclearall-95d9776313
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 01-StorageClearAll-95d9776313

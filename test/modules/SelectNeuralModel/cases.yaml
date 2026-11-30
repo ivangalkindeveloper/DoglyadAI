@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SelectNeuralModel
-source: ios/Doglyad/Application/Module/Select/SelectNeuralModel
+source: client/ios/DoglyadAI/Application/Module/Select/SelectNeuralModel
 cases:
 - id: SelectNeuralModel.models
   title: Выбор модели и доступность

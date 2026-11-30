@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: atlas-templateedit-75bf0f142f
+tags:
+- atlas
+- TemplateEdit
+---
+- launchApp:
+    arguments:
+      regressionPreview: atlas-templateedit-75bf0f142f
+- extendedWaitUntil:
+    visible:
+      id: regression.atlas-templateedit-75bf0f142f
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: preview.focus.ready
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible:
+        text: (?s)^Speed up your typing.*compose a word\.$
+    commands:
+    - tapOn:
+        text: ^Continue$
+- assertNotVisible:
+    text: (?s)^Speed up your typing.*compose a word\.$
+- assertVisible:
+    id: keyboard.done
+- assertVisible:
+    id: keyboard.previous
+- assertNotVisible:
+    id: keyboard.next
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- takeScreenshot: 06-TemplateEdit-75bf0f142f

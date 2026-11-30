@@ -1,9 +1,9 @@
 ---
 name: git-push
-description: Commit and push Doglyad changes according to project conventions. Format code, stage all changes except secrets and generated noise, write a short imperative English commit message, commit to master, and push to origin. Use when asked to commit, push, or send changes.
+description: Commit and push DoglyadAI changes according to project conventions. Format code, stage all changes except secrets and generated noise, write a short imperative English commit message, commit to master, and push to origin. Use when asked to commit, push, or send changes.
 ---
 
-# Commit and push Doglyad changes
+# Commit and push DoglyadAI changes
 
 Prepare and send changes according to repository conventions. Work directly on `master` unless the user explicitly requests a branch. The remote is `origin` at `ivangalkindeveloper/DoglyadAI`.
 
@@ -17,7 +17,7 @@ Commit all relevant working-tree changes with `git add -A`, excluding protected 
 ## Required rules
 
 - Run `make format` before committing.
-- Never commit `backend/main/secrets/`, `backend/inference/secrets/`, `ios/Config/`, `ios/Firebase/`, or `ios/DoglyadNeuralModel/Resources/`.
+- Never commit `backend/main/secrets/`, `backend/inference/secrets/`, `client/ios/Config/`, `client/ios/Firebase/`, or `client/ios/DoglyadAINeuralModel/Resources/`.
 - Exclude `*.xcuserstate` and `xcschememanagement.plist` unless explicitly requested.
 - Write a short English commit subject in imperative mood, capitalized, without a trailing period. Examples: `Add version`, `Fix settings buttons`, `Fix gallery button`, `Add skills`.
 - Commit directly to `master`. Do not create a branch unless requested.
@@ -48,3 +48,5 @@ git push origin master
 ## Report
 
 Provide the included files, commit subject, commit hash, and push result. If push is rejected as non-fast-forward, run `git pull --rebase origin master`, resolve conflicts, and retry. Never force-push without explicit permission.
+
+Android local configuration, Firebase files, signing keys, `local.properties`, `.gradle/` and module `build/` outputs must not enter commits.

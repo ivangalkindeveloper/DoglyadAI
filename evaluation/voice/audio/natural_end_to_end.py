@@ -97,7 +97,6 @@ def ordinal(value: int) -> str:
 
 def spoken_date(value: date, locale: str) -> str:
     if locale == "en":
-        # Cardinal day and a full year are natural English date readings.
         return f"{value.strftime('%B')} {cardinal(value.day, locale)}, {cardinal(value.year, locale)}"
     if not 1901 <= value.year <= 2099:
         raise ValueError("Natural-date renderer supports birth years 1901–2099")
@@ -240,7 +239,6 @@ def prepare(split: str) -> None:
             rows.append(row)
     output = ROOT / f"build/voice-eval/natural-{split}-v1"
     output.mkdir(parents=True, exist_ok=True)
-    # Freeze gold and pronunciation scripts before inference or audio evaluation.
     frozen = output / "source-frozen.json"
     content = json.dumps({"fixtureSha256": sha256(fixture), "cases": rows}, ensure_ascii=False, indent=2) + "\n"
     if frozen.exists() and frozen.read_text() != content:

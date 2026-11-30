@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-subscriptionchange-ce53452b56
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 02-SubscriptionChange-ce53452b56

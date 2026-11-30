@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: StorageClearAll
-source: ios/Doglyad/Application/Module/Storage/StorageClearAll
+source: client/ios/DoglyadAI/Application/Module/Storage/StorageClearAll
 cases:
 - id: StorageClearAll.clear
   title: Полная локальная очистка

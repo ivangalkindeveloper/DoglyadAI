@@ -5,16 +5,16 @@ from pydantic import ValidationError
 
 from app.core.configuration.configuration import Configuration
 from app.error import ApiError
-from app.model.ultrasound.us_examination_neural_model import USExaminationNeuralModel
-from app.model.ultrasound.us_examination_neural_model_accessibility import (
-    USExaminationNeuralModelAccessibility,
+from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
+from app.model.ultrasound.ultrasound_examination_neural_model_accessibility import (
+    UltrasoundExaminationNeuralModelAccessibility,
 )
 
 
 def _model(
-    accessibility: USExaminationNeuralModelAccessibility,
-) -> USExaminationNeuralModel:
-    return USExaminationNeuralModel(
+    accessibility: UltrasoundExaminationNeuralModelAccessibility,
+) -> UltrasoundExaminationNeuralModel:
+    return UltrasoundExaminationNeuralModel(
         id=f"test/{accessibility.value}",
         title="Test model",
         format="BF16",
@@ -30,7 +30,7 @@ def test_available_model_can_be_resolved(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     model = _model(
-        USExaminationNeuralModelAccessibility.AVAILABLE,
+        UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
     )
     monkeypatch.setitem(
         configuration.neural_models,
@@ -54,13 +54,13 @@ def test_model_format_must_be_nonblank(
     value: str | None,
 ) -> None:
     data = _model(
-        USExaminationNeuralModelAccessibility.AVAILABLE,
+        UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
     ).model_dump()
     data["format"] = value
     with pytest.raises(
         ValidationError,
     ):
-        USExaminationNeuralModel.model_validate(
+        UltrasoundExaminationNeuralModel.model_validate(
             data,
         )
 
@@ -68,13 +68,13 @@ def test_model_format_must_be_nonblank(
 @pytest.mark.parametrize(
     "accessibility",
     (
-        USExaminationNeuralModelAccessibility.COMING_SOON,
-        USExaminationNeuralModelAccessibility.UNAVAILABLE,
+        UltrasoundExaminationNeuralModelAccessibility.COMING_SOON,
+        UltrasoundExaminationNeuralModelAccessibility.UNAVAILABLE,
     ),
 )
 def test_inaccessible_model_is_rejected_before_generation(
     configuration: Configuration,
-    accessibility: USExaminationNeuralModelAccessibility,
+    accessibility: UltrasoundExaminationNeuralModelAccessibility,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     model = _model(

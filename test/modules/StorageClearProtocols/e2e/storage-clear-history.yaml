@@ -10,9 +10,9 @@ tags:
       id: scan.patientName
     direction: DOWN
     centerElement: true
-- tapOn:
-    id: scan.patientName
-    index: 1
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: scan.patientName}
 - eraseText: 100
 - inputText: Storage preserved draft
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

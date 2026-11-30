@@ -11,7 +11,7 @@ from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, inspect
 
-import app.database  # noqa: F401 - register the complete billing metadata
+import app.database  # noqa: F401
 from app.database.application_base import ApplicationBase
 
 

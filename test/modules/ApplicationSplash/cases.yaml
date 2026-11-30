@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: ApplicationSplash
-source: ios/Doglyad/Application/Application/Application
+source: client/ios/DoglyadAI/Application/Application/Application
 cases:
 - id: ApplicationSplash.first-launch
   title: Сплеш и переход к первому экрану

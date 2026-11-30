@@ -157,7 +157,6 @@ def test_replay_uses_actual_downstream_correction_without_copying_answers(tmp_pa
     with pytest.raises(ValueError, match="frozen ASR"):
         prepare_parser_jobs(manifest, tmp_path / "bad", asr_paths=[asr], recognizer="test", corrected_paths=[corrected])
 
-    # A recorded upstream failure is terminal, not a missing parser attempt.
     asr.write_text(
         json.dumps({"id": "a", "locale": "en", "recognizer": "test", "audioSha256": "audio", "status": "failed"}) + "\n"
     )

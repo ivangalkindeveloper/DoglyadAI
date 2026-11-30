@@ -291,7 +291,7 @@ def test_report_jobs_count_each_completed_generation_once(
             body = {
                 "settingsAI": {},
                 "examinationData": {
-                    "usExaminationTypeId": "bladder",
+                    "ultrasoundExaminationTypeId": "bladder",
                     "photos": [],
                     "examinationNumber": "TEST",
                     "patientName": "Test Patient",
@@ -735,7 +735,7 @@ def test_cancellation_keeps_paid_period(
                 ) - timedelta(
                     seconds=1,
                 )
-            await ctx.service.tick()  # Persist a renewal, but do not dispatch it yet.
+            await ctx.service.tick()
             await ctx.service.cancel(
                 owner,
             )
@@ -903,7 +903,6 @@ def test_gateway_redirect_and_callback_not_trusted(
                 variables,
             )
             gateway.dependency_overrides[ServiceDependencies.subscriptions] = lambda: ctx.service
-            # Bound gateway handlers resolve through the container as well as FastAPI dependencies.
             gateway.state.container = SimpleNamespace(
                 subscription_service=ctx.service,
                 configuration=configuration,

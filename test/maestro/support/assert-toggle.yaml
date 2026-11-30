@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: support-assert-toggle
+tags: [support]
+---
+- runFlow:
+    when:
+      platform: iOS
+      true: ${TARGET_STATE === 'on'}
+    commands:
+    - assertVisible: {id: '${CONTROL_ID}', selected: true}
+- runFlow:
+    when:
+      platform: iOS
+      true: ${TARGET_STATE === 'off'}
+    commands:
+    - assertVisible: {id: '${CONTROL_ID}', selected: false}
+- runFlow:
+    when:
+      platform: Android
+      true: ${TARGET_STATE === 'on'}
+    commands:
+    - assertVisible: {id: '${CONTROL_ID}', checked: true}
+- runFlow:
+    when:
+      platform: Android
+      true: ${TARGET_STATE === 'off'}
+    commands:
+    - assertVisible: {id: '${CONTROL_ID}', checked: false}

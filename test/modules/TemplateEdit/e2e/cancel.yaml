@@ -23,8 +23,9 @@ tags:
     below: {id: bottomSheet.close}
     above: '(?s)^Если Вы не обнаружили.*'
 - assertVisible: ^Мочевой пузырь$
-- tapOn:
-    text: ^Regression\ template\ edited$
+- runFlow:
+    file: ../../../maestro/support/focus-template-field.yaml
+    env: {FIELD_ID: template.name, FIELD_TEXT: '^Regression template edited$'}
 - eraseText
 - inputText: Unsaved edit
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

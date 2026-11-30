@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "scope": "Native iOS/Android source synchronization: shared architecture, contracts and workflows reviewed across 42 modules and reusable libraries; platform differences and runtime verification limits remain explicit",
+  "platformDifferences": [
+    {
+      "area": "applicationIdentity",
+      "difference": "Android uses com.medical.doglyad.ai with .local and .development flavor suffixes; iOS retains com.medical.doglyad and its existing bundle IDs. Own Android Kotlin packages and the application namespace use com.medical.doglyad.ai; reusable namespaces append ui, database, network, camera, speech or neuralmodel. Vendor packages retain their upstream names.",
+      "verification": "Gradle configuration tests check all three Android IDs. Local Debug and Production Release APKs are built separately."
+    },
+    {
+      "area": "directoryNaming",
+      "difference": "Project-owned iOS folders and Swift filenames use PascalCase. Android folders use lowercase with concatenated words, and Kotlin filenames use PascalCase. Corresponding folder responsibilities and hierarchy are preserved. Tool-defined names such as src/androidTest, AndroidManifest.xml and build.gradle.kts follow platform conventions. Gradle module identifiers retain DoglyadAI names through explicit projectDir mappings to lowercase folders.",
+      "verification": "The source inventory lowercases the expected Android directory segments while retaining exact filenames and Protocol/Interface correspondence. Renaming folders does not establish runtime parity."
+    },
+    {
+      "area": "dependencyIntegration",
+      "difference": "iOS uses Swift Package Manager Git dependencies. Android uses Git submodules under client/android/dependencies and Gradle includeBuild for the same authors repositories. Git links pin DependencyInitializer f4b847d3e33599987ea6fb1d57591da1a9e0009d, Handler fc0dbb556fa4245064751af30d4cde8809c1cf25 and Router bf0355af19762dfb6651da7dc4ddb2612a4a3611. Router provides both router and router-compose. The former vendor source copies and local package build adapters are removed. The host applies AGP 8.13.2 to included Android builds without editing upstream files; each build retains its Kotlin version. SDK configuration is shared from the environment or the host local.properties without generating submodule configuration files. WhisperKitAndroid 0.3.3 is separately pinned at 58bef50cef86140be2aaa821c9194a9cf3a57d05. Its Kotlin/JNI sources are built by DoglyadAISpeech from generated patched copies; the checksummed published AAR supplies native runtime dependencies.",
+      "verification": "All 14 previously vendored source files (13 Kotlin files and one Android manifest) are byte-identical to the pinned repositories. Nine isolated Gradle configuration tests cover existing Firebase/environment behavior and actual dependency substitution, AGP compatibility and SDK sharing without ANDROID_HOME. Dependency inventory tests detect revision and source changes while excluding machine-local files. Build and test evidence is recorded under build/android-git-dependencies; no runtime or E2E equivalence follows from dependency wiring alone."
+    },
+    {
+      "area": "firebaseConfiguration",
+      "difference": "Android reads firebase/<local|development|production>/google-services.json and selects the exact Android package; iOS retains its per-configuration plist setup",
+      "verification": "Isolated Gradle tests check environment separation, exact client selection, JSON precedence and rejection of invalid configuration. Real Firebase/App Check enrollment remains external."
+    },
+    {
+      "area": "environmentConfiguration",
+      "difference": "iOS uses Config/Config.<Environment>.xcconfig; Android reads config/<environment>.properties with the same ENVIRONMENT and BASE_URL keys. Local and Development use development; Production uses production. Android URLs use ordinary slashes, while xcconfig requires escaping. make init-client-local updates only BASE_URL in both Local files using the Mac en0 IPv4 address and port 8000. Both clients receive complete store URLs from application.update; Android build configuration contains no update destination. Only localDebug passes APP_CHECK_DEBUG_TOKEN from config/local.properties to Firebase through its firebase_app_check_debug_token resource. The official SDK selects this value before a stored or newly generated token. Other flavors and all release variants omit the configured token. E2E uses this same app initialization without injecting SDK preferences.",
+      "verification": "2026-11-21: eight isolated Gradle configuration tests pass, including token generation only for localDebug across all six variants and removal after clearing the value. The actual SDK selects the configured resource ahead of a synthetic old stored token in an offline native test. Nine focused App Check/initialization tests and 166 JVM tests pass. Local Debug, Production Release, instrumentation APK and Lint pass. APK inspection confirms the actual configured token is absent from Production Release and its debug provider classes are excluded. No token exchange with Firebase or backend request is claimed by this focused check. Artifacts: build/android-appcheck."
+    },
+    {
+      "area": "localCleanLaunch",
+      "difference": "Both clients run stepsTier2 after Tier 1 and before billing registration in Tier 3. The explicit reset argument, Debug, Local application ID and development environment must all match. DDatabase clears clinical records and app preferences; DSecurityDatabase clears its entire app namespace including recovery identity and pending payment on both platforms. Ordinary launches and product clinical clear retain billing. iOS uses a scheme launch argument and service-scoped Keychain deletion; Android consumes a fresh Activity intent extra and clears its separate encrypted store. Android Studio Build Variant is selected separately from its Local/Local-Clean run profile. SDK data, system permissions and backend databases are outside this reset.",
+      "verification": "2026-11-18: 19 iOS tests in five suites, 166 Android JVM tests and both focused emulator tests passed. Tests cover complete storage reset, service isolation, repeated reset, ID/environment/argument guards, failure before registration and retry. Android Local Debug/Production Release, iOS Development tests/Production build and Android Lint passed. Emulator artifacts: build/android/verification/local-clean-2026-11-18-device; temporary emulator removed. IDE Run/Debug controls and real Firebase/backend registration were not exercised. Earlier emulator attempts stopped before tests because of insufficient disk space."
+    },
+    {
+      "area": "localTranscriptParsing",
+      "difference": "iOS Foundation Models is replaced by Gemini Nano through ML Kit/AICore. DNeuralUltrasoundModelFactory delegates asynchronous availability to the native provider and requires AVAILABLE plus structured-output support. Native output has a named proposals root. No implicit server fallback or model download.",
+      "verification": "JVM tests cover shared extraction, validation, reconciliation, cancellation and factory selection. Emulator instrumentation covers unavailable AICore. Successful inference, Russian quality and supported hardware are unverified."
+    },
+    {
+      "area": "interfaceNaming",
+      "difference": "Own Swift protocols retain Protocol; corresponding Kotlin interfaces use Interface. The same stems and member contracts are retained. SDK and pinned vendor interface names remain upstream names.",
+      "verification": "Source inventory recognizes this suffix correspondence; builds type-check implementations independently."
+    },
+    {
+      "area": "speechRecognition",
+      "difference": "Android provides on-device SpeechRecognizer (API 33+, installed requested language), archived WhisperKitAndroid 0.3.3 and Russian server T-one. DSpeechFactory owns availability; no implicit cloud fallback. WhisperKit uses multilingual base on CPU, automatic language detection and 16 kHz mono PCM16LE, with a 300-second recording limit. iOS retains large-v3-v20240930_626MB. The SDK is a pinned Git submodule; reviewed patches apply only to generated copies and suppress native transcript logs, replace model-init exit() with an error, fix JNI cleanup/error propagation and permit verified offline reuse. Model preparation, recording states, cancellation and Storage deletion follow iOS responsibilities. Android WhisperKit and native word confidence are not calibrated per-word evidence; parsed fields require explicit review. Native globals are serialized. WhisperKit is available only to ARM64 processes with 4 KB pages: legacy FFmpeg/tokenizer binaries must be rebuilt before 16 KB/Google Play delivery. Android retains speechRecognizer as its default. DSpeechAudioMeter uses a JVM monitor instead of NSLock; onInterrupted receives the application background event. Apple file-transcriber adapters and DSpeechFileTranscriberError remain iOS-specific evaluation infrastructure. User-facing errors use L10N. The Android selector displays the SDK name SpeechRecognizer with backend-owned system-recognition copy. iOS has explicit SFSpeechRecognizer and SpeechAnalyzer preview variants; these device-specific alternatives do not require fictitious cross-platform engines.",
+      "verification": "2026-11-22: real patched JNI recognized a synthetic Russian PCM recording on an ARM64 Pixel 7 emulator with a preseeded verified base-model cache. Corrupting a model produced a caught SDK error while the process remained alive; SDK logs contained no recognized text. JVM coverage includes preparation retry, serialized inference, cancellation, model deletion, final flush, stale session results and conservative confidence. Artifacts: build/whisperkit-android-integration. SDK network download, physical microphone/interruption behavior, clinical recognition quality, 16 KB devices and store delivery remain unverified. This is not equivalence to the iOS Turbo model. 2026-11-29: a real SDK probe on the disposable Pixel 7/API 36 found the on-device service and advertised ru-RU support, but no installed languages. A 90-second triggerModelDownload attempt timed out and the production availability check remained false. This is capability evidence only; no SpeechRecognizer transcription or quality score was produced. Artifacts: build/material-parity-20261129/speech-probe/model-download.json."
+    },
+    {
+      "area": "storage",
+      "difference": "SwiftData/UserDefaults/Keychain are implemented by typed DDatabase stores and an atomic AES-GCM/Keystore adapter. Both clients name their preference key enum DKeyValueKey. Android DEncryptedStore uses clinical.db with the doglyad.clinical key alias by default; DSecurityDatabase explicitly uses billing.db with doglyad.billing. Clinical clear does not remove billing. Both clients persist BillingPendingPayment with the exact payment, selected plan and owner before the prepared-context callback and browser launch. SubscriptionRootViewModel restores verification after recreation, rejects another owner and preserves errors for retry. iOS uses Keychain and a shared restoration Task; Android uses its encrypted billing store and a coroutine Mutex. Both use owner-guarded writes and compare-and-remove cleanup, and reject concurrent replacement during foreign-owner cleanup. DSecurityDatabaseError remains an iOS-specific OSStatus error in its own file. Preference reads on both clients reject malformed stored types and propagate I/O/decoding errors. Only absent values use defaults. SettingsAIDB maps missing/blank/unknown engine preferences defensively, with each platform default; structural errors still propagate.",
+      "verification": "2026-11-22: 81 focused iOS tests, including real Keychain recreation, owner guards, conditional removal and invalid encoding, passed. All 183 Android JVM tests and seven isolated SubscriptionRootInstrumentedTest cases passed. Both clients reject foreign-owner payment restoration, require exact payment/plan evidence, retain failed operations for retry and preserve concurrent replacements. Artifacts: build/pending-payment-parity. Actual provider checkout and process termination during bank confirmation were not exercised."
+    },
+    {
+      "area": "camera",
+      "difference": "CameraX 1.5.3 with PreviewView and ImageCapture replaces AVFoundation. Both clients expose one read-only DCameraSessionState: loading, running, capturing, stopped and failed; Swift uses an enum with an associated error and Kotlin uses a sealed class. DDeviceCameraController and DSimulatorCameraController share names and lifecycle responsibilities. Constructors do not start the camera; startSession configures it. Stop invalidates stale capture callbacks; capture Result failures allow retry through the existing module presentations and localized errors. iOS retains native capture delegates until their final callback. Android simulator images are debug-only. The same normalized frame is mapped to the oriented image. Native permissions, preview layers and lifecycle binding remain platform-specific.",
+      "verification": "2026-11-22: ten iOS camera/crop tests and the ScanCamera regression test passed. All eight focused Android emulator tests passed, including actual CameraX image capture/cropping, module errors and dismissal, and simulator state/duplicate/cancellation/retry checks. All 183 Android JVM tests passed. Artifacts: build/camera-session-parity. Physical iPhone/Android sensors, orientation changes, interruptions and medical image quality remain device verification; no complete visual or backend E2E regression is claimed."
+    },
+    {
+      "area": "markdown",
+      "difference": "CommonMark AST and native Compose text replace swift-markdown-ui. DStreamingMarkdown retains stable block identities, append-only fade ranges and complete reveal geometry. The fallback renderer preserves quote/header fonts, intrinsic table columns and alignment. Coil 3.3.0 renders Markdown images without a disk cache; images preserve aspect ratio and surrounding inline styles. Native text layout and inline-image flow still need paired visual review.",
+      "verification": "Ten JVM cases and four Compose cases passed, including blockquote/table typography, intrinsic columns, actual image decoding/aspect ratio, links and stable reveal geometry. Focused artifacts: build/android/verification/material-2026-11-17 and build/android/verification/markdown-image-2026-11-17. Full paired visual review remains pending."
+    },
+    {
+      "area": "datePicker",
+      "difference": "DDatePicker uses native Android NumberPicker wheels behind a design-system adapter. Android DatePicker spinner ignores its Context locale for month names, so the adapter supplies locale-specific month labels through public NumberPicker APIs. System wheel typography remains platform-specific.",
+      "verification": "Three native emulator tests cover selection, localized labels, leap years, range endpoints and callback ordering. No process-wide Locale mutation or private SDK reflection."
+    },
+    {
+      "area": "sharedRootMigration",
+      "difference": "UltrasoundRootViewModel and SubscriptionRootViewModel own shared domain state. DModuleViewModel owns common access observation, Coordinator and lifecycle analytics. MainRootView composes roots and module callbacks as on iOS. MainRootViewModel owns matching Default state and once-per-root review eligibility after a positive report count and two-second delay. Android DRouterViewModel retains route stores and DMessager across Activity recreation. MainRoot observes terminal report events and native background/foreground transitions. Feature navigation now uses Coordinator, and shared button/event names and payloads are integrated. Storage offers the matching speech-model deletion action for the application-owned WhisperKit cache; system-managed SpeechRecognizer/AICore models remain outside its scope. The Android-only ModuleArguments wrapper is removed. Entry views read typed CompositionLocal values and pass explicit dependencies/callbacks into module constructors; FeatureArguments carries only route-specific inputs. DModuleViewModel receives the same common dependencies as iOS, with a Flow getter instead of a Combine observation closure. DModuleStoreRegistry remains in Android routing. Preview/test factories expose individual fixture values instead of a shared argument object. Shared callbacks use the iOS names and parameter sets, including getUserEmail, retryGeneration, initialReport, onSaveTemplate, onDeleteTemplate and onTemplateReset. Entry composition forwards template notifications after successful persistence. RouterBuilder preserves SubscriptionRecoveryArguments.onRecovered across the real recovery route.",
+      "verification": "2026-11-22: the complete isolated Android run passed all 494 native cases and captured 246 full-module previews plus 58 functional checkpoints. Cleanup and source hashes passed. Tests cover lifecycle observation, retained navigation models, settings persistence, template callback ordering and recovery through the real router back to Scan. 172 JVM tests, Local Debug, Production Release, instrumentation compilation and Lint passed. Artifacts: build/android/runs/20261122T002441Z and build/client-parity-review. Earlier stopped/failed runs remain separate. Native offline results do not establish backend E2E or provider-payment success."
+    },
+    {
+      "area": "androidSubscriptionProvider",
+      "difference": "Android factory constructs the Robokassa repository for the current RuStore-first implementation. It does not substitute Android locale for an Apple storefront or expose StoreKit operations. Google Play Billing is not implemented. The native RobokassaPaymentController awaits Activity/browser return; callbacks trigger exact backend verification and never grant access. An owner-bound pending record is stored atomically before browser launch and restored after process recreation. Apple transaction observation/synchronization has no Android implementation.",
+      "verification": "The current complete native checkpoint passed 254 emulator cases (121 previews and 133 behavior checks), 164 JVM tests, Local Debug, Production Release and Lint. Artifacts: build/android/verification/generation-2026-11-17. No real provider checkout, signed callback or Google Play purchase was exercised."
+    },
+    {
+      "area": "subscriptionPresentation",
+      "difference": "Android displays backend-owned Robokassa checkout. StoreKit price-only Paywall variants have no native Android SDK counterpart. An Apple subscription recovered from the shared ledger can be displayed, but Android hides StoreKit management and sends refund requests to the support email action. Google Play Billing is still separate work. Empty Compose DScreen bottom slots produce no panel; content retains the Android navigation-bar safe inset. Native window insets and bottom-sheet mechanics differ from SwiftUI.",
+      "verification": "The current complete native checkpoint passed 254 emulator cases (121 previews and 133 behavior checks), 164 JVM tests, Local Debug, Production Release and Lint. Artifacts: build/android/verification/generation-2026-11-17. No real provider checkout, signed callback or Google Play purchase was exercised."
+    },
+    {
+      "area": "analytics",
+      "difference": "Shared Analytics enums, parameters, manager and route events use Firebase Analytics on both platforms. Android converts boolean values to supported numeric event values and uses SDK resources from the selected Firebase JSON. Automatic Activity screen events and Advertising ID collection are disabled. Fixed previews suppress lifecycle events; offline tests disable or capture the event sink. Feature action events are integrated. Firebase Crashlytics SDK and Gradle plugin are integrated on Android. Collection starts in ordinary initialization; fixed offline previews do not enable it.",
+      "verification": "Five isolated Gradle configuration cases passed, including SDK resource values and environment selection. Captured native events and JVM parameter tests run without Firebase delivery. Live Analytics ingestion and Crashlytics delivery are unverified. Local and Production APKs compile with generated Crashlytics build IDs."
+    },
+    {
+      "area": "messageWindows",
+      "difference": "Compose Popups belong to their parent Android window. LocalDMessager provides the shared owner to DBottomSheet and full-screen Dialog hosts; only the top presentation renders a message. Banners anchor to the native window top. This replaces SwiftMessages window presentation. LocalDMessagePersistence controls persistent preview banners; this adapter implements the message behavior used by the app, not the complete SwiftMessages package. WebDocument and OnBoarding previews use the same persistent native message host. iOS capture waits for SwiftMessages didShow; Android WebView capture separately verifies painted text and font readiness.",
+      "verification": "The complete 530-case Android run build/android/runs/20261123T001021Z passed native screen/sheet/cover message-host checks and all persistent error previews. The WebDocument banner was inspected above its modal barrier, and the OnBoarding banner was fully visible. iOS run build/previews/runs/20261122T225724Z passed all 265 previews with didShow/animation readiness. These captures do not prove live network error behavior."
+    },
+    {
+      "area": "localizationResources",
+      "difference": "L10NParameter, typed missing-key errors and literal template replacement mirror iOS. Android uses String resources instead of LocalizedStringResource and java.util.Locale for Language. The backend chooses from the Android locale preference list. UI catalog text remains backend-owned; mandatory-update/bootstrap strings are bundled.",
+      "verification": "156 JVM tests and nine focused native cases passed, including immutable catalogs, unknown/escaped placeholders, literal inserted text, typed missing-key failures, preferred-language/default selection, menu text and the Russian bootstrap preview. L10NParameter cases participate in contract checks."
+    },
+    {
+      "area": "initialization",
+      "difference": "InitializationProcess has the same six consecutively numbered tier files and coherent steps as iOS, including Local-Clean as Tier 2. Typed errors select offline, unavailable-service, mandatory-update and unknown presentations. A retry retains its error view and enabled progress button. ConnectivityManager replaces NWPathMonitor. Both clients check Firebase SDK state before configuring Firebase; iOS uses FirebaseApp.app() and Android checks FirebaseApp.getApps(context). Neither root view model stores a duplicate initialization flag. iOS installs its App Check factory before the first FirebaseApp.configure(); Android also configures App Check when FirebaseInitProvider created the app and permits provider replacement on retry. Tier 6 interrupts old generations, reconciles recent/selected types and conditionally saves AI settings. New installs prefer Gemini Nano only when ready; stored parser choice is retained and operation-time checks remain in the factory. Tier 1 now injects PermissionManager. MainRoot composition and review eligibility were synchronized in a subsequent focused checkpoint. InitializationProcess constructs dependencies and produces DependencyContainer; the container stores ready dependencies and initial snapshots. ApplicationRootViewModel receives createProcess and stepSets, owns a cancellable startup operation and rejects duplicate/redundant initialization. Android MainActivity owns retained permission/payment adapters and injects their callbacks at process composition; Context never belongs to ApplicationRootViewModel. Android Json is an explicit serializer dependency; Apple StoreKit remains an iOS-only dependency.",
+      "verification": "159 JVM tests, Local Debug, Production Release, instrumentation compilation and Lint passed. All 13 focused emulator checks passed: eight behavior cases plus five startup previews. Tests cover retained retry identity/analytics, duplicates, cancellation, process/container failures, settings persistence failure, fresh local availability, restoration and typed service errors. The first focused run had one erroneous identity assertion, fixed to compare error code; the following Lint failure in preview Configuration reads was fixed and all static checks rerun. Artifacts: build/android/verification/bootstrap-2026-11-17 and build/android/preview-check/bootstrap. Real Firebase/backend initialization remains unverified."
+    },
+    {
+      "area": "reportGenerationLifecycle",
+      "difference": "ReportGenerationController now mirrors iOS independent stream/save tasks, typed terminal events, suspended/replacing IDs, retry identity, and a 32-model cache that releases saved photographs/upload bodies. Background cancellation retains generating state and a quick foreground return resumes after old stream cleanup. Failed persistence retries automatically without repeating inference. Modules use currentReport and cancellable report callbacks; MainRoot observes terminal events and native Activity lifecycle. Android uses AutoCloseable callbacks, coroutines and a coalescing SharedFlow refresh signal instead of Combine/Task. ReportDetail and ReportReceived now have aligned presentation/action implementations with focused native tests; live backend and Figma validation remain pending.",
+      "verification": "Ten JVM controller cases passed, including no inference before persistence, request identity, stale events, regeneration history, completed-job retry, independent save recovery, quick background/foreground, delayed start, replacement waiting for non-cooperative save, bounded cache and observation disposal. All 254 emulator cases passed, including adapted History live-update tests. Both builds and Lint passed. Real SSE/process-death/backend recovery remains unverified."
+    },
+    {
+      "area": "storeReview",
+      "difference": "StoreKit requestReview maps to Google Play review 2.0.2 or RuStore review 10.5.2. StoreReviewFactory reads the installer for each request, constructs the matching adapter and skips unknown or missing sources. Installer metadata may be absent for compatibility installers or restored installations. Each adapter requires a resumed Activity before presentation. RuStore Task uses a cancellable non-blocking bridge. Native SDKs control whether the dialog appears. No review text or patient content is sent by application code.",
+      "verification": "Five MainRoot tests and the actual RuStore Task callback/cancellation bridge passed on API 36. Native store prompt, rating submission and installer edge cases still require store-installed builds; sideloaded test builds intentionally skip requests. Local Debug, Production Release and Lint passed with both SDK dependencies in the aggregate permission-root checkpoint."
+    },
+    {
+      "area": "materialsAndTransitions",
+      "difference": "DStateViewModel owns default 350 ms ease-in-out emission/animation timing; construction and equal states do not start animations. Native Compose transitions retain stable keys and outgoing snapshots. DMaterial uses Haze and CupertinoMaterials 1.6.10, with centralized light/dark ultra-thin tint calibration against current iOS captures. Screen and sheet toolbars/footers, section headers and toolbar controls share this adapter. The root captures screens for cross-window dark sheet blur; separate inner sources include the rendered sheet material and its content so toolbar/footer panels sample the composed backdrop without self-sampling. The native dMaterial.isLayered input calibrates nested dark material, including opaque camera content. Android uses a 0.2 black scrim to match the reviewed iOS presentation. Missing backdrops and unsupported devices use an opaque fallback. Sheet material follows its content bounds. PhotoRemark and ReportReceived previews capture their actual light/black backgrounds. Apple uses its private native renderer; exact pixels, system safe areas and native animations remain platform-specific.",
+      "verification": "2026-11-29: final focused validation passed 28 cases on Pixel 7/API 36: six material pixel checks, one photo-card geometry/crop check, six presentation checks, three inset checks and 12 module previews. Material checks cover changing backgrounds, blur boundaries, cross-window capture, isolated bounds and nested panels over both translucent sheet content and an opaque camera backdrop. Final PhotoRemark samples are Android body 70/70/71 and toolbar 66/66/67 against iOS body 71/71/71 and toolbar approximately 67/68; the scrim sample is 202/202/202 on both. Whole-screen pixel identity is not claimed. Artifacts: build/visual-parity-20261129/native-final. Complete capture and publication evidence is recorded separately."
+    },
+    {
+      "area": "bottomSheetGeometry",
+      "difference": "Android ModalBottomSheet uses external s8 padding on all sides and adaptiveCornerRadius on all four outer corners, as requested. iOS retains native SwiftUI presentation geometry. Android reads screenCornerRadius from bottom-left WindowInsets on API 31+, converts px to dp and falls back to zero; adaptiveCornerRadius has an s16 minimum. Figma uses independent Pixel 7 SDK outline geometry and preserves iOS masks and 20 px pair spacing. The maximum Android sheet height preserves status-bar clearance outside the rounded surface, including ReportReceived.",
+      "verification": "The final 530-case native run build/android/runs/20261123T001021Z passed all three ScreenInsets and six PresentationParity cases, including outer margins, all four clipped corners, maximum-height status-bar clearance, pinned sections, intrinsic photo controls and equal toggle thumb widths. All 326 registered images were collected with unchanged sources and successful cleanup. Pixel 7/API 36 was used; physical-device geometry remains separate verification."
+    },
+    {
+      "area": "applicationConfiguration",
+      "difference": "Both clients decode required LegalConfig under ApplicationConfig.legal with legalDate, privacyPolicyUrl and termsAndConditionsUrl. UpdateConfig is a deliberate platform projection: iOS retains only appleUpdateUrl, Android retains only ruStoreUpdateUrl and googlePlayUpdateUrl. The backend returns the complete update object. Accepted consent and payment-request dates keep their existing semantic fields. Missing/null bootstrap fields use the same defaults; required legal, update, module and ultrasound sections remain required. Module maxima must be positive; unknown entitlement names are ignored only after validating their values.",
+      "verification": "2026-11-22: 92 focused backend configuration/billing tests passed; one PostgreSQL row-lock test was skipped without its dedicated database. All 27 iOS configuration/navigation/payment tests, 172 Android JVM tests and 25 native Pixel 7/API 36 cases passed. iOS Development/Production, Android Local Debug/Production Release, instrumentation APK and Android Lint passed. Tests require legal and each nested field, preserve accepted-date behavior and verify that UpdateConfig ignores and does not encode the other platform's fields. Native cases cover onboarding/legal consent, document routing, paywall and update destinations. Artifacts: build/legal-config. No real store installation or external payment is claimed."
+    },
+    {
+      "area": "bundledImageRendering",
+      "difference": "Both design systems expose DAssetImage(resource, contentMode, accessibilityElement, accessibilityIdentifier). Splash, paywall artwork and DAssetScaleImage use this primitive on both clients. SwiftUI Image and Compose Image remain internal rendering adapters. PhotoViewZoomableImage retains its separate native user-photo surface.",
+      "verification": "2026-11-22: iOS Development and Android Local/Production builds passed. Android full native captures include the splash and paywall states. Matching primitive names do not establish pixel-identical rendering."
+    },
+    {
+      "area": "componentPlatformInputs",
+      "difference": "Shared component names and relative parameter order follow iOS across client modules. DInfoBottomSheet and DImageAnnotationMarker use onTap, DToggle and DToggleCard use value, DTextField uses controller and DButtonBadgeData carries button badge values on both platforms. DBadge uses DBadgeData and DBadgeDataView. Asset, Badge and Markdown components have corresponding iOS folders and lowercase Android folders; DSegmentItem has its own source file on both platforms. Android DBottomSheet and DInfoBottomSheet require onDismiss because Compose needs an explicit close action; SwiftUI obtains dismiss from the environment. DTextField.onSubmit bridges the native IME action corresponding to the parent SwiftUI onSubmit modifier. DCard/DTextButton isSelected supplies the selected semantic trait corresponding to iOS accessibilityTraits. Kotlin object DToolbarButton owns nested Style and Content beside its composable function. Android image parameters are DrawableRes integer IDs; iOS uses ImageResource. DThemeWrapperModifier has one Android entry point, which constructs and installs the same theme. Presentation entry points use viewModel consistently. Private SwiftUI Layout, ViewModifier, ButtonStyle and preference-key helpers have their own files; Compose uses native layout/modifier functions without empty counterpart types. Compose animation content receives the outgoing immutable state snapshot explicitly where SwiftUI retains its native presentation. Kotlin enum companion factories correspond to Swift failable/custom initializers; data-class copy corresponds to copyWith. Swift external parameter labels may differ from internal variable names; callers share the external label semantics.",
+      "verification": "The 2026-11-22 API review preserves test identifiers and native behavior. Compilation, source-order review and focused test evidence are recorded in the ui-api-review checkpoint; these checks do not establish complete visual or E2E parity."
+    },
+    {
+      "area": "httpTransport",
+      "difference": "Alamofire/URLRequest and OkHttp retain native request/response types. Both reject redirects, default POST data to application/json, explicitly mark speech PCM as application/octet-stream and preserve App Check/owner/locale headers. SSE has a 30-second idle timeout with the configured overall resource deadline. Android request-body media type follows the explicit Content-Type header, including case-insensitive header names. Platform HTTP API differences include URL versus endpoint strings and native streaming/cancellation adapters.",
+      "verification": "Shared transport behavior is checked with local HTTP servers and synthetic credentials; successful remote App Check exchange is separate verification."
+    }
+  ],
+  "features": [
+    {
+      "iosModule": "About",
+      "androidModule": "About",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/about/AboutBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/about/viewmodel/AboutViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Default state, 0.6 bottom sheet, illustration, app version, contact text and an inline email link. Android opens the configured mailto through ClientPlatformActions. Coordinator and screen/button analytics are integrated. External mail-app delivery and paired full regression remain unverified.",
+      "verification": "MenuAboutInstrumentedTest verifies the actual annotated-link hit target and configured mailto callback. One fixed full-module preview passed."
+    },
+    {
+      "iosModule": "History",
+      "androidModule": "History",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/history/HistoryScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/history/viewmodel/HistoryViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/Content/Empty/Error states, shared day sections, localized calendar grouping, deduplicated database pagination, retained cards on page failure, phase/id-based live report updates and routing by the latest generation status. Native Compose viewport visibility controls pagination. Root, Coordinator and action analytics are integrated; paired full regression remains pending. Both clients open interrupted, failed, cancelled and completed entries in detail using the saved result. Only a currently active generation opens its progress presentation. Reappearance restores observation and reloads current data; cancellation rejects late pages and updates.",
+      "verification": "Six emulator cases cover real scrolling and page retry, raw offset/deduplication, duplicate requests, cancelled pages, initial error/empty rendering, live generation routing and DST-safe day grouping. Nine fixed full-module previews render, including ScrollEnd. Production and Local builds pass; full E2E and visual parity remain pending. Android Maestro checks cold reopening by patient, the exact number of reports and recovery after process death."
+    },
+    {
+      "iosModule": "ImportMedia",
+      "androidModule": "ImportMedia",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/importmedia/ImportMediaBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/importmedia/viewmodel/ImportMediaViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Default state/interface, two icon actions and 0.25 sheet. The selected action runs once from onDisappear after dismissal. Android media permission/picker adapters remain separate.",
+      "verification": "Native lifecycle test passed: gallery selection waits for onDisappear, runs once, and a later plain dismissal does not replay it. One fixed preview passed."
+    },
+    {
+      "iosModule": "LegalUpdate",
+      "androidModule": "LegalUpdate",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/legalupdate/LegalUpdateScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/legalupdate/viewmodel/LegalUpdateViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching AwaitingAcceptance/Error states, shared isLegalAccepted, inline document links, illustration and checkbox composition. Acceptance writes only the legal version, then routes to Scan. No network refresh, default examination-type write or loading phase. Coordinator and analytics are integrated.",
+      "verification": "Three native behavior cases and three fixed previews passed: required local write/retry, cancelled late completion and actual inline document hit targets. Full paired regression remains pending."
+    },
+    {
+      "iosModule": "Menu",
+      "androidModule": "Menu",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/menu/MenuScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/menu/viewmodel/MenuViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Content state with optional report count, silent supplementary-read failures, count-specific description, all destination actions and icon/card layout. SettingsAI remains available without subscription. Coordinator and shared analytics are integrated; paired full regression remains pending.",
+      "verification": "Three dedicated Menu cases verify pending/failed/cancelled count reads and destinations; shared lifecycle tests capture screen/button analytics. Six fixed previews passed, including ScrollEnd."
+    },
+    {
+      "iosModule": "NewVersion",
+      "androidModule": "NewVersion",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/newversion/NewVersionScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/newversion/viewmodel/NewVersionViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "The backend returns all three complete store URLs. iOS UpdateConfig declares only appleUpdateUrl; Android UpdateConfig declares only ruStoreUpdateUrl and googlePlayUpdateUrl. Each client ignores the other platform's fields when decoding. A higher major version stops initialization and carries the same configuration into the bootstrap screen. iOS opens appleUpdateUrl unchanged. Android StoreFactory shares current installer detection with reviews: RuStore and Google Play have one Update action; an absent, unknown or unreadable installer has two explicit store actions. No Android destination is embedded in BuildConfig. Bootstrap text, illustration and descriptions retain the shared presentation; store choice is Android-specific. Android has two registered full-module previews: MandatoryUpdate with a known store and UnknownStore with both destinations. The latter is an explicit platformVariant sharing the iOS MandatoryUpdate anchor. The base Android preview is 20 px below iOS; the additional unknown-store Android variant follows to its right with a 20 px gap on the same module row.",
+      "verification": "2026-11-22: 56 backend configuration tests, 19 iOS tests in four suites, 169 Android JVM tests and eight isolated Gradle configuration tests passed. iOS Development/Production and Android Local Debug/Production Release builds passed, as did Android Lint, focused Ruff, mypy and regression catalog checks. All 16 focused Pixel 7/API 36 instrumentation tests passed; they cover store buttons, bootstrap payloads, major/minor/patch gates and shared review selection; final native results are in build/update-config/native-result.json. Explicit store choices override subsequent installer changes; losing the installer before an automatic update exposes both choices. No live store installation or full backend mobile E2E is claimed. Preview follow-up: both actual registered variants passed assertions and were captured on a disposable Pixel 7/API 36; 172 JVM tests, Local Debug and instrumentation builds, Android Lint, 39 plugin tests and 34 runner/publication checks passed. Source and capture artifacts are in build/newversion-previews. This focused check did not publish Figma or repeat full E2E."
+    },
+    {
+      "iosModule": "OnBoarding",
+      "androidModule": "OnBoarding",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/onboarding/OnBoardingScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/onboarding/viewmodel/OnBoardingViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching seven state classes, five pages, legal links, consent validation and examination-type write. Completion saves the legal date and onboarding flag before Coordinator refreshes access and chooses Scan/Paywall. Back cancels pending work; errors retain the final page. Shared button analytics and eight named previews are present.",
+      "verification": "Five native behavior cases and eight fixed previews passed. Cases cover each persistence/network failure, retry, duplicate taps, late cancelled consent/status, required type write and inline legal navigation. Real backend E2E remains pending."
+    },
+    {
+      "iosModule": "PatientConsent",
+      "androidModule": "PatientConsent",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/patientconsent/PatientConsentBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/patientconsent/viewmodel/PatientConsentViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial state/interface, DInfoBottomSheet illustration, checkbox and confirm action. Every choice saves the inverse need-consent preference before dismissal/callback. Edits during a write remain visible; cancellation rejects late results. Shared analytics and three previews are present.",
+      "verification": "Three native behavior cases and all three fixed previews passed, including the visible error banner. Current-window message ownership has a separate native transition test."
+    },
+    {
+      "iosModule": "Permission",
+      "androidModule": "Permission",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/permission/PermissionBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/permission/viewmodel/PermissionViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Kind, DefaultState/StateInterface, title/description, half-height explanation and settings/back actions. PermissionManager gates camera and microphone in Scan. RuntimePermissionController uses ActivityResultRegistry and retains pending native results across Activity recreation. Android photo picker grants only selected URIs and does not request broad library access.",
+      "verification": "Eleven focused native checks passed: four runtime adapter cases, three Scan permission cases across all permission kinds, one settings/back UI case and three previews. First run used the test package context for camera creation; corrected to targetContext. Actual system permission dialogs and revocation during capture remain device checks. All 278 native cases and both builds passed in the aggregate permission-root checkpoint."
+    },
+    {
+      "iosModule": "PhotoLibraryPicker",
+      "androidModule": "PhotoLibraryPicker",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/permission/library/PhotoLibraryPickerRepresentableView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/permission/library/viewmodel/PhotoLibraryPickerViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Coordinator, RepresentableView, state interface and synchronous completion model. Android Activity Result picker grants selected URI access; Coordinator loads images in order, applies EXIF decoding and reports partial failure. Scan owns conversion to stored scan photos. Bitmap cleanup and a retained native adapter ViewModel handle Android memory/lifecycle. Completion/cancel analytics contain only item count. Native picker preview uses a separate Activity and cannot render in static Compose Canvas.",
+      "verification": "Four picker behavior cases, native system cancellation, a real system Activity preview, and Scan image conversion/limit integration passed. The initial native-window assertion expected the MediaProvider package but API 36 redirects into the modular Photo Picker; the corrected assertion and complete 278-case suite passed. Images are synthetic; original bitmap order and partial failure are checked. Physical-device/cloud-provider EXIF cases and Figma comparison remain pending. Artifacts: build/android/verification/permission-root-2026-11-17 and build/android/preview-check/permission-root."
+    },
+    {
+      "iosModule": "PhotoRemark",
+      "androidModule": "PhotoRemark",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/photoremark/PhotoRemarkBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/photoremark/viewmodel/PhotoRemarkViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching title/description Arguments, Default state, shared sheet title, Markdown body and Back action. The shared dark DMaterial adapter samples the underlying screen across windows; isolated previews without a backdrop use its opaque fallback.",
+      "verification": "Native marker interaction passes the selected point title/description and Back dismisses the sheet. One fixed preview passed. Artifacts: build/android/verification/photo-2026-11-17. Shared sheet color correction is included in the next aggregate run."
+    },
+    {
+      "iosModule": "PhotoView",
+      "androidModule": "PhotoView",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/photoview/PhotoViewScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/photoview/viewmodel/PhotoViewViewModel.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/photoview/PhotoViewZoomableImage.kt"
+      ],
+      "status": "partial",
+      "difference": "Photo getters, live observation, selection, nearest-neighbor deletion, persisted remark visibility, zoom bounds and normalized markers follow iOS. State Interface exposes the same copyWith contract. Double-tap animates image and markers together over 0.25 seconds; native pointer gestures remain Compose-specific. Five matching previews cover landscape, portrait, square, remarks and read-only reports. Native photo rendering belongs directly to PhotoViewZoomableImage on both platforms. The unused Android-only DPhoto and DPhotoPoint types were removed; Android Canvas and SwiftUI Image remain platform drawing implementations.",
+      "verification": "Four JVM geometry cases remain covered. Four existing emulator behavior cases and a marker-to-remark navigation case passed, with six PhotoView/PhotoRemark previews. Physical multitouch and paired visual equivalence remain unverified. Artifacts: build/android/verification/photo-2026-11-17. After namespace migration on 2026-11-21, all four PhotoView cases and the PhotoRemark interaction passed again; the JVM suite includes the four geometry cases. Artifacts: build/android-namespace."
+    },
+    {
+      "iosModule": "ReadyMadeTemplateList",
+      "androidModule": "ReadyMadeTemplateList",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/readymadetemplatelist/ReadyMadeTemplateListScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/readymadetemplatelist/viewmodel/ReadyMadeTemplateListViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Loading/Success/Error states, retained search controller, localized type/title/content search, expandable content, five matching loading cards, empty/no-results presentations and error retry. Owned requests reject late callbacks; cancelled loads resume. Selection pops before returning the entity.",
+      "verification": "Focused aggregate passed 49 native checks: 30 previews and 19 behavior cases, including shared form and both speech-selector suites. Eleven iOS tests in three suites and iOS Production build passed. Artifacts: build/android/verification/template-selector-2026-11-17. Real backend/device models and paired Figma regression remain unverified."
+    },
+    {
+      "iosModule": "ReportDetail",
+      "androidModule": "ReportDetail",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/report/reportdetail/ReportDetailScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/report/reportdetail/viewmodel/ReportDetailViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Mirrors stateless Content/GenerationLoading/Error phases with shared report, neural model and template snapshots; full examination fields, photo remark badges, actual and previous model cards, expandable text/Markdown, settings and repeated generation. Repeat serializes access checks, reads current repository preferences and selected template, preserves versions and opens ReportReceived without duplicate detail navigation. Owned operations/observations cancel and resume; photo arguments retain independent root observation. Native clipboard and Compose geometry are platform adapters.",
+      "verification": "16 focused native checks passed: seven report actions/lifecycle cases, three expandable content behavior cases and six matching iOS previews. Four iOS generation/cancellation cases passed; the first test run had an invalid empty navigation path, fixed in the fixture. Local Debug, Production Release, 164 JVM tests, Lint, formatter, architecture and contract checks passed. A later 449-case aggregate checkpoint also passed before the last UI changes; final aggregate evidence is listed separately. Those native checks used an offline repository. Artifacts: build/android/verification/report-detail-2026-11-17 and build/android/preview-check/report-detail. Android Maestro checks the examination number, patient, entered findings and final conclusion on reopening two distinct saved records."
+    },
+    {
+      "iosModule": "ReportReceived",
+      "androidModule": "ReportReceived",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/report/reportreceived/ReportReceivedBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/report/reportreceived/viewmodel/ReportReceivedViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Mirrors Content/Loading/DeliveryError states, actual-report streaming, first-token shimmer, interrupted/failed/cancelled retry, navigation availability, captured work email and Pro gating. Updates during delivery retain the loading phase and latest report; duplicate and cancelled operations cannot overwrite a new presentation. Kotlin uses native clipboard and coroutines; full-height sheets respect Android system bars. The shared dark DMaterial adapter blurs the underlying screen and uses separate toolbar/footer materials; native rendering remains platform-specific.",
+      "verification": "43 focused native checks passed: 34 matching iOS previews, seven ReportReceived behavior cases and two shared inset cases. Five iOS observation/delivery/retry tests passed, including typed connection errors and cancelled old retries. Initial screenshots exposed system-bar overlap and clipboard preview residue; fixed and recaptured. SMTP and Figma comparison remain unverified. Artifacts: build/android/verification/report-received-2026-11-17 and build/android/preview-check/report-received. Android Maestro checks streaming against the isolated API/worker, original partial text during a connection failure, and completion of the same job after Retry. The worker uses the local mock model."
+    },
+    {
+      "iosModule": "RequestLimitExceeded",
+      "androidModule": "RequestLimitExceeded",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/limitexceeded/RequestLimitExceededBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/limitexceeded/viewmodel/RequestLimitExceededViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Default state/interface and DInfoBottomSheet with the original Stars asset, description and subscription-management button. Coordinator dismisses the sheet before opening Paywall; shared analytics event is present.",
+      "verification": "Native dismissal-before-Paywall test and one fixed preview passed. Stars.png is byte-identical to the iOS asset."
+    },
+    {
+      "iosModule": "Scan",
+      "androidModule": "Scan",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/scan/scan/ScanScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/scan/scan/viewmodel/ScanViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching form controllers, focus order, fields, form/photo persistence, untouched-field draft restoration, serialized retryable autosave, generation snapshots and input/media composition. Fresh report-generation access now goes through Coordinator. Shared root callbacks, Coordinator and action analytics are integrated; full visual equivalence still needs review.",
+      "verification": "Nine emulator behavior tests cover restoration races, typed-then-cleared edits, read/write/clear failures, photo-only saves, cancelled generation and retained generated reports. Nine JVM cases cover DraftAutosaver and atomic voice patches. Twelve fixed module previews render with real ScrollEnd positions; these are not full regression evidence."
+    },
+    {
+      "iosModule": "ScanCamera",
+      "androidModule": "ScanCamera",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/scan/scancamera/ScanCameraBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/scan/scancamera/viewmodel/ScanCameraViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Dedicated camera module mirrors PreparationLoading, Ready, CaptureLoading and Stopped presentations, 3:2 frame, capture/deletion actions and photo limits. Both platforms derive these presentations from DCameraSessionState rather than parallel booleans. Capture callbacks return Result; errors restore the usable screen for retry and use localized messages. DDeviceCameraController and DSimulatorCameraController names match. CameraX/AVFoundation, native preview layout and permissions remain platform adapters. Fixed Preview variants remain unchanged.",
+      "verification": "2026-11-22: ten iOS session/crop tests plus ScanCameraRegressionTests passed. Eight focused Android emulator tests cover native CameraX capture, failed captures, duplicate taps, photo limits, cancellation, reopening, stale callbacks and cropping. Local Debug/Development, Production, instrumentation/regression compilation and all 183 Android JVM tests passed. Physical devices and complete UI/E2E regression were not exercised. Artifacts: build/camera-session-parity."
+    },
+    {
+      "iosModule": "ScanSpeech",
+      "androidModule": "ScanSpeech",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/scan/scanspeech/ScanSpeechBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/scan/scanspeech/viewmodel/ScanSpeechViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching module state composition and content/bottom view decomposition; native Android recording/provider implementations differ. T-one retains audio on failure, reuses combined proposals, and requires field review. Edited text uses a new parse operation.",
+      "verification": "Emulator tests prove no duplicate T-one parsing, edited-text reparse, explicit field application and rejection of a late dismissed transcript. Physical capture, local model quality and visual equivalence remain unverified."
+    },
+    {
+      "iosModule": "SelectDateOfBirth",
+      "androidModule": "SelectDateOfBirth",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selectdateofbirth/SelectDateOfBirthBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selectdateofbirth/viewmodel/SelectDateOfBirthViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching LocalDate selection, default today, 100-calendar-year range, dismiss-before-selection callback and half-height sheet. Android NumberPicker wheels use the injected locale; they replace SwiftUI DatePicker without UTC conversion or process-locale mutation. Coordinator and shared action analytics are integrated; paired visual regression remains pending.",
+      "verification": "Three emulator cases verify localized month labels, native editable year controls, leap-day preservation/clamping, both range bounds and dismissal callback order. One fixed module preview renders."
+    },
+    {
+      "iosModule": "SelectNeuralModel",
+      "androidModule": "SelectNeuralModel",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selectneuralmodel/SelectNeuralModelBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selectneuralmodel/viewmodel/SelectNeuralModelViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial state with currentValue, model metadata, selected row, Pro/coming-soon badges, availability, persistence-before-dismissal, retry and cancellation. Coordinator owns paid model selection and shared analytics are integrated. Full root/navigation regression remains pending.",
+      "verification": "Four emulator invariant tests passed: retry after failure, paid access routing, unavailable models and late callbacks. Two fixed module previews render, including ScrollEnd. Full navigation and visual regression remain pending."
+    },
+    {
+      "iosModule": "SelectTemplate",
+      "androidModule": "SelectTemplate",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selecttemplate/SelectTemplateBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selecttemplate/viewmodel/SelectTemplateViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Uses preloaded templates, SelectTemplateContentState, current selection, persistence-before-dismissal and the matching template row composition. Root callbacks are explicitly injected at the entry view, as on iOS.",
+      "verification": "Two fixed module previews render, including ScrollEnd. Failure/cancellation selection tests and full navigation regression remain pending."
+    },
+    {
+      "iosModule": "SelectTranscriber",
+      "androidModule": "SelectTranscriber",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selecttranscriber/SelectTranscriberBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selecttranscriber/viewmodel/SelectTranscriberViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Android offers WhisperKit base on supported ARM64/4 KB devices, an installed on-device SpeechRecognizer language, and Russian T-one. Apple engines remain iOS-only. DSpeechFactory owns native availability. WhisperKit selection does not await the separate system recognizer check; unavailable stale options cannot be saved. Preview variants cover each local engine and both engines being unavailable. Android-specific variants map to the corresponding iOS selection anchor.",
+      "verification": "2026-11-22: 13 focused native behavior tests passed (two WhisperKit selection, three system selection and eight Storage tests), including actual model-directory deletion through confirmation without clinical cleanup. Fourteen affected full-module previews passed and produced screenshots. JVM suite: 183 passed. Local Debug, Production Release, instrumentation compilation and Android Lint passed. Artifacts: build/whisperkit-android-integration. These focused checks are not a complete E2E or paired Figma regression."
+    },
+    {
+      "iosModule": "SelectTranscriptParser",
+      "androidModule": "SelectTranscriptParser",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selecttranscriptparser/SelectTranscriptParserBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selecttranscriptparser/viewmodel/SelectTranscriptParserViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching options/current value and Default state/interface. Gemini Nano replaces Foundation Models, asynchronous availability is checked again before a local selection, server stays selectable while availability is pending. Native lifecycle resumes checks; no implicit fallback. Spacing and enabled/selected appearance follow iOS. Both previews now use deterministic available/unavailable fixtures.",
+      "verification": "Focused aggregate passed 49 native checks: 30 previews and 19 behavior cases, including shared form and both speech-selector suites. Eleven iOS tests in three suites and iOS Production build passed. Artifacts: build/android/verification/template-selector-2026-11-17. Real backend/device models and paired Figma regression remain unverified."
+    },
+    {
+      "iosModule": "SelectUltrasoundExaminationType",
+      "androidModule": "SelectUltrasoundExaminationType",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selectultrasoundexaminationtype/SelectUltrasoundExaminationTypeBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/select/selectultrasoundexaminationtype/viewmodel/SelectUltrasoundExaminationTypeViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Content state, currentValue, recent IDs, item/section identities, pinned group headers and selected rows. The required selection saves before dismissal. Optional history reads fail silently; the optional record task may finish after the sheet closes, matching the iOS unstructured Task.",
+      "verification": "Four native behavior cases passed. Both ScrollEnd previews passed after making the final footer measurable and repeating the scroll when modal insets finish measuring. Full paired regression remains pending."
+    },
+    {
+      "iosModule": "SettingsAI",
+      "androidModule": "SettingsAI",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/settingsai/SettingsAIScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/settingsai/viewmodel/SettingsAIViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/Error states, stable numeric controllers, 0–2 temperature and 1–4096 token validation, focus toolbar, entitlement gating, retained edits during saving, T-one effective server parser and full form composition. Gemini Nano availability is asynchronous and is checked before saving an explicit local parser. Root callbacks, Coordinator, analytics and cancellation are synchronized; full visual comparison remains a separate verification scope.",
+      "verification": "Seven emulator tests cover validation and focus, lost entitlement, unavailable Gemini Nano, T-one retained parser choice, failed write/retry, edits during write, duplicate taps and cancelled availability. Six fixed module previews render, including ScrollEnd."
+    },
+    {
+      "iosModule": "Share",
+      "androidModule": "Share",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/share/ShareBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/share/viewmodel/ShareViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/Loading/Error states, immutable report and email snapshot, four actions, paid-feature gating and 0.4/0.3 sheet. Owned email delivery rejects duplicate and stale results and retains the report on failure. Android native mail and chooser Intents replace UIApplication/ShareLink. DListButton keeps its enabled appearance during loading on both platforms.",
+      "verification": "Fourteen focused native cases passed: six module previews, seven Share behavior cases and one shared DListButton case. Native Intents are intercepted without external delivery. Artifacts: build/android/verification/share-2026-11-17. SMTP and paired regression remain unverified."
+    },
+    {
+      "iosModule": "Storage",
+      "androidModule": "Storage",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storage/StorageScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storage/viewmodel/StorageViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/Error states, card layout, confirmation callbacks, route identity and serialized local operations. Both clients call the report repository from Storage and notify UltrasoundRoot only after deletion commits. Cleanup finishes after UI cancellation; report-only deletion preserves preferences and full deletion resets them. Android now owns the WhisperKit model cache and offers the matching deletion card, confirmation and success/error behavior. The entry view injects the Android model service; previews inject fixed availability. Deletion cancels model preparation/inference and removes only its cache directory. System-managed speech/AICore models remain outside this operation.",
+      "verification": "2026-11-22: 13 focused native behavior tests passed (two WhisperKit selection, three system selection and eight Storage tests), including actual model-directory deletion through confirmation without clinical cleanup. Fourteen affected full-module previews passed and produced screenshots. JVM suite: 183 passed. Local Debug, Production Release, instrumentation compilation and Android Lint passed. Artifacts: build/whisperkit-android-integration. These focused checks are not a complete E2E or paired Figma regression."
+    },
+    {
+      "iosModule": "StorageClearAll",
+      "androidModule": "StorageClearAll",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storageclearall/StorageClearAllBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storageclearall/viewmodel/StorageClearAllViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Default state and optional owner callback. Confirmation dismisses the sheet before invoking the owner; the owner performs deletion. Title, warning artwork, description and primary button follow iOS.",
+      "verification": "Eight Android Storage behavior cases now include WhisperKit cache deletion. Existing clinical cleanup checks preserve callback order, confirmation dismissal, stale-result rejection, failure/retry and preference scope. Three existing confirmation previews remain registered. Native materials remain platform-specific; complete paired regression was not rerun."
+    },
+    {
+      "iosModule": "StorageClearProtocols",
+      "androidModule": "StorageClearProtocols",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storageclearprotocols/StorageClearProtocolsBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storageclearprotocols/viewmodel/StorageClearProtocolsViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Default state and optional owner callback. Confirmation dismisses the sheet before invoking the owner; the owner performs deletion. Title, warning artwork, description and primary button follow iOS.",
+      "verification": "Eight Android Storage behavior cases now include WhisperKit cache deletion. Existing clinical cleanup checks preserve callback order, confirmation dismissal, stale-result rejection, failure/retry and preference scope. Three existing confirmation previews remain registered. Native materials remain platform-specific; complete paired regression was not rerun."
+    },
+    {
+      "iosModule": "StorageClearSpeechModel",
+      "androidModule": "StorageClearSpeechModel",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storageclearspeechmodel/StorageClearSpeechModelBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storageclearspeechmodel/viewmodel/StorageClearSpeechModelViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Default state and optional owner callback. Confirmation dismisses the sheet before invoking the owner; Storage deletes the application-owned WhisperKit cache and reports success only after deletion. Title, warning artwork, description and primary button follow iOS. Android never deletes system-managed speech/AICore models.",
+      "verification": "2026-11-22: 13 focused native behavior tests passed (two WhisperKit selection, three system selection and eight Storage tests), including actual model-directory deletion through confirmation without clinical cleanup. Fourteen affected full-module previews passed and produced screenshots. JVM suite: 183 passed. Local Debug, Production Release, instrumentation compilation and Android Lint passed. Artifacts: build/whisperkit-android-integration. These focused checks are not a complete E2E or paired Figma regression."
+    },
+    {
+      "iosModule": "SubscriptionAutoRenewalDisabling",
+      "androidModule": "SubscriptionAutoRenewalDisabling",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionautorenewaldisabling/SubscriptionAutoRenewalDisablingBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionautorenewaldisabling/viewmodel/SubscriptionAutoRenewalDisablingViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/Loading classes, DInfoBottomSheet illustration and 0.6 fraction, root-owned disable operation, error retry and onDisableSuccess after dismissal. Back cancels module callbacks; provider reconciliation belongs to the root. Coordinator and analytics are integrated; real renewal evidence remains pending.",
+      "verification": "Two native cases cover duplicate taps, enabled loading action, failure/retry and late success after cancellation. Both fixed previews passed. The request uses an offline double and does not establish a real renewal cancellation."
+    },
+    {
+      "iosModule": "SubscriptionChange",
+      "androidModule": "SubscriptionChange",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionchange/SubscriptionChangeBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionchange/viewmodel/SubscriptionChangeViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching source argument, Default state, source-specific description and DInfoBottomSheet illustration. Confirm dismisses the sheet before opening Paywall; repeated taps after dismissal do not push another screen. Coordinator and analytics are integrated; complete navigation regression remains pending.",
+      "verification": "Manage native test covers source, dismissal and exactly one paywall push. Both provider-description previews passed; Apple describes existing cross-device access, not an Android StoreKit purchase."
+    },
+    {
+      "iosModule": "SubscriptionManage",
+      "androidModule": "SubscriptionManage",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionmanage/SubscriptionManageScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionmanage/viewmodel/SubscriptionManageViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Active/Inactive and scenario-specific loading/error classes, mandatory module-owned catalog, root status callbacks, retained catalog on failure, live access updates, change-plan confirmation, recovery-key copy, renewal and support actions. Card composition and 23 previews follow iOS. Android has no StoreKit management/refund SDK; recovered Apple access routes refunds to support. Coordinator and analytics are integrated; full backend E2E remains pending.",
+      "verification": "Six native cases cover required catalog/retry, missing tiers and removed products, live status, cancellation, restoration, serialized copy and callback/navigation order. Twenty-three fixed previews passed. External clipboard/mail delivery and signed payment evidence remain separate."
+    },
+    {
+      "iosModule": "SubscriptionPaywall",
+      "androidModule": "SubscriptionPaywall",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionpaywall/SubscriptionPaywallScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionpaywall/viewmodel/SubscriptionPaywallViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching immutable catalog, purchase, restoration, operation-error and pending states retain tiers, selection and renewal choice. Sorted periods, backend prices/benefits, legal links, bounded payment checks, exact confirmation, recovery routing and stretchy header follow iOS. Fifteen Android-applicable previews correspond to the shared states; StoreKit-only price previews remain platform-specific. Coordinator and analytics are integrated; full E2E pairing and remaining material/transition adaptation remain pending.",
+      "verification": "Six native cases cover selection, duplicate purchases, pending/old-access guard, bounded checking, retained catalog/error retry, late results and recovery without access. Fifteen previews and one stretchy-header gesture case passed. No real payment was made."
+    },
+    {
+      "iosModule": "SubscriptionRecovery",
+      "androidModule": "SubscriptionRecovery",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionrecovery/SubscriptionRecoveryScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/subscription/subscriptionrecovery/viewmodel/SubscriptionRecoveryViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching stateless Initial/RestoreLoading phases, stable recoveryTextController, focus and keyboard action. Trimmed captured key, retained later edits, nil-access error, root update before success and callback after pop follow iOS. Android uses Compose focus/keyboard mechanics. Coordinator and analytics are integrated; real owner recovery remains pending.",
+      "verification": "Two dedicated native cases cover retained edits/retry, trimming, duplicate actions, cancellation and late-result rejection. The Paywall suite additionally checks recovery without access. Eight fixed previews passed with synthetic keys only."
+    },
+    {
+      "iosModule": "TemplateAdd",
+      "androidModule": "TemplateAdd",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/templateadd/TemplateAddScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/templateadd/viewmodel/TemplateAddViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/Error states, name/template controllers, focus and validation, remembered examination type, ready-made selection, stable template ID, required save before callbacks, retained later edits and duplicate/cancel guards. RouterBuilder now preserves supplied arguments from Scan and TemplateList.",
+      "verification": "Focused aggregate passed 49 native checks: 30 previews and 19 behavior cases, including shared form and both speech-selector suites. Eleven iOS tests in three suites and iOS Production build passed. Artifacts: build/android/verification/template-selector-2026-11-17. Real backend/device models and paired Figma regression remain unverified."
+    },
+    {
+      "iosModule": "TemplateDelete",
+      "androidModule": "TemplateDelete",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/tempaltedelete/TemplateDeleteBottomSheetView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/tempaltedelete/viewmodel/TemplateDeleteViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Default state, callback-only confirmation after dismissal, question artwork and 0.5 DInfoBottomSheet. The editor owns required deletion and error handling.",
+      "verification": "Focused aggregate passed 49 native checks: 30 previews and 19 behavior cases, including shared form and both speech-selector suites. Eleven iOS tests in three suites and iOS Production build passed. Artifacts: build/android/verification/template-selector-2026-11-17. Real backend/device models and paired Figma regression remain unverified."
+    },
+    {
+      "iosModule": "TemplateEdit",
+      "androidModule": "TemplateEdit",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/templateedit/TemplateEditScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/templateedit/viewmodel/TemplateEditViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/InitializationError/Error states, repository-owned read, stable controllers, focus, type selection, save and deletion confirmation. Both clients preserve text typed then cleared during delayed/retried reads; cancelled reads resume on reappearance. Failed local operations retain the form; new edits prevent dismissal after saving.",
+      "verification": "Focused aggregate passed 49 native checks: 30 previews and 19 behavior cases, including shared form and both speech-selector suites. Eleven iOS tests in three suites and iOS Production build passed. Artifacts: build/android/verification/template-selector-2026-11-17. Real backend/device models and paired Figma regression remain unverified."
+    },
+    {
+      "iosModule": "TemplateList",
+      "androidModule": "TemplateList",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/templatelist/TemplateListScreenView.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/template/templatelist/viewmodel/TemplateListViewModel.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/Empty/Content/Error states, item-card and empty illustration composition, add/edit callbacks and retry. Both clients refresh on reappearance, serialize reads, retain loaded items on refresh failure and use no loading presentation for local I/O.",
+      "verification": "Focused aggregate passed 49 native checks: 30 previews and 19 behavior cases, including shared form and both speech-selector suites. Eleven iOS tests in three suites and iOS Production build passed. Artifacts: build/android/verification/template-selector-2026-11-17. Real backend/device models and paired Figma regression remain unverified."
+    },
+    {
+      "iosModule": "WebDocument",
+      "androidModule": "WebDocument",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/webdocument/viewmodel/WebDocumentViewModel.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/webdocument/WebDocumentBottomSheetView.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Loading/Success/Error states, source-state identity, retry scope, ContentView and BottomView. Native Android WebView owns loading, mail links and disposal. It uses the shared legal HTML/CSS/JS with language and top/bottom insets; JavaScript is required for that document-owned behavior and has no native JS bridge. Debug previews embed current legal source/assets. Native HTTP failure callbacks also reject main-frame HTTP errors.",
+      "verification": "Seven fixed previews and four behavior cases passed. Tests exercise actual WebView HTML/JavaScript, Russian language, measured insets, failed network request/retry and detached-view callback rejection. The first failed assertion searched the Activity tree instead of the separate sheet window; Espresso window lookup passed. Artifacts: build/android/verification/webdocument-2026-11-17. Remote hosted legal pages and paired regression remain pending."
+    },
+    {
+      "iosModule": "WorkSettings",
+      "androidModule": "WorkSettings",
+      "androidSources": [
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/worksettings/viewmodel/WorkSettingsViewModel.kt",
+        "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/worksettings/WorkSettingsScreenView.kt"
+      ],
+      "status": "partial",
+      "difference": "Matching Initial/Error states, stable emailTextController, input formatting/validation, preference getters and captured onSaved values. Local writes serialize without loading or disabling the form; later edits prevent dismissal. Compose focus scrolling and keyboard toolbar replace SwiftUI focus mechanics. Coordinator and analytics are integrated.",
+      "verification": "Five native cases cover email validation, retained edits, duplicate writes, failure/retry, clearing email and cancellation. Six fixed full-module previews passed. Full paired regression remains pending."
+    }
+  ],
+  "verificationCheckpoints": [
+    {
+      "scope": "Complete isolated Android native run before the final material/animation/Markdown changes",
+      "run": "build/android/runs/20261117T041654Z",
+      "nativeCases": 449,
+      "previews": 245,
+      "functionalCaptures": 6,
+      "status": "passed",
+      "limits": "Offline native behavior only; no backend/payment/device-quality claim"
+    },
+    {
+      "scope": "Material, insets, Markdown typography and functional capture retry",
+      "run": "build/android/verification/material-2026-11-17",
+      "nativeCases": 21,
+      "status": "passed"
+    },
+    {
+      "scope": "State animations and affected module behavior",
+      "run": "build/android/verification/animation-2026-11-17",
+      "nativeCases": 41,
+      "status": "passed"
+    },
+    {
+      "scope": "Markdown rendering including image decoding",
+      "run": "build/android/verification/markdown-image-2026-11-17",
+      "nativeCases": 4,
+      "status": "passed"
+    },
+    {
+      "scope": "Complete isolated Android native run before the close-button cutout correction",
+      "run": "build/android/runs/20261117T053607Z",
+      "nativeCases": 452,
+      "previews": 245,
+      "behaviorCases": 207,
+      "functionalCaptures": 6,
+      "screenshots": 251,
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "limits": "Native offline behavior only; backend E2E, SMTP, billing, physical camera/microphone and Gemini Nano quality remain unverified. Prior 20261117T052406Z failed during package uninstall after 452 passed tests and remains failed."
+    },
+    {
+      "scope": "Complete iOS full-module Preview capture after the fixed delivery-preview lifecycle correction",
+      "run": "build/previews/runs/20261117T055530Z",
+      "previews": 249,
+      "screenshots": 249,
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "limits": "Rendering only; no functional E2E run. Figma supplement retained 242 iOS previews and added seven missing states."
+    },
+    {
+      "scope": "Complete isolated Android native run including close-button and Scan photo-caption corrections",
+      "run": "build/android/runs/20261117T063218Z",
+      "nativeCases": 452,
+      "previews": 245,
+      "behaviorCases": 207,
+      "functionalCaptures": 6,
+      "screenshots": 251,
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "limits": "Native offline behavior; backend E2E, SMTP, billing, physical camera/microphone and Gemini Nano quality remain unverified. Prior 20261117T062128Z passed its tests but exceeded the old emulator shutdown deadline; it remains failed.",
+      "figma": {
+        "receipt": "build/android/runs/20261117T063218Z/figma-receipt.json",
+        "pairedImages": 251,
+        "gap": 20,
+        "preservedIOS": true
+      }
+    },
+    {
+      "scope": "Complete isolated Android native run with external bottom-sheet spacing and four rounded outer corners",
+      "run": "build/android/runs/20261117T071000Z",
+      "nativeCases": 453,
+      "previews": 245,
+      "behaviorCases": 208,
+      "functionalCaptures": 6,
+      "screenshots": 251,
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "deviceProfile": "Pixel 7 / Android 16 API 36 / ARM64 / 1080x2400",
+      "limits": "Offline native behavior only. Backend E2E, SMTP, billing, physical camera/microphone and Gemini Nano quality remain unverified.",
+      "figma": {
+        "receipt": "build/android/runs/20261117T071000Z/figma-receipt.json",
+        "pairedImages": 251,
+        "gap": 20,
+        "preservedIOS": true,
+        "screenShape": "pixel7",
+        "layoutVersion": "mobile-pairs-v12"
+      }
+    },
+    {
+      "scope": "Local-Clean full clinical and secure database reset",
+      "run": "build/android/verification/local-clean-2026-11-18-device",
+      "nativeCases": 2,
+      "jvmCases": 166,
+      "iosTests": 19,
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "limits": "Focused offline storage and initialization checks; no backend/Firebase request, IDE launch interaction or full UI regression. Prior emulator boot attempts failed for disk space before test execution."
+    },
+    {
+      "scope": "Android backend E2E for report recovery and saved history",
+      "run": "build/android/e2e/20261118T154636491411Z",
+      "status": "passed",
+      "deviceProfile": "Pixel 7 / Android 16 API 36 / ARM64 / ru-RU",
+      "maestroCases": 5,
+      "maestroPhases": 8,
+      "screenshots": 9,
+      "generationRequests": 4,
+      "completedJobs": 4,
+      "limits": "Local Firebase debug installation and synthetic Pro owner. Real API, worker and PostgreSQL with mock generation. Independent Android run."
+    },
+    {
+      "scope": "Complete isolated Android native run before namespace migration",
+      "run": "build/android/runs/20261119T110755Z",
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "nativeCases": 487,
+      "previews": 245,
+      "functionalCaptures": 57,
+      "screenshots": 302,
+      "limits": "Historical evidence for that run, not the current namespace migration. Native rendering and offline behavior only."
+    },
+    {
+      "scope": "Complete shared Android backend E2E run before namespace migration",
+      "run": "build/android/shared-e2e/20261119T114636015740Z",
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "maestroCases": 103,
+      "screenshots": 194,
+      "limits": "Historical evidence for that run. Real App Check, API, PostgreSQL and report worker with mock generation and quarantined mail. Synthetic billing state; no provider payment or physical device quality claim."
+    },
+    {
+      "scope": "Android namespace migration and PhotoView native rendering ownership, 2026-11-21",
+      "run": "build/android-namespace",
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "nativeCases": 8,
+      "jvmCases": 166,
+      "configurationCases": 7,
+      "builds": [
+        "localDebug",
+        "productionRelease",
+        "localDebugAndroidTest"
+      ],
+      "lint": "passed",
+      "limits": "Focused photo and initialization tests on a disposable Pixel 7/API 36 emulator. Full regression and Figma publication were not repeated. Production APK remains unsigned; no store installation, provider payment or physical device verification."
+    },
+    {
+      "scope": "Fixed Android Local App Check token configuration, 2026-11-21",
+      "run": "build/android-appcheck",
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "nativeCases": 9,
+      "jvmCases": 166,
+      "configurationCases": 8,
+      "builds": [
+        "localDebug",
+        "productionRelease",
+        "localDebugAndroidTest"
+      ],
+      "lint": "passed",
+      "limits": "Official SDK resource selection verified offline on a disposable Pixel 7/API 36. Release token/provider exclusion verified in the APK. No production attestation, full E2E, provider payment, telemetry delivery or physical-device quality check."
+    },
+    {
+      "scope": "Explicit module dependencies and shared image composition, 2026-11-22",
+      "run": "build/android/runs/20261122T002441Z",
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "nativeCases": 494,
+      "jvmCases": 172,
+      "previewImages": 246,
+      "functionalImages": 58,
+      "builds": [
+        "localDebug",
+        "productionRelease",
+        "localDebugAndroidTest",
+        "iOS Debug-Development"
+      ],
+      "lint": "passed",
+      "limits": "Complete registered Android native suite with offline dependencies on disposable Pixel 7/API 36. Not backend E2E, physical-device operation, successful Gemini Nano inference or provider payment. Figma publication updates only previews and retains existing regression captures.",
+      "figma": {
+        "receipt": "build/android/runs/20261122T002441Z/figma-receipt.json",
+        "pairedImages": 246,
+        "gap": 20,
+        "preservedIOS": true,
+        "layoutVersion": "mobile-pairs-v13",
+        "isPreviewOnly": true
+      }
+    },
+    {
+      "scope": "Complete iOS full-module Preview refresh after shared image composition, 2026-11-22",
+      "run": "build/previews/runs/20261122T003455Z",
+      "previews": 249,
+      "screenshots": 249,
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "limits": "Rendering only; no functional iOS E2E run. Figma refresh retains existing regression captures. Android previews are published separately below the corresponding iOS frames.",
+      "figma": {
+        "receipt": "build/previews/runs/20261122T003455Z/figma-receipt.json",
+        "images": 249,
+        "layoutVersion": "mobile-pairs-v13"
+      }
+    },
+    {
+      "scope": "Focused module previews and Kotlin argument formatting, 2026-11-22",
+      "run": "build/android/runs/20261122T134213Z",
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "nativeCases": 510,
+      "jvmCases": 172,
+      "previewImages": 262,
+      "focusedPreviewImages": 16,
+      "functionalImages": 58,
+      "builds": [
+        "localDebug",
+        "localDebugAndroidTest"
+      ],
+      "lint": "passed",
+      "limits": "Complete registered Android native suite with offline dependencies on disposable Pixel 7/API 36. Focused captures assert the actual field, native IME and Previous/Next/Done toolbar. Not backend E2E, physical-device operation, successful Gemini Nano inference or provider payment. Figma publication updates only previews and retains existing regression captures.",
+      "figma": {
+        "receipt": "build/android/runs/20261122T134213Z/figma-receipt.json",
+        "pairedImages": 262,
+        "gap": 20,
+        "preservedIOS": true,
+        "layoutVersion": "mobile-pairs-v13",
+        "isPreviewOnly": true
+      }
+    },
+    {
+      "scope": "Complete iOS module Preview refresh with native keyboard focus, 2026-11-22",
+      "run": "build/previews/runs/20261122T143350Z",
+      "previews": 265,
+      "screenshots": 265,
+      "focusedPreviews": 16,
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "limits": "Rendering only; no functional iOS E2E run. Focused captures wait for actual focus and the system keyboard, dismiss the first-use QuickPath introduction and assert Previous/Next/Done toolbar controls. All 16 focused pairs were visually reviewed. Figma refresh retains existing regression captures. Android previews are published separately below the corresponding iOS frames.",
+      "figma": {
+        "receipt": "build/previews/runs/20261122T143350Z/figma-receipt.json",
+        "images": 265,
+        "layoutVersion": "mobile-pairs-v13"
+      }
+    },
+    {
+      "scope": "Shared UI APIs, parameter order and explicit Swift argument labels, 2026-11-22",
+      "run": "build/ui-api-review",
+      "status": "passed",
+      "cleanupStatus": "passed",
+      "sharedSignaturePairs": 545,
+      "signatureOrderMismatches": 0,
+      "iosTests": 77,
+      "androidJvmTests": 173,
+      "regressionToolTests": 192,
+      "harnessTests": 48,
+      "swiftFormatterTests": 22,
+      "verification": "iOS Debug-Development builds, Local regression app/test compilation and 77 focused native tests pass on a disposable iPhone 17/iOS 26.5 simulator. Android Local Debug APK, instrumentation compilation, JVM tests and Lint pass. Both format checks, architecture checks, shared contracts, generated regression catalogs and harness synchronization pass. Four maintained Swift audio tools pass type checking without running synthesis, recognition or model evaluations. The simulator was deleted.",
+      "limits": "The signature inventory checks the relative order of same-named parameters in corresponding files; platform-only inputs need semantic review. No new full mobile E2E run, Android runtime capture, payment/provider verification or Figma publication is claimed. Earlier immutable screenshots and publication receipts retain their original source fingerprints.",
+      "changes": "DInfoBottomSheet.action to onTap, DButtonBadge to DButtonBadgeData, DToggleCard.isOn to value and DTextField.inputTextController to controller on both platforms. iOS DBottomSheetType and DButtonStyleType have separate files. Android theme installation has one entry point; the unused scalar DTextField overload is removed. Shared constructors and post methods follow iOS parameter order, with named call arguments preserving evaluation order. Owned Swift functions and initializers use explicit labels, preserving imposed SDK signatures and nested types. The focused Preview generator recognizes previewFocus(value:) and rejects unsupported focus signatures."
+    },
+    {
+      "scope": "UI component folders, badge names, marker callback and toggle value, 2026-11-22",
+      "run": "build/ui-components-organization",
+      "status": "passed",
+      "androidJvmTests": 173,
+      "changes": "Moved three asset components into Component/Asset and component/asset, three badge components into Component/Badge and component/badge, and DMarkdown into the existing Markdown folders. Renamed DBadgeItem to DBadgeData and DBadgeItemView to DBadgeDataView. Renamed DImageAnnotationMarker.action to onTap and DToggle.isOn to value, updating all call sites on both platforms. Extracted iOS DSegmentItem to its own file, matching the existing Android layout. Updated both Xcode synchronized-folder membership sets and the shared Boolean naming exception.",
+      "verification": "Reviewed scoped diffs against source backups: moved implementations retain their contents apart from requested identifier replacements; callbacks, bindings and test identifiers are preserved. iOS Debug-Development build and Android Local Debug APK build pass. All 173 Android JVM tests pass with no failures or skips; instrumentation Kotlin compilation and Android Lint pass. Both formatting checks, architecture checks and regression catalog validation pass. The catalog still contains 265 iOS and 262 Android full-module previews.",
+      "limits": "This change only reorganizes files and renames component APIs. No new iOS test execution, Android device execution, full E2E run, screenshot capture or Figma publication is claimed. Earlier run artifacts and publication receipts retain their original source fingerprints."
+    },
+    {
+      "scope": "Android Git submodules and Gradle composite builds, 2026-11-22",
+      "run": "build/android-git-dependencies",
+      "status": "passed",
+      "androidJvmTests": 173,
+      "gradleConfigurationTests": 9,
+      "dependencyInventoryTests": 5,
+      "kotlinFormatterTests": 7,
+      "parityToolTests": 3,
+      "androidRegressionToolTests": 30,
+      "changes": "Replaced vendor copies with three clean Git submodules at the original revisions. Gradle includeBuild substitutes the DependencyInitializer, Handler and Router coordinates, including RouterCompose. Central host configuration applies one AGP version and shares the existing SDK setting without editing upstream or local configuration files. CI checks out pinned submodules recursively. Source review and Android capture inventories include Git revisions and actual dependency files while excluding ignored build outputs; the formatter excludes upstream source and Gradle files.",
+      "verification": "All 13 Kotlin sources and the Android manifest match the former vendor copies byte for byte. Android Local Debug and Production Release APKs build successfully. All 173 JVM tests pass without failures or skips; instrumentation Kotlin compilation and Android Lint pass. Nine isolated Gradle tests pass, including real composite dependency substitution and SDK discovery without ANDROID_HOME or submodule local.properties. Both APK builds also pass with the ordinary Gradle command and the host local.properties. Tool tests, formatting, architecture, regression catalog validation, client contract/source checks and harness synchronization pass. All dependency worktrees remain clean, and pre-existing staged changes are preserved.",
+      "limits": "No new iOS build, mobile runtime/E2E run, store/payment verification or Figma publication. Android Studio sync was not exercised through its UI. Earlier capture and publication evidence remains unchanged."
+    },
+    {
+      "scope": "Repository comments and speech platform adapter review, 2026-11-22",
+      "run": "build/comment-removal",
+      "status": "passed",
+      "androidJvmTests": 173,
+      "backendMainTests": 700,
+      "backendMainSkippedTests": 6,
+      "backendInferenceTests": 103,
+      "changes": "Removed explanatory comments from maintained project-owned source across clients, backend, tools, deployment and tests. Python docstrings, required directives and generation markers remain. Upstream dependencies, imported skill code, protected configuration and historical evaluation evidence remain unchanged. Source generators no longer emit explanatory headers. Shared instructions prohibit explanatory code comments and raw diagnostic errors in user-facing copy. Speech differences document JVM synchronized/NSLock, Android lifecycle interruption forwarding and Apple-only audio-file transcription diagnostics.",
+      "verification": "Native Swift/Kotlin token comparisons and Python AST comparisons preserve executable source and Python docstrings; syntax comparisons cover the remaining edited languages. Generated regression Swift, embedded legal HTML/CSS/JavaScript and configuration values retain their semantics. iOS Debug-Development and the Debug-Local regression configuration build successfully. Android Local Debug APK, all 173 JVM tests, instrumentation compilation and Lint pass. Backend Ruff and mypy pass; main has 700 passed and 6 skipped tests, inference has 103 passed tests. Tool suites pass: 117 repository tools, 192 regression tools, 40 Figma plugin checks and 87 deployment checks with one skipped Docker recovery test; 14 focused deployment-generator checks also pass. Formatting, architecture, regression catalog, source parity and harness checks pass. Existing Git staging and dependency worktrees are preserved.",
+      "limits": "No new iOS test execution, mobile device/E2E run, physical speech-quality evaluation, provider/payment verification or Figma publication. Compilation and syntax equality do not establish complete runtime parity. Historical capture receipts retain their original source fingerprints."
+    },
+    {
+      "scope": "Neural proposal response structure and WhisperKit availability review, 2026-11-22",
+      "run": "build/neural-response-review",
+      "status": "passed",
+      "changes": "Moved the iOS DNeuralUltrasoundProposalGenerationResponse server initializer and Foundation Models mapping into its struct. Added explicit init(proposals:) to preserve the previous synthesized memberwise initializer. Android already declares both constructors within the corresponding data class. Recorded that Android WhisperKit SDKs exist but are not integrated; current native SpeechRecognizer/T-one choices do not constitute WhisperKit parity.",
+      "verification": "Reviewed initializer and mapping bodies against the source backup; shared argument labels, stored values, Codable synthesis and conversion logic are retained. iOS Debug-Development build, Swift formatting, architecture, regression catalog and client source/contract checks pass. No UI states or test registrations changed.",
+      "limits": "No Android SDK integration, Argmax license enrollment, new runtime/E2E test, speech-quality measurement or Figma publication. Upstream documentation establishes SDK availability, not support for the current iOS model on Android or verified RuStore operation."
+    },
+    {
+      "scope": "Archived WhisperKitAndroid base integration, 2026-11-22",
+      "run": "build/whisperkit-android-integration",
+      "status": "passed",
+      "androidJvmTests": 183,
+      "androidNativeBehaviorTests": 13,
+      "androidPreviewTests": 14,
+      "changes": "Integrated the pinned WhisperKitAndroid 0.3.3 Git source with multilingual base on CPU. Reviewed patches apply to generated source copies: transcript logging is suppressed, native exit() paths become caught errors, JNI buffers/references are released, operation failures propagate, and hash-verified cached models load offline. Shared preparation/recording states, lexical correction, cancellation, conservative field review, SettingsAI selection and Storage model deletion follow the iOS flow. Android default selection stays speechRecognizer. Added availability/model-cache previews and explicit platform variants. Source review now fingerprints native patches, build instructions and header checksums as well as the SDK Git link.",
+      "verification": "Local Debug and Production Release APK builds, all 183 JVM tests with no skips, instrumentation compilation, Android Lint, Kotlin formatting and architecture checks passed. Focused native tests passed: 13 behavior checks and 14 preview captures. Two consecutive real SDK sessions recognized synthetic Russian PCM on the ARM64 Pixel 7 emulator using a verified seeded base-model cache. An invalid Mel model returned a caught initialization error without terminating the process. SDK native logs contained no recognized synthetic text. The dependency worktree remains clean; prior staged changes are preserved. Four parity-tool tests, five dependency inventory tests and 30 Android regression-tool tests passed. The first preview command lacked its output-directory argument and was rerun successfully; the new cache-deletion fixture was corrected to use targetContext before its successful run.",
+      "limits": "SDK network model download remains unverified after the emulator connection timed out. No physical microphone, clinical accuracy, real interruption, performance benchmark, store delivery, full E2E, new iOS execution or Figma publication. The legacy FFmpeg/tokenizer binaries retain 4 KB ELF alignment; WhisperKit availability is restricted to ARM64 processes with 4 KB pages. Rebuild those dependencies for 16 KB support before the corresponding Google Play release verification. Android base is not the iOS Turbo model, and the archived SDK does not expose forced language or calibrated word/decoding confidence. Argmax Pro is not integrated."
+    },
+    {
+      "scope": "Client property visibility, 2026-11-22",
+      "run": "build/field-visibility",
+      "status": "passed",
+      "iosTests": 73,
+      "androidJvmTests": 183,
+      "privateSwiftProperties": 521,
+      "privateKotlinProperties": 151,
+      "changes": "Audited owned Swift and Kotlin properties across all client modules, previews and tests. Made owner-only stored and computed properties private, including UI inputs, callbacks and dependencies. Retained actual external consumers, subclass access and required framework/protocol/interface members. Removed unused baseUrl and baseVersionPrefix requirements from DHttpClientProtocol/DHttpClientInterface; both concrete clients retain private values supplied through their unchanged constructors. Updated the regression screen generator and taught the contract checker to include private serialized fields. Added the shared property visibility rule.",
+      "verification": "Reviewed Swift syntax and compiler symbol references, Kotlin syntax and JVM references, then verified consumers through compilation. Source-backup comparison confirms that client edits change access only, apart from removing the unused HTTP property requirements and corresponding test-double constants. iOS Development build-for-testing, Production Release, regression configuration and 73 focused tests passed. Android Local Debug, Production Release, all 183 JVM tests, instrumentation compilation and Lint passed. Formatting, architecture, harness, regression inventory and client source/contract checks passed. Five parity-tool tests and 12 preview catalog tests passed.",
+      "limits": "No full UI/E2E run, new screenshots, physical-device verification or Figma publication. Source review and the listed checks do not establish complete visual or runtime parity."
+    },
+    {
+      "scope": "Ultrasound naming and database declaration cleanup, 2026-11-22",
+      "run": "build/database-naming",
+      "status": "passed",
+      "renamedFiles": 145,
+      "iosTests": 69,
+      "androidJvmTests": 183,
+      "mainBackendTests": 700,
+      "mainBackendSkippedTests": 6,
+      "inferenceBackendTests": 103,
+      "changes": "Replaced the ultrasound-domain US abbreviation with Ultrasound throughout current owned client/backend types, parameters, methods, properties, modules, resources, JSON contracts, persistence models and maintained tests/tools. Updated corresponding lowercase and snake_case names and module directories. Renamed DUserDefaultsKey to DKeyValueKey on both clients. Extracted DSecurityDatabaseError into its own Swift file. Refreshed generated preview/regression inventories and shared naming rules. Preserved archive evidence and unrelated platform locale/country identifiers.",
+      "verification": "iOS Development build-for-testing, Production Release, regression build and 69 focused tests passed. Android Local Debug, Production Release, 183 JVM tests, instrumentation compilation and Lint passed. Main backend: 700 passed and six PostgreSQL-only checks skipped because no isolated database URL was supplied; inference: 103 passed. Ruff, mypy and formatting passed. Nine client-tool tests and 192 regression-tool tests passed. Current source audit found no remaining domain US or DUserDefaultsKey names. Renamed PNG assets retain their original bytes. Architecture, harness and regression catalog checks passed.",
+      "limits": "JSON fields and persisted model names deliberately change without aliases, as authorized. Deploy backend and clients together; old local test data may require clearing. No server deployment, live-data deletion, full mobile E2E, physical-device check or Figma publication. Pending Robokassa persistence remains Android-only pending a separate decision."
+    },
+    {
+      "scope": "Pending Robokassa persistence and restoration parity, 2026-11-22",
+      "run": "build/pending-payment-parity",
+      "status": "passed",
+      "iosTests": 81,
+      "androidJvmTests": 183,
+      "androidNativeTests": 7,
+      "changes": "Added the iOS BillingPendingPayment counterpart, Codable plan snapshot, owner-guarded Keychain persistence and conditional removal. Injected the shared security database into the container and Robokassa repository/factory. Persist before the prepared callback and browser; restore the exact context in SubscriptionRootViewModel with a shared restoration task. Owner changes invalidate old results; storage failures remain retryable. Both clients reject a concurrent replacement during foreign-owner cleanup. Isolated preview Keychain services avoid application payment data. Registered 13 iOS restoration tests in the mandatory regression checks and retained manual provider E2E status.",
+      "verification": "iOS Development build-for-testing, Production Release, regression build and 81 focused tests passed. Android Local Debug, Production Release, 183 JVM tests, instrumentation compilation, Lint and all seven focused Pixel 7/API 36 emulator cases passed. The temporary emulator was removed. Formatting, architecture, harness, regression catalog and contract checks passed. Regression-tool testing found missing counts for five newly registered parameterized tests; counts were added and the affected checker tests passed. The final complete regression-tool suite passed all 192 tests.",
+      "limits": "Native tests use local persistence and stubbed backend/provider responses. No live payment, real bank confirmation, process termination during checkout, full mobile E2E or Figma publication is claimed. StoreKit remains platform-specific and does not use the Robokassa pending record."
+    },
+    {
+      "scope": "Camera controller naming and session-state parity, 2026-11-22",
+      "run": "build/camera-session-parity",
+      "status": "passed",
+      "iosTests": 11,
+      "androidJvmTests": 183,
+      "androidNativeTests": 8,
+      "changes": "Renamed device/simulator controllers to DDeviceCameraController and DSimulatorCameraController on both platforms and updated factories, previews and tests. Added the iOS DCameraSessionState enum and replaced Android boolean state snapshots with the corresponding sealed class. Both expose one read-only loading/running/capturing/stopped/failed state; constructors stay idle. Capture callbacks use Result, failed captures remain retryable and stopped-session callbacks cannot complete into a reopened session. iOS configuration failures become state errors; native delegates stay retained until the final callback and terminal capture failures propagate. Nested delegate/error types remain with their owner. Android simulator captures now follow the same guarded delayed lifecycle and return independently owned bitmaps.",
+      "verification": "The final iOS regression build passed all 11 selected tests, including session transitions, duplicate rejection, cancellation/reopening, invalid-crop retry, actual pixel/orientation cropping and the ScanCamera module regression. Development build-for-testing and Production Release passed. Android Local Debug, Production Release, all 183 JVM tests, instrumentation compilation and Lint passed. All eight focused Pixel 7/API 36 tests passed, including actual CameraX capture and crop; the temporary emulator was removed. Formatting, architecture, harness, regression inventory and source/contract checks passed. All 192 regression-tool tests and 28 architecture-tool tests passed. Added the exact AVCapturePhotoCaptureDelegate final-callback signature to the argument-label checker after its initial false positive.",
+      "limits": "Native iOS camera hardware, physical Android sensors, rotations/interruption recovery and clinical image quality were not exercised. Existing module Preview definitions did not change. No full mobile E2E, new screenshots or Figma publication is claimed."
+    },
+    {
+      "scope": "Preview presentation and Figma layout review, 2026-11-23",
+      "run": "build/preview-review",
+      "status": "verified",
+      "changes": "Text-masked ReportReceived shimmer on both clients; native Android WebView visual/frame readiness and persistent modal error previews; shared DToggle in cards with explicit off/disabled colors and equal thumb sizes; intrinsic PhotoView controls above navigation safe area; sticky SettingsAI viewport below toolbar; maximum sheet top clearance. Figma variants share the same Android row with 20 px horizontal spacing and both platform images have explicit suffixes. Publication measures the final layout after all variants and old-image replacements are placed; neighboring-anchor and repeated-import tests cover the stale-coordinate acknowledgment failure. ReportReceived capture starts manual Compose time before composition and requires a visible text highlight within one animation cycle.",
+      "verification": "Complete iOS Preview run build/previews/runs/20261122T225724Z passed all 265 cases and screenshots; its mobile-pairs-v14 Figma receipt is verified. Final Android run build/android/runs/20261123T001021Z passed all 530 native cases, captured 268 full-module previews and 58 functional checkpoints, preserved source hashes and removed its emulator. iOS Development/Production and Android Local Debug/Production Release builds passed; Android Lint and 183 JVM tests passed. Four focused shimmer/capture checks and seven presentation/toggle checks passed. Tooling checks passed: 192 Python tests; after the final Figma measurement fix, all 41 Figma JavaScript tests and 12 focused Python bridge/configuration tests passed. Initial selector, keyboard-focus and screenshot-readiness failures were corrected without removing assertions. Earlier failed and superseded captures remain separate under build/android/runs and build/preview-review. The installed Emulator 36.1.9 stalled during run 20261122T233626Z; the final capture used a separate verified Emulator 37.3.10 SDK overlay without changing the installed SDK. Android publication completed with a matching mobile-pairs-v14 receipt: 268 previews, 263 vertical base pairs and 5 horizontal variants, all measured gaps exactly 20 px; existing iOS nodes were preserved. The earlier HTTP 400 acknowledgment was caused by coordinates measured before neighboring variant insertions; final-layout measurement fixed it without weakening the bridge validator.",
+      "limits": "Preview rendering and native offline checks do not establish backend E2E, real-device camera/microphone, Gemini Nano quality or payment success. Existing functional Figma images are retained; this publication replaces Preview images only."
+    },
+    {
+      "scope": "Initialization tier naming and process parameters, 2026-11-29",
+      "run": "build/initialization-review-20261129",
+      "status": "verified",
+      "changes": "Both clients use InitializationStepsTier1 through InitializationStepsTier6. Local data reset is stepsTier2; former tiers 2 through 5 are now tiers 3 through 6. Android initialization closures use process instead of p. Application call sites, existing tests and shared rules use the same numbering. Firebase behavior is unchanged.",
+      "verification": "Compared all 18 changed source/test files against the pre-edit copies: only requested symbol renames, the corresponding test diagnostic and formatting changed; step bodies and execution order are preserved. Android Local Debug build, all 183 JVM tests, Lint and instrumentation compilation passed. iOS Development build-for-testing compiled the application and test target successfully. Swift/Kotlin formatting, architecture, client parity and harness checks passed.",
+      "limits": "No native test execution, Firebase request or E2E run was performed for this naming-only change. Test compilation does not establish runtime success."
+    },
+    {
+      "scope": "Firebase SDK initialization state, 2026-11-29",
+      "run": "build/firebase-sdk-initialization-review",
+      "status": "verified",
+      "changes": "Removed the iOS root Firebase flag and both Tier 1 callbacks. Both clients consult SDK state; iOS configures App Check before its first FirebaseApp.configure(). iOS stepsTier1 is a computed property, matching the Kotlin entry point. The existing AnalyticsManager guards the application-open event across retries.",
+      "verification": "Development app and test target compiled. All six selected tests passed on a disposable iPhone 17/iOS 26.5 simulator: five App Check debug-token tests and SDK Firebase identity reuse across repeated steps and fresh InitializationProcess instances. Architecture and Swift formatting passed. The disposable simulator was deleted.",
+      "limits": "The test build used BASE_URL=https://example.invalid without changing configuration files. No successful App Check token exchange or backend E2E claim. Subsequent approved full-client synchronization has separate verification."
+    },
+    {
+      "scope": "Full native-client source synchronization, 2026-11-29",
+      "run": "build/client-full-sync-20261129",
+      "status": "verified",
+      "changes": "Reviewed all 42 application modules and six reusable libraries against iOS shared APIs, states, composition and folder responsibilities. Aligned initialization/process/container ownership, repository mappings and error propagation, history routing, lifecycle cancellation and reappearance, local-operation chaining, module callbacks, presentation viewModel naming and report field composition. Split top-level Swift helpers into their named files and updated target membership and route inventories. Both roots now finish failed initialization cleanup before publishing the retryable error. Synchronized POST media types, redirect rejection, streaming idle timeouts and Unicode whitespace in spoken numbers. Removed unused subscription constructor arguments and aligned BillingHttpInterceptor dependency injection. Updated shared rules, scenario descriptions and mandatory native checks.",
+      "verification": "iOS Development: 484 executed tests (483 Swift Testing cases across 61 suites plus one XCTest), zero failures or skips, on a disposable iPhone 17/iOS 26.5; simulator cleanup passed. iOS Production build passed. Android Local Debug and Production Release builds, all 192 JVM tests, instrumentation compilation and Lint passed. Final Pixel 7/API 36 run build/android/runs/20261129T012538Z passed all 532 registered native cases and captured 268 module previews plus 58 functional checkpoints, with unchanged source hashes and successful emulator cleanup. 192 regression-tool tests, nine client-tool tests, four final native-registry tests, formatting, 1512-file architecture check, harness and regression inventory checks passed. Reviewed 3065 paired API declarations with zero relative common-parameter order mismatches; the structure inventory has no different folders for paired files. The first full Android run retained one failed template test; its replacement explicitly finishes input through the real Done toolbar and waits for native IME closure before scrolling, retaining every catalog/data assertion. Failed iOS attempts and the failed Android run remain separate evidence.",
+      "limits": "Native tests use controlled local dependencies and synthetic data. They do not establish full backend E2E, live payment success, physical camera/microphone quality or successful supported-device Gemini Nano inference. Native SDK, lifecycle, serialization and UI adapter differences remain listed above. Preview publication has separate run receipts; it is not implied by these checks."
+    },
+    {
+      "scope": "Complete paired Preview publication after client synchronization, 2026-11-29",
+      "run": "build/client-full-sync-20261129/figma-publication-summary.json",
+      "status": "verified",
+      "changes": "Updated all 533 full-module previews in Figma: 265 iOS and 268 Android. Existing functional regression screenshots remain unchanged. The platform catalogs share 263 base scenarios. iOS additionally has two StoreKit price previews; Android has five registered store/recognizer variants placed horizontally beside their base previews.",
+      "verification": "iOS run build/previews/runs/20261129T013550Z passed all 265 render cases with unchanged evidence and successful simulator cleanup. Android run build/android/runs/20261129T012538Z passed all 532 native cases with unchanged evidence and successful emulator cleanup. Both exact runs have accepted figma-receipt.json files for mobile-pairs-v14. Android placement receipts validate 263 vertical pairs and five horizontal variants with measured 20 px gaps, preserved iOS frames and Pixel 7 contours. Representative native PNGs were inspected for focused input/toolbars, WebDocument error layering and ReportReceived loading text. Figma collection: https://www.figma.com/design/XVlyNjbxJ5WusIMFUFSD2a?node-id=506-2021",
+      "limits": "Only Preview sections were published. Preview rendering and native offline checks do not establish a full backend E2E run, external provider success or physical-device quality. Static screenshots do not prove animation behavior. Component-only previews remain in the IDE."
+    },
+    {
+      "scope": "Android ultra-thin material surfaces and real speech capability probe, 2026-11-29",
+      "run": "build/material-parity-20261129",
+      "status": "verified",
+      "changes": "Unified screen/sheet toolbar and footer materials, sticky section headers and toolbar controls through Haze/CupertinoMaterials 1.6.10 with centralized light/dark calibration. Root screen capture supports cross-window sheet blur; content uses separate inner sources. Sheet material follows moving content bounds. Missing backdrops have an opaque fallback. PhotoRemark/ReportReceived previews capture their actual light/black backgrounds. Native tests wait for observable rendered pixels and the released toggle thumb rather than an intermediate animation frame.",
+      "verification": "Android Local Debug and Production Release builds, 192 JVM tests, Lint, formatting, architecture and parity checks passed. Focused 25-case native validation passed. Final isolated Pixel 7/API 36 run build/android/runs/20261129T124552Z passed all 536 native cases and captured 268 full-module previews plus 58 functional checkpoints, with unchanged source hashes and successful emulator cleanup. Four material checks cover live color transfer, blur at boundaries, changed backdrops, cross-window capture and isolated-sheet bounds. Selected native flat-region samples match the iOS reference within two RGB channel levels; whole-screen pixel equality is not claimed. The exact final run has an accepted Figma mobile-pairs-v14 receipt: 268 Android previews, 263 vertical pairs and five horizontal variants, preserved iOS frames, Pixel 7 outlines and measured 20 px gaps. Existing functional regression frames are unchanged.",
+      "limits": "Apple uses its private native renderer. Platform safe areas, system appearance and rendering remain distinct. Native tests use controlled dependencies; these results do not establish backend E2E, provider billing or physical-device quality. A real SpeechRecognizer API probe advertised ru-RU but found no installed model; model download timed out after 90 seconds. No SpeechRecognizer transcription, WER or microphone-quality result was produced. The deliberately stopped earlier full capture remains failed and was not published. Publication updates previews only."
+    },
+    {
+      "scope": "Photo geometry, nested materials, recognizer previews and complete paired Figma refresh, 2026-11-30",
+      "run": "build/visual-parity-20261129",
+      "status": "verified",
+      "iosNativeTests": 177,
+      "iosFunctionalCases": 117,
+      "iosPreviewCases": 267,
+      "androidJvmTests": 192,
+      "androidNativeTests": 539,
+      "androidSharedE2ECases": 103,
+      "changes": "Both photo cards and History photo borders use DSize.cardCornerRadius; reviewed Scan, ScanCamera, History and ReportDetail consumers. Android nested toolbar/footer material samples the composed sheet background, including opaque camera content, with central light/dark tint and scrim calibration. The system engine is named SpeechRecognizer using backend localization; iOS now includes SFSpeechRecognizer and ScrollEnd previews. Figma mobile-pairs-v15 places the collection at (-60000, -120000), validates complete bounds and preserves 20 px platform/variant gaps. Shared ReportDetail failure capture waits for the enabled retry action, warning and settled animation. Regression evidence readers now use the current Ultrasound SwiftData schema and close read-only SQLite connections; photo-import flows preserve full visibility without requiring an impossible centered position.",
+      "verification": "Complete iOS run build/regression/runs/20261129T174747Z passed all 177 mandatory native checks and 384 Maestro cases (117 functional and 267 previews), captured 500 images and removed its simulator. Android native run build/android/runs/20261129T134446Z passed all 539 cases, captured 326 images (268 previews and 58 functional checkpoints), preserved source hashes and removed its emulator. Shared Android run build/android/shared-e2e/20261129T211404977829Z passed all 103 cases with 194 images, unchanged sources and successful cleanup. Both E2E suites exercised real Firebase App Check, isolated API/PostgreSQL, mock generation and local authenticated SMTP. Android JVM tests and Lint, iOS build-for-testing, formatting, architecture, contract/source review and regression inventory checks passed. Tooling passed 195 Python regression checks, 42 Figma JavaScript checks and five focused Python bridge checks. All three exact runs have accepted mobile-pairs-v15 Figma receipts for node 601:9966: iOS 500, Android native 326 and Android E2E 194 images. Android receipts preserve iOS and measure every gap as 20 px. Final collection bounds are x=-60000, y=-120000, width=13920, height=157794.25. Fresh WebDocument, photo/remark, recognizer and ReportDetail regeneration-failure screenshots were visually reviewed on both platforms. Failed and superseded runs remain unchanged.",
+      "limits": "The 18 manual/partial coverage gaps remain explicit and are not passed. Provider checkout, physical camera/microphone, clinical ASR/model quality, supported-device Gemini Nano and real store delivery are outside these local runs. Android approximates Apple native materials; matching selected pixel regions does not prove whole-screen or cross-OS pixel identity. Bootstrap and shared Android E2E images retain their actual evidence scope. Figma: https://www.figma.com/design/XVlyNjbxJ5WusIMFUFSD2a?node-id=601-9966"
+    },
+    {
+      "scope": "Scan warning, recognizer descriptions, camera preparation and complete Preview refresh, 2026-11-30",
+      "run": "build/preview-fixes-20261130",
+      "status": "verified",
+      "iosPreviewCases": 267,
+      "androidJvmTests": 192,
+      "androidNativeTests": 539,
+      "changes": "The iOS Scan template/type mismatch warning passes dangerDefault directly into dStyle, matching Android. Backend RU/EN catalogs contain two-sentence descriptions for SFSpeechRecognizer and SpeechRecognizer. Android ScanCameraFeedView mirrors the iOS preparation branch with the design-system shimmer over the background, and keeps the native camera surface for subsequent states. Preview capture rejects uniform windows, accepts light shimmer by contrast with the dominant background, waits for rendered camera panels and stores failed images separately. Figma mobile-pairs-v16 removes generated Android/native/E2E technical notes without replacing unrelated content.",
+      "verification": "Android focused rendering passed 15 cases after diagnosing and preserving two failed runs. The final complete native run build/android/runs/20261129T234342Z passed 539 cases with 326 screenshots, unchanged source hashes and successful emulator cleanup. Android JVM tests (192), Lint, backend configuration checks (71), formatting, architecture, regression inventory, harness and source parity checks passed. Figma tooling passed 43 JavaScript and five Python checks. iOS Preview run build/previews/runs/20261129T235407Z passed all 267 cases with 267 screenshots and successful simulator cleanup. Fresh captures visually confirm the red Scan warning, complete system recognizer descriptions and camera preparation panels on both platforms. Accepted mobile-pairs-v16 Figma receipts confirm 267 iOS and 268 Android previews, preserved iOS nodes and measured 20 px placement gaps. The collection remains at (-60000, -120000), with final bounds 13920 by 153897.25.",
+      "limits": "This refresh replaced only Preview sections and removed generated technical footer notes; existing regression screenshots remain. No new backend E2E run, deployment, physical camera/microphone check, recognition-quality evaluation or provider payment verification was performed. Existing partial/manual coverage gaps remain unchanged."
+    }
+  ]
+}

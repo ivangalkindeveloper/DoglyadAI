@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: ReadyMadeTemplateList
-source: ios/Doglyad/Application/Module/Template/ReadyMadeTemplateList
+source: client/ios/DoglyadAI/Application/Module/Template/ReadyMadeTemplateList
 cases:
 - id: ReadyMadeTemplateList.search-and-apply
   title: Поиск и применение готового шаблона
@@ -44,3 +44,20 @@ cases:
     kind: maestro
     flows:
     - e2e-readymadetemplatelist-empty-failure-cancel
+- id: ReadyMadeTemplateList.reappearance
+  title: Повторное появление после отменённой загрузки
+  profiles:
+  - pro
+  preconditions:
+  - Открыть каталог с задержанным ответом и уйти со страницы до завершения запроса
+  steps:
+  - action: Показать тот же экземпляр страницы повторно, затем завершить старый запрос и новый запрос
+    expect: Новый запрос загружает каталог. Старый ответ не заменяет результат; готовый каталог без отменённой
+      загрузки не запрашивается повторно
+  covers:
+  - onReappear
+  automation:
+    kind: manual
+    requires:
+    - Проверить точную последовательность ухода и возвращения в iOS с управляемыми задержками. Android
+      native-проверки описаны отдельно в test/android; они не доказывают исполнение iOS-сценария.

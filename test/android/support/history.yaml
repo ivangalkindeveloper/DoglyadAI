@@ -1,0 +1,14 @@
+appId: com.medical.doglyad.ai.local
+---
+- extendedWaitUntil:
+    visible: {id: scan.settings}
+    timeout: 60000
+- tapOn: {id: scan.settings}
+- tapOn: {id: menu.history}
+- assertVisible: {id: '^history\.loadedCount\.${COUNT}$'}
+- scrollUntilVisible:
+    element: {text: '${PATIENT}'}
+    direction: DOWN
+- assertVisible: '${PATIENT}'
+- assertNotVisible: {text: '${PATIENT}', index: 1}
+- tapOn: '${PATIENT}'

@@ -81,7 +81,6 @@ def augment_audio(
     encoded = array.array("h", transformed)
     if sys.byteorder != "little":
         encoded.byteswap()
-    # Exclusive creation prevents accidental replacement of frozen recordings.
     with destination.open("xb") as target:
         with wave.open(target, "wb") as audio:
             audio.setnchannels(1)

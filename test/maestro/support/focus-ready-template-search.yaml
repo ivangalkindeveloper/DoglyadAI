@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: support-focus-ready-template-search
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: {id: readyMade.search, index: 1}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {id: readyMade.search, point: '99%,80%'}

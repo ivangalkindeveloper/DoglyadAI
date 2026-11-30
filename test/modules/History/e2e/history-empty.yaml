@@ -14,7 +14,9 @@ tags:
 
       Пожалуйста,\ сгенерируйте\ хотя\ бы\ одно\ исследование,\ чтобы\ посмотреть\
       историю\ протоколов\.$'
+- assertVisible: {id: history.loadedCount.0}
+- assertVisible: ^Назад$
 - takeScreenshot: 010-History-empty
 - tapOn:
-    id: navigation.back
+    text: ^Назад$
 - assertVisible: ^Настройки$

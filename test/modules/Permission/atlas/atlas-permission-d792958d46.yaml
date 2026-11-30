@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-permission-d792958d46
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 02-Permission-d792958d46

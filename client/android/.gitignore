@@ -1,0 +1,13 @@
+/.gradle/
+/.kotlin/
+/local.properties
+/**/build/
+/.idea/
+/doglyadai/src/*/google-services.json
+/firebase/
+/config/
+*.jks
+*.keystore
+
+/**/.cxx/
+/**/.externalNativeBuild/

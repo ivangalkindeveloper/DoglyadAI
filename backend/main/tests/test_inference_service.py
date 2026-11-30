@@ -15,22 +15,22 @@ from app.core.localization.language_code import LanguageCode
 from app.error import ApiError
 from app.model.neural_model.neural_model_service_operation import NeuralModelServiceOperation
 from app.model.neural_model.neural_model_service_request import NeuralModelServiceRequest
-from app.model.ultrasound.us_examination_neural_model import USExaminationNeuralModel
-from app.model.ultrasound.us_examination_neural_model_accessibility import (
-    USExaminationNeuralModelAccessibility,
+from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
+from app.model.ultrasound.ultrasound_examination_neural_model_accessibility import (
+    UltrasoundExaminationNeuralModelAccessibility,
 )
-from app.model.ultrasound.us_examination_scan_photo import USExaminationScanPhoto
+from app.model.ultrasound.ultrasound_examination_scan_photo import UltrasoundExaminationScanPhoto
 from app.service.neural_model.inference_service import InferenceService
 
 _URL = "http://10.0.0.11:8100/v1/generation"
 _RESPONSE = '{"description":"Description","conclusion":"Conclusion","recommendations":"Recommendations"}'
 _STRUCTURED_OUTPUT = '{"type":"object"}'
-_MODEL = USExaminationNeuralModel(
+_MODEL = UltrasoundExaminationNeuralModel(
     id="google/medgemma-4b-it",
     title="MedGemma 4B",
     format="BF16",
     entitlement="base",
-    accessibility=USExaminationNeuralModelAccessibility.AVAILABLE,
+    accessibility=UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
     contextLength=128000,
     descriptionLocaleKey="googleMedGemma4BDescription",
 )
@@ -38,8 +38,8 @@ _ENDPOINTS = {_MODEL.id: _URL}
 
 
 def _request(
-    model: USExaminationNeuralModel = _MODEL,
-    photos: list[USExaminationScanPhoto] | None = None,
+    model: UltrasoundExaminationNeuralModel = _MODEL,
+    photos: list[UltrasoundExaminationScanPhoto] | None = None,
     token: str | None = "app-check-token",
     request_id: str | None = None,
     report_measurements: tuple[str, ...] = (),
@@ -92,7 +92,6 @@ def _call(
 
 
 def test_app_check_token_is_relayed_to_the_gpu_vm() -> None:
-    # The GPU VM verifies the token itself, so it has to arrive there unchanged.
     seen: dict[str, str] = {}
 
     def handler(
@@ -164,13 +163,13 @@ def test_request_carries_prompts_images_schema_and_sampling(
         handler,
         _request(
             photos=[
-                USExaminationScanPhoto(
+                UltrasoundExaminationScanPhoto(
                     id=UUID(
                         int=1,
                     ),
                     data="QUJD",
                 ),
-                USExaminationScanPhoto(
+                UltrasoundExaminationScanPhoto(
                     id=UUID(
                         int=2,
                     ),
@@ -210,8 +209,6 @@ def test_request_carries_prompts_images_schema_and_sampling(
 def test_auth_status_is_preserved(
     status_code: int,
 ) -> None:
-    # Preserve authentication failures rather than hiding them behind a generic
-    # upstream error.
     def handler(
         request: httpx.Request,
     ) -> httpx.Response:
@@ -346,12 +343,12 @@ def test_model_without_a_vm_is_not_sent_anywhere() -> None:
             "must not be called",
         )
 
-    other = USExaminationNeuralModel(
+    other = UltrasoundExaminationNeuralModel(
         id="google/unsupported-model",
         title="Unsupported",
         format="BF16",
         entitlement="base",
-        accessibility=USExaminationNeuralModelAccessibility.AVAILABLE,
+        accessibility=UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
         contextLength=128000,
         descriptionLocaleKey="unsupportedModelDescription",
     )

@@ -1,6 +1,6 @@
 # OnBoarding
 
-Исходники: [ios/Doglyad/Application/Module/OnBoarding](../../../ios/Doglyad/Application/Module/OnBoarding).
+Исходники: [client/ios/DoglyadAI/Application/Module/OnBoarding](../../../client/ios/DoglyadAI/Application/Module/OnBoarding).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

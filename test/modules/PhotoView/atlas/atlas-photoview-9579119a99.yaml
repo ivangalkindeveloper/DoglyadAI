@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-photoview-9579119a99
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 02-PhotoView-9579119a99

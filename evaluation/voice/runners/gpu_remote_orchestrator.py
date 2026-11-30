@@ -77,7 +77,6 @@ def switch_model(model_id: str) -> None:
 
 
 def restore() -> None:
-    # The original .env is never edited. Compose reads its original model ID here.
     command("docker", "compose", "up", "-d", "--force-recreate", "vllm", "backend_inference")
     health()
     state = command("docker", "inspect", "doglyad-backend_inference-1", "--format", "{{.State.Running}}")

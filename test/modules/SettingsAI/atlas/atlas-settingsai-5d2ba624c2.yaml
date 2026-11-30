@@ -16,4 +16,5 @@ tags:
       id: preview.scrollEnd.ready
     timeout: 30000
 - waitForAnimationToEnd
-- takeScreenshot: 04-SettingsAI-5d2ba624c2
+- waitForAnimationToEnd
+- takeScreenshot: 06-SettingsAI-5d2ba624c2

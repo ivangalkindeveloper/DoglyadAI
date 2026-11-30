@@ -27,7 +27,10 @@ from app.service.neural_model.neural_model_service import NeuralModelService
 from app.service.speech.t_one_transcription_service import TOneTranscriptionService
 from app.service.speech.t_one_worker import TOneWorker
 
-_ROUTE = "/v1/ultrasound/parse_audio?usExaminationTypeId=echocardiography&selectedNeuralModelId=google%2Fmedgemma-4b-it"
+_ROUTE = (
+    "/v1/ultrasound/parse_audio?ultrasoundExaminationTypeId=echocardiography"
+    "&selectedNeuralModelId=google%2Fmedgemma-4b-it"
+)
 
 
 @pytest.mark.parametrize(
@@ -51,7 +54,7 @@ def test_parsing_endpoints_require_a_nonblank_selected_model(
             ),
             base_url="http://test",
         ) as client:
-            parameters = {"usExaminationTypeId": "echocardiography"}
+            parameters = {"ultrasoundExaminationTypeId": "echocardiography"}
             if model_id is not None:
                 parameters["selectedNeuralModelId"] = model_id
             audio = await client.post(
@@ -312,7 +315,6 @@ def test_timeout_and_cancellation_hold_capacity_until_cpu_finishes(
                 operation_timeout_seconds=0.05,
             ),
         )
-        # A controlled thread substitutes only the process boundary in this test.
         service._executor = ThreadPoolExecutor(
             max_workers=1,
         )

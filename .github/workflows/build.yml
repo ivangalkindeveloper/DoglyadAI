@@ -1,8 +1,6 @@
 name: Build backend images
 run-name: Backend images ${{ inputs.deployment_id || github.sha }}
 
-# Check both services before publishing either image to GitHub Container Registry.
-# VMs contain neither source code nor build tooling; they use docker compose pull.
 on:
   pull_request:
     paths:
@@ -31,7 +29,6 @@ on:
       - 'tools/tests/test_local_application_database.py'
       - '.vscode/launch.json'
       - '.vscode/tasks.json'
-  # Publishing stays explicit; pushes and pull requests run checks only.
   workflow_dispatch:
     inputs:
       deployment_id:
@@ -130,7 +127,6 @@ jobs:
       contents: read
       packages: write
     strategy:
-      # Verify native images before publishing a multi-platform manifest.
       matrix:
         include:
           - service: main
@@ -184,7 +180,6 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          # GitHub Actions provides this automatically; no custom token is required.
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish the verified image

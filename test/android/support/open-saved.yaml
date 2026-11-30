@@ -1,0 +1,4 @@
+appId: com.medical.doglyad.ai.local
+---
+- runFlow: history.yaml
+- runFlow: detail.yaml

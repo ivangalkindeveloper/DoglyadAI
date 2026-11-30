@@ -36,7 +36,7 @@ def body() -> dict[str, object]:
     return {
         "settingsAI": {},
         "examinationData": {
-            "usExaminationTypeId": "bladder",
+            "ultrasoundExaminationTypeId": "bladder",
             "photos": [],
             "examinationNumber": "TEST-1",
             "patientName": "Test Patient",
@@ -113,7 +113,7 @@ def test_photo_count_comes_from_loaded_application_config(
     configuration: Configuration,
     body: dict[str, object],
 ) -> None:
-    from app.model.ultrasound.us_examination_request import USExaminationRequest
+    from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
 
     application = {
         **configuration.application,
@@ -152,7 +152,7 @@ def test_photo_count_comes_from_loaded_application_config(
                 configured,
                 model,
             ).generate(
-                USExaminationRequest.model_validate(
+                UltrasoundExaminationRequest.model_validate(
                     body,
                 ),
                 language_code=LanguageCode.EN,

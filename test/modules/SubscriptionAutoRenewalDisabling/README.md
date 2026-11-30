@@ -1,6 +1,6 @@
 # SubscriptionAutoRenewalDisabling
 
-Исходники: [ios/Doglyad/Application/Module/Subscription/SubscriptionAutoRenewalDisabling](../../../ios/Doglyad/Application/Module/Subscription/SubscriptionAutoRenewalDisabling).
+Исходники: [client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionAutoRenewalDisabling](../../../client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionAutoRenewalDisabling).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import os
 
-# Provide the single-model configuration for existing fixtures without reading
-# a real secrets file. Multi-model tests supply explicit settings instead.
 os.environ.setdefault(
     "SERVED_MODEL_ID",
     "example/served-model",

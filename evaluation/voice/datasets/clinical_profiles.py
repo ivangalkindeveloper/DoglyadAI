@@ -1,9 +1,5 @@
 from __future__ import annotations
 
-# Author-written scenarios, NOT medically validated reference reports. Values
-# stay attached to anatomy and context. No random term/measurement pairing and
-# no inferred normality, diagnosis, anthropometry or patient complaints.
-# One scenario per type is coverage scaffolding, not a prevalence sample.
 PROFILES = (
     (
         "abdominalCavity",

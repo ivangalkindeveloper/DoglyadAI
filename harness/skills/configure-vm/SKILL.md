@@ -1,9 +1,9 @@
 ---
 name: configure-vm
-description: Provision, configure, and audit Doglyad main or inference Ubuntu VMs with bootstrap or cloud-init, Docker, Tailscale, machine configuration, secrets delivery, initial container startup, and private routing. Use for VM setup and network readiness diagnostics. Use update-infrastructure for code rollouts and updates to existing services.
+description: Provision, configure, and audit DoglyadAI main or inference Ubuntu VMs with bootstrap or cloud-init, Docker, Tailscale, machine configuration, secrets delivery, initial container startup, and private routing. Use for VM setup and network readiness diagnostics. Use update-infrastructure for code rollouts and updates to existing services.
 ---
 
-# Configure a Doglyad VM
+# Configure a DoglyadAI VM
 
 Set up or audit a VM end to end while keeping the repository, local secrets, and live infrastructure safe. Support the `main` and `inference` roles; distinguish `development` and `production` only for `main`.
 

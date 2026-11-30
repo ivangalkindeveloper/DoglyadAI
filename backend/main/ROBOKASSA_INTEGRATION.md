@@ -1,4 +1,4 @@
-# Интеграция Робокассы в Doglyad
+# Интеграция Робокассы в DoglyadAI
 
 Серверный провайдер и браузерный checkout реализованы.
 Официальный SDK Робокассы не используется: текущий
@@ -21,9 +21,9 @@ SubscriptionPaywall: план + автопродление -> prepare_payment ->
 - `app/service/billing/subscription_service.py`: согласия, транзакции,
   оплаченные периоды, сверка и продления.
 - `app/service/billing/payment_gateway.py`: ResultURL и HTTP-редирект в приложение без HTML.
-- `ios/Doglyad/Repository/Subscription/SubscriptionRobokassaRepository.swift`:
+- `client/ios/DoglyadAI/Repository/Subscription/SubscriptionRobokassaRepository.swift`:
   браузерная покупка и проверка серверного результата.
-- `ios/Doglyad/Utility/Robokassa/RobokassaPaymentController.swift`:
+- `client/ios/DoglyadAI/Utility/Robokassa/RobokassaPaymentController.swift`:
   системная браузерная сессия с обработкой отмены.
 
 Чеки регистрирует подключённый сервис «Робочеки СМЗ». Код не объявляет чек

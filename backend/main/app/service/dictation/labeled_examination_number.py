@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 from app.service.dictation.has_examination_identifier_evidence import has_examination_identifier_evidence
 
 
 def labeled_examination_number(
     transcript: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> tuple[str, str] | None:
     """Copy a unique labelled identifier, including any leading zeroes."""
     labels = list(
@@ -54,7 +54,6 @@ def labeled_examination_number(
         ):
             return None
         value = literal[0]
-    # Use the whole containing clause as evidence, never reconstruct its words.
     end = re.search(
         r";|\.(?=\s|$)|\n",
         transcript[label.end() :],

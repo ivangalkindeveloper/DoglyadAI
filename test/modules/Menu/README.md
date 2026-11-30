@@ -1,6 +1,6 @@
 # Menu
 
-Исходники: [ios/Doglyad/Application/Module/Menu](../../../ios/Doglyad/Application/Module/Menu).
+Исходники: [client/ios/DoglyadAI/Application/Module/Menu](../../../client/ios/DoglyadAI/Application/Module/Menu).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

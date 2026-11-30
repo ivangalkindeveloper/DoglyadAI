@@ -246,18 +246,18 @@ def run_ios(
         "-quiet",
         "test",
         "-project",
-        "ios/Doglyad.xcodeproj",
+        "client/ios/DoglyadAI.xcodeproj",
         "-scheme",
-        "Doglyad-Debug-Development",
+        "DoglyadAI-Debug-Development",
         "-destination",
         f"platform={'iOS' if physical_device_id else 'iOS Simulator'},id={device_id}",
         "-parallel-testing-enabled",
         "NO",
         "-test-timeouts-enabled",
         "NO",
-        "-only-testing:DoglyadTests/VoiceCandidateTests/testVoiceCandidate"
+        "-only-testing:DoglyadAITests/VoiceCandidateTests/testVoiceCandidate"
         if candidate
-        else "-only-testing:DoglyadTests/VoiceBaselineTests/testVoiceBaseline",
+        else "-only-testing:DoglyadAITests/VoiceBaselineTests/testVoiceBaseline",
     ]
     if physical_device_id is None:
         command.append("CODE_SIGNING_ALLOWED=NO")

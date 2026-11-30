@@ -28,7 +28,6 @@ def command(
         args, input=input_text, text=True, capture_output=True, timeout=timeout
     )
     if result.returncode:
-        # Do not dump remote stderr: Docker/Compose errors can include resolved secrets.
         raise RuntimeError(
             f"{args[0]} failed (exit {result.returncode}); inspect the service locally"
         )
@@ -254,7 +253,7 @@ def rollout(
     attempted: list[dict] = []
     try:
         for target in targets:
-            attempted.append(target)  # SSH may disconnect after the remote mutation.
+            attempted.append(target)
             result = remote(
                 target, "update", release, image=images[image_key(target)], sha=sha
             )
@@ -336,8 +335,6 @@ def main() -> int:
             (service, architecture): platform_image(service, sha, architecture)
             for service, architecture in sorted({image_key(t) for t in targets})
         }
-        # Snapshot all selected targets before replacement. Persistent locks
-        # also block another invocation if this process is killed or disconnected.
         for target in targets:
             prepared.append(target)
             remote(target, "prepare", release)

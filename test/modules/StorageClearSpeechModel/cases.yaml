@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: StorageClearSpeechModel
-source: ios/Doglyad/Application/Module/Storage/StorageClearSpeechModel
+source: client/ios/DoglyadAI/Application/Module/Storage/StorageClearSpeechModel
 cases:
 - id: StorageClearSpeechModel.confirm-cancel
   title: Подтверждение удаления речевой модели

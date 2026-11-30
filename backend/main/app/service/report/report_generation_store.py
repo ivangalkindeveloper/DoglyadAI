@@ -14,12 +14,12 @@ from app.database.billing_usage_db import BillingUsageDB
 from app.database.report_generation_db import ReportGenerationDB
 from app.error.report_generation_conflict_error import ReportGenerationConflictError
 from app.error.report_generation_not_found_error import ReportGenerationNotFoundError
-from app.model.ultrasound.us_examination_model_report_response import USExaminationModelReportResponse
-from app.model.ultrasound.us_report_generation_config import USReportGenerationConfig
-from app.model.ultrasound.us_report_generation_request import USReportGenerationRequest
-from app.model.ultrasound.us_report_generation_response import USReportGenerationResponse
-from app.model.ultrasound.us_report_generation_status import USReportGenerationStatus as Status
-from app.model.ultrasound.us_report_preview_response import USReportPreviewResponse
+from app.model.ultrasound.ultrasound_examination_model_report_response import UltrasoundExaminationModelReportResponse
+from app.model.ultrasound.ultrasound_report_generation_config import UltrasoundReportGenerationConfig
+from app.model.ultrasound.ultrasound_report_generation_request import UltrasoundReportGenerationRequest
+from app.model.ultrasound.ultrasound_report_generation_response import UltrasoundReportGenerationResponse
+from app.model.ultrasound.ultrasound_report_generation_status import UltrasoundReportGenerationStatus as Status
+from app.model.ultrasound.ultrasound_report_preview_response import UltrasoundReportPreviewResponse
 from app.service.report.report_generation_cipher import ReportGenerationCipher
 
 
@@ -28,7 +28,7 @@ class ReportGenerationStore:
         self,
         database: ApplicationDatabase,
         cipher: ReportGenerationCipher,
-        config: USReportGenerationConfig,
+        config: UltrasoundReportGenerationConfig,
     ) -> None:
         self.database = database
         self.cipher = cipher
@@ -37,10 +37,10 @@ class ReportGenerationStore:
     async def create(
         self,
         owner_id: str,
-        body: USReportGenerationRequest,
+        body: UltrasoundReportGenerationRequest,
         payload: dict[str, Any],
         model_id: str,
-    ) -> USReportGenerationResponse:
+    ) -> UltrasoundReportGenerationResponse:
         digest = hashlib.sha256(
             json.dumps(
                 body.model_dump(
@@ -165,7 +165,7 @@ class ReportGenerationStore:
         self,
         owner_id: str,
         generation_id: str,
-    ) -> USReportGenerationResponse:
+    ) -> UltrasoundReportGenerationResponse:
         async with self.database.session() as session:
             job = await session.get(
                 ReportGenerationDB,
@@ -256,7 +256,7 @@ class ReportGenerationStore:
     async def preview(
         self,
         generation_id: str,
-        preview: USReportPreviewResponse,
+        preview: UltrasoundReportPreviewResponse,
     ) -> None:
         async with self.database.session() as session, session.begin():
             job = await session.get(
@@ -279,7 +279,7 @@ class ReportGenerationStore:
         self,
         generation_id: str,
         *,
-        report: USExaminationModelReportResponse | None = None,
+        report: UltrasoundExaminationModelReportResponse | None = None,
         error_code: str | None = None,
     ) -> None:
         async with self.database.session() as session, session.begin():
@@ -307,7 +307,7 @@ class ReportGenerationStore:
                                 report,
                                 key,
                             )
-                            for key in USReportPreviewResponse.model_fields
+                            for key in UltrasoundReportPreviewResponse.model_fields
                         },
                     },
                 )
@@ -327,7 +327,7 @@ class ReportGenerationStore:
         self,
         owner_id: str,
         generation_id: str,
-    ) -> USReportGenerationResponse:
+    ) -> UltrasoundReportGenerationResponse:
         async with self.database.session() as session, session.begin():
             job = await session.get(
                 ReportGenerationDB,
@@ -412,11 +412,11 @@ class ReportGenerationStore:
     def response(
         self,
         job: ReportGenerationDB,
-    ) -> USReportGenerationResponse:
+    ) -> UltrasoundReportGenerationResponse:
         snapshot = self.cipher.open(
             job.snapshot,
         )
-        return USReportGenerationResponse(
+        return UltrasoundReportGenerationResponse(
             modelId=job.model_id,
             generationId=UUID(
                 job.id,
@@ -428,13 +428,13 @@ class ReportGenerationStore:
             expiresAt=job.expires_at.replace(
                 tzinfo=UTC,
             ),
-            partialReport=USReportPreviewResponse.model_validate(
+            partialReport=UltrasoundReportPreviewResponse.model_validate(
                 snapshot.get(
                     "partialReport",
                     {},
                 ),
             ),
-            report=USExaminationModelReportResponse.model_validate(
+            report=UltrasoundExaminationModelReportResponse.model_validate(
                 snapshot["report"],
             )
             if snapshot.get(

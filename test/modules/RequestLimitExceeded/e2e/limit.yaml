@@ -7,7 +7,9 @@ tags: [e2e, RequestLimitExceeded, Scan]
     element: {id: scan.patientName}
     direction: UP
     centerElement: true
-- tapOn: {id: scan.patientName, index: 1}
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: scan.patientName}
 - eraseText: 100
 - inputText: Regression daily limit
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

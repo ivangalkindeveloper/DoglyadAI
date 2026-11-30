@@ -1,5 +1,4 @@
 {$DOMAIN} {
-    # Payment returns and provider callbacks use their own verified ingress.
     @billing path /payments/return /webhooks/apple /webhooks/robokassa
     handle @billing {
         reverse_proxy billing_gateway:8000

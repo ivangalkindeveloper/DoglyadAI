@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: support-tap-photo-remark
+tags: [support]
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: '${REMARK_TITLE}'
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn:
+        id: 'photoView[.]remark[.].*'
+        containsDescendants: [{text: '${REMARK_TITLE}'}]

@@ -68,15 +68,15 @@ class HarnessSyncTests(unittest.TestCase):
         unmanaged.write_text("Personal skill\n")
         source = self.root / "harness/skills/build-verify/SKILL.md"
         source.write_text(source.read_text() + "\nAdditional instruction.\n")
-        shutil.rmtree(self.root / "harness/skills/init-ios-local")
+        shutil.rmtree(self.root / "harness/skills/init-client-local")
         with self.assertRaisesRegex(ValueError, "out of sync"):
             synchronize(self.root, check=True)
         synchronize(self.root)
         self.assertFalse(
-            (self.root / ".agents/skills/init-ios-local/SKILL.md").exists()
+            (self.root / ".agents/skills/init-client-local/SKILL.md").exists()
         )
         self.assertFalse(
-            (self.root / ".claude/skills/init-ios-local/SKILL.md").exists()
+            (self.root / ".claude/skills/init-client-local/SKILL.md").exists()
         )
         self.assertEqual(personal.read_text(), '{"personal": true}\n')
         self.assertEqual(unmanaged.read_text(), "Personal skill\n")
@@ -128,12 +128,12 @@ class HarnessSyncTests(unittest.TestCase):
 
     def test_edited_obsolete_skill_is_not_removed(self) -> None:
         synchronize(self.root)
-        edited = self.root / ".claude/skills/init-ios-local/SKILL.md"
+        edited = self.root / ".claude/skills/init-client-local/SKILL.md"
         edited.write_text("Keep my edit\n")
-        shutil.rmtree(self.root / "harness/skills/init-ios-local")
+        shutil.rmtree(self.root / "harness/skills/init-client-local")
         with self.assertRaisesRegex(ValueError, "Manual or unmanaged"):
             synchronize(self.root)
-        self.assertTrue((self.root / ".agents/skills/init-ios-local/SKILL.md").exists())
+        self.assertTrue((self.root / ".agents/skills/init-client-local/SKILL.md").exists())
         self.assertEqual(edited.read_text(), "Keep my edit\n")
 
     def test_executable_resource_mode_is_preserved(self) -> None:

@@ -8,20 +8,20 @@ tags: [e2e, Share, ReportDetail]
 - assertVisible: ^Протокол$
 - tapOn: {id: reportDetail.share}
 - assertVisible: {id: share.workEmail}
-- tapOn: {id: share.copy}
+- tapOn: {id: share.copy, waitToSettleTimeoutMs: 100}
 - assertVisible: {id: message.success}
 - takeScreenshot: Share-report-copied
 - extendedWaitUntil:
     notVisible: {id: message.success}
     timeout: 15000
 - tapOn: {id: reportDetail.share}
-- tapOn: {id: share.workEmail}
+- tapOn: {id: share.workEmail, waitToSettleTimeoutMs: 100}
 - extendedWaitUntil:
     visible: {id: message.error}
     timeout: 60000
 - assertVisible: {id: share.workEmail, enabled: true}
 - takeScreenshot: Share-delivery-failed
-- tapOn: {id: share.workEmail}
+- tapOn: {id: share.workEmail, waitToSettleTimeoutMs: 100}
 - extendedWaitUntil:
     visible: {text: '^Протокол отправлен$'}
     timeout: 60000

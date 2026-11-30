@@ -1,9 +1,10 @@
-# Doglyad content design rules
+# DoglyadAI content design rules
 
 ## Design approach
 
 Start from the clinician's goal and follow the product rules in [common.md](common.md#product-rules).
 Use the existing design system and state composition described in [ios.md](ios.md#swift-ios).
+Android follows the same rules through its DoglyadAIUI Compose components and [android.md](android.md).
 Design the applicable initial, loading, content, empty, error and retry presentations together.
 Keep entered data and useful loaded content when an operation fails.
 Include each distinct presentation in the module's named previews.
@@ -64,6 +65,7 @@ whether a failure should block the user. Local database I/O does not introduce a
   `DModuleViewModel.performLocalOperation` for module-owned local operations. Apply only untouched remembered
   values and never overwrite edits with a delayed read. Announce success and
   dismiss a saved selection only after required persistence succeeds.
+- Release the completed local operation's task slot before invoking its success or failure callback, so that callback can start the next operation. Cleanup must check operation identity and must not clear a newer task. Keep this behavior identical in Swift and Kotlin.
 - Selection sheets for already available entities display their complete list
   immediately. Save the chosen entity without a loading phase or disabling other
   rows, then dismiss on success. Availability checks for device capabilities may
@@ -90,7 +92,7 @@ whether a failure should block the user. Local database I/O does not introduce a
 
 ## Loading cards and pagination
 
-- Use shimmer placeholders supplied by `DoglyadUI`. Render loading cards only where the loaded content uses cards. For plain text or HTML documents, imitate headings and paragraphs without card fills, borders or card padding.
+- Use shimmer placeholders supplied by `DoglyadAIUI`. Render loading cards only where the loaded content uses cards. For plain text or HTML documents, imitate headings and paragraphs without card fills, borders or card padding.
 - Match each loading card to its loaded counterpart: hierarchy, image positions, text rows, spacing, padding and card shape. Keep loading geometry as close to loaded content as possible.
 - Give text placeholders different lengths. Do not stretch every shimmer line across the card. Imitate the text that will occupy the card.
 - For backend pagination, keep loaded cards interactive and visible. Append shimmer cards matching the loaded cards for the pending page. Use the same loading-card implementation for initial and next-page requests. Local database pagination introduces no loading state or disabled cards.

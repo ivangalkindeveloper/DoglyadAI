@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: support-set-toggle
+tags: [support]
+---
+- runFlow:
+    when:
+      platform: iOS
+      true: ${TARGET_STATE === 'on'}
+      visible: {id: '${CONTROL_ID}', selected: false}
+    commands:
+    - tapOn: {id: '${CONTROL_ID}'}
+- runFlow:
+    when:
+      platform: iOS
+      true: ${TARGET_STATE === 'off'}
+      visible: {id: '${CONTROL_ID}', selected: true}
+    commands:
+    - tapOn: {id: '${CONTROL_ID}'}
+- runFlow:
+    when:
+      platform: Android
+      true: ${TARGET_STATE === 'on'}
+      visible: {id: '${CONTROL_ID}', checked: false}
+    commands:
+    - tapOn: {id: '${CONTROL_ID}'}
+- runFlow:
+    when:
+      platform: Android
+      true: ${TARGET_STATE === 'off'}
+      visible: {id: '${CONTROL_ID}', checked: true}
+    commands:
+    - tapOn: {id: '${CONTROL_ID}'}

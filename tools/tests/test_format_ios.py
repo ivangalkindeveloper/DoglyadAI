@@ -398,9 +398,9 @@ class Model {
 
     def test_protected_files_are_excluded(self) -> None:
         for path in swift_files():
-            self.assertNotIn("/ios/Config/", path)
-            self.assertNotIn("/ios/Firebase/", path)
-            self.assertNotIn("/DoglyadNeuralModel/Resources/", path)
+            self.assertNotIn("/client/ios/Config/", path)
+            self.assertNotIn("/client/ios/Firebase/", path)
+            self.assertNotIn("/DoglyadAINeuralModel/Resources/", path)
 
 
 if __name__ == "__main__":

@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-legalupdate-590379a493
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 02-LegalUpdate-590379a493

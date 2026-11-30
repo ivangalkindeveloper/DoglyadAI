@@ -19,7 +19,7 @@ from app.core.localization.language_code import LanguageCode
 from app.error import TextTooLongError
 from app.model.application_module_config import ApplicationModuleConfig
 from app.model.report_email import ReportEmail
-from app.model.ultrasound.us_voice_form_parse_request import USVoiceFormParseRequest
+from app.model.ultrasound.ultrasound_voice_form_parse_request import UltrasoundVoiceFormParseRequest
 from app.service.configuration.configuration_response_service import ConfigurationResponseService
 from app.service.dictation.transcript_parsing_service import TranscriptParsingService
 from app.service.email.report_email_service import ReportEmailService
@@ -155,7 +155,7 @@ def test_oversized_examination_fields_are_rejected_before_generation(
         field + "MaxLength",
     )
     examination = {
-        "usExaminationTypeId": "bladder",
+        "ultrasoundExaminationTypeId": "bladder",
         "photos": [],
         "examinationNumber": "TEST-1",
         "patientName": "Test Patient",
@@ -233,9 +233,9 @@ def test_dictation_limit_comes_from_its_module_before_model_execution(
     ) as raised:
         asyncio.run(
             service.parse(
-                USVoiceFormParseRequest(
+                UltrasoundVoiceFormParseRequest(
                     selectedNeuralModelId="google/medgemma-4b-it",
-                    usExaminationTypeId="bladder",
+                    ultrasoundExaminationTypeId="bladder",
                     transcript="Text",
                 ),
                 language=LanguageCode.EN,
@@ -290,8 +290,9 @@ def test_module_config_fields_match_swift_models(
         )
         .resolve()
         .parents[3]
+        / "client"
         / "ios"
-        / "Doglyad"
+        / "DoglyadAI"
         / "Domain"
         / "Config"
     )

@@ -16,9 +16,9 @@ tags:
     direction: DOWN
     centerElement: true
     timeout: 15000
-- tapOn:
-    id: settingsAI.temperature
-    index: 1
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: settingsAI.temperature}
 - eraseText: 100
 - inputText: '0.7'
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

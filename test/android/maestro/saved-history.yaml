@@ -1,0 +1,19 @@
+appId: com.medical.doglyad.ai.local
+name: android-saved-history
+---
+- runFlow: ../support/submit.yaml
+- runFlow: ../support/ready.yaml
+- tapOn: {id: reportReceived.openReport}
+- runFlow: ../support/detail.yaml
+- stopApp
+- launchApp
+- runFlow:
+    file: ../support/open-saved.yaml
+    env:
+      NUMBER: ${OTHER_NUMBER}
+      PATIENT: ${OTHER_PATIENT}
+      DESCRIPTION: ${OTHER_DESCRIPTION}
+- stopApp
+- launchApp
+- runFlow: ../support/open-saved.yaml
+- takeScreenshot: Android-History-Saved-Report

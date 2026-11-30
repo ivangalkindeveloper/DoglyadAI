@@ -1,0 +1,6 @@
+appId: com.medical.doglyad.ai.local
+name: android-network-interruption
+---
+- runFlow: ../support/submit.yaml
+- runFlow: ../support/partial.yaml
+- takeScreenshot: Android-Report-Partial-Before-Disconnect

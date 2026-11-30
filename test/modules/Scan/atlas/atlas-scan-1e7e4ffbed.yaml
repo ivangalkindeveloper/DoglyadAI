@@ -1,0 +1,51 @@
+appId: ${APP_ID}
+name: atlas-scan-1e7e4ffbed
+tags:
+- atlas
+- Scan
+---
+- launchApp:
+    arguments:
+      regressionPreview: atlas-scan-1e7e4ffbed
+- extendedWaitUntil:
+    visible:
+      id: regression.atlas-scan-1e7e4ffbed
+    timeout: 15000
+- assertVisible:
+    id: scan.generate
+    enabled: true
+- assertVisible:
+    id: scan.settings
+    enabled: true
+- assertVisible:
+    id: scan.type
+    enabled: true
+- assertVisible:
+    id: scan.speech
+    enabled: true
+- extendedWaitUntil:
+    visible:
+      id: preview.focus.ready
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible:
+        text: (?s)^Speed up your typing.*compose a word\.$
+    commands:
+    - tapOn:
+        text: ^Continue$
+- assertNotVisible:
+    text: (?s)^Speed up your typing.*compose a word\.$
+- assertVisible:
+    id: scan.examinationNumber
+    enabled: true
+- assertVisible:
+    id: keyboard.done
+- assertNotVisible:
+    id: keyboard.previous
+- assertVisible:
+    id: keyboard.next
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- takeScreenshot: 07-Scan-1e7e4ffbed

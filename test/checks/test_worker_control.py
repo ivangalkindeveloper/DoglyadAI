@@ -58,6 +58,29 @@ class WorkerControlTests(unittest.IsolatedAsyncioTestCase):
         with patch('model_control.asyncio.sleep', new=AsyncMock()):
             self.assertEqual(''.join([chunk async for chunk in model.stream(object())]), self.text)
 
+    async def test_held_generation_can_only_complete_after_release_for_its_job(self):
+        stream = self.arm('hold-completion').stream(object())
+        partial = await anext(stream)
+        waiting = asyncio.Event()
+        resume = asyncio.Event()
+
+        async def wait_for_runner(_):
+            waiting.set()
+            await resume.wait()
+
+        (self.directory / 'release-unrelated').touch()
+        with patch('model_control.asyncio.sleep', wait_for_runner):
+            completion = asyncio.create_task(anext(stream))
+            await asyncio.wait_for(waiting.wait(), timeout=1)
+            self.assertFalse(completion.done())
+            signal = self.directory / ('release-' + self.identity)
+            signal.touch()
+            resume.set()
+            self.assertEqual(partial + await asyncio.wait_for(completion, timeout=1), self.text)
+        self.assertFalse(signal.exists())
+        self.assertTrue((self.directory / 'release-unrelated').exists())
+
+
     async def test_cancellation_does_not_yield_a_late_success(self):
         stream = self.arm('delay-completion').stream(object())
         await anext(stream)

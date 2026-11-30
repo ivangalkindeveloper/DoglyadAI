@@ -53,8 +53,6 @@ def run_voice_matrix_ios(
                     **originals[result["caseId"]],
                     **result,
                     "id": result["id"],
-                    # The rules stage already produced this exact input for
-                    # generation. Never correct it a second time during replay.
                     "isLexiconRequired": False,
                 }
             )
@@ -95,7 +93,7 @@ def run_voice_matrix_ios(
         "engine": engine,
         "server": server_results is not None,
         "sourceHashes": {str(path): file_sha256(path) for path in transcripts or []},
-        "testSourceSha256": file_sha256(ROOT / "ios/DoglyadTests/VoiceMatrixTests.swift"),
+        "testSourceSha256": file_sha256(ROOT / "client/ios/DoglyadAITests/VoiceMatrixTests.swift"),
         "caseIds": [row["id"] for row in cases],
     }
     if engine is None:
@@ -161,16 +159,16 @@ def run_voice_matrix_ios(
         "-quiet",
         "test",
         "-project",
-        "ios/Doglyad.xcodeproj",
+        "client/ios/DoglyadAI.xcodeproj",
         "-scheme",
-        "Doglyad-Debug-Development",
+        "DoglyadAI-Debug-Development",
         "-destination",
         f"platform=iOS,id={device_id}",
         "-parallel-testing-enabled",
         "NO",
         "-test-timeouts-enabled",
         "NO",
-        "-only-testing:DoglyadTests/VoiceMatrixTests/" + ("testASRMatrix" if engine else "testExtractionMatrix"),
+        "-only-testing:DoglyadAITests/VoiceMatrixTests/" + ("testASRMatrix" if engine else "testExtractionMatrix"),
     ]
     if is_publish_app_check_token:
         command.extend(["-configuration", "Release-Development", "ENABLE_TESTABILITY=YES"])

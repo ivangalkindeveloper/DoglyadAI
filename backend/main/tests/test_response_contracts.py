@@ -8,8 +8,10 @@ from fastapi import FastAPI
 from fastapi.routing import APIRoute
 from pydantic import TypeAdapter, ValidationError
 
-from app.model.ultrasound.us_examination_ready_made_template_response import USExaminationReadyMadeTemplateResponse
-from app.model.ultrasound.us_voice_form_parse_response import USVoiceFormParseResponse
+from app.model.ultrasound.ultrasound_examination_ready_made_template_response import (
+    UltrasoundExaminationReadyMadeTemplateResponse,
+)
+from app.model.ultrasound.ultrasound_voice_form_parse_response import UltrasoundVoiceFormParseResponse
 
 
 def _assert_camel_case_properties(
@@ -76,14 +78,14 @@ def test_template_responses_reject_blank_required_text(
     with pytest.raises(
         ValidationError,
     ):
-        USExaminationReadyMadeTemplateResponse.model_validate(
+        UltrasoundExaminationReadyMadeTemplateResponse.model_validate(
             data,
         )
 
 
 def test_voice_response_uses_field_id_camel_case_without_alias() -> None:
     proposal = {"fieldId": "patient_weight_kg", "value": 72, "evidence": "weight 72", "accuracy": "full"}
-    result = USVoiceFormParseResponse.model_validate(
+    result = UltrasoundVoiceFormParseResponse.model_validate(
         {"proposals": [proposal]},
     )
     assert result.model_dump(
@@ -95,7 +97,7 @@ def test_voice_response_uses_field_id_camel_case_without_alias() -> None:
     with pytest.raises(
         ValidationError,
     ):
-        USVoiceFormParseResponse.model_validate(
+        UltrasoundVoiceFormParseResponse.model_validate(
             {"proposals": [proposal]},
         )
 
@@ -117,6 +119,6 @@ def test_voice_response_rejects_blank_required_text(
     with pytest.raises(
         ValidationError,
     ):
-        USVoiceFormParseResponse.model_validate(
+        UltrasoundVoiceFormParseResponse.model_validate(
             {"proposals": [proposal]},
         )

@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: PhotoLibraryPicker
-source: ios/Doglyad/Application/Module/Permission/Library
+source: client/ios/DoglyadAI/Application/Module/Permission/Library
 cases:
 - id: PhotoLibraryPicker.selection
   title: Выбор, отмена и лимит медиатеки

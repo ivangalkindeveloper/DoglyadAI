@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: Menu
-source: ios/Doglyad/Application/Module/Menu
+source: client/ios/DoglyadAI/Application/Module/Menu
 cases:
 - id: Menu.navigation
   title: Порядок пунктов и возврат

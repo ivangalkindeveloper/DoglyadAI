@@ -1,25 +1,22 @@
 appId: ${APP_ID}
 name: e2e-history-saved-report
-tags:
-- e2e
-- History
+tags: [e2e, History]
 ---
-- runFlow: ../../../maestro/support/generate-report.yaml
+- runFlow:
+    file: ../../../maestro/support/controlled-generation.yaml
+    env:
+      EXAMINATION_NUMBER: REG-SAVED
+- extendedWaitUntil:
+    visible: {text: '^К протоколу$'}
+    timeout: 180000
 - runFlow: ../../../maestro/support/menu.yaml
-- scrollUntilVisible:
-    element:
-      text: ^История\ исследований$
-    direction: DOWN
-    timeout: 20000
-- tapOn:
-    text: ^История\ исследований$
-- assertNotVisible:
-    text: '^Список\ последних\ протоколов\ пуст\.\
-
-      Пожалуйста,\ сгенерируйте\ хотя\ бы\ одно\ исследование,\ чтобы\ посмотреть\
-      историю\ протоколов\.$'
-- tapOn:
-    text: Щитовидная железа
-- assertVisible:
-    text: ^Протокол$
+- tapOn: ^История исследований$
+- tapOn: ^Regression REG-SAVED$
+- assertVisible: ^Протокол$
+- assertVisible: ^REG-SAVED$
+- assertVisible: ^Regression REG-SAVED$
 - takeScreenshot: History-saved-report-opened
+- scrollUntilVisible:
+    element: {text: '(?s).*Протокол локального мокового режима.*'}
+    direction: DOWN
+- assertVisible: (?s).*Протокол локального мокового режима.*

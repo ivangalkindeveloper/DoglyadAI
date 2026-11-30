@@ -17,25 +17,49 @@ tags: [e2e, SubscriptionPaywall, WebDocument]
     direction: DOWN
     centerElement: true
 - tapOn: {id: paywall.plan.pro_weekly}
-- scrollUntilVisible:
-    element: {text: '^Политике конфиденциальности$'}
-    direction: DOWN
-    centerElement: true
-- tapOn: ^Политике конфиденциальности$
-- extendedWaitUntil:
-    visible: .*Ответственный за обработку данных.*
-    timeout: 30000
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - scrollUntilVisible:
+        element: {text: '^Политике конфиденциальности$'}
+        direction: DOWN
+        centerElement: true
+    - tapOn: ^Политике конфиденциальности$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - scrollUntilVisible:
+        element: {text: '^Автопродление можно отключить.*'}
+        direction: DOWN
+        centerElement: true
+    - tapOn: {text: '^Автопродление можно отключить.*', point: '30%,70%'}
+- runFlow:
+    file: ../../../maestro/support/assert-open-document.yaml
+    env:
+      FIRST_HEADING: '^1[.] Сведения о лице, осуществляющем обработку$'
+      DOCUMENT_TITLE: '^Догляд AI / Doglyad AI — Политика конфиденциальности / Privacy Policy$'
 - takeScreenshot: WebDocument-paywall-privacy
 - tapOn: {id: bottomSheet.close}
-- tapOn: ^Условиях использования$
-- extendedWaitUntil:
-    visible: .*Сведения о Разработчике.*
-    timeout: 30000
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: {text: '^Условиях использования$', point: '10%,80%'}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {text: '^Автопродление можно отключить.*', point: '14%,90%'}
+- runFlow:
+    file: ../../../maestro/support/assert-open-document.yaml
+    env:
+      FIRST_HEADING: '^1[.] Поставщик Приложения$'
+      DOCUMENT_TITLE: '^Догляд AI / Doglyad AI — Условия использования / Terms of Use$'
 - takeScreenshot: WebDocument-paywall-terms
 - tapOn: {id: bottomSheet.close}
 - scrollUntilVisible:
     element: {id: paywall.plan.pro_weekly}
     direction: UP
     centerElement: true
-- assertVisible: {id: paywall.plan.pro_weekly, selected: true}
+- runFlow:
+    file: ../../../maestro/support/assert-selected-plan.yaml
+    env: {PLAN_ID: pro_weekly}
 - assertVisible: {id: paywall.continue, enabled: true}

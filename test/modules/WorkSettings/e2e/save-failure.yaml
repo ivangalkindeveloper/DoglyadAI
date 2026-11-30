@@ -7,8 +7,14 @@ tags:
 - runFlow: ../../../maestro/support/menu.yaml
 - tapOn:
     text: ^Рабочие настройки$
-- tapOn:
-    text: ^regression@example.invalid$
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: ^regression@example.invalid$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {id: workSettings.email, point: '99%,80%'}
 - eraseText: 100
 - inputText: cancelled@example.invalid
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
@@ -23,8 +29,14 @@ tags:
       REPOSITORY_FAULT: userSettingsRepository.setUserEmail
 - tapOn:
     text: ^Рабочие настройки$
-- tapOn:
-    text: ^regression@example.invalid$
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: ^regression@example.invalid$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {id: workSettings.email, point: '99%,80%'}
 - eraseText: 100
 - inputText: retry@example.invalid
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
@@ -46,8 +58,14 @@ tags:
     text: ^Рабочие настройки$
 - assertVisible: retry@example.invalid
 - takeScreenshot: WorkSettings-retry-saved
-- tapOn:
-    text: ^retry@example.invalid$
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: ^retry@example.invalid$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {id: workSettings.email, point: '99%,80%'}
 - eraseText: 100
 - inputText: regression@example.invalid
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

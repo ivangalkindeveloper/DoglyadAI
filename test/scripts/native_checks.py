@@ -17,6 +17,35 @@ def validate_preview_references(atlas: list[dict], source_root: Path) -> None:
 
 
 REQUIRED_TESTS = [
+    "VoiceLocalizationTests/unicodeWhitespacePreservesSpokenNumbers()",
+    "HttpContentTypeTests/redirectsDoNotForwardProtectedRequests()",
+    "DatabasePreferenceTests/malformedStoredValuesPropagateInsteadOfBecomingDefaults()",
+    "DatabasePreferenceTests/absentPreferencesUseDefaultsAndStoredValuesRoundTrip()",
+    "LocalOperationTests/completionCanStartTheNextOperationWithoutLosingItsOwnership()",
+    "ApplicationInitializationTests/releasingRootCancelsInitializationAndStopsItsConnection()",
+    "ApplicationInitializationTests/retryRetainsFailureRejectsDuplicatesAndStopsFailedConnection()",
+    "SubscriptionPaywallTests/hiddenSubscriptionPaywallIgnoresSubscriptionChangesAndReobservesOnReturn()",
+    "SubscriptionManageTests/returningRestartsCancelledCatalogAndRejectsItsLateResult()",
+    "HistoryLifecycleTests/inactiveGenerationOpensDetailsWithoutResuming(status:)",
+    "HistoryLifecycleTests/reportObservationStopsAndRestartsWithoutDuplicateSubscriptions()",
+    "CameraSessionTests/simulatorPublishesOneStatePerTransitionAndRejectsDuplicateCapture()",
+    "CameraSessionTests/stoppedCaptureCannotCompleteIntoAReopenedSession()",
+    "CameraSessionTests/failedCaptureReturnsToRunningAndAllowsRetry()",
+    "CameraSessionTests/deviceControllerDoesNotConfigureOrRunBeforeStart()",
+    "PendingPaymentRestorationTests/purchaseIsPersistedBeforeCallbackAndBrowserAndRestoredByANewRoot()",
+    "PendingPaymentRestorationTests/recreatedKeychainAndRootRestoreExactPaymentWithoutPreparingAnOrder()",
+    "PendingPaymentRestorationTests/storageFailureOrOwnerChangePreventsBrowserLaunch(isOwnerChanged:)",
+    "PendingPaymentRestorationTests/existingAccessDoesNotCompleteRestoredUnconfirmedPayment(state:)",
+    "PendingPaymentRestorationTests/confirmedPaymentRetainsRecordUntilAccessRefreshSucceedsWithoutRecheckingPayment()",
+    "PendingPaymentRestorationTests/terminalRestoredPaymentClearsItsRecord(state:)",
+    "PendingPaymentRestorationTests/anotherOwnersPaymentIsDiscardedWithoutVerification()",
+    "PendingPaymentRestorationTests/restoredPaymentRejectsDifferentPaymentOrPlan(isDifferentPlan:)",
+    "PendingPaymentRestorationTests/corruptDataOrReadFailureIsRetainedAndRetryable(isReadFailed:)",
+    "PendingPaymentRestorationTests/cleanupFailurePreservesConfirmedContextForRetry()",
+    "PendingPaymentRestorationTests/concurrentRestorationSharesOneReadAndOwnerLookup()",
+    "PendingPaymentRestorationTests/replacementDuringForeignOwnerCleanupIsPreservedAndRestoredOnRetry()",
+    "PendingPaymentRestorationTests/ownerRecoveryDuringVerificationCannotDeleteNewOwnersPaymentOrPublishOldAccess()",
+
     "TOneSpeechTests/retryUploadsTheSameRecordingWithoutStartingMicrophoneAgain()",
     "ScanSpeechAudioTests/audioUsesCombinedResponseAndOnlyEditedTextMakesAnotherRequest()",
     "HttpContentTypeTests/sessionDefaultsApplyToGetAndPostAndExplicitHeadersWin()",
@@ -46,6 +75,8 @@ REQUIRED_TESTS = [
     "ScanDraftRestorationTests/restoredReadinessRemainsFalseUntilFormClear()",
     "StorageConfirmationTests/speechModelDeletionRequiresConfirmationAndCancellationKeepsTheModel()",
     "StorageConfirmationTests/speechModelConfirmationDismissesBeforeCallingBack()",
+    "StorageConfirmationTests/failedDeletionDoesNotClearSharedStateAndRetryNotifiesAfterCommit()",
+    "StorageConfirmationTests/closingStorageDuringDeletionStillCleansSharedState()",
     "PatientConsentPersistenceTests/consentSurvivesDatabaseAndRequestRoundTrips(isPatientConsent:)",
     "PatientConsentTests/preferenceDefaultsToTrueAndSurvivesRepositoryReload()",
     "PatientConsentTests/confirmationPersistsChoiceBeforeDismissalAndCallsBackOnce(isDoNotAskAgain:)",
@@ -65,17 +96,17 @@ REQUIRED_TESTS = [
     "LocalOperationTests/localWriteKeepsPresentationAndRejectsDuplicateActions()",
     "LocalOperationTests/cancelledLocalWriteIgnoresLateResultAndCannotReplaceNewOperation(isFailure:)",
     "LocalOperationTests/failureIsReportedWithoutInventingALoadingPresentation()",
-    "SelectUSExaminationTypeTests/dismissedSelectionIgnoresLateResults(isFailure:)",
+    "SelectUltrasoundExaminationTypeTests/dismissedSelectionIgnoresLateResults(isFailure:)",
     "ScanDraftRestorationTests/selectedTypeReadFailureKeepsTheStoredDraftIntactUntilRetry()",
     "ScanDraftRestorationTests/backgroundSaveWaitsForRestorationAndPersistsEarlyInput()",
     "ScanDraftRestorationTests/submissionDuringReadInvalidatesRestorationBeforePreparingGeneration()",
     "ScanDraftRestorationTests/delayedDraftMergesOnlyUntouchedValuesAndPersistsEarlyEdits()",
     "ScanDraftRestorationTests/clearDuringReadRejectsALateDraft()",
     "ScanDraftRestorationTests/missingDraftKeepsEarlyEditsAndRestoresUntouchedDefaults()",
-    "SelectUSExaminationTypeTests/optionalRecentWriteCompletesAfterTheSheetCloses()",
+    "SelectUltrasoundExaminationTypeTests/optionalRecentWriteCompletesAfterTheSheetCloses()",
     "ContentDesignTests/unavailableHistoryCountKeepsSettingsNavigationWithoutAnError()",
-    "SelectUSExaminationTypeTests/requiredSelectionFailurePreservesValueAndReportsError()",
-    "SelectUSExaminationTypeTests/recentWriteFailureDoesNotFailTheRequiredSelection()",
+    "SelectUltrasoundExaminationTypeTests/requiredSelectionFailurePreservesValueAndReportsError()",
+    "SelectUltrasoundExaminationTypeTests/recentWriteFailureDoesNotFailTheRequiredSelection()",
     "ContentDesignTests/failedSpeechPreviewConstructionHasNoErrorMessageOrStartupSideEffects()",
     "ContentDesignTests/photoImportPreservesAvailableImagesAndReportsOnlyFailures(isSomeImagesUnavailable:)",
     "ContentDesignTests/templateInitializationRetryMergesLoadedDataWithoutReplacingEdits()",
@@ -166,7 +197,6 @@ REQUIRED_TESTS = [
     "SettingsAITests/reportSettingsRequireProWhileSpeechSettingsRemainEditable(type:availability:)",
 ]
 
-# XCTest filters omit parentheses; Swift Testing filters retain the full signature.
 XCTEST_SUITES = {
     "PhotoViewGestureTests",
     "ScanCameraRegressionTests",
@@ -176,15 +206,21 @@ XCTEST_SUITES = {
 }
 TEST_FILTERS = [
     (
-        "DoglyadUITests/"
+        "DoglyadAIUITests/"
         if name.startswith("PhotoViewGestureTests/")
-        else "DoglyadTests/"
+        else "DoglyadAITests/"
     )
     + (name.removesuffix("()") if name.split("/")[0] in XCTEST_SUITES else name)
     for name in REQUIRED_TESTS
 ]
 
 ARGUMENT_COUNTS = {
+    "HistoryLifecycleTests/inactiveGenerationOpensDetailsWithoutResuming(status:)": 4,
+    "PendingPaymentRestorationTests/existingAccessDoesNotCompleteRestoredUnconfirmedPayment(state:)": 3,
+    "PendingPaymentRestorationTests/terminalRestoredPaymentClearsItsRecord(state:)": 2,
+    "PendingPaymentRestorationTests/restoredPaymentRejectsDifferentPaymentOrPlan(isDifferentPlan:)": 2,
+    "PendingPaymentRestorationTests/corruptDataOrReadFailureIsRetainedAndRetryable(isReadFailed:)": 2,
+    "PendingPaymentRestorationTests/storageFailureOrOwnerChangePreventsBrowserLaunch(isOwnerChanged:)": 2,
     "RobokassaPaymentTests/paymentIsCheckedOnlyAfterTheBrowserCloses(isReturned:)": 2,
     "ModuleStateTests/photoViewerRejectsLatePreferenceReadAfterEditingOrLeaving(isLeaving:)": 2,
     "SubscriptionManageTests/leavingDiscardsLateCatalogSuccessAndFailure(isFailure:isDisappearance:)": 4,
@@ -207,7 +243,7 @@ ARGUMENT_COUNTS = {
     "ScanPatientConsentTests/generationChecksPreferenceAndContinuesOnlyAfterConfirmation(isNeedPatientConsent:)": 2,
     "LocalFormOperationTests/closingTemplateEditorRejectsLateReadResults(isFailure:)": 2,
     "LocalOperationTests/cancelledLocalWriteIgnoresLateResultAndCannotReplaceNewOperation(isFailure:)": 2,
-    "SelectUSExaminationTypeTests/dismissedSelectionIgnoresLateResults(isFailure:)": 2,
+    "SelectUltrasoundExaminationTypeTests/dismissedSelectionIgnoresLateResults(isFailure:)": 2,
     "ContentDesignTests/photoImportPreservesAvailableImagesAndReportsOnlyFailures(isSomeImagesUnavailable:)": 2,
     "SubscriptionManageTests/leavingDiscardsLateManagementSuccessAndFailure(isFailure:)": 2,
     "SubscriptionPaywallTests/loadingRetriesAndRestorationUpdatesSharedState(isSubscriptionActive:)": 2,

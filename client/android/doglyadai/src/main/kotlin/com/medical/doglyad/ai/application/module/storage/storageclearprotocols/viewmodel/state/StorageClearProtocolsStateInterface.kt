@@ -1,0 +1,3 @@
+package com.medical.doglyad.ai.module.storageclearprotocols
+
+interface StorageClearProtocolsStateInterface

@@ -1,6 +1,6 @@
 # SelectNeuralModel
 
-Исходники: [ios/Doglyad/Application/Module/Select/SelectNeuralModel](../../../ios/Doglyad/Application/Module/Select/SelectNeuralModel).
+Исходники: [client/ios/DoglyadAI/Application/Module/Select/SelectNeuralModel](../../../client/ios/DoglyadAI/Application/Module/Select/SelectNeuralModel).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

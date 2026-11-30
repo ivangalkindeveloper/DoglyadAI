@@ -130,8 +130,6 @@ def validate_corpus(
             ):
                 raise ValueError("Real recordings need audio and anonymous speaker/session IDs")
             group_keys += [("speaker", case["speakerId"]), ("session", case["sessionId"])]
-        # Human speakers, sessions, stories, translations and acoustic variants
-        # form connected clusters. Synthetic TTS voices are a separate stratum.
         for key in group_keys:
             membership = (case["split"], case["clusterId"])
             if key in memberships and memberships[key] != membership:

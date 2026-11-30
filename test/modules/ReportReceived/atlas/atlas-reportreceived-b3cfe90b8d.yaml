@@ -21,4 +21,5 @@ tags:
     id: reportReceived.retryGeneration
 - assertVisible:
     id: reportReceived.generating
+- waitForAnimationToEnd
 - takeScreenshot: 01-ReportReceived-b3cfe90b8d

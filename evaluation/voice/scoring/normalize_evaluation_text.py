@@ -6,8 +6,6 @@ from datetime import date
 from decimal import Decimal
 from functools import lru_cache
 
-# Independent of the production parser: shared defects must not become agreement
-# between the system and its oracle. This is display normalization, not inference.
 _ONES = {
     "en": "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(),
     "ru": "ноль один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать".split(),
@@ -231,9 +229,6 @@ def normalize_evaluation_text(text: str, locale: str, *, is_convert_units: bool 
         conversions = {"cm": ("mm", Decimal(10)), "m": ("mm", Decimal(1000)), "kg": ("g", Decimal(1000))}
         for i in range(1, len(tokens)):
             if tokens[i] in conversions and re.fullmatch(r"\d+(?:\.\d+)?", tokens[i - 1]):
-                # Shared units on dimensions/ranges, area, volume and rates need
-                # a dimension-aware grammar. Leave them literal rather than
-                # converting only the last coordinate (11 x 5 cm != 11 x 50 mm).
                 before = tokens[i - 2] if i >= 2 else None
                 after = tokens[i + 1] if i + 1 < len(tokens) else None
                 if before in {"×", "*", "^", "±", "by", "на", "to", "до", "/", "+", "-"} or after in {

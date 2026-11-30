@@ -9,8 +9,8 @@ from app.core.billing.billing_dependencies import BillingDependencies
 from app.core.http.http_header import HttpHeader
 from app.core.localization.language_code import LanguageCode
 from app.core.localization.localization_dependencies import LocalizationDependencies
-from app.model.ultrasound.us_report_generation_request import USReportGenerationRequest
-from app.model.ultrasound.us_report_generation_response import USReportGenerationResponse
+from app.model.ultrasound.ultrasound_report_generation_request import UltrasoundReportGenerationRequest
+from app.model.ultrasound.ultrasound_report_generation_response import UltrasoundReportGenerationResponse
 from app.service.report.report_generation_jobs import ReportGenerationJobs
 
 router = APIRouter()
@@ -19,10 +19,10 @@ router = APIRouter()
 @router.post(
     "",
     status_code=202,
-    response_model=USReportGenerationResponse,
+    response_model=UltrasoundReportGenerationResponse,
 )
 async def start_report_generation(
-    body: USReportGenerationRequest,
+    body: UltrasoundReportGenerationRequest,
     request: Request,
     owner: Annotated[
         str,
@@ -42,7 +42,7 @@ async def start_report_generation(
             LocalizationDependencies.language,
         ),
     ],
-) -> USReportGenerationResponse:
+) -> UltrasoundReportGenerationResponse:
     return await jobs.start(
         owner,
         body,

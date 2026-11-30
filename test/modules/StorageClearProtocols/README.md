@@ -1,6 +1,6 @@
 # StorageClearProtocols
 
-Исходники: [ios/Doglyad/Application/Module/Storage/StorageClearProtocols](../../../ios/Doglyad/Application/Module/Storage/StorageClearProtocols).
+Исходники: [client/ios/DoglyadAI/Application/Module/Storage/StorageClearProtocols](../../../client/ios/DoglyadAI/Application/Module/Storage/StorageClearProtocols).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

@@ -12,11 +12,6 @@ from app.error import ApiError
 def test_every_v1_route_is_behind_app_check(
     app: FastAPI,
 ) -> None:
-    # Guards the wiring, not just the intent: dropping `dependencies=` from the
-    # router in app/main.py would otherwise leave every other test green. There is
-    # no environment in which this is relaxed — the backend has no unauthenticated
-    # surface beyond what FastAPI itself serves.
-
     routes = [
         route
         for route in app.routes
@@ -38,8 +33,6 @@ def test_every_v1_route_is_behind_app_check(
 
 
 def test_missing_token_is_rejected() -> None:
-    # Rejected at the edge before any service is resolved. The GPU VM performs a
-    # second independent verification when the request reaches it.
     with pytest.raises(
         ApiError,
     ) as error:
@@ -53,5 +46,4 @@ def test_missing_token_is_rejected() -> None:
 
 
 def test_header_name_matches_the_one_the_inference_service_reads() -> None:
-    # Relayed verbatim to the GPU VM, which looks the token up under this name.
     assert AppCheck.HEADER == "X-Firebase-AppCheck"

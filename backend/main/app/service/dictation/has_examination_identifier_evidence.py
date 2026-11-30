@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import re
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 
 
 def has_examination_identifier_evidence(
     source: str,
     value: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> bool:
     source = re.split(
         r";|\.(?=\s|$)|\n",
@@ -33,8 +33,6 @@ def has_examination_identifier_evidence(
         re.IGNORECASE,
     )
     if literal is not None:
-        # Only a unit immediately following the identifier makes it a measure.
-        # A later patient's weight in the same sentence belongs to another field.
         return not localization.pattern(
             "measurementUnit",
         ).match(

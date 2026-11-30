@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: Storage
-source: ios/Doglyad/Application/Module/Storage/Storage
+source: client/ios/DoglyadAI/Application/Module/Storage/Storage
 cases:
 - id: Storage.summary
   title: Переходы и отмена очистки
@@ -50,15 +50,34 @@ cases:
   profiles:
   - pro
   preconditions:
-  - Управляемая ошибка удаления
+  - В истории есть протоколы, в списке шаблонов есть записи. Первый запрос удаления завершится ошибкой.
   steps:
-  - action: Вызвать ошибку очистки или удаления модели
-    expect: Показана ошибка; операция не объявлена успешной.
-  - action: Закрыть во время операции
-    expect: Поздний результат не открывает экран заново и не запускает повторное удаление.
+  - action: Подтвердить удаление истории, дождаться ошибки и открыть историю
+    expect: Приложение показывает ошибку. Сохранённые протоколы остаются в истории.
+  - action: Подтвердить удаление повторно и вернуться в настройки до завершения операции
+    expect: Экран настроек остаётся открыт. После очистки история пуста. Шаблоны, настройки и черновик сохранены.
   covers:
   - onTapBack
   automation:
-    kind: maestro
+    kind: mixed
     flows:
-    - e2e-storage-clear-failure-cancel
+    - e2e-storage-confirmed-clear-after-back
+    nativeTests:
+    - StorageConfirmationTests/failedDeletionDoesNotClearSharedStateAndRetryNotifiesAfterCommit()
+    - StorageConfirmationTests/closingStorageDuringDeletionStillCleansSharedState()
+- id: Storage.reappearance
+  title: Повторное появление сохранённого экземпляра экрана
+  profiles:
+  - pro
+  preconditions:
+  - Экран создан; его ViewModel сохраняется при временном скрытии
+  steps:
+  - action: Скрыть экран, изменить наблюдаемые данные и вернуть тот же экземпляр
+    expect: Наблюдение наличия речевой модели восстановлено; действие удаления соответствует актуальному состоянию файлов. Очистка не повторяется.
+  covers:
+  - onDisappear
+  - onReappear
+  automation:
+    kind: manual
+    requires:
+    - Нужен E2E-сценарий с сохранением того же экземпляра ViewModel и контролируемым событием во время скрытия. Повторное создание экрана не проверяет onReappear.

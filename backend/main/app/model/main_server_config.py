@@ -7,8 +7,8 @@ from app.model.email_config import EmailConfig
 from app.model.endpoint_config import EndpointConfig
 from app.model.http_client_config import HttpClientConfig
 from app.model.speech.t_one_config import TOneConfig
-from app.model.ultrasound.us_report_generation_config import USReportGenerationConfig
-from app.model.ultrasound.us_voice_form_parsing_config import USVoiceFormParsingConfig
+from app.model.ultrasound.ultrasound_report_generation_config import UltrasoundReportGenerationConfig
+from app.model.ultrasound.ultrasound_voice_form_parsing_config import UltrasoundVoiceFormParsingConfig
 
 
 class MainServerConfig(BaseModel):
@@ -17,8 +17,8 @@ class MainServerConfig(BaseModel):
         frozen=True,
     )
 
-    report_generation: USReportGenerationConfig = Field(
-        default_factory=USReportGenerationConfig,
+    report_generation: UltrasoundReportGenerationConfig = Field(
+        default_factory=UltrasoundReportGenerationConfig,
     )
     speech: TOneConfig = Field(
         default_factory=TOneConfig,
@@ -27,7 +27,7 @@ class MainServerConfig(BaseModel):
     billing: BillingServiceConfig
     inference: HttpClientConfig
     email: EmailConfig
-    voice_form_parsing: USVoiceFormParsingConfig
+    voice_form_parsing: UltrasoundVoiceFormParsingConfig
     max_image_bytes: int = Field(
         gt=0,
     )

@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: support-assert-selected-plan
+tags: [support]
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - assertVisible: {id: 'paywall.plan.${PLAN_ID}', selected: true}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - assertVisible: {id: 'paywall.plan.${PLAN_ID}', checked: true}

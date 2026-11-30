@@ -150,7 +150,6 @@ def test_paid_plan_change_starts_immediately_and_replaces_previous_access(
                 assert after.expiresAt == ctx.service._utc(
                     current.paid_until,
                 )
-            # Repeated old notifications never restore the replaced plan.
             await ctx.checkout.check(
                 owner,
                 first_payment,

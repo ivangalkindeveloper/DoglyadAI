@@ -41,16 +41,16 @@ def run_checks(*, skip_ios: bool = False, physical_device_id: str | None = None)
                     "-quiet",
                     "test",
                     "-project",
-                    "ios/Doglyad.xcodeproj",
+                    "client/ios/DoglyadAI.xcodeproj",
                     "-scheme",
-                    "Doglyad-Debug-Development",
+                    "DoglyadAI-Debug-Development",
                     "-destination",
                     f"platform=iOS,id={physical_device_id}"
                     if physical_device_id
                     else "platform=iOS Simulator,name=iPhone 17",
                     "-parallel-testing-enabled",
                     "NO",
-                    "-only-testing:DoglyadTests",
+                    "-only-testing:DoglyadAITests",
                 ],
                 ROOT,
             )

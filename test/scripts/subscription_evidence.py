@@ -171,7 +171,6 @@ class SubscriptionEvidence:
             if len(new_owners) != 1:
                 raise ValueError("Recovery requires a new clean client identity")
             new_owner = next(iter(new_owners))
-            # IDs came from PostgreSQL, but validate before embedding in SQL.
             if not re.fullmatch(r"[a-f0-9-]{36}", new_owner):
                 raise ValueError("Invalid recovery owner identity")
             counts = self.query(f"""SELECT json_build_object(

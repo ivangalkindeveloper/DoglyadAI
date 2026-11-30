@@ -14,7 +14,6 @@ tags: [support]
 - extendedWaitUntil:
     visible: {id: '(scan.settings|paywall.continue)', enabled: true}
     timeout: 60000
-# Existing local reports remain available after changing the billing identity.
 - runFlow:
     when:
       visible: {id: scan.settings}

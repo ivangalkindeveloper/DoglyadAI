@@ -5,7 +5,6 @@ import json
 import signal
 from pathlib import Path
 
-# Keep the standalone VM entry point as well as the local package entry point.
 if __package__:
     from .gpu_remote_orchestrator import command, restore, switch_model
 else:

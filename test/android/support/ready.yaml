@@ -1,0 +1,6 @@
+appId: com.medical.doglyad.ai.local
+---
+- extendedWaitUntil:
+    visible: {id: reportReceived.openReport, enabled: true}
+    timeout: 180000
+- assertNotVisible: {id: reportReceived.generationFailure}

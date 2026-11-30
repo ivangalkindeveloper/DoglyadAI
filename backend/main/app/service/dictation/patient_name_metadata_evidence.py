@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 from app.service.dictation.repair_patient_name_evidence import repair_patient_name_evidence
 
 
@@ -8,7 +8,7 @@ def patient_name_metadata_evidence(
     transcript: str,
     value: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> str | None:
     quote = repair_patient_name_evidence(
         transcript,

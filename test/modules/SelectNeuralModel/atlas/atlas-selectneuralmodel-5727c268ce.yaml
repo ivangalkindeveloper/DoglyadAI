@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-selectneuralmodel-5727c268ce
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 01-SelectNeuralModel-5727c268ce

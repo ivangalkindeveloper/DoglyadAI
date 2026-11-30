@@ -1,4 +1,3 @@
-# Shared application database and schema migrations. Combined with the main stack.
 services:
   doglyad_database:
     image: ${DATABASE_IMAGE:?Run main setup to pin the database image}

@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: e2e-storage-clear-failure-cancel
+name: e2e-storage-confirmed-clear-after-back
 tags: [e2e, Storage]
 ---
 - runFlow:
@@ -17,7 +17,9 @@ tags: [e2e, Storage]
     timeout: 15000
 - assertVisible: ^Хранилище$
 - takeScreenshot: Storage-clear-failed
-- runFlow: ../../../maestro/support/main.yaml
+- runFlow: ../../../maestro/support/menu.yaml
+- tapOn: ^История исследований$
+- assertVisible: {id: 'history\.loadedCount\.[1-9][0-9]*'}
 - launchApp:
     arguments:
       regressionPreview: ''
@@ -35,14 +37,14 @@ tags: [e2e, Storage]
 - tapOn: ^Удалить$
 - tapOn: {id: navigation.back}
 - assertVisible: ^Настройки$
-# The repository adapter delays five seconds; observe the closed screen beyond that delay.
 - evalScript: ${output.cancellationDeadline = Date.now() + 7000}
 - repeat:
     while:
       true: ${Date.now() < output.cancellationDeadline}
     commands:
     - assertVisible: ^Настройки$
+    - assertNotVisible: {id: message.success}
 - tapOn: ^История исследований$
-- assertVisible: {id: 'history.loadedCount.[1-9][0-9]*'}
-- takeScreenshot: Storage-cancelled-clear-retains-history
+- assertVisible: '(?s)^Список последних протоколов пуст\..*'
+- takeScreenshot: History-confirmed-clear-after-leaving
 - runFlow: ../../../maestro/support/main.yaml

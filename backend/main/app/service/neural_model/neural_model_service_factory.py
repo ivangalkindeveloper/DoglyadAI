@@ -11,9 +11,9 @@ import httpx
 from app.core.configuration.neural_model_service_type import NeuralModelServiceType
 from app.core.configuration.variables import Variables
 from app.model.http_client_config import HttpClientConfig
-from app.model.ultrasound.us_examination_neural_model import USExaminationNeuralModel
-from app.model.ultrasound.us_examination_neural_model_accessibility import (
-    USExaminationNeuralModelAccessibility,
+from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
+from app.model.ultrasound.ultrasound_examination_neural_model_accessibility import (
+    UltrasoundExaminationNeuralModelAccessibility,
 )
 from app.service.neural_model.inference_service import InferenceService
 from app.service.neural_model.mock_neural_model_service import MockNeuralModelService
@@ -87,9 +87,6 @@ class NeuralModelServiceFactory:
         *,
         is_stream: bool = False,
     ) -> str:
-        # Endpoint maps historically contained the old /v1 route. Treat either a VM
-        # base URL or a full legacy endpoint as the same VM address so this contract
-        # change does not require an atomic secrets rollout.
         try:
             parsed = httpx.URL(
                 url,
@@ -133,7 +130,7 @@ class NeuralModelServiceFactory:
     def create(
         cls,
         http_client: httpx.AsyncClient,
-        configured_models: Iterable[USExaminationNeuralModel],
+        configured_models: Iterable[UltrasoundExaminationNeuralModel],
         variables: Variables,
         http_config: HttpClientConfig,
     ) -> NeuralModelService:
@@ -160,7 +157,7 @@ class NeuralModelServiceFactory:
     def _create_inference_service(
         cls,
         http_client: httpx.AsyncClient,
-        configured_models: Iterable[USExaminationNeuralModel],
+        configured_models: Iterable[UltrasoundExaminationNeuralModel],
         variables: Variables,
         http_config: HttpClientConfig,
     ) -> InferenceService:
@@ -182,7 +179,7 @@ class NeuralModelServiceFactory:
         available_model_ids = {
             model.id
             for model in configured_models
-            if model.accessibility is USExaminationNeuralModelAccessibility.AVAILABLE
+            if model.accessibility is UltrasoundExaminationNeuralModelAccessibility.AVAILABLE
         }
         missing_model_ids = available_model_ids - generation_endpoints.keys()
         if missing_model_ids:

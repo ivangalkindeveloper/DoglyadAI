@@ -20,7 +20,5 @@ def payment_environment(root: Path, config: dict) -> dict[str, str]:
 
 
 def verify_test_merchant(environment: dict[str, str]) -> None:
-    # Robokassa has no /me endpoint. Development forces IsTest=1 on the backend.
-    # This is configuration validation, not evidence that the merchant accepted a payment.
     if any(not environment.get('REGRESSION_' + key) for key in KEYS):
         raise ValueError('Robokassa test credentials are required')

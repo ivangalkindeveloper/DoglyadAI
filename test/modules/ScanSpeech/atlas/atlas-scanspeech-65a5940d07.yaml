@@ -16,4 +16,5 @@ tags:
       id: preview.scrollEnd.ready
     timeout: 30000
 - waitForAnimationToEnd
-- takeScreenshot: 16-ScanSpeech-65a5940d07
+- waitForAnimationToEnd
+- takeScreenshot: 17-ScanSpeech-65a5940d07

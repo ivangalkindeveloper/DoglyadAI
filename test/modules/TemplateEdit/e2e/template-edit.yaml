@@ -11,12 +11,15 @@ tags:
 - assertVisible:
     text: ^Шаблон$
 - assertVisible: Description and conclusion
-- tapOn:
-    text: ^Regression template$
+- runFlow:
+    file: ../../../maestro/support/focus-template-field.yaml
+    env: {FIELD_ID: template.name, FIELD_TEXT: '^Regression template$'}
 - eraseText
 - inputText: Regression template edited
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
-- tapOn: Description and conclusion
+- runFlow:
+    file: ../../../maestro/support/focus-template-field.yaml
+    env: {FIELD_ID: template.content, FIELD_TEXT: '^Description and conclusion$'}
 - eraseText
 - inputText: Edited description and conclusion
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

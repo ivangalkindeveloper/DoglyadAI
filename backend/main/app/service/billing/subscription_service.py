@@ -37,7 +37,7 @@ from app.model.billing.billing_identity_response import BillingIdentityResponse
 from app.model.billing.billing_product_config import BillingProductConfig
 from app.model.billing.billing_products_response import BillingProductsResponse
 from app.model.billing.billing_status_response import BillingStatusResponse
-from app.model.ultrasound.us_examination_request import USExaminationRequest
+from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
 from app.service.billing.apple_subscription_verifier import AppleSubscriptionVerifier
 from app.service.billing.billing_catalog_response_service import BillingCatalogResponseService
 from app.service.billing.billing_recovery_key_cipher import BillingRecoveryKeyCipher
@@ -412,7 +412,7 @@ class SubscriptionService:
     async def require_report(
         self,
         owner_id: str,
-        body: USExaminationRequest,
+        body: UltrasoundExaminationRequest,
     ) -> None:
         status = await self.status(
             owner_id,
@@ -495,16 +495,12 @@ class SubscriptionService:
                 or order.is_test is not self._variables.is_robokassa_test
             ):
                 raise BillingConflictError()
-        # Commit the dispatch marker and immutable renewal method BEFORE network I/O.
-        # After a crash/timeout, cancellation cannot turn a possibly paid order into an unsent one.
         try:
             await self._dispatch_payment(
                 order_id,
                 is_initial_attempt=is_initial_attempt,
             )
         except (BillingPaymentRejectedError, BillingUnavailableError) as error:
-            # A rejection after an earlier unknown attempt cannot prove that earlier
-            # attempt did not charge. Keep it unresolved for reconciliation.
             if is_initial_attempt:
                 async with self.database.session() as session, session.begin():
                     order = await session.get(
@@ -586,7 +582,7 @@ class SubscriptionService:
                 payload: dict[str, Any] = {
                     "invoice_id": order.invoice_id,
                     "amount": {"value": f"{Decimal(order.amount_minor) / 100:.2f}", "currency": order.currency},
-                    "description": (order.receipt_description or "Doglyad")[:100],
+                    "description": (order.receipt_description or "DoglyadAI")[:100],
                     "email": order.receipt_email,
                     "is_auto_renewing": order.is_auto_renewing,
                     "expires_at": (
@@ -877,8 +873,6 @@ class SubscriptionService:
                 data,
             )
         else:
-            # SuccessURL, mobile callbacks and valid signatures do not replace the
-            # production canonical read. Do not acknowledge until it is successful.
             await self.payment_notification(
                 invoice_id,
                 receipt_email=receipt_email,
@@ -936,7 +930,6 @@ class SubscriptionService:
                 else None
             )
             if order is None:
-                # Unknown merchant transactions are not subscriptions.
                 return
             await self.database.lock_owner(
                 session,
@@ -1169,7 +1162,6 @@ class SubscriptionService:
                 )
             if refunded_minor > order.amount_minor:
                 raise BillingPurchaseError()
-            # Canonical reads can arrive out of order. Confirmed money never regresses.
             order.refunded_amount_minor = max(
                 order.refunded_amount_minor,
                 refunded_minor,
@@ -1277,7 +1269,6 @@ class SubscriptionService:
                 ),
             )
             op_key = order.provider_operation_key
-        # No automated replay of Refund/Create after a timeout/crash.
         request_id = await self._robokassa.refund(
             op_key,
             f"{Decimal(amount_minor) / 100:.2f}",
@@ -1396,7 +1387,6 @@ class SubscriptionService:
                         subscription.is_revoked = subscription.is_revoked or last_paid is None
                         subscription.is_auto_renewing = False
                         subscription.next_charge_at = None
-                # Receipt correction is not implied by a successful money refund.
                 order.is_receipt_pending = True
 
     async def _record_refunds(
@@ -1493,7 +1483,6 @@ class SubscriptionService:
                     raise BillingPurchaseError()
                 existing.status = status
                 existing.updated_at = self._now()
-            # Repeated IDs within or across paginated results remain one ledger row.
             await session.flush()
         recorded = await session.scalar(
             select(
@@ -1509,8 +1498,6 @@ class SubscriptionService:
             ),
         )
         if recorded is not None and recorded > order.refunded_amount_minor:
-            # A refund may change between the payment read and the list read. Retry
-            # the canonical payment rather than commit contradictory money totals.
             raise BillingPaymentError()
 
     @staticmethod
@@ -1665,8 +1652,6 @@ class SubscriptionService:
         )
         restored: BillingIdentityResponse | None = None
         async with self.database.session() as session, session.begin():
-            # All paths serialize on the original owner before the subscription row.
-            # Restoration must not invert the lock order used by provider callbacks.
             await self.database.lock_owner(
                 session,
                 original_owner,
@@ -1685,8 +1670,6 @@ class SubscriptionService:
             if product_tier is None:
                 if subscription is None or subscription.plan_id != product_id:
                     raise BillingPurchaseError()
-                # A retired product is no longer offered. A previously verified
-                # subscription still retains its tier for reconciliation/restoration.
                 entitlement = subscription.entitlement
             else:
                 entitlement = product_tier.id
@@ -1721,7 +1704,6 @@ class SubscriptionService:
                     self._now().timestamp() * 1000,
                 )
             ):
-                # Restore only a server-verified existing purchase; never trust a supplied UUID.
                 token = secrets.token_urlsafe(
                     48,
                 )
@@ -1782,7 +1764,6 @@ class SubscriptionService:
     async def tick(
         self,
     ) -> None:
-        # A terminated worker must not hold a generation reservation beyond its timeout.
         async with self.database.session() as session, session.begin():
             await session.execute(
                 update(
@@ -2021,7 +2002,6 @@ class SubscriptionService:
         for subscription in expired:
             subscription.is_auto_renewing = False
             subscription.next_charge_at = None
-        # The next pending-order query must not reuse a just-canceled renewal.
         await session.flush()
 
     async def reconcile_robokassa(
@@ -2059,8 +2039,6 @@ class SubscriptionService:
                 )
                 if order is None or not order.provider_id or not order.invoice_id:
                     continue
-                # Record attempts as well as successes so a failing provider object
-                # cannot starve the rest of the bounded reconciliation queue.
                 order.reconciliation_attempted_at = datetime.now(
                     UTC,
                 )

@@ -83,7 +83,7 @@
         "examinationData": {
           "patientName": "Regression REG-PARTIAL",
           "examinationNumber": "REG-PARTIAL",
-          "usExaminationTypeId": "thyroidGland"
+          "ultrasoundExaminationTypeId": "thyroidGland"
         },
         "worker": {
           "mode": "fail-after-preview",
@@ -124,7 +124,7 @@
         "examinationData": {
           "patientName": "Regression REG-BEFORE",
           "examinationNumber": "REG-BEFORE",
-          "usExaminationTypeId": "thyroidGland"
+          "ultrasoundExaminationTypeId": "thyroidGland"
         },
         "worker": {
           "mode": "fail-before",
@@ -163,7 +163,7 @@
         "examinationData": {
           "patientName": "Regression REG-PENDING",
           "examinationNumber": "REG-PENDING",
-          "usExaminationTypeId": "thyroidGland"
+          "ultrasoundExaminationTypeId": "thyroidGland"
         },
         "worker": {
           "mode": "delay-completion",
@@ -332,7 +332,7 @@
         "examinationData": {
           "patientName": "Regression scan save",
           "examinationNumber": "REG-SCAN-SAVE",
-          "usExaminationTypeId": "thyroidGland"
+          "ultrasoundExaminationTypeId": "thyroidGland"
         },
         "photoCount": 1
       },
@@ -346,26 +346,26 @@
       }
     },
     {
-      "id": "e2e-selectusexaminationtype-choose-persist",
-      "module": "SelectUSExaminationType",
-      "screen": "SelectUSExaminationType",
+      "id": "e2e-selectultrasoundexaminationtype-choose-persist",
+      "module": "SelectUltrasoundExaminationType",
+      "screen": "SelectUltrasoundExaminationType",
       "title": "Выбор типа и сохранение",
       "kind": "functional",
-      "flow": "modules/SelectUSExaminationType/e2e/choose-persist.yaml",
+      "flow": "modules/SelectUltrasoundExaminationType/e2e/choose-persist.yaml",
       "screenshots": [
-        "SelectUSExaminationType-restored"
+        "SelectUltrasoundExaminationType-restored"
       ]
     },
     {
-      "id": "e2e-selectusexaminationtype-failures",
+      "id": "e2e-selectultrasoundexaminationtype-failures",
       "title": "Ошибка чтения и выбора типа: сохранить прежний выбор и повторить",
       "kind": "functional",
-      "module": "SelectUSExaminationType",
-      "screen": "SelectUSExaminationType",
-      "flow": "modules/SelectUSExaminationType/e2e/failures.yaml",
+      "module": "SelectUltrasoundExaminationType",
+      "screen": "SelectUltrasoundExaminationType",
+      "flow": "modules/SelectUltrasoundExaminationType/e2e/failures.yaml",
       "screenshots": [
-        "SelectUSExaminationType-recent-types-unavailable",
-        "SelectUSExaminationType-selection-without-recents"
+        "SelectUltrasoundExaminationType-recent-types-unavailable",
+        "SelectUltrasoundExaminationType-selection-without-recents"
       ]
     },
     {
@@ -379,6 +379,20 @@
         "History"
       ],
       "subscriptionProfile": "pro",
+      "dependsOn": [
+        "e2e-reportreceived-generation"
+      ],
+      "backendAssertions": {
+        "examinationData": {
+          "examinationNumber": "REG-SAVED",
+          "patientName": "Regression REG-SAVED"
+        }
+      },
+      "localAssertions": {
+        "countDelta": {
+          "reports": 1
+        }
+      },
       "screenshots": [
         "History-saved-report-opened"
       ]
@@ -497,6 +511,14 @@
       "title": "Выход без создания шаблона",
       "kind": "functional",
       "flow": "modules/TemplateAdd/e2e/cancel.yaml",
+      "dependsOn": [
+        "e2e-templateadd-template-create"
+      ],
+      "localAssertions": {
+        "preserved": [
+          "templates"
+        ]
+      },
       "screenshots": [
         "TemplateAdd-cancelled"
       ]
@@ -712,7 +734,8 @@
       "screen": "TemplateDelete",
       "module": "TemplateDelete",
       "dependsOn": [
-        "e2e-templateedit-template-edit"
+        "e2e-templateedit-template-edit",
+        "e2e-readymadetemplatelist-ready-templates"
       ],
       "subscriptionProfile": "pro"
     },
@@ -731,6 +754,37 @@
       "module": "WorkSettings",
       "subscriptionProfile": "pro",
       "dependsOn": []
+    },
+    {
+      "id": "e2e-storage-confirmed-clear-after-back",
+      "title": "Ошибка сохраняет историю, подтверждённая очистка завершается после выхода",
+      "kind": "functional",
+      "module": "Storage",
+      "screen": "Storage",
+      "flow": "modules/Storage/e2e/clear-failure-cancel.yaml",
+      "screenshots": [
+        "Storage-clear-failed",
+        "History-confirmed-clear-after-leaving"
+      ],
+      "subscriptionProfile": "pro",
+      "localAssertions": {
+        "minimumBefore": {
+          "reports": 1,
+          "templates": 1
+        },
+        "preserved": [
+          "templates",
+          "settings",
+          "draft"
+        ],
+        "cleared": [
+          "reports"
+        ]
+      },
+      "dependsOn": [
+        "e2e-history-pagination",
+        "e2e-templateadd-template-create"
+      ]
     },
     {
       "id": "e2e-worksettings-flags-000",
@@ -1135,7 +1189,7 @@
         "examinationData": {
           "patientName": "Regression REG-TEMPLATE-MODEL",
           "examinationNumber": "REG-TEMPLATE-MODEL",
-          "usExaminationTypeId": "thyroidGland"
+          "ultrasoundExaminationTypeId": "thyroidGland"
         }
       },
       "localAssertions": {
@@ -1751,32 +1805,6 @@
       ]
     },
     {
-      "id": "e2e-storage-clear-failure-cancel",
-      "title": "Сбой очистки и отмена операции при уходе с экрана",
-      "kind": "functional",
-      "module": "Storage",
-      "screen": "Storage",
-      "flow": "modules/Storage/e2e/clear-failure-cancel.yaml",
-      "screenshots": [
-        "Storage-clear-failed",
-        "Storage-cancelled-clear-retains-history"
-      ],
-      "subscriptionProfile": "pro",
-      "localAssertions": {
-        "minimumBefore": {
-          "reports": 1,
-          "templates": 1
-        },
-        "preserved": [
-          "reports",
-          "templates",
-          "settings",
-          "draft"
-        ]
-      },
-      "dependsOn": []
-    },
-    {
       "id": "e2e-storageclearprotocols-storage-clear-history",
       "title": "Очистить историю и проверить пустой список",
       "kind": "functional",
@@ -1794,7 +1822,12 @@
       "screen": "StorageClearProtocols",
       "module": "StorageClearProtocols",
       "subscriptionProfile": "pro",
-      "dependsOn": [],
+      "dependsOn": [
+        "e2e-templateadd-save-failure",
+        "e2e-readymadetemplatelist-ready-templates",
+        "e2e-worksettings-work-settings",
+        "e2e-worksettings-flags-111"
+      ],
       "localAssertions": {
         "cleared": [
           "reports"
@@ -2191,7 +2224,7 @@
         "examinationData": {
           "patientName": "Regression REG-DELIVERY",
           "examinationNumber": "REG-DELIVERY",
-          "usExaminationTypeId": "thyroidGland"
+          "ultrasoundExaminationTypeId": "thyroidGland"
         }
       }
     },
@@ -2289,7 +2322,7 @@
       ],
       "subscriptionProfile": "pro",
       "dependsOn": [
-        "e2e-share-base-email-gate"
+        "e2e-reportreceived-generation"
       ],
       "reportAssertions": {
         "patientName": "Regression REG-DETAIL",
@@ -2312,7 +2345,7 @@
         "examinationData": {
           "patientName": "Regression REG-DETAIL",
           "examinationNumber": "REG-DETAIL",
-          "usExaminationTypeId": "thyroidGland"
+          "ultrasoundExaminationTypeId": "thyroidGland"
         },
         "photoCount": 1,
         "settingsAI": {
@@ -2359,7 +2392,7 @@
         "examinationData": {
           "patientName": "Regression REG-DETAIL",
           "examinationNumber": "REG-DETAIL",
-          "usExaminationTypeId": "thyroidGland"
+          "ultrasoundExaminationTypeId": "thyroidGland"
         },
         "photoCount": 1,
         "settingsAI": {
@@ -2442,7 +2475,7 @@
           "isPhotoRemarks",
           "isDescriptionRemarks",
           "isRemarksVisible",
-          "selectedUSExaminationTemplateId"
+          "selectedUltrasoundExaminationTemplateId"
         ],
         "settingsAIValues": {
           "isMarkdown": false,
@@ -2460,7 +2493,7 @@
     "LegalUpdate",
     "OnBoarding",
     "WebDocument",
-    "SelectUSExaminationType",
+    "SelectUltrasoundExaminationType",
     "SubscriptionPaywall",
     "Scan",
     "Menu",

@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-settingsai-f46a59b1b3
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 01-SettingsAI-f46a59b1b3

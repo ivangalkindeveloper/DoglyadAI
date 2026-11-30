@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import closing
 import hashlib
 import io
 from PIL import Image, ImageOps
@@ -13,17 +14,17 @@ import subprocess
 
 TABLES = {
     "reports": [
-        "ZUSEXAMINATIONREPORTDB",
-        "ZUSEXAMINATIONDATADB",
+        "ZULTRASOUNDEXAMINATIONREPORTDB",
+        "ZULTRASOUNDEXAMINATIONDATADB",
         "ZSETTINGSAIDB",
-        "ZUSEXAMINATIONMODELREPORTDB",
-        "ZUSEXAMINATIONSCANPHOTODB",
-        "ZUSEXAMINATIONPHOTOREMARKSDB",
-        "ZUSEXAMINATIONPHOTOREMARKPOINTDB",
-        "ZUSREPORTGENERATIONDB",
+        "ZULTRASOUNDEXAMINATIONMODELREPORTDB",
+        "ZULTRASOUNDEXAMINATIONSCANPHOTODB",
+        "ZULTRASOUNDEXAMINATIONPHOTOREMARKSDB",
+        "ZULTRASOUNDEXAMINATIONPHOTOREMARKPOINTDB",
+        "ZULTRASOUNDREPORTGENERATIONDB",
     ],
-    "templates": ["ZUSEXAMINATIONTEMPLATEDB"],
-    "draft": ["ZUSEXAMINATIONDRAFTDB", "ZUSEXAMINATIONDRAFTPHOTODB"],
+    "templates": ["ZULTRASOUNDEXAMINATIONTEMPLATEDB"],
+    "draft": ["ZULTRASOUNDEXAMINATIONDRAFTDB", "ZULTRASOUNDEXAMINATIONDRAFTPHOTODB"],
 }
 PREFERENCES = [
     "settingsAI",
@@ -34,7 +35,7 @@ PREFERENCES = [
     "isRemarksVisible",
     "isOnBoardingCompleted",
     "acceptedLegalDocumentDate",
-    "selectedUSExaminationTemplateId",
+    "selectedUltrasoundExaminationTemplateId",
 ]
 
 
@@ -58,7 +59,7 @@ def snapshot(device: str, app_id: str) -> dict:
     )
     source = container / "Library/Application Support/default.store"
     result = {}
-    with sqlite3.connect(source.as_uri() + "?mode=ro", uri=True) as connection:
+    with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as connection:
         for group, tables in TABLES.items():
             data = {}
             for table in tables:
@@ -80,7 +81,7 @@ def snapshot(device: str, app_id: str) -> dict:
             )
         aspects = []
         for (blob,) in connection.execute(
-            "SELECT ZDATA FROM ZUSEXAMINATIONDRAFTPHOTODB ORDER BY ZPOSITION"
+            "SELECT ZDATA FROM ZULTRASOUNDEXAMINATIONDRAFTPHOTODB ORDER BY ZPOSITION"
         ):
             with Image.open(io.BytesIO(blob)) as raw:
                 image = ImageOps.exif_transpose(raw)

@@ -1,6 +1,6 @@
 # ApplicationSplash
 
-Исходники: [ios/Doglyad/Application/Application/Application](../../../ios/Doglyad/Application/Application/Application).
+Исходники: [client/ios/DoglyadAI/Application/Application/Application](../../../client/ios/DoglyadAI/Application/Application/Application).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

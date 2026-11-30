@@ -10,20 +10,20 @@ tags: [e2e, ReportReceived, Share]
 - extendedWaitUntil:
     visible: {text: '^К протоколу$'}
     timeout: 180000
-- tapOn: ^Копировать$
+- tapOn: {text: '^Копировать$', waitToSettleTimeoutMs: 100}
 - assertVisible: {id: message.success}
 - takeScreenshot: ReportReceived-copied
 - extendedWaitUntil:
     notVisible: {id: message.success}
     timeout: 15000
-- tapOn: '.*Отправить на.*'
+- tapOn: {text: '.*Отправить на.*', waitToSettleTimeoutMs: 100}
 - extendedWaitUntil:
     visible: {id: message.error}
     timeout: 60000
 - assertVisible: ^К протоколу$
 - assertVisible: ^Копировать$
 - takeScreenshot: ReportReceived-delivery-failed
-- tapOn: '.*Отправить на.*'
+- tapOn: {text: '.*Отправить на.*', waitToSettleTimeoutMs: 100}
 - extendedWaitUntil:
     visible: {text: '^Протокол отправлен$'}
     timeout: 60000

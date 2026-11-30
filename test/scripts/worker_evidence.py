@@ -8,7 +8,7 @@ import re
 
 def arm_worker(directory: Path, control: dict) -> set[Path]:
     if set(control) != {"mode", "examinationNumber"} or control["mode"] not in {
-        "fail-before", "fail-after-preview", "delay-completion"
+        "fail-before", "fail-after-preview", "delay-completion", "hold-completion"
     } or not re.fullmatch(r"REG-[A-Z0-9-]+", control["examinationNumber"]):
         raise ValueError("Invalid worker control")
     directory.mkdir(mode=0o777, exist_ok=True)

@@ -10,8 +10,8 @@ from app.model.mock.mock_report_fixture import MockReportFixture
 from app.model.mock.mock_voice_form_fixture import MockVoiceFormFixture
 from app.model.neural_model.neural_model_service_operation import NeuralModelServiceOperation
 from app.model.neural_model.neural_model_service_request import NeuralModelServiceRequest
-from app.model.ultrasound.us_examination_photo_remarks import USExaminationPhotoRemarks
-from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
+from app.model.ultrasound.ultrasound_examination_photo_remarks import UltrasoundExaminationPhotoRemarks
+from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
 from app.service.neural_model.neural_model_service import NeuralModelService
 
 logger = logging.getLogger(
@@ -99,7 +99,6 @@ class MockNeuralModelService(NeuralModelService):
             ),
         )
         if request.report_measurements and "description" in properties:
-            # Echo exact values and units without interpreting notes or template examples.
             report["description"] = (
                 fixture.report.description
                 + "\n\n"
@@ -109,7 +108,7 @@ class MockNeuralModelService(NeuralModelService):
             )
         if "photoRemarks" in properties:
             report["photoRemarks"] = [
-                USExaminationPhotoRemarks(
+                UltrasoundExaminationPhotoRemarks(
                     photoId=photo.id,
                     points=fixture.photoRemarkPoints,
                 ).model_dump(
@@ -126,14 +125,12 @@ class MockNeuralModelService(NeuralModelService):
         self,
         request: NeuralModelServiceRequest,
     ) -> str:
-        # The voice prompt is a JSON document, not a language-dependent template.
-        # Only return fixture fields whose evidence occurs in the actual input.
         transcript: str = json.loads(
             request.prompt,
         )["transcript"]
         folded_transcript = transcript.casefold()
         fixture = self._voice_forms[request.language_code]
-        generation = USVoiceFormGeneration(
+        generation = UltrasoundVoiceFormGeneration(
             root=[
                 item
                 for item in fixture.generation.root

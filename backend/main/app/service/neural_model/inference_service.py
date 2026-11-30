@@ -97,8 +97,6 @@ class InferenceService(NeuralModelService):
             response.status_code,
         )
         if response.status_code >= 400:
-            # 401/403 mean the App Check token did not pass on the GPU VM. Keep the
-            # status so the caller is told to re-authenticate.
             if response.status_code == 503:
                 raise InferenceBusyError.from_retry_after(
                     response.headers.get(
@@ -138,9 +136,6 @@ class InferenceService(NeuralModelService):
         model_id = request.model_id
         headers = {HttpHeader.CONTENT_TYPE.value: "application/json"}
         if request.app_check_token:
-            # Already verified at the edge; the GPU VM verifies it again because it
-            # is exposed on the network and must not serve anyone who merely knows
-            # its address.
             headers[HttpHeader.FIREBASE_APP_CHECK.value] = request.app_check_token
         if request.request_id:
             headers[HttpHeader.REQUEST_ID.value] = request.request_id
@@ -161,7 +156,6 @@ class InferenceService(NeuralModelService):
             maxTokens=request.max_tokens,
             repetitionPenalty=request.repetition_penalty,
         )
-        # Never log the payload contents: it holds patient data and scan images.
         logger.info(
             "Inference request: model=%s, photos=%d, prompt_chars=%d",
             model_id,

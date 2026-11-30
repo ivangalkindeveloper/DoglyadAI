@@ -68,7 +68,7 @@ class PreviewOrderTests(unittest.TestCase):
         case = next(
             case
             for case in atlas
-            if case["screen"] == "SelectUSExaminationType" and "FirstUse" in case["title"] and not case["title"].endswith(" ScrollEnd")
+            if case["screen"] == "SelectUltrasoundExaminationType" and "FirstUse" in case["title"] and not case["title"].endswith(" ScrollEnd")
         )
         self.assertEqual(case["previewScope"], "module")
         commands = list(yaml.safe_load_all(output[case["flow"]]))[1]

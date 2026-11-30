@@ -93,8 +93,6 @@ def test_complete_json_closes_blocked_upstream_without_done(
                         == content
                     )
                     assert streams[0].closed
-                    # The first consumer has not resumed after its final delta, but
-                    # HTTP and the model slot must already be released.
                     assert (
                         await asyncio.wait_for(
                             service.generate(

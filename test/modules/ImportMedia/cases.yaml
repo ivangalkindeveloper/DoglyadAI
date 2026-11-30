@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: ImportMedia
-source: ios/Doglyad/Application/Module/ImportMedia
+source: client/ios/DoglyadAI/Application/Module/ImportMedia
 cases:
 - id: ImportMedia.sources
   title: Выбор камеры и галереи

@@ -1,6 +1,6 @@
 # History
 
-Исходники: [ios/Doglyad/Application/Module/History](../../../ios/Doglyad/Application/Module/History).
+Исходники: [client/ios/DoglyadAI/Application/Module/History](../../../client/ios/DoglyadAI/Application/Module/History).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

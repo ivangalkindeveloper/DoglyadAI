@@ -1,0 +1,7 @@
+appId: com.medical.doglyad.ai.local
+---
+- extendedWaitUntil:
+    visible: {text: '(?s).*Протокол локального мокового режима.*'}
+    timeout: 60000
+- assertNotVisible: {id: reportReceived.openReport}
+- assertNotVisible: {id: reportReceived.retryGeneration}

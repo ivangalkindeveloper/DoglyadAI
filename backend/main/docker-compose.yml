@@ -4,9 +4,6 @@ services:
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     volumes:
-      # Configs are baked into the image (see Dockerfile), so only secrets and logs
-      # come from the machine — which is what lets this file run on a VM that has
-      # no copy of the repository.
       - ./secrets:/app/secrets:ro
       - ./logs:/app/logs
     extra_hosts:
@@ -15,16 +12,11 @@ services:
       - secrets/.env
       - ${ENV_FILE:-secrets/.env.development}
     environment:
-      # Application logs are written to ./logs with daily rotation, kept for a year.
-      # They contain no patient data — only technical metadata.
       LOG_DIR: /app/logs
       LOG_RETENTION_DAYS: 365
       T_ONE_MODEL_PATH: /app/models/t_one
-    # Comes back by itself after a crash and after the VM reboots — otherwise the
-    # backend stays down until someone notices and ssh-es in.
     restart: unless-stopped
     logging:
-      # Docker's own log stays a ring buffer and does not grow without bound.
       driver: json-file
       options:
         max-size: "20m"

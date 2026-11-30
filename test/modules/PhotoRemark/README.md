@@ -1,6 +1,6 @@
 # PhotoRemark
 
-Исходники: [ios/Doglyad/Application/Module/PhotoRemark](../../../ios/Doglyad/Application/Module/PhotoRemark).
+Исходники: [client/ios/DoglyadAI/Application/Module/PhotoRemark](../../../client/ios/DoglyadAI/Application/Module/PhotoRemark).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

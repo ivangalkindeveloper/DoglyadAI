@@ -1,13 +1,13 @@
 schemaVersion: 1
 module: LegalUpdate
-source: ios/Doglyad/Application/Module/LegalUpdate
+source: client/ios/DoglyadAI/Application/Module/LegalUpdate
 cases:
 - id: LegalUpdate.accept
   title: Повторное юридическое согласие
   profiles:
   - pro
   preconditions:
-  - Сохранено согласие со старой датой, предшествующей Development application.legalDate; для ветки ошибки
+  - Сохранено согласие со старой датой, предшествующей Development application.legal.legalDate; для ветки ошибки
     включён однократный сбой sharedRepository.acceptLegal.
   steps:
   - action: Перезапустить приложение
@@ -31,7 +31,7 @@ cases:
   profiles:
   - pro
   preconditions:
-  - Сохранено согласие со старой датой, предшествующей Development application.legalDate; для ветки ошибки
+  - Сохранено согласие со старой датой, предшествующей Development application.legal.legalDate; для ветки ошибки
     включён однократный сбой sharedRepository.acceptLegal.
   steps:
   - action: Принять условия при сбое

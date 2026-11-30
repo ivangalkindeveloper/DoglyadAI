@@ -16,4 +16,9 @@ tags:
       id: message.success
     timeout: 15000
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible:
+      id: message.presented
+    timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 22-SubscriptionManage-3c2d8a8235

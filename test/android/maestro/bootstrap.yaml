@@ -1,0 +1,64 @@
+appId: com.medical.doglyad.ai.local
+name: android-bootstrap
+---
+- launchApp:
+    arguments: {regressionCaptureSplash: 'true'}
+- extendedWaitUntil:
+    visible: {id: application.splash}
+    timeout: 10000
+- takeScreenshot: 000-ApplicationSplash-initial
+- tapOn: {id: application.splash}
+- extendedWaitUntil:
+    visible: '^Добро пожаловать в Догляд!$'
+    timeout: 60000
+- assertVisible: {id: onboarding.screen}
+- takeScreenshot: 001-OnBoarding-welcome
+- tapOn: {id: onboarding.primary}
+- assertVisible: '^Призван помогать врачам$'
+- tapOn: {id: onboarding.primary}
+- assertVisible: {id: onboarding.acceptLegal}
+- assertVisible: {id: onboarding.primary, enabled: false}
+- takeScreenshot: 002-OnBoarding-legal
+- tapOn: {id: onboarding.links, point: '43%,16%'}
+- runFlow:
+    file: ../../maestro/support/assert-open-document.yaml
+    env:
+      FIRST_HEADING: '^1[.] Сведения о лице, осуществляющем обработку$'
+      DOCUMENT_TITLE: '^Догляд AI / Doglyad AI — Политика конфиденциальности / Privacy Policy$'
+- takeScreenshot: WebDocument-onboarding-privacy
+- tapOn: {id: bottomSheet.close}
+- assertVisible: {id: onboarding.primary, enabled: false}
+- tapOn: {id: onboarding.links, point: '15%,84%'}
+- runFlow:
+    file: ../../maestro/support/assert-open-document.yaml
+    env:
+      FIRST_HEADING: '^1[.] Поставщик Приложения$'
+      DOCUMENT_TITLE: '^Догляд AI / Doglyad AI — Условия использования / Terms of Use$'
+- takeScreenshot: WebDocument-onboarding-terms
+- tapOn: {id: bottomSheet.close}
+- assertVisible: {id: onboarding.primary, enabled: false}
+- tapOn: {id: onboarding.acceptLegal}
+- assertVisible: {id: onboarding.primary, enabled: true}
+- tapOn: {id: onboarding.acceptLegal}
+- assertVisible: {id: onboarding.primary, enabled: false}
+- tapOn: {id: onboarding.acceptLegal}
+- tapOn: {id: onboarding.primary}
+- assertVisible: '^Выберите тип исследования$'
+- tapOn: {id: onboarding.primary}
+- scrollUntilVisible:
+    element: {id: 'examinationType\.thyroidGland'}
+    direction: DOWN
+- tapOn: {id: 'examinationType\.thyroidGland'}
+- assertVisible: '^Начните генерировать протоколы!$'
+- tapOn: {id: onboarding.primary}
+- extendedWaitUntil:
+    visible: {id: paywall.continue, enabled: true}
+    timeout: 60000
+- assertVisible: '^Начните работать уже сегодня!$'
+- takeScreenshot: 003-SubscriptionPaywall-initial
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: {id: paywall.continue, enabled: true}
+    timeout: 60000
+- assertNotVisible: {id: onboarding.screen}

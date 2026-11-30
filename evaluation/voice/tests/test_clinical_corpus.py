@@ -21,8 +21,6 @@ def test_pilot_is_explicitly_unreviewed_and_covers_types_without_fake_holdout() 
     assert report["uncoveredExaminationTypes"] == []
     assert set(report["bySplit"]) == {"development"}
     frozen = json.loads((ROOT / "evaluation/voice/datasets/fixtures/clinical_pilot_v2.json").read_text())
-    # Validation metadata evolves; the previously published medical texts and
-    # labels remain byte-for-byte equivalent as Python data.
     assert {key: value for key, value in corpus.items() if key != "validation"} == {
         key: value for key, value in frozen.items() if key != "validation"
     }

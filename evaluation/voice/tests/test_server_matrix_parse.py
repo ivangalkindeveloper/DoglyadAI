@@ -91,8 +91,6 @@ def test_server_matrix_deduplicates_only_identical_inputs_and_preserves_all_path
     )
     rows = [json.loads(line) for line in output.read_text().splitlines()]
     assert len(requests) == 2
-    # A later ASR shard may reuse this measured generation only for the exact
-    # same language, examination type and corrected transcript.
     later_source = tmp_path / "later-input.jsonl"
     later_source.write_text(json.dumps({**cases[0], "id": "gigaam/a", "recognizer": "gigaam"}) + "\n")
     later_output = tmp_path / "later-output.jsonl"
@@ -142,7 +140,6 @@ def test_server_matrix_deduplicates_only_identical_inputs_and_preserves_all_path
     assert {row["id"] for row in rows} == {row["id"] for row in cases}
     assert sum(row["isGenerationReused"] for row in rows) == 1
     assert "test-app-check-token" not in output.read_text()
-    # Resuming a complete run must neither refresh credentials nor call a model.
     asyncio.run(
         server_matrix_parse.run_server_matrix_parse(
             inputs=[source], output=output, token_file=token_file, device_id="test-device", generation_profile=profile
@@ -188,8 +185,6 @@ def test_invalid_model_answer_is_preserved_without_retrying_until_success(
     async def handler(request: httpx.Request) -> httpx.Response:
         nonlocal requests
         requests += 1
-        # A second attempt would succeed, so a retry would bias the quality
-        # measurement by replacing the observed invalid generation.
         if requests == 1:
             return (
                 httpx.Response(502, json={"detail": "Invalid voice parse response"})

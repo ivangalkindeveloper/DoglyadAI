@@ -2,7 +2,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-MODULES = ROOT / 'ios/Doglyad/Application/Module'
+MODULES = ROOT / 'client/ios/DoglyadAI/Application/Module'
 
 
 class LocalPresentationTests(unittest.TestCase):

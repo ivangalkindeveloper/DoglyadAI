@@ -65,10 +65,6 @@ def test_inference_preserves_valid_request_id_and_replaces_invalid_one(
 def test_no_route_is_reachable_without_app_check(
     app: FastAPI,
 ) -> None:
-    # This service has no unauthenticated surface at all: every route it serves
-    # sits under /v1, and /v1 is closed. Anything added outside it would be
-    # reachable by whoever can reach the port, which is the thing App Check exists
-    # to prevent here.
     from app.core.verify_app_check import verify_app_check
 
     for route in app.routes:
@@ -116,10 +112,6 @@ def test_inference_does_not_expose_public_documentation(
 def test_generation_is_behind_app_check(
     app: FastAPI,
 ) -> None:
-    # The one control this service has: it holds the model and is reachable over
-    # the network, so an unverified caller must never get past the router. There is
-    # no flag to switch this off — dropping the dependency is the only way to lose
-    # it, which is what this test guards.
     from app.core.verify_app_check import verify_app_check
 
     route = next(
@@ -139,8 +131,6 @@ def test_generation_is_behind_app_check(
 
 
 def test_missing_token_is_rejected() -> None:
-    # Rejected before Firebase is consulted, so this holds even on a service that
-    # never finished initializing the SDK.
     from app.core.verify_app_check import verify_app_check
 
     with pytest.raises(
@@ -158,7 +148,6 @@ def test_missing_token_is_rejected() -> None:
 def test_generate_rejects_another_model(
     server_config: InferenceServerConfig,
 ) -> None:
-    # A model absent from the host configuration must never reach an engine.
     from app.model.generation_request import GenerationRequest
     from app.service.vllm_service import VLLMService
 

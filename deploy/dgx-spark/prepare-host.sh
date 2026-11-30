@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Prepare an existing DGX OS installation without replacing its NVIDIA stack.
-# Run on DGX: sudo bash prepare-host.sh LOGIN_USER
 set -euo pipefail
 
 fail() { echo "ERROR: $*" >&2; exit 1; }
@@ -40,7 +38,6 @@ fi
 systemctl enable --now docker tailscaled
 docker volume create doglyad-dgx-huggingface >/dev/null
 usermod -aG docker "$login_user"
-# The trusted login user can authenticate/manage this device without another sudo prompt.
 tailscale set --operator="$login_user"
 
 for directory in /opt/doglyad /opt/doglyad/inference; do

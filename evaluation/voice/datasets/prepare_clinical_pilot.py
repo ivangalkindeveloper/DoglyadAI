@@ -42,7 +42,6 @@ def clinical_pilot() -> dict[str, Any]:
                     "expectedActions": {"examinationDescription": {"action": "accept"}},
                 }
             )
-    # Explicit correction keeps reliable data. Ambiguity affects only its field.
     for locale, text, description, number_quote in (
         (
             "ru",

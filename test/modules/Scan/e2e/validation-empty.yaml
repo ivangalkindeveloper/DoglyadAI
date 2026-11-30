@@ -15,5 +15,7 @@ tags: [e2e, Scan]
     element: {id: scan.examinationDescription}
     direction: DOWN
     centerElement: true
-- assertVisible: {id: scan.examinationDescription, text: '^Объем и форма исследуемых объектов, состояние кривизны показывает\.\.\.$'}
+- runFlow:
+    file: ../../../maestro/support/assert-empty-field.yaml
+    env: {FIELD_ID: 'scan.examinationDescription', PLACEHOLDER: '^Объем и форма исследуемых объектов, состояние кривизны показывает\.\.\.$'}
 - takeScreenshot: Scan-empty-description-validation

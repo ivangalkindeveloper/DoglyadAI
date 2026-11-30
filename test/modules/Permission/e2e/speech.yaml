@@ -2,33 +2,78 @@ appId: ${APP_ID}
 name: e2e-permission-speech
 tags: [e2e, Permission]
 ---
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - runFlow: ../../../maestro/support/menu.yaml
+    - scrollUntilVisible:
+        element: {text: '^Настройки AI$'}
+        direction: DOWN
+    - tapOn: '^Настройки AI$'
+    - tapOn: {id: settingsAI.transcriber}
+    - tapOn: '^T-one$'
+    - tapOn: {text: '^Сохранить$', waitToSettleTimeoutMs: 100}
+    - assertVisible: '^Настройки сохранены$'
 - runFlow: ../../../maestro/support/main.yaml
 - scrollUntilVisible:
     element: {id: scan.clear}
     direction: DOWN
     centerElement: true
 - tapOn: {id: scan.clear}
-- launchApp:
-    permissions: {all: deny}
-    arguments:
-      regressionPreview: ''
-      regressionFault: ''
-      regressionSpeech: review
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - launchApp:
+        permissions: {all: deny}
+        arguments:
+          regressionPreview: ''
+          regressionFault: ''
+          regressionSpeech: review
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - launchApp:
+        permissions: {microphone: deny}
+        arguments:
+          regressionPreview: ''
+          regressionFault: ''
+          regressionSpeech: review
 - extendedWaitUntil:
     visible: {id: scan.settings}
     timeout: 60000
 - waitForAnimationToEnd
 - tapOn: {id: scan.speech}
+- runFlow:
+    when:
+      platform: Android
+      visible: {id: '.*permissioncontroller:id/permission_deny_button'}
+    commands:
+    - tapOn: {id: '.*permissioncontroller:id/permission_deny_button'}
 - assertVisible: ^Предоставьте приложению разрешение на использование микрофона для записи вашего голоса и распознавания речи$
 - takeScreenshot: Permission-speech-denied
 - tapOn: ^В настройки$
-# iOS 26.5 Simulator routes UIApplication.openSettingsURLString to Menu' root.
-- assertVisible: {id: com.apple.settings.general}
-- assertVisible: {id: breadcrumb, text: '.*Догляд AI.*'}
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - assertVisible: {id: com.apple.settings.general}
+    - assertVisible: {id: breadcrumb, text: '.*Догляд AI.*'}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - assertVisible: '^DoglyadAI$'
+    - assertVisible: '^(Разрешения|Permissions)$'
+    - assertVisible: '^(Удалить|Uninstall)$'
 - takeScreenshot: Permission-speech-system-settings
-- setPermissions:
-    permissions: {all: allow}
-# Simulator caches the denied authorization until this process restarts.
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - setPermissions:
+        permissions: {all: allow}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - setPermissions:
+        permissions: {microphone: allow}
 - launchApp:
     arguments:
       regressionPreview: ''

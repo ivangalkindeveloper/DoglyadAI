@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: atlas-scanspeech-4cebff2e58
+tags:
+- atlas
+- ScanSpeech
+---
+- launchApp:
+    arguments:
+      regressionPreview: atlas-scanspeech-4cebff2e58
+- extendedWaitUntil:
+    visible:
+      id: regression.atlas-scanspeech-4cebff2e58
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: preview.focus.ready
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible:
+        text: (?s)^Speed up your typing.*compose a word\.$
+    commands:
+    - tapOn:
+        text: ^Continue$
+- assertNotVisible:
+    text: (?s)^Speed up your typing.*compose a word\.$
+- assertVisible:
+    id: keyboard.done
+- assertNotVisible:
+    id: keyboard.previous
+- assertNotVisible:
+    id: keyboard.next
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- takeScreenshot: 13-ScanSpeech-4cebff2e58

@@ -8,3 +8,4 @@ class TranscriberType(StrEnum):
     SPEECH_ANALYZER = "speechAnalyzer"
     WHISPER_KIT = "whisperKit"
     T_ONE = "tOne"
+    SPEECH_RECOGNIZER = "speechRecognizer"

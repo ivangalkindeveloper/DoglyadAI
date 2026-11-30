@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Run on an ISOLATED host with a read-only backup credential. Does not start app or worker.
 set -euo pipefail
 if [[ $# != 3 ]]; then
     echo 'Usage: restore-drill.sh /absolute/pgbackrest-readonly.conf /absolute/yandex-disk-readonly.conf latest|"2026-10-25 12:00:00+03"' >&2
@@ -30,7 +29,6 @@ docker run --rm --network none --user root --entrypoint sh -v "$repository_path:
 volume="doglyad-database-restore-$(date +%s)-${RANDOM}"
 container="${volume}-postgres"
 docker volume create "$volume" >/dev/null
-# Volume and container are retained on failure for diagnosis and on success for inspection.
 docker run --rm --user root --entrypoint sh -v "$volume:/var/lib/postgresql/data" \
     "$image" -c 'chown postgres:postgres /var/lib/postgresql/data; chmod 700 /var/lib/postgresql/data'
 docker run --rm --network none --user postgres --entrypoint pgbackrest \

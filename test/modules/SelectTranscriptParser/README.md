@@ -1,6 +1,6 @@
 # SelectTranscriptParser
 
-Исходники: [ios/Doglyad/Application/Module/Select/SelectTranscriptParser](../../../ios/Doglyad/Application/Module/Select/SelectTranscriptParser).
+Исходники: [client/ios/DoglyadAI/Application/Module/Select/SelectTranscriptParser](../../../client/ios/DoglyadAI/Application/Module/Select/SelectTranscriptParser).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

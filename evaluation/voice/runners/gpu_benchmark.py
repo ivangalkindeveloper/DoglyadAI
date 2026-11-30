@@ -19,11 +19,11 @@ def prepare(output: Path, *, natural_dates: bool = False, quality_regressions: b
     from app.core.localization.language_code import LanguageCode
     from app.core.configuration.configuration_loader import ConfigurationLoader
     from app.core.configuration.variables import Variables
-    from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
+    from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
     from app.prompt.prompt_factory import PromptFactory
 
     configuration = ConfigurationLoader(Variables().configuration_directory).load()
-    schema = json.loads(USVoiceFormGeneration.structured_output())
+    schema = json.loads(UltrasoundVoiceFormGeneration.structured_output())
     rows: list[dict[str, Any]] = []
     for pack, corpus_name, folder in PACKS:
         cases = load_cases(
@@ -101,7 +101,7 @@ def score(
     from app.core.localization.language_code import LanguageCode
     from app.core.configuration.configuration_loader import ConfigurationLoader
     from app.core.configuration.variables import Variables
-    from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
+    from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
     from app.service.dictation.voice_form_validator import VoiceFormValidator
 
     baseline_validator = None
@@ -139,7 +139,7 @@ def score(
         }
         if result["status"] == "ok":
             try:
-                generated = USVoiceFormGeneration.model_validate_json(result["content"])
+                generated = UltrasoundVoiceFormGeneration.model_validate_json(result["content"])
                 if result.get("finishReason") == "length":
                     raise ValueError("Model output was truncated by the token limit")
                 validated = (

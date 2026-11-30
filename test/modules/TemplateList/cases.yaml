@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: TemplateList
-source: ios/Doglyad/Application/Module/Template/TemplateList
+source: client/ios/DoglyadAI/Application/Module/Template/TemplateList
 cases:
 - id: TemplateList.list
   title: Пустой и заполненный список шаблонов
@@ -45,3 +45,20 @@ cases:
     kind: maestro
     flows:
     - e2e-templatelist-load-failure
+- id: TemplateList.reappearance
+  title: Обновление списка после возвращения
+  profiles:
+  - pro
+  preconditions:
+  - Открыть непустой список шаблонов
+  steps:
+  - action: Открыть редактор, изменить шаблон и вернуться; повторить при ошибке чтения списка
+    expect: Список обновляется после возвращения. При ошибке старые карточки остаются, ошибка показана
+      через DMessager
+  covers:
+  - onReappear
+  automation:
+    kind: manual
+    requires:
+    - Проверить точную последовательность ухода и возвращения в iOS с управляемыми задержками. Android
+      native-проверки описаны отдельно в test/android; они не доказывают исполнение iOS-сценария.

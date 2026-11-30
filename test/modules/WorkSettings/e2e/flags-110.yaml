@@ -18,48 +18,33 @@ tags:
     direction: DOWN
     timeout: 15000
 - runFlow:
-    when:
-      visible:
-        id: userSettings.recommendations
-        selected: false
-    commands:
-    - tapOn:
-        id: userSettings.recommendations
-- assertVisible:
-    id: userSettings.recommendations
-    selected: true
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: userSettings.recommendations, TARGET_STATE: 'on'}
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.recommendations, TARGET_STATE: 'on'}
 - scrollUntilVisible:
     element:
       id: userSettings.photoRemarks
     direction: DOWN
     timeout: 15000
 - runFlow:
-    when:
-      visible:
-        id: userSettings.photoRemarks
-        selected: false
-    commands:
-    - tapOn:
-        id: userSettings.photoRemarks
-- assertVisible:
-    id: userSettings.photoRemarks
-    selected: true
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: userSettings.photoRemarks, TARGET_STATE: 'on'}
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.photoRemarks, TARGET_STATE: 'on'}
 - scrollUntilVisible:
     element:
       id: userSettings.descriptionRemarks
     direction: DOWN
     timeout: 15000
 - runFlow:
-    when:
-      visible:
-        id: userSettings.descriptionRemarks
-        selected: true
-    commands:
-    - tapOn:
-        id: userSettings.descriptionRemarks
-- assertVisible:
-    id: userSettings.descriptionRemarks
-    selected: false
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: userSettings.descriptionRemarks, TARGET_STATE: 'off'}
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.descriptionRemarks, TARGET_STATE: 'off'}
 - tapOn:
     text: ^Сохранить$
 - assertVisible:
@@ -77,25 +62,25 @@ tags:
       id: userSettings.recommendations
     direction: DOWN
     timeout: 15000
-- assertVisible:
-    id: userSettings.recommendations
-    selected: true
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.recommendations, TARGET_STATE: 'on'}
 - scrollUntilVisible:
     element:
       id: userSettings.photoRemarks
     direction: DOWN
     timeout: 15000
-- assertVisible:
-    id: userSettings.photoRemarks
-    selected: true
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.photoRemarks, TARGET_STATE: 'on'}
 - scrollUntilVisible:
     element:
       id: userSettings.descriptionRemarks
     direction: DOWN
     timeout: 15000
-- assertVisible:
-    id: userSettings.descriptionRemarks
-    selected: false
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: userSettings.descriptionRemarks, TARGET_STATE: 'off'}
 - takeScreenshot: WorkSettings-flags-110
 - runFlow: ../../../maestro/support/one-photo.yaml
 - runFlow: ../../../maestro/support/fill-scan.yaml

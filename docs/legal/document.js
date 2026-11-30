@@ -21,13 +21,11 @@
         root.style.setProperty('--inset-bottom', Math.max(0, Number(bottom) || 0) + 'px');
     }
 
-    // Called from the language buttons inside the documents.
     window.switchLang = function (lang) {
         applyLang(lang);
         localStorage.setItem(STORAGE_KEY, lang);
     };
 
-    // Called from the native web view whenever the sheet layout changes.
     window.doglyadSetInsets = setInsets;
 
     var params = new URLSearchParams(window.location.search);
@@ -35,7 +33,6 @@
     var langParam = params.get('lang');
     var isLangExplicit = SUPPORTED_LANGS.indexOf(langParam) !== -1;
     if (isLangExplicit) {
-        // The host passed the locale explicitly — the document must not offer its own switch.
         document.querySelectorAll('.lang-switch').forEach(function (element) {
             element.classList.add('hidden');
         });

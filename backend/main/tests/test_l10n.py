@@ -143,7 +143,7 @@ def test_l10n_requires_app_check(
 ) -> None:
     client = TestClient(
         app,
-    )  # No lifespan: missing token is rejected before resolving config.
+    )
     try:
         response = client.get(
             "/v1/l10n",
@@ -167,12 +167,12 @@ def test_catalogs_match_client_contract(
     )
     loader.load()
     app_keys = _swift_cases(
-        _ROOT / "ios/Doglyad/Application/Application/L10N/L10NKey.swift",
+        _ROOT / "client/ios/DoglyadAI/Application/Application/L10N/L10NKey.swift",
     )
     parameters = _swift_cases(
-        _ROOT / "ios/Doglyad/Application/Application/L10N/L10NParameter.swift",
+        _ROOT / "client/ios/DoglyadAI/Application/Application/L10N/L10NParameter.swift",
     )
-    neural = _ROOT / "ios/DoglyadNeuralModel"
+    neural = _ROOT / "client/ios/DoglyadAINeuralModel"
     dictation = neural / "UltrasoundExamination/Localization"
     pattern_keys = _swift_cases(
         dictation / "DNeuralUltrasoundDictationLocalizationKey.swift",
@@ -193,7 +193,6 @@ def test_catalogs_match_client_contract(
                 text,
                 str,
             )
-            # Double braces belong to medical-template content, not UI substitution.
             names = re.findall(
                 r"(?<!\{)\{([A-Za-z][A-Za-z0-9]*)\}(?!\})",
                 text,
@@ -254,12 +253,12 @@ def test_catalogs_match_client_contract(
         assert set(
             voice["speech"],
         ) == _swift_properties(
-            _ROOT / "ios/DoglyadSpeech/Audio/DSpeechLexiconLocalization.swift",
+            _ROOT / "client/ios/DoglyadAISpeech/Audio/DSpeechLexiconLocalization.swift",
         )
 
 
 def test_client_bundles_only_bootstrap_localization() -> None:
-    resources = _ROOT / "ios/Doglyad/Resources"
+    resources = _ROOT / "client/ios/DoglyadAI/Resources"
     assert not list(
         (resources / "Localization").rglob(
             "*.json",
@@ -287,7 +286,7 @@ def test_client_bundles_only_bootstrap_localization() -> None:
         "newVersionUpdateDescription",
         "newVersionAvailabilityDescription",
     }
-    fixtures = _ROOT / "ios/DoglyadTests/LocalizationFixtures"
+    fixtures = _ROOT / "client/ios/DoglyadAITests/LocalizationFixtures"
     for language in LanguageResolver.SUPPORTED_LANGUAGES:
         for kind, name in (("voice", "l10n_voice_parsing"), ("strings", "l10n_application")):
             assert (fixtures / f"{kind}-{language.value}.json").resolve() == (

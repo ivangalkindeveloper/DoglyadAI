@@ -1,0 +1,12 @@
+[submodule "dependencyinitializer"]
+	path = client/android/dependencies/dependencyinitializer
+	url = https://github.com/ivangalkindeveloper/DependencyInitializer
+[submodule "handler"]
+	path = client/android/dependencies/handler
+	url = https://github.com/ivangalkindeveloper/Handler
+[submodule "router"]
+	path = client/android/dependencies/router
+	url = https://github.com/ivangalkindeveloper/Router
+[submodule "whisperkit"]
+	path = client/android/dependencies/whisperkit
+	url = https://github.com/argmaxinc/WhisperKitAndroid.git

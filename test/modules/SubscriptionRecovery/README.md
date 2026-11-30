@@ -1,6 +1,6 @@
 # SubscriptionRecovery
 
-Исходники: [ios/Doglyad/Application/Module/Subscription/SubscriptionRecovery](../../../ios/Doglyad/Application/Module/Subscription/SubscriptionRecovery).
+Исходники: [client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionRecovery](../../../client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionRecovery).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

@@ -32,8 +32,6 @@ def score_clinical_content(
         return result
     if not isinstance(annotation.get("facts"), list) or not annotation["facts"]:
         raise ValueError("A complete clinical annotation must contain facts")
-    # A blinded expert judgment is bound to the exact candidate, so a changed
-    # output cannot inherit a previous clinical approval.
     for judgment in annotation.get("candidateJudgments", []):
         if judgment.get("candidateText") == actual:
             result.update(

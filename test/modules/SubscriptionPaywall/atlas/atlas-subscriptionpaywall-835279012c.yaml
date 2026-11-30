@@ -15,4 +15,5 @@ tags:
     id: paywall.continue
 - assertNotVisible:
     id: paywall.retry
+- waitForAnimationToEnd
 - takeScreenshot: 01-SubscriptionPaywall-835279012c

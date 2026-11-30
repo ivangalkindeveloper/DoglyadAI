@@ -13,7 +13,9 @@ services:
       timeout: 3s
       retries: 30
   migrate:
-    build: ../backend/main
+    build: &regression_api_build
+      context: ../backend/main
+      target: runtime
     command: [alembic, upgrade, head]
     environment:
       ENVIRONMENT: development
@@ -22,7 +24,7 @@ services:
       database:
         condition: service_healthy
   backend:
-    build: ../backend/main
+    build: *regression_api_build
     command: [uvicorn, regression_observed_main:app, --host, "0.0.0.0", --port, "8000"]
     restart: unless-stopped
     ports:
@@ -63,7 +65,7 @@ services:
       mail:
         condition: service_started
   report_worker:
-    build: ../backend/main
+    build: *regression_api_build
     command: [python, /app/regression_worker.py]
     restart: unless-stopped
     environment: *backend_environment

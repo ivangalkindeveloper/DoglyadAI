@@ -22,7 +22,7 @@ from app.model.http_client_config import HttpClientConfig
 
 _MAX_AMOUNT: Decimal = Decimal(
     "21474836.47",
-)  # Minor units fit the ledger's PostgreSQL INTEGER.
+)
 
 
 class RobokassaPaymentProvider:
@@ -231,7 +231,6 @@ class RobokassaPaymentProvider:
         invoice_id: str,
     ) -> dict[str, Any]:
         if self._settings.is_robokassa_test:
-            # OpStateExt does not support test operations. Only signed ResultURL completes them.
             return self._pending(
                 invoice_id,
             )
@@ -401,7 +400,6 @@ class RobokassaPaymentProvider:
         amount: str,
         operation_id: str,
     ) -> str:
-        # Caller persists operation_id BEFORE this non-idempotent call. Never replay it.
         del operation_id
         if self._settings.is_robokassa_test or not self._settings.robokassa_password3:
             raise BillingUnavailableError()

@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: TemplateDelete
-source: ios/Doglyad/Application/Module/Template/TempalteDelete
+source: client/ios/DoglyadAI/Application/Module/Template/TempalteDelete
 cases:
 - id: TemplateDelete.cancel
   title: Отмена удаления

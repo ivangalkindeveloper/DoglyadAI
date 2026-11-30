@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-scanspeech-c057cb4edf
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 02-ScanSpeech-c057cb4edf

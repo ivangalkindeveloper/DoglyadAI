@@ -33,7 +33,7 @@ private func collectFinalText(from transcriber: DictationTranscriber) async thro
     return String(text.characters)
 }
 
-private func recognize(_ job: Job) async -> Result {
+private func recognize(job: Job) async -> Result {
     let started = Date()
     let requestedLocale = Locale(identifier: job.locale == "ru" ? "ru_RU" : "en_US")
     if job.engine == "sfSpeechRecognizer" {
@@ -93,7 +93,7 @@ private func recognize(_ job: Job) async -> Result {
         try await analyzer.start(inputAudioFile: file, finishAfterFile: true)
         let raw = try await finalText
         let corrected = DSpeechLexiconCorrector(terms: job.correctionStrings ?? job.contextualStrings,
-                                                localization: job.lexiconLocalization).correct(raw)
+                                                localization: job.lexiconLocalization).correct(text: raw)
         return Result(id: job.id, status: "ok", rawText: raw, correctedText: corrected,
                       reason: nil, elapsedSeconds: Date().timeIntervalSince(started))
     } catch {
@@ -119,7 +119,7 @@ private enum Main {
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.sortedKeys]
             for (index, job) in jobs.enumerated() {
-                let result = await recognize(job)
+                let result = await recognize(job: job)
                 var data = try encoder.encode(result)
                 data.append(0x0A)
                 try handle.write(contentsOf: data)

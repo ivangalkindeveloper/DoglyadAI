@@ -1,0 +1,207 @@
+--- a/android/whisperkit/src/main/java/com/argmaxinc/whisperkit/WhisperKitImpl.kt
++++ b/android/whisperkit/src/main/java/com/argmaxinc/whisperkit/WhisperKitImpl.kt
+@@ -14,6 +14,7 @@
+ import kotlinx.coroutines.ExperimentalCoroutinesApi
+ import kotlinx.coroutines.flow.Flow
+ import kotlinx.coroutines.flow.mapLatest
++import kotlinx.coroutines.flow.flowOf
+ import java.io.File
+ 
+ @OptIn(ExperimentalWhisperKit::class)
+@@ -98,11 +99,12 @@
+     @OptIn(ExperimentalCoroutinesApi::class)
+     override suspend fun loadModel(): Flow<HuggingFaceApi.Progress> =
+         try {
+-            argmaxModelDownloader.download(
+-                ArgmaxModel.WHISPER,
+-                model,
+-                File(modelPath),
+-            ).mapLatest { progress ->
++            val download = if (File(modelPath, "verified.sha256").isFile) {
++                flowOf(HuggingFaceApi.Progress(1f))
++            } else {
++                argmaxModelDownloader.download(ArgmaxModel.WHISPER, model, File(modelPath))
++            }
++            download.mapLatest { progress ->
+                 progress
+                 if (progress.isDone) {
+                     // Load models
+@@ -113,7 +115,7 @@
+                         throw WhisperKitException("Failed to load models: JNI returned error code $result")
+                     }
+                     isModelLoaded = true
+-                    HuggingFaceApi.Progress(100f)
++                    HuggingFaceApi.Progress(1f)
+                 } else {
+                     // During download, just scale the progress to 95%
+                     progress.copy(fractionCompleted = progress.fractionCompleted * 0.95f)
+--- a/cpp/src/Core/tflite_msg.hpp
++++ b/cpp/src/Core/tflite_msg.hpp
+@@ -12,7 +12,7 @@
+ #include <android/log.h>
+ 
+ constexpr const char* ARGMAX_WHISPERKIT_BUNDLE_INFO = "com.argmaxinc.whisperax";
+-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, ARGMAX_WHISPERKIT_BUNDLE_INFO, __VA_ARGS__)
++#define LOGI(...) ((void)0)
+ #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, ARGMAX_WHISPERKIT_BUNDLE_INFO, __VA_ARGS__)
+ 
+ #else
+--- a/cpp/src/TranscribeTask.cpp
++++ b/cpp/src/TranscribeTask.cpp
+@@ -100,7 +100,7 @@
+     std::unique_ptr<TextDecoder> decoder;
+     std::unique_ptr<AudioInputModel> audioinput;
+     std::unique_ptr<PostProcModel> postproc;
+-    Tokenizer* tokenizer;
++    Tokenizer* tokenizer = nullptr;
+ 
+     std::vector<int> all_tokens;
+     std::vector<std::string> all_msgs;
+@@ -166,7 +166,7 @@
+ #define TFLITE_INIT_CHECK(x)                              \
+     if (!(x)) {                                           \
+         LOGE("Error at %s:%d\n", __FUNCTION__, __LINE__); \
+-        exit(0);                                          \
++        throw std::runtime_error("WhisperKit model initialization failed");                                          \
+     }
+ #endif
+ 
+@@ -313,11 +313,11 @@
+ void Runtime::close() {
+     tokenizer_free(tokenizer);
+     tokenizer = nullptr;
+-    postproc->uninitialize();
+-    decoder->uninitialize();
+-    encoder->uninitialize();
+-    melspectro->uninitialize();
+-    audioinput->uninitialize();
++    if (postproc) postproc->uninitialize();
++    if (decoder) decoder->uninitialize();
++    if (encoder) encoder->uninitialize();
++    if (melspectro) melspectro->uninitialize();
++    if (audioinput) audioinput->uninitialize();
+ }
+ 
+ int Runtime::decoder_loop() {
+--- a/jni/whisperkit_jni.cpp
++++ b/jni/whisperkit_jni.cpp
+@@ -226,6 +226,7 @@
+                                                                                jstring jsonstr) {
+     // Store Java VM and MainActivity reference
+     env->GetJavaVM(&g_state.javaVM);
++    if (g_state.mainActivity) env->DeleteGlobalRef(g_state.mainActivity);
+     g_state.mainActivity = env->NewGlobalRef(thiz);
+ 
+     // Get the onTextOutput method ID
+@@ -271,6 +272,7 @@
+ JNIEXPORT jint JNICALL Java_com_argmaxinc_whisperkit_WhisperKitImpl_init(JNIEnv* env, jobject thiz, jstring jsonstr) {
+     // Store Java VM and MainActivity reference
+     env->GetJavaVM(&g_state.javaVM);
++    if (g_state.mainActivity) env->DeleteGlobalRef(g_state.mainActivity);
+     g_state.mainActivity = env->NewGlobalRef(thiz);
+ 
+     // Get the onTextOutput method ID
+@@ -330,7 +332,7 @@
+     }
+ 
+     // Set additional configuration options
+-    whisperkit_configuration_set_verbose(g_state.config, true);
++    whisperkit_configuration_set_verbose(g_state.config, false);
+     whisperkit_configuration_set_log_level(g_state.config, 3);
+     whisperkit_configuration_set_prewarm(g_state.config, true);
+     whisperkit_configuration_set_load(g_state.config, true);
+@@ -378,6 +380,7 @@
+     // all transcribing via JNI is in streaming mode
+     status = whisperkit_pipeline_initstreaming(g_state.pipeline, g_state.result, g_state.sampleRate, g_state.channels);
+ 
++    if (status != WHISPERKIT_STATUS_SUCCESS) return -1;
+     // Notify initialization success
+     sendTextToJava(env, thiz, CallbackMsgType::INIT, 0.0f, "WhisperKit initialized successfully");
+     LOGI("WhisperKit initialized");
+@@ -389,7 +392,7 @@
+     std::lock_guard<std::mutex> lock(g_state.audioMutex);
+ 
+     whisperkit_status_t status;
+-    status = whisperkit_pipeline_closestreaming(g_state.pipeline);
++    const auto closeStatus = whisperkit_pipeline_closestreaming(g_state.pipeline);
+ 
+     // Get final transcription
+     char* finalTranscription = nullptr;
+@@ -400,17 +403,22 @@
+         sendTextToJava(env, thiz, CallbackMsgType::CLOSE, 0.0f, finalTranscription);
+     }
+ 
++    delete[] finalTranscription;
++
+     // Clean up WhisperKit resources
+     if (g_state.result) {
+         whisperkit_transcription_result_destroy(&g_state.result);
++        g_state.result = nullptr;
+     }
+ 
+     if (g_state.pipeline) {
+         whisperkit_pipeline_destroy(&g_state.pipeline);
++        g_state.pipeline = nullptr;
+     }
+ 
+     if (g_state.config) {
+         whisperkit_configuration_destroy(&g_state.config);
++        g_state.config = nullptr;
+     }
+ 
+     // Clean up Java resources
+@@ -430,7 +438,7 @@
+     g_state.perfMetrics["duration"] = durationJson;
+ 
+     LOGI("WhisperKit closed");
+-    return 0;
++    return closeStatus == WHISPERKIT_STATUS_SUCCESS ? 0 : -1;
+ }
+ 
+ // Write audio data to the buffer
+@@ -450,7 +458,8 @@
+     whisperkit_status_t status =
+         whisperkit_pipeline_appendaudio(g_state.pipeline, num_bytes, reinterpret_cast<char*>(buffer), &transcribed);
+ 
+-    env->ReleaseByteArrayElements(pcmbuffer, buffer, 0);
++    env->ReleaseByteArrayElements(pcmbuffer, buffer, JNI_ABORT);
++    if (status != WHISPERKIT_STATUS_SUCCESS) return -1;
+ 
+     auto buffered_secs = (int)(g_state.appended_bytes / (g_state.sampleRate * g_state.channels * 2));
+     if (transcribed == 1) {
+@@ -462,6 +471,7 @@
+             // Send text to Java
+             sendTextToJava(env, thiz, CallbackMsgType::TEXT_OUT, 0.0f, transcription);
+         }
++        delete[] transcription;
+     }
+ 
+     return buffered_secs;
+--- a/cpp/src/Models/tflite_model.cpp
++++ b/cpp/src/Models/tflite_model.cpp
+@@ -3,6 +3,7 @@
+ #include "tflite_model.hpp"
+ 
+ #include <filesystem>  // C++ 17 or later
++#include <stdexcept>
+ 
+ #include "flatbuffers/flatbuffers.h"
+ #include "tensorflow/lite/interpreter.h"
+@@ -507,7 +508,7 @@
+                 break;
+             default:
+                 fprintf(stderr, "Error: unsupported tensor type: %d\n", tensor->type);
+-                exit(-1);
++                throw std::runtime_error("WhisperKit unsupported tensor type");
+         }
+         _input_ptrs.push_back(make_pair(reinterpret_cast<char*>(input_ptr), tensor->bytes));
+     }
+@@ -531,7 +532,7 @@
+                 break;
+             default:
+                 fprintf(stderr, "Error: unsupported tensor type\n");
+-                exit(-1);
++                throw std::runtime_error("WhisperKit unsupported tensor type");
+         }
+         _output_ptrs.push_back(make_pair(reinterpret_cast<char*>(output_ptr), tensor->bytes));
+     }

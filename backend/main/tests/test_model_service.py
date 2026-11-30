@@ -9,21 +9,21 @@ import pytest
 from app.core.configuration.configuration import Configuration
 from app.core.configuration.neural_model_service_type import NeuralModelServiceType
 from app.core.configuration.variables import Variables
-from app.model.ultrasound.us_examination_neural_model import USExaminationNeuralModel
-from app.model.ultrasound.us_examination_neural_model_accessibility import (
-    USExaminationNeuralModelAccessibility,
+from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
+from app.model.ultrasound.ultrasound_examination_neural_model_accessibility import (
+    UltrasoundExaminationNeuralModelAccessibility,
 )
 from app.service.neural_model.inference_service import InferenceService
 from app.service.neural_model.mock_neural_model_service import MockNeuralModelService
 from app.service.neural_model.neural_model_service import NeuralModelService
 from app.service.neural_model.neural_model_service_factory import NeuralModelServiceFactory
 
-_MODEL = USExaminationNeuralModel(
+_MODEL = UltrasoundExaminationNeuralModel(
     id="google/medgemma-4b-it",
     title="MedGemma 4B",
     format="BF16",
     entitlement="base",
-    accessibility=USExaminationNeuralModelAccessibility.AVAILABLE,
+    accessibility=UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
     contextLength=128000,
     descriptionLocaleKey="googleMedGemma4BDescription",
 )
@@ -105,7 +105,6 @@ def test_startup_fails_without_an_inference_map(
     http_client: httpx.AsyncClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    # Real inference requires a GPU map regardless of the configuration environment.
     monkeypatch.setattr(
         variables,
         "inference_endpoints_path",
@@ -155,7 +154,7 @@ def test_coming_soon_model_does_not_need_a_vm(
     coming_soon = _MODEL.model_copy(
         update={
             "id": "google/coming-soon",
-            "accessibility": USExaminationNeuralModelAccessibility.COMING_SOON,
+            "accessibility": UltrasoundExaminationNeuralModelAccessibility.COMING_SOON,
         },
     )
 
@@ -202,9 +201,6 @@ def test_the_same_composition_in_every_environment(
     inference_endpoints: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    # ENVIRONMENT picks a config directory and nothing else: a report is
-    # produced by the same services in development as in production. That is what
-    # makes testing against a development backend meaningful.
     built: list[type[NeuralModelService]] = []
     for environment in ("development", "production"):
         monkeypatch.setattr(

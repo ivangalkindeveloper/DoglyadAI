@@ -12,12 +12,12 @@ from evaluation.voice.datasets.generate import OUTPUT_DIR as TEXT_OUTPUT_DIR
 from evaluation.voice.datasets.generate import file_sha256
 
 ASR_SOURCE = ROOT / "evaluation/voice/audio/swift/AudioASR/main.swift"
-CORRECTOR_SOURCE = ROOT / "ios/DoglyadSpeech/Audio/DSpeechLexiconCorrector.swift"
-LEXICON_LOCALIZATION_SOURCE = ROOT / "ios/DoglyadSpeech/Audio/DSpeechLexiconLocalization.swift"
-CLASSIC_SOURCE = ROOT / "ios/DoglyadSpeech/SFSpeechRecognizer/DSpeechFileRecognizerSFSpeechRecognizer.swift"
-FILE_RESULT_SOURCE = ROOT / "ios/DoglyadSpeech/Controller/DSpeechFileTranscription.swift"
-FILE_ERROR_SOURCE = ROOT / "ios/DoglyadSpeech/Controller/DSpeechFileTranscriberError.swift"
-CONFIDENCE_SPAN_SOURCE = ROOT / "ios/DoglyadSpeech/Span/DSpeechConfidenceSpan.swift"
+CORRECTOR_SOURCE = ROOT / "client/ios/DoglyadAISpeech/Audio/DSpeechLexiconCorrector.swift"
+LEXICON_LOCALIZATION_SOURCE = ROOT / "client/ios/DoglyadAISpeech/Audio/DSpeechLexiconLocalization.swift"
+CLASSIC_SOURCE = ROOT / "client/ios/DoglyadAISpeech/SFSpeechRecognizer/DSpeechFileRecognizerSFSpeechRecognizer.swift"
+FILE_RESULT_SOURCE = ROOT / "client/ios/DoglyadAISpeech/Controller/DSpeechFileTranscription.swift"
+FILE_ERROR_SOURCE = ROOT / "client/ios/DoglyadAISpeech/Controller/DSpeechFileTranscriberError.swift"
+CONFIDENCE_SPAN_SOURCE = ROOT / "client/ios/DoglyadAISpeech/Span/DSpeechConfidenceSpan.swift"
 FORM_LABEL_HINTS = {
     "en": [
         "examination number",

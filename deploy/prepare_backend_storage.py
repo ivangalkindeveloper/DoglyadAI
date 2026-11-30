@@ -18,8 +18,6 @@ def prepare_backend_storage(root: Path) -> None:
                 raise ValueError(
                     "Storage must contain only regular files and directories"
                 )
-            # Preserve the host owner's access. Only this dedicated container group
-            # can additionally read credentials or write logs; no world permissions.
             os.chown(path, -1, 10001)
             if name == "secrets":
                 path.chmod(0o750 if path.is_dir() else 0o640)

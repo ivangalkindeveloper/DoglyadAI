@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: support-assert-disabled-field
+tags: [support]
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - scrollUntilVisible:
+        element: {id: '${FIELD_ID}', index: 1, enabled: false}
+        direction: DOWN
+        timeout: 15000
+    - assertVisible: {id: '${FIELD_ID}', index: 1, enabled: false}
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - scrollUntilVisible:
+        element: {id: '${FIELD_ID}', enabled: false}
+        direction: DOWN
+        timeout: 15000
+    - assertVisible: {id: '${FIELD_ID}', enabled: false}

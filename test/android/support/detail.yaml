@@ -1,0 +1,13 @@
+appId: com.medical.doglyad.ai.local
+---
+- assertVisible: {id: reportDetail.screen}
+- assertVisible: '${NUMBER}'
+- assertVisible: '${PATIENT}'
+- scrollUntilVisible:
+    element: {text: '${DESCRIPTION}'}
+    direction: DOWN
+- assertVisible: '${DESCRIPTION}'
+- scrollUntilVisible:
+    element: {text: '(?s).*Демонстрационное заключение для локального тестового исследования.*'}
+    direction: DOWN
+- assertVisible: '(?s).*Демонстрационное заключение для локального тестового исследования.*'

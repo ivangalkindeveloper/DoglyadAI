@@ -18,9 +18,9 @@ tags:
     direction: DOWN
     centerElement: true
     timeout: 15000
-- tapOn:
-    id: settingsAI.temperature
-    index: 1
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: settingsAI.temperature}
 - eraseText
 - inputText: '2'
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
@@ -30,9 +30,9 @@ tags:
     direction: DOWN
     centerElement: true
     timeout: 15000
-- tapOn:
-    id: settingsAI.maxTokens
-    index: 1
+- runFlow:
+    file: ../../../maestro/support/focus-text-field.yaml
+    env: {FIELD_ID: settingsAI.maxTokens}
 - eraseText
 - inputText: '4096'
 - runFlow: ../../../maestro/support/hide-keyboard.yaml

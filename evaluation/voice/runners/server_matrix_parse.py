@@ -172,8 +172,6 @@ async def run_server_matrix_parse(
 
     async def request_slot() -> None:
         nonlocal last_request
-        # The public route's 30/minute limiter stays active with overlapping GPU
-        # generations. Retries consume slots from this same global schedule.
         async with rate_lock:
             await asyncio.sleep(max(0.0, last_request + REQUEST_INTERVAL_SECONDS - time.monotonic()))
             last_request = time.monotonic()
@@ -198,7 +196,7 @@ async def run_server_matrix_parse(
                                     headers={"X-Firebase-AppCheck": value, "Accept-Language": case["locale"]},
                                     json={
                                         "selectedNeuralModelId": model_id,
-                                        "usExaminationTypeId": case["examinationTypeId"],
+                                        "ultrasoundExaminationTypeId": case["examinationTypeId"],
                                         "transcript": case["text"],
                                     },
                                 )
@@ -221,9 +219,6 @@ async def run_server_matrix_parse(
                                     and not response.headers.get("X-Request-ID")
                                     and response.text.strip() == "Internal Server Error"
                                 ):
-                                    # FastAPI's uncaught application error is an
-                                    # observed failure of the current full path.
-                                    # Known transport failures are mapped to 502.
                                     response_row = {
                                         "id": case["id"],
                                         "status": "failed",
@@ -264,10 +259,6 @@ async def run_server_matrix_parse(
                                     response.status_code == 502
                                     and response.json().get("detail") == "Invalid voice parse response"
                                 ):
-                                    # The route received a model answer and
-                                    # rejected its schema. This is an observed
-                                    # generation failure, not an outage to retry
-                                    # until the model happens to succeed.
                                     response_row = {
                                         "id": case["id"],
                                         "status": "failed",

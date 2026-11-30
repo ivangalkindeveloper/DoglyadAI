@@ -28,12 +28,15 @@ def _update_documents(
         configuration,
         application={
             **configuration.application,
-            "legalDate": (
-                configuration.legal_date
-                + timedelta(
-                    days=1,
-                )
-            ).isoformat(),
+            "legal": {
+                **configuration.application["legal"],
+                "legalDate": (
+                    configuration.legal_date
+                    + timedelta(
+                        days=1,
+                    )
+                ).isoformat(),
+            },
         },
     )
     ctx.service = SubscriptionService(

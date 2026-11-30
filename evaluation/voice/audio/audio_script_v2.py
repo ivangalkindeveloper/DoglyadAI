@@ -26,8 +26,6 @@ def _spoken_number(value: str, locale: str) -> str:
 
 
 def _description(value: str, locale: str) -> str:
-    # Keep correction words, sides and negation untouched. Only pronunciation of
-    # a literal integer and its unit changes; the expected form stays canonical.
     value = re.sub(
         r"(?<![\w.,])\d{1,3}(?!\w)(?![.,]\d)",
         lambda match: _spoken_number(match.group(), locale),
@@ -63,8 +61,6 @@ def make_audio_segments(case: dict[str, Any]) -> list[str]:
             raise ValueError(f"Source quote is absent from case {case['id']}: {field}")
         text = text.replace(needle, f"{labels[field]}: {spoken}", 1)
 
-    # Semicolons in the first corpus were sometimes spoken literally by macOS
-    # Milena. Full stops create natural pauses without changing field order.
     parts = [part.strip().removesuffix(".") for part in text.split("; ")]
     if len(parts) != 8:
         raise ValueError(f"Audio v2 expects all eight fields in case {case['id']}")

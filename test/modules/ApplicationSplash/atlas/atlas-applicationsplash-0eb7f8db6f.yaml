@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-applicationsplash-0eb7f8db6f
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 01-ApplicationSplash-0eb7f8db6f

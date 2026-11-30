@@ -83,7 +83,6 @@ def test_each_model_uses_its_configured_engine_and_response_id(
             async def get_service() -> VLLMService:
                 return service
 
-            # Unit test only: the deployed application has no authentication bypass.
             app.dependency_overrides[verify_app_check] = verified
             app.dependency_overrides[get_vllm_service] = get_service
             async with httpx.AsyncClient(

@@ -1,0 +1,6 @@
+appId: com.medical.doglyad.ai.local
+name: android-process-restarted
+---
+- launchApp
+- runFlow: ../support/open-saved.yaml
+- takeScreenshot: Android-Report-After-Process-Death

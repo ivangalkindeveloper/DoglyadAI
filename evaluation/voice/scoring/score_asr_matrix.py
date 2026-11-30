@@ -407,8 +407,6 @@ def score_asr_matrix(
                 **row,
                 "methods": {**previous.get("methods", {}), **row["methods"]},
             }
-            # Derived audit-only value. This includes the historical server-ASR
-            # lexicon pass that occurred at extraction input, not in ASR output.
             asr[recognizer][key]["parserInputText"] = row["text"]
     asr_groups: dict[str, Any] = {}
     extraction_groups: dict[str, Any] = {}

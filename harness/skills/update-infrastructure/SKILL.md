@@ -1,6 +1,6 @@
 ---
 name: update-infrastructure
-description: Update all existing Doglyad backend services through the infrastructure deployment script, including main-development, main-production, and every inventoried inference VM. Use for fleet backend updates with builds, verification, and rollback. Use configure-vm for VM provisioning or repair.
+description: Update all existing DoglyadAI backend services through the infrastructure deployment script, including main-development, main-production, and every inventoried inference VM. Use for fleet backend updates with builds, verification, and rollback. Use configure-vm for VM provisioning or repair.
 ---
 
 # Update infrastructure

@@ -15,12 +15,12 @@ from app.core.configuration.variables import Variables
 from app.core.localization.language_code import LanguageCode
 from app.error import ApiError
 from app.model.settings_ai import SettingsAI
-from app.model.ultrasound.us_examination_data import USExaminationData
-from app.model.ultrasound.us_examination_neural_model import USExaminationNeuralModel
-from app.model.ultrasound.us_examination_neural_model_accessibility import (
-    USExaminationNeuralModelAccessibility,
+from app.model.ultrasound.ultrasound_examination_data import UltrasoundExaminationData
+from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
+from app.model.ultrasound.ultrasound_examination_neural_model_accessibility import (
+    UltrasoundExaminationNeuralModelAccessibility,
 )
-from app.model.ultrasound.us_examination_request import USExaminationRequest
+from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
 from app.prompt import PromptFactory
 from app.service.report import report_generation_service as report_generation_module
 from app.service.report.report_generation_service import ReportGenerationService
@@ -61,12 +61,12 @@ def test_report_excludes_dictation_vocabulary_and_preserves_valid_term_repairs(
             ),
         ),
     )
-    body = USExaminationRequest(
+    body = UltrasoundExaminationRequest(
         settingsAI=SettingsAI(
             selectedNeuralModelId="google/medgemma-4b-it",
         ),
-        examinationData=USExaminationData(
-            usExaminationTypeId="bladder",
+        examinationData=UltrasoundExaminationData(
+            ultrasoundExaminationTypeId="bladder",
             photos=[],
             examinationNumber="UNIT-42",
             patientName="Test Patient",
@@ -145,12 +145,12 @@ def test_route_builds_complete_report_with_the_prompt_factory_contract(
     caplog: pytest.LogCaptureFixture,
     invalid_report: bool,
 ) -> None:
-    model = USExaminationNeuralModel(
+    model = UltrasoundExaminationNeuralModel(
         id="google/medgemma-4b-it",
         title="MedGemma 4B",
         format="BF16",
         entitlement="base",
-        accessibility=USExaminationNeuralModelAccessibility.AVAILABLE,
+        accessibility=UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
         contextLength=128000,
         descriptionLocaleKey="googleMedGemma4BDescription",
     )
@@ -165,14 +165,14 @@ def test_route_builds_complete_report_with_the_prompt_factory_contract(
         FakePromptFactory,
     )
 
-    body = USExaminationRequest(
+    body = UltrasoundExaminationRequest(
         settingsAI=SettingsAI(
             selectedNeuralModelId=model.id,
             temperature=0.3,
             maxTokens=512,
         ),
-        examinationData=USExaminationData(
-            usExaminationTypeId="echocardiography",
+        examinationData=UltrasoundExaminationData(
+            ultrasoundExaminationTypeId="echocardiography",
             photos=[],
             examinationNumber="Examination#0",
             patientName="Patient",
@@ -272,10 +272,12 @@ def test_route_builds_complete_report_with_the_prompt_factory_contract(
 def test_report_schema_can_exclude_optional_recommendations(
     configuration: Configuration,
 ) -> None:
-    from app.schema.us_examination_report_structured_output import us_examination_report_structured_output
+    from app.schema.ultrasound_examination_report_structured_output import (
+        ultrasound_examination_report_structured_output,
+    )
 
     schema = json.loads(
-        us_examination_report_structured_output(
+        ultrasound_examination_report_structured_output(
             is_recommendations_included=False,
             is_photo_remarks=False,
             is_description_remarks=False,
@@ -296,8 +298,8 @@ def test_report_schema_can_exclude_optional_recommendations(
 def test_blank_complaints_are_omitted_and_recommendations_can_be_disabled(
     configuration: Configuration,
 ) -> None:
-    examination = USExaminationData(
-        usExaminationTypeId="echocardiography",
+    examination = UltrasoundExaminationData(
+        ultrasoundExaminationTypeId="echocardiography",
         photos=[],
         examinationNumber="Examination#0",
         patientName="Patient",
@@ -357,9 +359,9 @@ def test_optional_patient_measurements(
     measurements: dict[str, float | None],
     language: str,
 ) -> None:
-    examination = USExaminationData.model_validate(
+    examination = UltrasoundExaminationData.model_validate(
         {
-            "usExaminationTypeId": "echocardiography",
+            "ultrasoundExaminationTypeId": "echocardiography",
             "photos": [],
             "examinationNumber": "Examination#0",
             "patientName": "Patient",

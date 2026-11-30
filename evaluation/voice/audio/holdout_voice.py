@@ -84,8 +84,6 @@ def build_holdout(*, limit_types: int | None = None, force: bool = False) -> dic
     jobs_path = directory / "jobs.json"
     jobs_path.write_text(json.dumps(jobs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     results_path = directory / "synthesis-results.jsonl"
-    # The Swift interpreter can see downloaded system voices that macOS hides
-    # from an unsigned standalone executable.
     subprocess.run(
         [
             "swift",

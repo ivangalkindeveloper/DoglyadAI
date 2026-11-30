@@ -42,8 +42,6 @@ LABELS = {
     ),
 }
 
-# Each entry is (contextual-term index, inclusive minimum, inclusive maximum).
-# These are fictional test values, chosen to keep the utterances plausible.
 MEASUREMENT_PROFILES: dict[str, tuple[int, int, int]] = {
     "echocardiography": (0, 35, 55),
     "abdominalVessels": (0, 15, 25),

@@ -18,7 +18,7 @@
 	lint-backend \
 	format-ios \
 	lint-ios \
-	init-ios-local \
+	init-client-local \
 	build-ios-debug-local \
 	build-ios-debug-development \
 	build-ios-release-development \
@@ -61,11 +61,10 @@
 
 IOS_DEST ?= platform=iOS Simulator,name=iPhone 17
 IOS_ARCHIVE_DIR ?= $(CURDIR)/build/ios-archives
-IOS_EXPORT_OPTIONS_PLIST := $(CURDIR)/ios/ExportOptions.plist
+IOS_EXPORT_OPTIONS_PLIST := $(CURDIR)/client/ios/ExportOptions.plist
 IOS_ARCHIVE_TIMESTAMP := $(shell date +%Y%m%d-%H%M%S)
 IOS_XCODE_PATH := /usr/bin:/bin:/usr/sbin:/sbin:$(PATH)
 
-# Prefer the project venv so `make format` works without activating it first.
 RUFF ?= $(shell if [ -x "$(CURDIR)/.venv311/bin/ruff" ]; then echo "$(CURDIR)/.venv311/bin/ruff"; else echo ruff; fi)
 BACKEND_FORMAT_PYTHON ?= $(shell if [ -x "$(CURDIR)/.venv311/bin/python" ]; then echo "$(CURDIR)/.venv311/bin/python"; else echo python3; fi)
 
@@ -93,6 +92,7 @@ regression-check:
 	python3 test/scripts/catalog.py --check
 	python3 test/scripts/scenario_coverage.py --check
 	python3 test/scripts/regression.py validate
+	python3 test/scripts/android_catalog.py
 
 regression-doctor:
 	python3 test/scripts/regression.py doctor
@@ -117,7 +117,7 @@ previews-publish:
 	@test -n "$(RUN)" || (echo 'Use RUN=build/previews/runs/<run-id>'; exit 1)
 	python3 test/scripts/figma_bridge.py "$(RUN)" --previews
 
-format: format-ios format-backend
+format: format-ios format-android format-backend
 
 format-backend:
 	"$(BACKEND_FORMAT_PYTHON)" tools/format_python.py --ruff "$(RUFF)"
@@ -131,61 +131,58 @@ format-ios:
 lint-ios:
 	python3 tools/format_ios.py --check
 
-init-ios-local:
-	@set -e; \
-	IP="$$(ipconfig getifaddr en0)"; \
-	sed -i '' 's|^BASE_URL = .*|BASE_URL = http:/$$()/'''"$${IP}:8000"'|' ios/Config/Config.Local.xcconfig; \
-	sed -n '/^BASE_URL = /p' ios/Config/Config.Local.xcconfig
+init-client-local:
+	python3 tools/init_client_local.py
 
 build-ios-debug-local:
-	cd ios && xcodebuild build \
-		-project Doglyad.xcodeproj \
-		-scheme Doglyad-Debug-Local \
+	cd client/ios && xcodebuild build \
+		-project DoglyadAI.xcodeproj \
+		-scheme DoglyadAI-Debug-Local \
 		-destination '$(IOS_DEST)'
 
 build-ios-debug-development:
-	cd ios && xcodebuild build \
-		-project Doglyad.xcodeproj \
-		-scheme Doglyad-Debug-Development \
+	cd client/ios && xcodebuild build \
+		-project DoglyadAI.xcodeproj \
+		-scheme DoglyadAI-Debug-Development \
 		-destination '$(IOS_DEST)'
 
 build-ios-release-development:
-	cd ios && xcodebuild build \
-		-project Doglyad.xcodeproj \
-		-scheme Doglyad-Release-Development \
+	cd client/ios && xcodebuild build \
+		-project DoglyadAI.xcodeproj \
+		-scheme DoglyadAI-Release-Development \
 		-destination '$(IOS_DEST)'
 
 build-ios-release-production:
-	cd ios && xcodebuild build \
-		-project Doglyad.xcodeproj \
-		-scheme Doglyad-Release-Production \
+	cd client/ios && xcodebuild build \
+		-project DoglyadAI.xcodeproj \
+		-scheme DoglyadAI-Release-Production \
 		-destination '$(IOS_DEST)'
 
 upload-ios-release-development:
 	mkdir -p "$(IOS_ARCHIVE_DIR)"
 	PATH="$(IOS_XCODE_PATH)" xcodebuild archive \
-		-project ios/Doglyad.xcodeproj \
-		-scheme Doglyad-Release-Development \
+		-project client/ios/DoglyadAI.xcodeproj \
+		-scheme DoglyadAI-Release-Development \
 		-configuration Release-Development \
 		-destination 'generic/platform=iOS' \
-		-archivePath "$(IOS_ARCHIVE_DIR)/Doglyad-Release-Development-$(IOS_ARCHIVE_TIMESTAMP).xcarchive" \
+		-archivePath "$(IOS_ARCHIVE_DIR)/DoglyadAI-Release-Development-$(IOS_ARCHIVE_TIMESTAMP).xcarchive" \
 		-allowProvisioningUpdates
 	PATH="$(IOS_XCODE_PATH)" xcodebuild -exportArchive \
-		-archivePath "$(IOS_ARCHIVE_DIR)/Doglyad-Release-Development-$(IOS_ARCHIVE_TIMESTAMP).xcarchive" \
+		-archivePath "$(IOS_ARCHIVE_DIR)/DoglyadAI-Release-Development-$(IOS_ARCHIVE_TIMESTAMP).xcarchive" \
 		-exportOptionsPlist "$(IOS_EXPORT_OPTIONS_PLIST)" \
 		-allowProvisioningUpdates
 
 upload-ios-release-production:
 	mkdir -p "$(IOS_ARCHIVE_DIR)"
 	PATH="$(IOS_XCODE_PATH)" xcodebuild archive \
-		-project ios/Doglyad.xcodeproj \
-		-scheme Doglyad-Release-Production \
+		-project client/ios/DoglyadAI.xcodeproj \
+		-scheme DoglyadAI-Release-Production \
 		-configuration Release-Production \
 		-destination 'generic/platform=iOS' \
-		-archivePath "$(IOS_ARCHIVE_DIR)/Doglyad-Release-Production-$(IOS_ARCHIVE_TIMESTAMP).xcarchive" \
+		-archivePath "$(IOS_ARCHIVE_DIR)/DoglyadAI-Release-Production-$(IOS_ARCHIVE_TIMESTAMP).xcarchive" \
 		-allowProvisioningUpdates
 	PATH="$(IOS_XCODE_PATH)" xcodebuild -exportArchive \
-		-archivePath "$(IOS_ARCHIVE_DIR)/Doglyad-Release-Production-$(IOS_ARCHIVE_TIMESTAMP).xcarchive" \
+		-archivePath "$(IOS_ARCHIVE_DIR)/DoglyadAI-Release-Production-$(IOS_ARCHIVE_TIMESTAMP).xcarchive" \
 		-exportOptionsPlist "$(IOS_EXPORT_OPTIONS_PLIST)" \
 		-allowProvisioningUpdates
 
@@ -285,3 +282,56 @@ voice-eval-verify:
 
 voice-eval-report:
 	python3 -m evaluation.voice.analysis.report --strict
+
+.PHONY: build-android-local build-android-development build-android-production test-android lint-android test-android-device check-client-parity
+build-android-local:
+	cd client/android && ./gradlew :DoglyadAI:assembleLocalDebug
+
+build-android-development:
+	cd client/android && ./gradlew :DoglyadAI:assembleDevelopmentDebug
+
+build-android-production:
+	cd client/android && ./gradlew :DoglyadAI:assembleProductionRelease
+
+test-android:
+	cd client/android && ./gradlew :DoglyadAI:testLocalDebugUnitTest
+
+lint-android:
+	cd client/android && ./gradlew :DoglyadAI:lintLocalDebug
+
+test-android-device:
+	cd client/android && ./gradlew :DoglyadAI:connectedLocalDebugAndroidTest
+
+.PHONY: android-e2e android-captures android-figma android-publish
+android-e2e:
+	python3 test/scripts/android_e2e.py
+
+android-captures:
+	python3 test/scripts/android_capture.py
+
+android-figma:
+	python3 test/scripts/android_capture.py --publish
+
+android-publish:
+	@test -n "$(RUN)" || (echo 'Use RUN=build/android/runs/<run-id>'; exit 1)
+	python3 test/scripts/figma_bridge.py "$(RUN)" --android
+
+.PHONY: android-previews-publish
+android-previews-publish:
+	@test -n "$(RUN)" || (echo 'Use RUN=build/android/runs/<run-id>'; exit 1)
+	python3 test/scripts/figma_bridge.py "$(RUN)" --android-previews
+
+.PHONY: previews-supplement
+previews-supplement:
+	@test -n "$(RUN)" || (echo 'Use RUN=build/previews/runs/<run-id>'; exit 1)
+	python3 test/scripts/figma_bridge.py "$(RUN)" --ios-supplement
+
+check-client-parity:
+	python3 tools/client_parity.py --check
+
+.PHONY: format-android check-format-android
+format-android:
+	python3 tools/format_android.py
+
+check-format-android:
+	python3 tools/format_android.py --check

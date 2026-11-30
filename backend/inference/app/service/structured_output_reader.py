@@ -27,7 +27,6 @@ class StructuredOutputReader:
             raise ValueError(
                 "Invalid output schema",
             ) from error
-        # Local $defs/$ref work; validation must never fetch external resources.
         self._validator = validator_type(
             schema,
             registry=Registry(),
@@ -64,8 +63,6 @@ class StructuredOutputReader:
                 self._is_started = True
                 self._is_scalar = character not in '{["'
             if self._is_scalar:
-                # A numeric prefix such as 1 can still become 12 or 1.5.
-                # Unframed scalar values require the normal upstream finish.
                 continue
             if self._is_in_string:
                 if self._is_escaped:

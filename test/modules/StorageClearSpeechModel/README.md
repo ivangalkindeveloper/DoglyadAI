@@ -1,6 +1,6 @@
 # StorageClearSpeechModel
 
-Исходники: [ios/Doglyad/Application/Module/Storage/StorageClearSpeechModel](../../../ios/Doglyad/Application/Module/Storage/StorageClearSpeechModel).
+Исходники: [client/ios/DoglyadAI/Application/Module/Storage/StorageClearSpeechModel](../../../client/ios/DoglyadAI/Application/Module/Storage/StorageClearSpeechModel).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

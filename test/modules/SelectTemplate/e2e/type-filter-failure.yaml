@@ -1,6 +1,6 @@
 appId: ${APP_ID}
 name: e2e-selecttemplate-type-filter-failure
-tags: [e2e, SelectTemplate, SelectUSExaminationType]
+tags: [e2e, SelectTemplate, SelectUltrasoundExaminationType]
 ---
 - runFlow: ../../../maestro/support/main.yaml
 - runFlow: ../../../maestro/support/fill-scan.yaml
@@ -17,7 +17,9 @@ tags: [e2e, SelectTemplate, SelectUSExaminationType]
     direction: UP
     centerElement: true
 - tapOn: {id: examinationType.echocardiography}
-- assertVisible: {id: scan.type, text: '^Эхокардиография$'}
+- runFlow:
+    file: ../../../maestro/support/assert-scan-type.yaml
+    env: {TYPE_TEXT: '^Эхокардиография$'}
 - scrollUntilVisible:
     element: {id: scan.template}
     direction: DOWN
@@ -31,12 +33,24 @@ tags: [e2e, SelectTemplate, SelectUSExaminationType]
 - takeScreenshot: TemplateAdd-no-matching-template
 - tapOn: {id: navigation.back}
 - runFlow: ../../../maestro/support/main.yaml
-- assertVisible: {id: scan.type, text: '^Эхокардиография$'}
+- runFlow:
+    file: ../../../maestro/support/assert-scan-type.yaml
+    env: {TYPE_TEXT: '^Эхокардиография$'}
 - tapOn: {id: scan.type}
-- scrollUntilVisible:
-    element: {id: examinationType.thyroidGland}
-    direction: UP
-    centerElement: true
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - scrollUntilVisible:
+        element: {id: examinationType.thyroidGland}
+        direction: UP
+        centerElement: true
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - scrollUntilVisible:
+        element: {id: examinationType.thyroidGland}
+        direction: DOWN
+        centerElement: true
 - tapOn: {id: examinationType.thyroidGland}
 - runFlow: ../../../maestro/support/fill-scan.yaml
 - launchApp:

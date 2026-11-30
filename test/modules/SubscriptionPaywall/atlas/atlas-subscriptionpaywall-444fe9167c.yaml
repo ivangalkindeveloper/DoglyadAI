@@ -14,4 +14,5 @@ tags:
 - assertVisible:
     id: paywall.continue
     enabled: true
+- waitForAnimationToEnd
 - takeScreenshot: 10-SubscriptionPaywall-444fe9167c

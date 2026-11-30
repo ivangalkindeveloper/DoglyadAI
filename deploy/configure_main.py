@@ -309,7 +309,6 @@ def configure_main(root: Path, *, is_check_only: bool = False) -> None:
         "check",
     )
     _run("bash", "main-compose.sh", "stop", "--timeout", "60", *SERVICES, timeout=300)
-    # A failed backup or migration leaves writers stopped for inspection.
     _run("systemctl", "start", "doglyad-database-backup.service", timeout=7500)
     _run(
         "bash",

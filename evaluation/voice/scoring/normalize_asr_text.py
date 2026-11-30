@@ -23,7 +23,6 @@ def normalize_asr_text(text: str, locale: str) -> tuple[str, ...]:
         return match[0] if any(token.isdigit() for token in tokens) else word + " "
 
     text = re.sub(r"\b([^\W\d_]+)\s+[–—]\s+", separator, text)
-    # Label separators before categorical fields cannot be numeric signs.
     text = re.sub(
         r"\b(пол|пациент|пациентка|жалобы|описание исследования|gender|patient|complaints|examination description)\s+-\s+",
         r"\1 ",
@@ -48,9 +47,6 @@ def normalize_asr_text(text: str, locale: str) -> tuple[str, ...]:
             return match[0]
         return parsed.isoformat()
 
-    # Only explicit birth-date context and valid YYYYMMDD; 03-04-1990 is
-    # deliberately left ambiguous. Hyphenated identifier spelling is phonetic
-    # normalization only; examinationNumber is still compared literally.
     text = re.sub(r"(?<!\d)\d+(?:\s*-\s*\d+)+(?!\d)", birth_digits, text)
     text = re.sub(r"\b(дата рождения|date of birth)\s+-\s+", r"\1 ", text)
     text = re.sub(

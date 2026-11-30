@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-selecttranscriber-af860819bc
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 01-SelectTranscriber-af860819bc

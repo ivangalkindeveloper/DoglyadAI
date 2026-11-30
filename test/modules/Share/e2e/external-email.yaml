@@ -4,7 +4,14 @@ tags: [e2e, Share]
 ---
 - runFlow: ../../../maestro/support/menu.yaml
 - tapOn: ^Рабочие настройки$
-- tapOn: ^regression@example.invalid$
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - tapOn: ^regression@example.invalid$
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - tapOn: {id: workSettings.email, point: '99%,80%'}
 - eraseText: 100
 - runFlow: ../../../maestro/support/hide-keyboard.yaml
 - tapOn: ^Сохранить$
@@ -24,7 +31,7 @@ tags: [e2e, Share]
 - assertNotVisible: {id: share.workEmail}
 - takeScreenshot: Share-without-work-email
 - tapOn: ^Отправить e-mail$
-- assertVisible: ^Почтовый клиент$
+- runFlow: ../../../maestro/support/expect-external-mail.yaml
 - tapOn: ^Отмена$
 - assertVisible: ^Протокол$
 - takeScreenshot: Share-external-email-canceled

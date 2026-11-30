@@ -1,8 +1,4 @@
 {
-    // Build the debug environment exactly like docker-compose: merge the shared
-    // secrets/.env with a profile-specific file, with later definitions winning.
-    // Use `awk 1` instead of `cat` to insert missing newlines between files.
-    // secrets/.env.running is overwritten before every run and is ignored by Git.
     "version": "2.0.0",
     "tasks": [
         {

@@ -11,19 +11,13 @@ tags: [e2e, SelectDateOfBirth, Scan]
 - evalScript: ${output.originalBirthDate = maestro.copiedText}
 - tapOn: '^Дата рождения:.*'
 - takeScreenshot: SelectDateOfBirth-open
-- swipe:
-    start: 23%,70%
-    end: 23%,78%
-    duration: 500
+- runFlow: ../../../maestro/support/change-day-wheel.yaml
 - tapOn: ^Выбрать$
 - copyTextFrom: '^Дата рождения:.*'
 - evalScript: ${output.confirmedBirthDate = maestro.copiedText}
 - assertTrue: ${output.confirmedBirthDate != output.originalBirthDate}
 - tapOn: '^Дата рождения:.*'
-- swipe:
-    start: 23%,70%
-    end: 23%,78%
-    duration: 500
+- runFlow: ../../../maestro/support/change-day-wheel.yaml
 - tapOn: {id: bottomSheet.close}
 - copyTextFrom: '^Дата рождения:.*'
 - assertTrue: ${maestro.copiedText == output.confirmedBirthDate}

@@ -1,8 +1,9 @@
-DOGLYAD PROPRIETARY LICENSE
+DOGLYADAI PROPRIETARY LICENSE
 
 Copyright (c) 2026 Ivan Galkin. All rights reserved.
 
-This repository and its contents, including but not limited to source code,
+This repository and its contents, including both iOS and Android clients,
+and including but not limited to source code,
 object code, documentation, configuration, prompts, designs, user interfaces,
 illustrations, images, icons, and other original materials (collectively, the
 "Software"), are proprietary and protected by applicable copyright and other
@@ -29,9 +30,9 @@ authorization from the copyright holder. Requests may be sent to
 support@doglyad.ru. No permission is implied by publication of the Software,
 access to this repository, correspondence, or failure to enforce any right.
 
-The names "Doglyad" and "Догляд", the Doglyad logo, application icon,
-mascot, and associated brand assets are proprietary. This license grants no
-trademark or other brand-use rights.
+The names "Doglyad AI", "DoglyadAI", "Doglyad", "Догляд AI", "ДоглядAI" and "Догляд",
+the logo, application icon, mascot, and associated brand assets are proprietary.
+This license grants no trademark or other brand-use rights.
 
 Third-party software, libraries, fonts, models, and other materials included
 in or referenced by this repository remain subject to their respective

@@ -6,8 +6,8 @@ from pydantic import ValidationError
 from app.core.configuration.configuration import Configuration
 from app.core.configuration.variables import Variables
 from app.core.localization.language_code import LanguageCode
-from app.model.ultrasound.us_voice_field_id import USVoiceFieldId
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_field_id import UltrasoundVoiceFieldId
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 from app.service.dictation.labeled_measurement import labeled_measurement
 
 _CONFIG_DIR = Variables(
@@ -34,14 +34,14 @@ def test_source_rules_use_only_selected_catalog(
     )
     measurement = labeled_measurement(
         text,
-        USVoiceFieldId.PATIENT_WEIGHT_KG,
+        UltrasoundVoiceFieldId.PATIENT_WEIGHT_KG,
         localization=localization,
     )
     assert measurement is not None and measurement[0] == 72
     assert (
         labeled_measurement(
             foreign_text,
-            USVoiceFieldId.PATIENT_WEIGHT_KG,
+            UltrasoundVoiceFieldId.PATIENT_WEIGHT_KG,
             localization=localization,
         )
         is None
@@ -70,6 +70,6 @@ def test_invalid_source_catalog_fails_validation(
     with pytest.raises(
         ValidationError,
     ):
-        USVoiceSourceLocalization.model_validate(
+        UltrasoundVoiceSourceLocalization.model_validate(
             data,
         )

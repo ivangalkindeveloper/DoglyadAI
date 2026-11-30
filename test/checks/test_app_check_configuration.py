@@ -21,8 +21,8 @@ class AppCheckConfigurationTests(unittest.TestCase):
         settings.update(changes)
         return json.dumps(
             [
-                {"target": "DoglyadUI", "buildSettings": {}},
-                {"target": "Doglyad", "buildSettings": settings},
+                {"target": "DoglyadAIUI", "buildSettings": {}},
+                {"target": "DoglyadAI", "buildSettings": settings},
             ]
         )
 

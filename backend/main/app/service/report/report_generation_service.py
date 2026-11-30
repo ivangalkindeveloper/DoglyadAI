@@ -8,12 +8,12 @@ from app.core.localization.language_code import LanguageCode
 from app.error import InvalidReportResponseError
 from app.model.neural_model.neural_model_service_operation import NeuralModelServiceOperation
 from app.model.neural_model.neural_model_service_request import NeuralModelServiceRequest
-from app.model.ultrasound.us_examination_model_report_response import USExaminationModelReportResponse
-from app.model.ultrasound.us_examination_report import USExaminationReport
-from app.model.ultrasound.us_examination_request import USExaminationRequest
-from app.model.ultrasound.us_report_preview_response import USReportPreviewResponse
+from app.model.ultrasound.ultrasound_examination_model_report_response import UltrasoundExaminationModelReportResponse
+from app.model.ultrasound.ultrasound_examination_report import UltrasoundExaminationReport
+from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
+from app.model.ultrasound.ultrasound_report_preview_response import UltrasoundReportPreviewResponse
 from app.prompt import PromptFactory
-from app.schema.us_examination_report_structured_output import us_examination_report_structured_output
+from app.schema.ultrasound_examination_report_structured_output import ultrasound_examination_report_structured_output
 from app.service.neural_model.neural_model_service import NeuralModelService
 from app.service.report.report_validator import ReportValidator
 from app.service.validation.image_request_validator import ImageRequestValidator
@@ -42,12 +42,12 @@ class ReportGenerationService:
 
     async def generate(
         self,
-        body: USExaminationRequest,
+        body: UltrasoundExaminationRequest,
         *,
         language_code: LanguageCode,
         app_check_token: str | None = None,
         request_id: str | None = None,
-    ) -> USExaminationModelReportResponse:
+    ) -> UltrasoundExaminationModelReportResponse:
         prepared = self.prepare(
             body,
             language_code=language_code,
@@ -66,7 +66,7 @@ class ReportGenerationService:
 
     def prepare(
         self,
-        body: USExaminationRequest,
+        body: UltrasoundExaminationRequest,
         *,
         language_code: LanguageCode,
         app_check_token: str | None = None,
@@ -88,8 +88,6 @@ class ReportGenerationService:
                 maximum,
                 ["body", "examinationData", field],
             )
-        # Either editor can supply a saved template. Both independently configured
-        # creation/editing limits must remain usable during report generation.
         template_maximum = max(
             self._configuration.modules.templateAdd.contentMaxLength,
             self._configuration.modules.templateEdit.contentMaxLength,
@@ -112,7 +110,7 @@ class ReportGenerationService:
             settings.selectedNeuralModelId,
         )
         examination_title = self._configuration.resolve_examination_title(
-            examination.usExaminationTypeId,
+            examination.ultrasoundExaminationTypeId,
             language_code,
         )
 
@@ -126,7 +124,7 @@ class ReportGenerationService:
             ),
         )
 
-        structured_output = us_examination_report_structured_output(
+        structured_output = ultrasound_examination_report_structured_output(
             is_recommendations_included=body.isRecommendationsIncluded,
             is_photo_remarks=body.isPhotoRemarks,
             is_description_remarks=body.isDescriptionRemarks,
@@ -169,8 +167,8 @@ class ReportGenerationService:
     def preview(
         self,
         response_text: str,
-    ) -> USReportPreviewResponse:
-        report = USReportPreviewResponse.parse_partial(
+    ) -> UltrasoundReportPreviewResponse:
+        report = UltrasoundReportPreviewResponse.parse_partial(
             response_text,
         )
         self._validator.validate_output(
@@ -181,18 +179,17 @@ class ReportGenerationService:
     def complete(
         self,
         response_text: str,
-        body: USExaminationRequest,
+        body: UltrasoundExaminationRequest,
         *,
         model_id: str,
         language_code: LanguageCode,
-    ) -> USExaminationModelReportResponse:
+    ) -> UltrasoundExaminationModelReportResponse:
         examination = body.examinationData
         try:
-            # Check raw strings before the final model trims optional sections.
             self.preview(
                 response_text,
             )
-            report = USExaminationReport.model_validate_json(
+            report = UltrasoundExaminationReport.model_validate_json(
                 response_text,
             )
             self._validator.validate_content(
@@ -207,7 +204,7 @@ class ReportGenerationService:
         except ValueError as error:
             raise InvalidReportResponseError() from error
 
-        return USExaminationModelReportResponse(
+        return UltrasoundExaminationModelReportResponse(
             date=datetime.now(
                 UTC,
             ),

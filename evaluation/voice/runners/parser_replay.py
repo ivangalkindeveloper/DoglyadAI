@@ -98,7 +98,6 @@ def prepare_parser_jobs(
                 text = row.get(key) if row.get("status") == "ok" else None
                 if stage == "correctedASR" and corrected_paths:
                     text = corrected.get(case["id"])
-                # Do not silently replace a missing correction by raw text.
                 status = (
                     "ready"
                     if isinstance(text, str)
@@ -152,8 +151,6 @@ def score_parser_jobs(bundle: Path, result_path: Path, output: Path, *, parser_i
         raise FileExistsError(output)
     metadata = json.loads((bundle / "benchmark.json").read_text(encoding="utf-8"))
     manifest_path = Path(metadata["manifestPath"])
-    # Frozen pre-reorganization bundles retain their original manifest path.
-    # Resolve only this known move; the original content hash is still required.
     if not manifest_path.exists() and manifest_path.parent == ROOT / "evaluation/voice/fixtures":
         manifest_path = ROOT / "evaluation/voice/datasets/fixtures" / manifest_path.name
     if (
@@ -187,7 +184,6 @@ def score_parser_jobs(bundle: Path, result_path: Path, output: Path, *, parser_i
             job["locale"], job["inputStage"], case.get("mode", "unspecified"), case.get("variant", "unspecified")
         ].append(job)
     for (locale, stage, mode, variant), selected in sorted(strata.items()):
-        # Keep terminology, dictation styles and acoustic repeats separate.
         cases = [{**originals[job["caseId"]], "id": job["id"]} for job in selected]
         metrics = _summarize_extraction(cases, measured, parser_id)
         metrics["upstreamNotReady"] = sum(job["inputStatus"] != "ready" for job in selected)

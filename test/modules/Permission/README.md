@@ -1,6 +1,6 @@
 # Permission
 
-Исходники: [ios/Doglyad/Application/Module/Permission](../../../ios/Doglyad/Application/Module/Permission).
+Исходники: [client/ios/DoglyadAI/Application/Module/Permission](../../../client/ios/DoglyadAI/Application/Module/Permission).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

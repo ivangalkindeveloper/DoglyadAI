@@ -1,6 +1,6 @@
 ---
 name: sync-harness
-description: Synchronize Doglyad's shared harness into Codex and Claude settings and skills. Use after editing harness sources, after checkout, or when asked to refresh agent skills, hooks, or MCP configuration.
+description: Synchronize DoglyadAI's shared harness into Codex and Claude settings and skills. Use after editing harness sources, after checkout, or when asked to refresh agent skills, hooks, or MCP configuration.
 ---
 
 # Synchronize the project harness

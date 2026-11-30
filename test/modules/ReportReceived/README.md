@@ -1,6 +1,6 @@
 # ReportReceived
 
-Исходники: [ios/Doglyad/Application/Module/Report/ReportReceived](../../../ios/Doglyad/Application/Module/Report/ReportReceived).
+Исходники: [client/ios/DoglyadAI/Application/Module/Report/ReportReceived](../../../client/ios/DoglyadAI/Application/Module/Report/ReportReceived).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

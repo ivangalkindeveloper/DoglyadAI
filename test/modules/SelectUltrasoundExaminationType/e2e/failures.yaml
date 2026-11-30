@@ -1,0 +1,52 @@
+appId: ${APP_ID}
+name: e2e-selectultrasoundexaminationtype-failures
+tags: [e2e, SelectUltrasoundExaminationType]
+---
+- runFlow: ../../../maestro/support/main.yaml
+- runFlow: ../../../maestro/support/fill-scan.yaml
+- launchApp:
+    arguments:
+      regressionPreview: ''
+      regressionFault: ultrasoundReportRepository.getRecentExaminationTypeIds
+      regressionFaultAfter: '0'
+- extendedWaitUntil:
+    visible: {id: scan.type}
+    timeout: 60000
+- tapOn: {id: scan.type}
+- extendedWaitUntil:
+    visible: {id: examinationType.echocardiography, enabled: true}
+    timeout: 15000
+- assertNotVisible: {id: message.error}
+- assertNotVisible: ^Недавние$
+- takeScreenshot: SelectUltrasoundExaminationType-recent-types-unavailable
+- assertNotVisible: ^Обновить$
+- scrollUntilVisible:
+    element: {id: examinationType.thyroidGland}
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
+- assertVisible: {id: examinationType.thyroidGland, enabled: true}
+- tapOn: {id: bottomSheet.close}
+- assertVisible: {id: scan.type, text: '^Щитовидная железа$'}
+- launchApp:
+    arguments:
+      regressionPreview: ''
+      regressionFault: ultrasoundReportRepository.recordRecentExaminationTypeId
+      regressionFaultAfter: '0'
+- extendedWaitUntil:
+    visible: {id: scan.type}
+    timeout: 60000
+- tapOn: {id: scan.type}
+- scrollUntilVisible:
+    element: {id: examinationType.echocardiography}
+    direction: UP
+    centerElement: true
+- tapOn: {id: examinationType.echocardiography}
+- extendedWaitUntil:
+    visible: {id: scan.type, text: '^Эхокардиография$'}
+    timeout: 15000
+- assertNotVisible: {id: message.error}
+- takeScreenshot: SelectUltrasoundExaminationType-selection-without-recents
+- runFlow: ../../../maestro/support/main.yaml
+- assertVisible: {id: scan.type, text: '^Эхокардиография$'}
+- runFlow: ../../../maestro/support/fill-scan.yaml

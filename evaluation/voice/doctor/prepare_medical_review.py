@@ -110,8 +110,6 @@ def prepare_medical_review(
         with (staging / "review.jsonl").open("w", encoding="utf-8") as destination:
             for packet in packets.values():
                 destination.write(json.dumps(packet, ensure_ascii=False) + "\n")
-        # JSON is data, never executable markup. Escaping '<' prevents a source
-        # transcript containing '</script>' from closing this embedded block.
         data = json.dumps({"manifest": report, "items": list(packets.values())}, ensure_ascii=False).replace(
             "<", "\\u003c"
         )

@@ -25,8 +25,6 @@ def score_review_actions(expected: dict[str, Any], result: dict[str, Any], match
         elif action == "omit":
             fields[field] = field not in proposed and field not in automatic
         else:
-            # Accept means the reliable proposal survives. Whether the policy
-            # safely auto-applies it is a separate, confidence-dependent metric.
             fields[field] = field in proposed and matches[field]
     return {
         "status": "measured",

@@ -2,6 +2,11 @@ appId: ${APP_ID}
 name: e2e-scancamera-limit-reopen
 tags: [e2e, ScanCamera, ImportMedia]
 ---
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - setPermissions:
+        permissions: {camera: allow}
 - runFlow: ../../../maestro/support/main.yaml
 - scrollUntilVisible:
     element: {id: scan.clear}
@@ -11,7 +16,7 @@ tags: [e2e, ScanCamera, ImportMedia]
 - scrollUntilVisible:
     element: {id: scan.importMedia, below: {id: scan.type}}
     direction: UP
-    centerElement: true
+    centerElement: false
 - tapOn: {id: scan.importMedia}
 - tapOn: ^Камера$
 - extendedWaitUntil:

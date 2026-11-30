@@ -1,4 +1,4 @@
-# Общий harness Doglyad
+# Общий harness DoglyadAI
 
 Правьте навыки, хуки и настройки в `harness/`. Каталоги агентов содержат
 генерируемые копии и исключены из Git. Общие инструкции находятся в
@@ -31,10 +31,10 @@ make check-harness
 
 ## Инструкции при старте
 
-Перед работой агент обязан полностью прочитать все семь документов в порядке
+Перед работой агент обязан полностью прочитать все восемь документов в порядке
 из `AGENTS.md`: [общие правила](instructions/common.md),
 [архитектура](instructions/architecture.md), [backend](instructions/backend.md),
-[iOS](instructions/ios.md), [дизайн](instructions/design.md),
+[iOS](instructions/ios.md), [Android](instructions/android.md), [дизайн](instructions/design.md),
 [инфраструктура](instructions/infrastructure.md)
 и [рабочий процесс](instructions/workflow.md).
 Если вывод инструмента обрезан, агент должен дочитать документ по частям.
@@ -84,7 +84,7 @@ python3 -m unittest discover -s tools/tests -p 'test_harness*.py'
 - `PostToolUse` вызывает `post_edit.py` после `Edit`/`Write`/`MultiEdit` и патчей
   Codex. Для Swift он сначала выполняет существующий `make format-ios`, который
   форматирует весь разрешённый набор Swift-файлов. Затем хук проверяет архитектуру
-  изменённых файлов под `ios/` и `backend/{main,inference}/app/`.
+  изменённых файлов под `client/ios/` и `backend/{main,inference}/app/`.
   Для правки Python запускается только анализатор архитектуры.
   Хук возвращает код 2 и диагностику агенту при ошибке; сделанная правка остаётся
   в файле. Сборки приложения, backend и длительные оценки не запускаются.
@@ -97,7 +97,7 @@ python3 harness/checks/architecture.py path/to/edited.swift path/to/edited.py
 ```
 
 Команда без путей проверяет весь исходный код приложения и обоих backend.
-Файлы в `ios/Config`, `ios/Firebase` и `ios/DoglyadNeuralModel/Resources`
+Файлы в `client/ios/Config`, `client/ios/Firebase` и `client/ios/DoglyadAINeuralModel/Resources`
 исключены. Секреты, зависимости и результаты сборки не анализируются.
 Удалённые файлы пропускаются. Изменения через shell не вызывают этот хук:
 после них запустите команду явно. Проверка возвращает ненулевой код при нарушениях
@@ -106,6 +106,7 @@ python3 harness/checks/architecture.py path/to/edited.swift path/to/edited.py
 
 | Правило | Проверка |
 |---|---|
+| `swift.explicit-argument-label` | Собственные функции и инициализаторы объявляют метки аргументов; системные сигнатуры проверяются по протоколу и имени метода |
 | `swift.protocol-name` | Имя объявленного протокола оканчивается на `Protocol` |
 | `swift.class-extension` | Собственный класс и его соответствия протоколам остаются в объявлении класса; исключения — шаги инициализации и адаптеры типов другого локального target |
 | `swift.dismissal-flag` | ViewModel не хранит `isDismissalRequested` / `isClosing`; поздние ответы защищены отменой задачи и идентичностью операции |

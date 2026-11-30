@@ -1,6 +1,6 @@
 # WorkSettings
 
-Исходники: [ios/Doglyad/Application/Module/WorkSettings](../../../ios/Doglyad/Application/Module/WorkSettings).
+Исходники: [client/ios/DoglyadAI/Application/Module/WorkSettings](../../../client/ios/DoglyadAI/Application/Module/WorkSettings).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

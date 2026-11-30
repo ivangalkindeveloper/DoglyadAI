@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "scope": "Android first version. Test definitions and source review do not imply successful E2E execution.",
+  "unitSource": "unit/",
+  "instrumentedSource": "instrumented/",
+  "maestro": [
+    {
+      "id": "android-bootstrap",
+      "flow": "maestro/bootstrap.yaml",
+      "automation": "partial",
+      "prerequisites": [
+        "Fresh Russian-language Android app and test owner without a subscription; preserve registered App Check installation data",
+        "Configured Local backend and Firebase Android application"
+      ],
+      "screenshots": [
+        "000-ApplicationSplash-initial",
+        "001-OnBoarding-welcome",
+        "002-OnBoarding-legal",
+        "WebDocument-onboarding-privacy",
+        "WebDocument-onboarding-terms",
+        "003-SubscriptionPaywall-initial"
+      ],
+      "iosCaseId": "bootstrap-onboarding"
+    },
+    {
+      "id": "android-examination",
+      "flow": "maestro/examination.yaml",
+      "automation": "partial",
+      "prerequisites": [
+        "Russian locale, completed onboarding, empty examination draft and patient confirmation enabled",
+        "Verified Pro test owner; mock backend worker running",
+        "Firebase Android debug token registered"
+      ],
+      "screenshots": [
+        "Android-Report-Received"
+      ]
+    },
+    {
+      "id": "android-network-interruption",
+      "flow": "maestro/network-interruption.yaml",
+      "prerequisites": [
+        "Russian locale, completed onboarding, isolated Pro owner, patient consent confirmation enabled"
+      ],
+      "automation": "maestro",
+      "environment": {
+        "NUMBER": "REG-NETWORK",
+        "PATIENT": "Network Patient",
+        "DESCRIPTION": "Findings for REG-NETWORK"
+      },
+      "screenshots": [
+        "Android-Report-Partial-Before-Disconnect",
+        "Android-Report-Interrupted",
+        "Android-Report-Reconnected"
+      ],
+      "worker": {
+        "mode": "hold-completion",
+        "examinationNumber": "REG-NETWORK"
+      },
+      "continuations": [
+        {
+          "action": "disconnect",
+          "flow": "phases/network-offline.yaml"
+        },
+        {
+          "action": "reconnect",
+          "flow": "phases/network-recovered.yaml"
+        }
+      ]
+    },
+    {
+      "id": "android-saved-history",
+      "flow": "maestro/saved-history.yaml",
+      "referenceCase": "android-examination",
+      "prerequisites": [
+        "Russian locale, completed onboarding, isolated Pro owner, patient consent confirmation enabled"
+      ],
+      "automation": "maestro",
+      "environment": {
+        "NUMBER": "REG-HISTORY",
+        "PATIENT": "History Patient",
+        "DESCRIPTION": "Findings for REG-HISTORY"
+      },
+      "screenshots": [
+        "Android-History-Saved-Report"
+      ]
+    },
+    {
+      "id": "android-process-death",
+      "flow": "maestro/process-death.yaml",
+      "prerequisites": [
+        "Russian locale, completed onboarding, isolated Pro owner, patient consent confirmation enabled"
+      ],
+      "automation": "maestro",
+      "environment": {
+        "NUMBER": "REG-PROCESS",
+        "PATIENT": "Process Patient",
+        "DESCRIPTION": "Findings for REG-PROCESS"
+      },
+      "screenshots": [
+        "Android-Report-Partial-Before-Stop",
+        "Android-Report-After-Process-Death"
+      ],
+      "worker": {
+        "mode": "hold-completion",
+        "examinationNumber": "REG-PROCESS"
+      },
+      "continuations": [
+        {
+          "action": "stopProcess",
+          "flow": "phases/process-restarted.yaml"
+        }
+      ]
+    }
+  ],
+  "deviceBackendChecks": [
+    {
+      "module": "About",
+      "sharedSpecification": "modules/About/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "History",
+      "sharedSpecification": "modules/History/cases.yaml",
+      "automation": "partial",
+      "difference": "Cold reopen, report identity and visible count have Maestro cases. History pagination and device storage faults require separate coverage.",
+      "flows": [
+        "android-saved-history",
+        "android-process-death",
+        "android-network-interruption"
+      ]
+    },
+    {
+      "module": "ImportMedia",
+      "sharedSpecification": "modules/ImportMedia/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "LegalUpdate",
+      "sharedSpecification": "modules/LegalUpdate/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "Menu",
+      "sharedSpecification": "modules/Menu/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "NewVersion",
+      "sharedSpecification": "modules/NewVersion/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "OnBoarding",
+      "sharedSpecification": "modules/OnBoarding/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "PatientConsent",
+      "sharedSpecification": "modules/PatientConsent/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "Permission",
+      "sharedSpecification": "modules/Permission/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "PhotoLibraryPicker",
+      "sharedSpecification": "modules/PhotoLibraryPicker/cases.yaml",
+      "automation": "manual",
+      "difference": "Android system photo picker and full-resolution camera contracts share ImportMedia; iOS uses separate module/controller presentations"
+    },
+    {
+      "module": "PhotoRemark",
+      "sharedSpecification": "modules/PhotoRemark/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "PhotoView",
+      "sharedSpecification": "modules/PhotoView/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "ReadyMadeTemplateList",
+      "sharedSpecification": "modules/ReadyMadeTemplateList/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "ReportDetail",
+      "sharedSpecification": "modules/ReportDetail/cases.yaml",
+      "automation": "partial",
+      "difference": "Real generation and reopening verify patient, examination number, findings and conclusion. Version history, sharing and exports need separate end-to-end checks.",
+      "flows": [
+        "android-examination",
+        "android-saved-history",
+        "android-process-death"
+      ]
+    },
+    {
+      "module": "ReportReceived",
+      "sharedSpecification": "modules/ReportReceived/cases.yaml",
+      "automation": "partial",
+      "difference": "Maestro exercises a real API disconnection and Android process death during a pending generation. Delivery and provider cases remain separate.",
+      "flows": [
+        "android-network-interruption",
+        "android-process-death"
+      ]
+    },
+    {
+      "module": "RequestLimitExceeded",
+      "sharedSpecification": "modules/RequestLimitExceeded/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "Scan",
+      "sharedSpecification": "modules/Scan/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "ScanCamera",
+      "sharedSpecification": "modules/ScanCamera/cases.yaml",
+      "automation": "manual",
+      "difference": "Android system photo picker and full-resolution camera contracts share ImportMedia; iOS uses separate module/controller presentations"
+    },
+    {
+      "module": "ScanSpeech",
+      "sharedSpecification": "modules/ScanSpeech/cases.yaml",
+      "automation": "manual",
+      "difference": "Android exposes T-one and server parsing; Apple Speech, WhisperKit and Foundation Models are unavailable"
+    },
+    {
+      "module": "SelectDateOfBirth",
+      "sharedSpecification": "modules/SelectDateOfBirth/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "SelectNeuralModel",
+      "sharedSpecification": "modules/SelectNeuralModel/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "SelectTemplate",
+      "sharedSpecification": "modules/SelectTemplate/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "SelectTranscriber",
+      "sharedSpecification": "modules/SelectTranscriber/cases.yaml",
+      "automation": "manual",
+      "difference": "Android exposes T-one and server parsing; Apple Speech, WhisperKit and Foundation Models are unavailable"
+    },
+    {
+      "module": "SelectTranscriptParser",
+      "sharedSpecification": "modules/SelectTranscriptParser/cases.yaml",
+      "automation": "manual",
+      "difference": "Android exposes T-one and server parsing; Apple Speech, WhisperKit and Foundation Models are unavailable"
+    },
+    {
+      "module": "SelectUltrasoundExaminationType",
+      "sharedSpecification": "modules/SelectUltrasoundExaminationType/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "SettingsAI",
+      "sharedSpecification": "modules/SettingsAI/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "Share",
+      "sharedSpecification": "modules/Share/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "Storage",
+      "sharedSpecification": "modules/Storage/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "StorageClearAll",
+      "sharedSpecification": "modules/StorageClearAll/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "StorageClearProtocols",
+      "sharedSpecification": "modules/StorageClearProtocols/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "StorageClearSpeechModel",
+      "sharedSpecification": "modules/StorageClearSpeechModel/cases.yaml",
+      "automation": "manual",
+      "difference": "Android T-one has no downloaded speech model; the storage screen does not offer a fictional deletion operation"
+    },
+    {
+      "module": "SubscriptionAutoRenewalDisabling",
+      "sharedSpecification": "modules/SubscriptionAutoRenewalDisabling/cases.yaml",
+      "automation": "manual",
+      "difference": "Android uses backend Robokassa and recovery keys; StoreKit and Google Play Billing are not Android implementations"
+    },
+    {
+      "module": "SubscriptionChange",
+      "sharedSpecification": "modules/SubscriptionChange/cases.yaml",
+      "automation": "manual",
+      "difference": "Android uses backend Robokassa and recovery keys; StoreKit and Google Play Billing are not Android implementations"
+    },
+    {
+      "module": "SubscriptionManage",
+      "sharedSpecification": "modules/SubscriptionManage/cases.yaml",
+      "automation": "manual",
+      "difference": "Android uses backend Robokassa and recovery keys; StoreKit and Google Play Billing are not Android implementations"
+    },
+    {
+      "module": "SubscriptionPaywall",
+      "sharedSpecification": "modules/SubscriptionPaywall/cases.yaml",
+      "automation": "manual",
+      "difference": "Android uses backend Robokassa and recovery keys; StoreKit and Google Play Billing are not Android implementations"
+    },
+    {
+      "module": "SubscriptionRecovery",
+      "sharedSpecification": "modules/SubscriptionRecovery/cases.yaml",
+      "automation": "manual",
+      "difference": "Android uses backend Robokassa and recovery keys; StoreKit and Google Play Billing are not Android implementations"
+    },
+    {
+      "module": "TemplateAdd",
+      "sharedSpecification": "modules/TemplateAdd/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "TemplateDelete",
+      "sharedSpecification": "modules/TemplateDelete/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "TemplateEdit",
+      "sharedSpecification": "modules/TemplateEdit/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "TemplateList",
+      "sharedSpecification": "modules/TemplateList/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "WebDocument",
+      "sharedSpecification": "modules/WebDocument/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    },
+    {
+      "module": "WorkSettings",
+      "sharedSpecification": "modules/WorkSettings/cases.yaml",
+      "automation": "manual",
+      "difference": "Kotlin/Compose implementation preserves feature responsibility; visual and device behavior still require side-by-side review"
+    }
+  ]
+}

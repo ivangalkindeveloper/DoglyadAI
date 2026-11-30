@@ -160,7 +160,6 @@ class YandexDisk:
             return json.loads(path.read_text())
 
     def delete(self, relative: str) -> None:
-        # The caller restricts this to its own completed backup generations/checkpoints.
         status, _ = self._api(
             "DELETE",
             "/resources",
@@ -196,7 +195,6 @@ class YandexDisk:
             payload = response.read(16 * 1024 * 1024 + 1)
             if len(payload) > 16 * 1024 * 1024:
                 raise ValueError("Disk API response too large")
-            # Provider errors may contain sensitive paths or URLs. Never expose them.
             document = json.loads(payload) if response.status == 200 and payload else {}
             return response.status, document
         finally:

@@ -18,13 +18,8 @@ tags:
     direction: DOWN
     timeout: 15000
 - runFlow:
-    when:
-      visible:
-        id: settingsAI.markdown
-        selected: false
-    commands:
-    - tapOn:
-        id: settingsAI.markdown
+    file: ../../../maestro/support/set-toggle.yaml
+    env: {CONTROL_ID: settingsAI.markdown, TARGET_STATE: 'on'}
 - tapOn:
     text: ^Сохранить$
 - assertVisible:
@@ -42,7 +37,7 @@ tags:
       id: settingsAI.markdown
     direction: DOWN
     timeout: 15000
-- assertVisible:
-    id: settingsAI.markdown
-    selected: true
+- runFlow:
+    file: ../../../maestro/support/assert-toggle.yaml
+    env: {CONTROL_ID: settingsAI.markdown, TARGET_STATE: 'on'}
 - takeScreenshot: SettingsAI-markdown-true

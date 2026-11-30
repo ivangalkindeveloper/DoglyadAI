@@ -14,12 +14,14 @@ from app.model.application_locale_config import ApplicationLocaleConfig
 from app.model.application_module_config import ApplicationModuleConfig
 from app.model.l10n import L10n
 from app.model.l10n_response import L10nResponse
+from app.model.legal_config import LegalConfig
 from app.model.main_server_config import MainServerConfig
-from app.model.ultrasound.us_examination_contextual_strings import USExaminationContextualStrings
-from app.model.ultrasound.us_examination_neural_model import USExaminationNeuralModel
-from app.model.ultrasound.us_examination_ready_made_template import USExaminationReadyMadeTemplate
-from app.model.ultrasound.us_examination_type_group import USExaminationTypeGroup
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_examination_contextual_strings import UltrasoundExaminationContextualStrings
+from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
+from app.model.ultrasound.ultrasound_examination_ready_made_template import UltrasoundExaminationReadyMadeTemplate
+from app.model.ultrasound.ultrasound_examination_type_group import UltrasoundExaminationTypeGroup
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
+from app.model.update_config import UpdateConfig
 from app.service.configuration.configuration_response_service import ConfigurationResponseService
 
 logger = logging.getLogger(
@@ -52,6 +54,16 @@ class ConfigurationLoader:
             application = self._load_json_object(
                 self._directory / "application.json",
             )
+            UpdateConfig.model_validate(
+                application.get(
+                    "update",
+                ),
+            )
+            LegalConfig.model_validate(
+                application.get(
+                    "legal",
+                ),
+            )
             locale_config = ApplicationLocaleConfig.model_validate(
                 application.get(
                     "locale",
@@ -61,7 +73,7 @@ class ConfigurationLoader:
                 application,
             )
             groups = [
-                USExaminationTypeGroup.model_validate(
+                UltrasoundExaminationTypeGroup.model_validate(
                     item,
                 )
                 for item in self._load_json_array(
@@ -69,7 +81,7 @@ class ConfigurationLoader:
                 )
             ]
             model_configs = [
-                USExaminationNeuralModel.model_validate(
+                UltrasoundExaminationNeuralModel.model_validate(
                     item,
                 )
                 for item in self._load_json_array(
@@ -77,7 +89,7 @@ class ConfigurationLoader:
                 )
             ]
             templates = [
-                USExaminationReadyMadeTemplate.model_validate(
+                UltrasoundExaminationReadyMadeTemplate.model_validate(
                     item,
                 )
                 for item in self._load_json_array(
@@ -92,7 +104,7 @@ class ConfigurationLoader:
                     for language in LanguageResolver.SUPPORTED_LANGUAGES
                 },
             )
-            contextual_strings = USExaminationContextualStrings.model_validate(
+            contextual_strings = UltrasoundExaminationContextualStrings.model_validate(
                 {
                     language: self._load_json_object(
                         self._directory / language.value / "l10n_ultrasound_examination_contextual_strings.json",
@@ -114,7 +126,7 @@ class ConfigurationLoader:
                 )
                 for language in LanguageResolver.SUPPORTED_LANGUAGES
             }
-            source_localizations: dict[LanguageCode, USVoiceSourceLocalization] = {}
+            source_localizations: dict[LanguageCode, UltrasoundVoiceSourceLocalization] = {}
             for language, catalog in application_localizations.items():
                 voice = catalog.voice
                 dictation = voice["dictation"]
@@ -191,7 +203,7 @@ class ConfigurationLoader:
                         )
                     },
                 )
-                source_localizations[language] = USVoiceSourceLocalization.model_validate(
+                source_localizations[language] = UltrasoundVoiceSourceLocalization.model_validate(
                     {
                         **self._load_json_object(
                             self._directory / language.value / "l10n_voice_source_validation.json",

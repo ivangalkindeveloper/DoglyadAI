@@ -187,7 +187,6 @@ class PythonFormattingTests(unittest.TestCase):
     def test_semantic_docstring_rewrites_are_rejected(
         self,
     ) -> None:
-        # Ruff normalizes this indentation, changing the actual string value.
         with self.assertRaisesRegex(
             ValueError,
             "change Python semantics",

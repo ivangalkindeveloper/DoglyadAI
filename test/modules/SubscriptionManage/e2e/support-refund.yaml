@@ -21,13 +21,13 @@ tags: [e2e, SubscriptionManage]
     element: {text: '^Связаться с поддержкой$'}
     direction: DOWN
 - tapOn: ^Связаться с поддержкой$
-- assertVisible: ^Почтовый клиент$
+- runFlow: ../../../maestro/support/expect-external-mail.yaml
 - tapOn: ^Отмена$
 - scrollUntilVisible:
     element: {text: '^Запросить возврат$'}
     direction: DOWN
 - tapOn: ^Запросить возврат$
-- assertVisible: ^Почтовый клиент$
+- runFlow: ../../../maestro/support/expect-external-mail.yaml
 - tapOn: ^Отмена$
 - assertVisible: ^Моя подписка$
 - takeScreenshot: SubscriptionManage-support-refund-canceled

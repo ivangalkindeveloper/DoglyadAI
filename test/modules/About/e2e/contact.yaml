@@ -19,7 +19,7 @@ tags: [e2e, About]
 - tapOn: ^О приложении$
 - assertVisible: '^Версия: ${APP_VERSION}$'
 - tapOn: {text: '.*support@doglyad.ru.*', point: '50%,90%'}
-- assertVisible: ^Почтовый клиент$
+- runFlow: ../../../maestro/support/expect-external-mail.yaml
 - tapOn: ^Отмена$
 - assertVisible: '^Версия: ${APP_VERSION}$'
 - takeScreenshot: About-contact-canceled

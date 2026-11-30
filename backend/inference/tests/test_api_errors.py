@@ -144,7 +144,6 @@ def test_unexpected_error_does_not_escape_to_server_or_expose_patient_data(
             secret,
         ),
     )
-    # The default client re-raises escaping application errors, like an ASGI server would.
     client = TestClient(
         app,
     )

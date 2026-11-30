@@ -1,4 +1,3 @@
-// Test the offline UI data flow with a small DOM; this is not a browser render test.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
@@ -61,7 +60,6 @@ function openPage(storage = new Map(), options = {}) {
   assert.equal(page.isUnloadBlocked(), false);
   const firstSaved = [...storage.values()][0];
 
-  // A new page instance automatically restores answers, identity and date.
   const resumed = openPage(storage);
   assert.equal(resumed.ids.reviewer.value,"test-reviewer");
   assert.equal(resumed.ids.date.value,"2026-10-25");
@@ -71,7 +69,6 @@ function openPage(storage = new Map(), options = {}) {
   resumed.nodes.find(node => node.tag === "button" && node.textContent === "Сохранить тесткейс").click();
   assert.equal(openPage(storage).openFirst().value,"Updated test answer");
 
-  // Export/import round trip and rejection of a different dataset.
   resumed.ids.download.click();
   const draft = JSON.parse(await resumed.downloaded.text());
   assert.equal(draft.isClinicallyValidated, false);
@@ -84,7 +81,6 @@ function openPage(storage = new Map(), options = {}) {
   assert.match(imported.ids.status.textContent,/Не удалось/);
   assert.equal(importedField.value,"Updated test answer");
 
-  // Failed writes retain the previous snapshot and leave current edits unsaved.
   const prior = new Map(storage); const broken = openPage(storage,{isWriteFailure:true});
   const pending = broken.openFirst(); pending.value = "Not saved"; pending.events.input(); broken.ids.save.click();
   assert.deepEqual(storage,prior); assert.equal(pending.value,"Not saved"); assert.equal(broken.isUnloadBlocked(),true);
@@ -92,7 +88,6 @@ function openPage(storage = new Map(), options = {}) {
   const denied = openPage(new Map(),{isReadFailure:true});
   denied.ids.save.click(); assert.match(denied.ids.status.textContent,/недоступно/);
 
-  // Never silently overwrite a newer snapshot from another tab or corrupt data.
   page.ids.save.click(); assert.match(page.ids.status.textContent,/другой вкладке/); assert.deepEqual(storage,prior);
   const key = [...storage.keys()][0]; const corruptStorage = new Map([[key,"broken JSON"]]);
   const corrupt = openPage(corruptStorage); corrupt.ids.save.click(); assert.equal(corruptStorage.get(key),"broken JSON");

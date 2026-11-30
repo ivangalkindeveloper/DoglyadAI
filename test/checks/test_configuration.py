@@ -29,7 +29,7 @@ class ConfigurationTests(unittest.TestCase):
                 {
                     "firebaseCredentials": "firebase.json",
                     "appId": "com.medical.doglyad.local",
-                    "scheme": "Doglyad-Debug-Local",
+                    "scheme": "DoglyadAI-Debug-Local",
                 }
             )
         )

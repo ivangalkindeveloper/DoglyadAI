@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 from app.service.dictation.source_number import source_number
 from app.service.dictation.source_year import source_year
 
@@ -10,7 +10,7 @@ from app.service.dictation.source_year import source_year
 def source_birth_date(
     evidence: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> str | None:
     """Verify all three date components, refusing incomplete or conflicting dates."""
     if localization.pattern(

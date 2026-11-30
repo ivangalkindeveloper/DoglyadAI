@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: support-assert-open-document
+tags: [support]
+---
+- runFlow:
+    when: {platform: iOS}
+    commands:
+    - extendedWaitUntil:
+        visible: {text: '${FIRST_HEADING}'}
+        timeout: 30000
+- runFlow:
+    when: {platform: Android}
+    commands:
+    - extendedWaitUntil:
+        visible: {id: webDocument.loaded}
+        timeout: 30000
+    - assertVisible: {text: '${DOCUMENT_TITLE}'}
+    - waitForAnimationToEnd: {timeout: 8000}

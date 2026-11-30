@@ -1,0 +1,27 @@
+
+--swift-version 6.4
+--language-mode 5
+--min-version 0.58.7
+
+--semicolons never
+--enable wrapConditionalBodies
+--disable blankLinesBetweenScopes
+--wrap-collections before-first
+--wrap-arguments before-first
+--wrap-parameters before-first
+--allow-partial-wrapping false
+--trailing-commas always
+--binary-grouping none
+--decimal-grouping none
+--hex-grouping none
+--octal-grouping none
+
+--exclude Config
+--exclude Firebase
+--exclude DoglyadAINeuralModel/Resources
+--exclude **/.build
+--exclude **/Build
+--exclude DerivedData
+
+--exclude DoglyadAI/Regression/RegressionScreens.swift
+--exclude DoglyadAI/Regression/RegressionRepositoryAdapters.swift

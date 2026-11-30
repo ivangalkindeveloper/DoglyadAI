@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: RequestLimitExceeded
-source: ios/Doglyad/Application/Module/LimitExceeded
+source: client/ios/DoglyadAI/Application/Module/LimitExceeded
 cases:
 - id: RequestLimitExceeded.limit
   title: Лимит и переход на тариф

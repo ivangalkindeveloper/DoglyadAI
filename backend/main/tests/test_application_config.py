@@ -17,8 +17,8 @@ from app.core.localization.prompt_localization_validator import PromptLocalizati
 from app.model.application_locale_config import ApplicationLocaleConfig
 from app.model.inference.inference_generation_request import InferenceGenerationRequest
 from app.model.settings_ai import SettingsAI
-from app.model.ultrasound.us_examination_neural_model_accessibility import (
-    USExaminationNeuralModelAccessibility,
+from app.model.ultrasound.ultrasound_examination_neural_model_accessibility import (
+    UltrasoundExaminationNeuralModelAccessibility,
 )
 
 _CONFIG_DIR = Variables(
@@ -159,7 +159,6 @@ def _collect_locale_references(
 def client(
     app: FastAPI,
 ) -> Iterator[TestClient]:
-    # The test client skips lifespan because Firebase credentials are not available here.
     from app.core.app_check.app_check import AppCheck
 
     async def allow_app_check() -> None:
@@ -612,14 +611,13 @@ def test_config_references_complete_locale_catalogs(
         ),
     )
 
-    # Server prompt/schema consumers resolve these keys directly from the catalog.
     assert refs | PromptLocalizationValidator.KEYS == set(
         texts["en"],
     )
     assert "contextualStringsLocaleKey" not in references
-    assert USExaminationNeuralModelAccessibility(
+    assert UltrasoundExaminationNeuralModelAccessibility(
         models[0]["accessibility"],
-    ) is (USExaminationNeuralModelAccessibility.AVAILABLE)
+    ) is (UltrasoundExaminationNeuralModelAccessibility.AVAILABLE)
     for language in ("ru", "en"):
         assert set(
             contextual_strings[language],

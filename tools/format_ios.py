@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IOS = ROOT / "ios"
+IOS = ROOT / "client/ios"
 SOURCE = ROOT / "tools/format-swift-arguments.swift"
 BUILD = ROOT / "build/swift-formatting"
 
@@ -21,7 +21,6 @@ def swift_files() -> list[str]:
 
     def is_excluded(path: Path) -> bool:
         relative = path.relative_to(IOS)
-        # Match excluded folders as well as their descendants.
         return any(
             fnmatch.fnmatch(str(prefix), pattern)
             for prefix in (relative, *relative.parents)

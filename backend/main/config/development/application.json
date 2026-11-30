@@ -1,7 +1,6 @@
 {
     "isServiceAvailable": true,
-    "androidPackage": "com.medical.doglyad",
-    "appStoreId": "6794941559",
+    "contactEmail": "support@doglyad.ru",
     "locale": {
         "defaultCode": "en",
         "codes": [
@@ -14,11 +13,16 @@
         "minor": 0,
         "patch": 1
     },
-    "contactEmail": "support@doglyad.ru",
-    "appleUpdateUrl": "https://apps.apple.com/app/id",
-    "legalDate": "2026-11-16T00:00:00Z",
-    "privacyPolicyUrl": "https://ivangalkindeveloper.github.io/DoglyadAI/legal/privacy-policy",
-    "termsAndConditionsUrl": "https://ivangalkindeveloper.github.io/DoglyadAI/legal/terms-and-conditions",
+    "update": {
+        "appleUpdateUrl": "https://apps.apple.com/app/id6794941559",
+        "ruStoreUpdateUrl": "https://www.rustore.ru/catalog/app/com.medical.doglyad.ai",
+        "googlePlayUpdateUrl": "https://play.google.com/store/apps/details?id=com.medical.doglyad.ai"
+    },
+    "legal": {
+        "legalDate": "2026-11-17T05:23:00Z",
+        "privacyPolicyUrl": "https://ivangalkindeveloper.github.io/DoglyadAI/legal/privacy-policy",
+        "termsAndConditionsUrl": "https://ivangalkindeveloper.github.io/DoglyadAI/legal/terms-and-conditions"
+    },
     "network": {
         "timeoutIntervalForRequest": 300,
         "timeoutIntervalForResource": 300

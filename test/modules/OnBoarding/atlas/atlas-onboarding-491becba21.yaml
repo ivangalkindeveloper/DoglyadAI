@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-onboarding-491becba21
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 03-OnBoarding-491becba21

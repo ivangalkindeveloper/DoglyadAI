@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SubscriptionManage
-source: ios/Doglyad/Application/Module/Subscription/SubscriptionManage
+source: client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionManage
 cases:
 - id: SubscriptionManage.tiers
   title: Нет подписки, Base и Pro
@@ -99,7 +99,10 @@ cases:
   - action: Обновить подписку или восстановить доступ через App Store
     expect: Показан полный экран с шиммерами, без старых карточек и надписи «Обновляем подписку». После ответа показан
       актуальный статус.
+  - action: Повторно показать экран после отменённой загрузки каталога
+    expect: Каталог загружается заново; поздний результат старой загрузки не меняет экран.
   covers:
+  - onReappear
   - onTapRetry
   - onDisappear
   automation:
@@ -107,6 +110,7 @@ cases:
     flows:
     - e2e-managesubscription-support-refund
     nativeTests:
+    - SubscriptionManageTests/returningRestartsCancelledCatalogAndRejectsItsLateResult()
     - SubscriptionManageTests/aCatalogFailureIsDistinctFromAnUnsubscribedOwner()
     - SubscriptionManageTests/catalogRetryLoadsTheSameActiveSubscription()
     - SubscriptionManageTests/failedManagementRetainsTheCurrentSubscriptionSnapshot()
@@ -117,6 +121,7 @@ cases:
     requires:
     - Тестовый магазин Робокассы, доступный HTTPS ResultURL и проверенные селекторы браузерной страницы/банковского
       подтверждения; старые сценарии SDK удалены
+
 - id: SubscriptionManage.recovery-copy
   title: Постоянный ключ восстановления
   profiles:

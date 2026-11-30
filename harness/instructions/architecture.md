@@ -1,4 +1,4 @@
-# Doglyad architecture and code map
+# DoglyadAI architecture and code map
 
 ## Architecture
 
@@ -6,9 +6,12 @@ The backend is split into two independently deployable services: `backend/main` 
 
 - **Main backend** (`backend/main/`) — Python, FastAPI, Docker. Runs on a **non-GPU VM** and runs T-one audio recognition in a dedicated CPU process. For LLM generation it builds the prompt, selects the model, and routes the request. It also sends reports by email through SMTP.
 - **Inference service** (`backend/inference/`) — Python, FastAPI, Docker. Runs once per GPU host beside one or more local vLLM engines. It validates App Check, selects the configured engine by `modelId`, and performs model-agnostic structured generation. Existing single-model VMs remain supported; DGX Spark uses one backend and the vLLM engines declared in its versioned host profile.
+- **Android application** — Kotlin, Jetpack Compose, StateFlow MVVM, encrypted local storage, Firebase App Check, Analytics and Crashlytics, on-device SpeechRecognizer/Gemini Nano, T-one/server parsing and backend-owned Robokassa subscriptions in `client/android/`.
 - **iOS application** — SwiftUI, MVVM, SwiftData, Alamofire, Apple Foundation Models for on-device inference, Firebase, StoreKit 2, and backend-owned subscriptions.
 
 Module and root view models use `InitialState`, scenario-specific `LoadingState`, backend-data `SuccessState`, synchronous-screen `DefaultState`, scenario-specific `ErrorState`, and meaningful screen-specific states. Keep the feature prefix. Follow the complete state composition and naming rules in [the iOS instructions](ios.md#swift-ios), including single-state modules and equality between loading scenarios.
+
+Both clients keep startup responsibilities separate: `InitializationProcess` constructs dependencies, `DependencyContainer` stores ready dependencies and initial snapshots, and `ApplicationRootViewModel` owns startup and its presentation state. Inject the process factory and ordered step sets into the root. Android Activity-owned permission and payment adapters enter through callbacks at process composition; the root does not retain an Activity or Context. Use Firebase SDK state instead of a second application-owned configuration flag.
 
 Report generation uses an owner-scoped persistent job and a separate worker:
 
@@ -49,7 +52,10 @@ a reference amount from the RUB catalog.
 Product IDs remain globally unique across tiers. The backend resolves localization
 keys through `l10n.json`. The protected `/v1/subscriptions/plans` response retains
 flat `tiers` and `products` arrays with localized strings and derived entitlements.
-`application.json.legalDate` is the only legal-document version. Initial Robokassa
+`application.json.legal.legalDate` is the only legal-document version. Both clients
+decode `LegalConfig` with `legalDate`, `privacyPolicyUrl` and `termsAndConditionsUrl`.
+Billing request and stored acceptance dates retain their existing fields; they
+represent the user's accepted revision. Initial Robokassa
 checkout sends the device's persisted accepted date and must match the current
 server date as a timezone-aware instant. Orders and subscriptions retain that date.
 Before a new provider dispatch or renewal, reject an outdated date and disable
@@ -72,7 +78,16 @@ Purchase completion must match the selected product and confirmed provider evide
 Backend payment responses include `planId`; match it and the exact payment ID before accepting
 success. Pending StoreKit purchases require a new verified transaction for the selected
 product, distinct from the transaction snapshot taken before purchase. An existing
-active subscription alone must never close a pending purchase.
+active subscription alone must never close a pending purchase. Both clients persist the
+owner ID, exact payment ID and selected Robokassa plan as `BillingPendingPayment`
+before the prepared-context callback and browser presentation. iOS uses its
+service-scoped Keychain; Android uses its separate encrypted billing store.
+`SubscriptionRootViewModel` restores verification after recreation, rejects records
+from another owner and requires exact payment/plan confirmation plus refreshed
+access before purchase completion. Restore failures remain retryable; storage and
+decoding errors never become an absent payment. Owner-guarded writes and
+compare-and-remove cleanup preserve concurrent replacements. StoreKit pending
+purchases continue to use verified transaction observation instead of this record.
 
 Russian iOS storefronts use `SubscriptionRobokassaRepository`; other storefronts
 use StoreKit 2. App Check/bearer-protected prepare/check routes create an owner-bound
@@ -125,11 +140,11 @@ reporting requirements are tracked separately from environment selection. See
 | `backend/main/app/main.py` | FastAPI application, versioned `/v1` router protected by App Check, rate limiter, and request-ID middleware; delegates startup and shutdown to `MainLifespan` |
 | `backend/main/app/core/application/main_lifespan.py` | `MainLifespan`: configuration loading, shared `httpx.AsyncClient`, unconditional App Check initialization, ready `NeuralModelService`, and client cleanup |
 | `backend/main/app/route/ultrasound/report_generations/` | Protected, owner-scoped report jobs: start with `POST`, read a snapshot or SSE events with `GET`, and cancel with `POST`. A background worker generates and validates reports. |
-| `backend/main/app/model/ultrasound/us_examination_model_report_response.py` | `USExaminationModelReportResponse`: generated report response with model ID, generation date, optional description remarks, and photo remark points; `USExaminationReport` remains the internal structured report model |
-| `backend/main/app/schema/us_examination_report_structured_output.py`, `backend/main/app/service/report/report_validator.py` | Request-dependent report schema with localized remark descriptions, photo IDs and normalized coordinates; validates generated remarks against the request |
+| `backend/main/app/model/ultrasound/ultrasound_examination_model_report_response.py` | `UltrasoundExaminationModelReportResponse`: generated report response with model ID, generation date, optional description remarks, and photo remark points; `UltrasoundExaminationReport` remains the internal structured report model |
+| `backend/main/app/schema/ultrasound_examination_report_structured_output.py`, `backend/main/app/service/report/report_validator.py` | Request-dependent report schema with localized remark descriptions, photo IDs and normalized coordinates; validates generated remarks against the request |
 | `backend/main/app/route/ultrasound/parse_audio.py` | App Check and subscription-protected PCM upload. T-one executes on main CPU, then main sends the transcript to inference and returns transcript plus parsed fields in one response. See `backend/main/SPEECH.md`. |
-| `backend/main/app/route/ultrasound/parse_transcript.py` | Protected, rate-limited `POST /v1/ultrasound/parse_transcript`: builds a voice parsing prompt, calls the ready `NeuralModelService`, validates generated fields against the transcript, and returns `USVoiceFormParseResponse` |
-| `backend/main/app/route/templates/ready_made_list.py` | Protected, rate-limited `GET /v1/templates/ready_made_list`: returns localized `USExaminationReadyMadeTemplateResponse` values |
+| `backend/main/app/route/ultrasound/parse_transcript.py` | Protected, rate-limited `POST /v1/ultrasound/parse_transcript`: builds a voice parsing prompt, calls the ready `NeuralModelService`, validates generated fields against the transcript, and returns `UltrasoundVoiceFormParseResponse` |
+| `backend/main/app/route/templates/ready_made_list.py` | Protected, rate-limited `GET /v1/templates/ready_made_list`: returns localized `UltrasoundExaminationReadyMadeTemplateResponse` values |
 | `backend/main/app/route/email/send_report_email.py` | `POST /v1/send_report_email`: sends any report through SMTP (`smtplib`) |
 | `backend/main/app/route/localization/l10n.py` | Independent App Check protected `/v1/l10n` router; returns one locale with application strings and voice parsing rules. |
 | `backend/main/app/route/configuration/application_config.py` | Protected `/v1/application_config` endpoint. The file is returned as original text without a `response_model`; modeling the full configuration tree would create a second schema that could drift from JSON. |
@@ -173,58 +188,70 @@ This service runs once per GPU host and routes configured model IDs to local vLL
 | `backend/inference/app/core/variables.py` | `FIREBASE_CREDENTIALS_PATH`, the `VLLM_ENDPOINTS` JSON map or the existing `SERVED_MODEL_ID` / `VLLM_BASE_URL` pair. Startup rejects missing, empty, ambiguous or invalid routes. This service has no `ENVIRONMENT`. |
 | `backend/inference/docker-compose.yml` | Two containers: `vllm` (model image and GPU) and `inference_backend` (the service). Start with `--env-file secrets/.env` through `make start-backend-inference`. |
 
-### `ios/` — iOS application
+### `client/ios/` — iOS application
 
 | Path | Description |
 |---|---|
-| `ios/Doglyad/Application/Application/` | Entry point `Application.swift`, `ApplicationRootViewModel`, root views (`MainRootView`, `ErrorRootView`), and router (`DRouter`, `RouteType`) |
-| `ios/Doglyad/Application/Application/Manager/` | Application managers, including `PermissionManager` and `ConnectionManager` |
-| `ios/Doglyad/Application/Application/View/` | Application views reused across multiple feature modules, composed exclusively from `DoglyadUI` components. Views used by only one module belong in that module and use its name as their type-name prefix. |
-| `ios/Doglyad/Application/Module/` | Screen and bottom-sheet features follow the required `FeatureScreen` / `FeatureBottomSheet`, `FeatureScreenView` / `FeatureBottomSheetView`, `FeatureViewModel`, and `FeatureArguments` structure. Every module also contains a `Preview/` folder with `FeaturePreview.swift` for named previews of all states and `FeaturePreviewView.swift` for the module preview wrapper. Current feature groups: `About`, `History`, `ImportMedia`, `LegalUpdate`, `LimitExceeded`, `NewVersion`, `OnBoarding`, `Permission`, `PhotoView`, `Report`, `Scan`, `Select`, `Menu`, `SettingsAI`, `Share`, `Storage`, `Subscription`, `Template`, `WorkSettings`, and `WebDocument`. |
-| `ios/Doglyad/Application/Module/Menu/`, `SettingsAI/`, `WorkSettings/` | Independent modules for application navigation, AI configuration and work settings. |
-| `ios/Doglyad/Application/Application/ViewModel/` | `DStateViewModel<State>` publishes immutable lifecycle states through `emit`. `DModuleViewModel<State>` adds module lifecycle, analytics, coordination, and a shared subscription snapshot. Mutable data shared by different concrete states and independently owned controllers belong to the view model; data meaningful in only one state belong to that immutable state and change through `copyWith` and `emit`. Controllers are observed with `NestedObservableObject`. |
-| `ios/Doglyad/Application/Application/ViewModel/Subscription/`, `ios/Doglyad/Application/Application/ViewModel/Ultrasound/` | `SubscriptionRootViewModel` and `UltrasoundRootViewModel` own shared state. Each root view model lives beside its `State/` composition in the corresponding feature folder; modules receive getter, update, and observation closures instead of root instances. |
-| `ios/Doglyad/Application/Module/**/ViewModel/` | Every module's view model, focus/input types, and `State/` composition: a module-specific class-bound state protocol and concrete state classes. Root features also keep their view models and state compositions in their owning application area. |
-| `ios/Doglyad/Application/Application/Coordinator/` | Navigation and flow orchestration, including initial routing, onboarding, model selection, and subscription gating; subscription state is accessed through closures |
-| `ios/Doglyad/Application/Application/Analytics/` | Analytics manager, screen and bottom-sheet destinations, event names, and structured parameters |
-| `ios/Doglyad/Application/Module/Scan/ScanSpeech/` | Voice recording, automatic parsing of finished transcripts, speech confidence and review policies, and automatic/uncertain field review plans |
-| `ios/Doglyad/Application/Module/Permission/` | One `PermissionBottomSheet` module with `PermissionArguments.Kind` for camera, speech, or photo-library access; the `Library/` submodule adapts the system photo picker. |
-| `ios/Doglyad/Application/Module/Subscription/` | `SubscriptionPaywall`, `SubscriptionManage` and `SubscriptionRecovery` screens with backend UI strings. Management displays the current plan, expiry, server-owned benefits and provider renewal actions; management copies the permanent recovery key; the recovery screen only accepts a key and restores access. Settings opens `SubscriptionManage` directly; its change-plan action pushes `SubscriptionPaywall` and returns to management afterward. SubscriptionPaywall fetches its catalog through the repository factory. Immutable loaded states own plans, tier metadata and selection; purchase and pending states retain those data. Initial load failures and operation failures use separate states. `SubscriptionRestoreStrategy` is shared by repositories, the root and modules. The root refreshes and publishes subscription status before returning `.completed`; modules use that shared status to distinguish restored access from no purchases, and `.recoveryKeyRequired` opens the recovery form. Root closures expose shared subscription state and operations that change it; `SubscriptionRootViewModel` owns status, the pending purchase context and generic result, and transaction/purchase tasks, without storefront state or observation. |
-| `ios/Doglyad/Repository/Subscription/` | Immutable `SubscriptionStoreKitRepository` and `SubscriptionRobokassaRepository` implement provider operations. `SubscriptionRepositoryFactory.make()` reads the current storefront through an explicitly injected getter and constructs the repository for catalogs and purchases. Provider repositories validate the selected plan's source. Before presenting payment UI they pass an immutable `SubscriptionPurchaseContextProtocol` to the root. The Robokassa context checks the exact payment and plan IDs; the StoreKit context matches already verified transaction events against the prior transaction snapshot. The root caches generic results and refreshes access after confirmation, without inspecting provider references. A separate injected StoreKit repository observes, synchronizes, restores and manages Apple purchases independently of storefront. Initialization retains the factory and the StoreKit dependency without a storefront snapshot. `SubscriptionBackendRepository` owns shared HTTP/Keychain access. StoreKit supplies Apple prices and periods. |
-| `ios/Doglyad/Application/Module/Report/` | `ReportDetail` and `ReportReceived`: saved and newly generated reports, previous model responses, photos, copying, and delivery to work email |
-| `ios/Doglyad/Application/Module/PhotoView/`, `ios/Doglyad/Application/Module/PhotoRemark/` | Zoomable photos with normalized remark points, persisted visibility, and a Blur bottom sheet for the selected image remark |
-| `ios/Doglyad/Application/Module/Template/ReadyMadeTemplateList/` | Downloading, searching, and selecting localized templates supplied by the backend |
-| `ios/Doglyad/Core/DependencyContainer.swift` | Dependency-injection container for repositories, managers, configuration, the neural model, the initial screen, and subscription state |
-| `ios/Doglyad/Core/Initialization/` | Initialization through the `DependencyInitializer` package. `InitializationProcess` is filled by `StepSet` values in `stepsTier1…stepsTier5`, each with synchronous and asynchronous steps; Tier 5 awaits repository reads and provides the initial settings snapshots; `toContainer` produces the final `DependencyContainer`. |
-| `ios/Doglyad/Core/Environment/` | `EnvironmentProtocol` and `EnvironmentType` for development and production configuration |
-| `ios/Doglyad/Domain/` | Domain models: `Ultrasound/`, `Config/`, `Localization/`, `Subscription/`, `Billing/`, `SettingsAI`, `TranscriberType`, `TranscriptParserType`, and `PatientGender` |
-| `ios/Doglyad/Domain/Subscription/` | Subscription models, including `SubscriptionPaidFeature`, `SubscriptionPeriod`, entitlements and access status. |
-| `ios/Doglyad/Domain/Billing/` | All application-owned `Billing*` models: backend request/response models and payment state shared by repositories and the browser checkout adapter. This folder is a sibling of `Subscription/`; application models have no `DTO` suffix. |
-| `ios/Doglyad/Domain/Config/*Config.swift`, `backend/main/app/model/*_config.py` | Independent module settings for Scan, ScanSpeech, template creation/editing/list, WorkSettings and SettingsAI. Input maxima come from the matching public `application.json` section. `ApplicationModuleConfig` validates the backend subset; client decoding requires each module section. |
-| `ios/Doglyad/Repository/` | Repository protocols and implementations for reports, drafts and draft photos, AI settings, shared data, StoreKit/backend subscriptions, ready-made and saved templates, and user settings. `Report/` also contains the application HTTP transport for server voice parsing. |
-| `ios/Doglyad/Utility/` | Framework and package extensions in `Extension/`, mock data and factories in `Mock/`, view modifiers in `Modifier/`, and integration classes tightly coupled to external packages, such as `AppCheckProviderFactory` and `AppCheckHttpInterceptor` in `AppCheck/` |
-| `ios/Doglyad/Utility/Extension/` | Extensions of types from frameworks and external packages used by the client |
-| `ios/Doglyad/Assets.xcassets` | Application bundle images, icons, and other visual assets permitted alongside resources supplied through `DoglyadUI` |
-| `ios/Doglyad/Application/Application/L10N/L10N.swift` | Immutable server catalog in `DependencyContainer`, enum `L10NKey`, UI resources and literal template substitution. Downloaded first in Tier 4 from protected `/v1/l10n`. |
-| `ios/Doglyad/Resources/Localizable.xcstrings` | Bootstrap strings for initialization errors and mandatory major-version updates only. System permission/display-name strings remain in `InfoPlist.xcstrings` because iOS reads the installed bundle. |
-| `ios/Doglyad.xcodeproj/project.pbxproj` | DoglyadUI currently uses synchronized-folder membership exceptions for both app and framework targets. New DoglyadUI files must be listed in both exception sets to compile only in the design-system framework. `LM_SKIP_METADATA_EXTRACTION` skips the unused App Intents metadata stage in all configurations; remove it when introducing App Intents or App Shortcuts. |
-| `ios/DoglyadUI/` | Required design system for client UI: `DTheme`, Montserrat fonts, reusable controls such as `DSegment`, `DToggle`, `DDatePicker`, `DShareLink`, `DCloseButton`, and `DCard`, presentation primitives such as `DAssetScaleImage` with required `DAssetImageWidthScale`, `DProgress`, `DAudioMeter`, `DPageIndicator`, `DCardBackground`, `DCaptureFrame`, and `DTextFade`, and `DMessage`, visual resources, and loading placeholders through `DShimmerPlaceholder` and shimmer through `DShimmerModifier` / `dShimmer` |
-| `ios/DoglyadDatabase/` | `DDatabase`, SwiftData `Entity/*DB.swift` entities, actor stores in `Store/` for reports, drafts, and templates, UserDefaults wrappers, and keychain billing identity persistence in `Security/` |
-| `ios/DoglyadNetwork/` | Alamofire clients in `Client/`, interceptor contracts and `DLocaleInterceptor` in `Interceptor/`, `DHttpHeader`, and `DHttpErrorProtocol` |
-| `ios/DoglyadNeuralModel/` | Foundation Models extraction, domain contracts, and validation for ultrasound text |
-| `ios/DoglyadCamera/` | Camera implementation: `DCameraControllerProtocol` and `DCameraView` |
-| `ios/DoglyadSpeech/` | Speech recognition: `DSpeechController` implementations and lexicon correction |
-| `ios/Config/` | Build configuration. `.xcconfig` files define `ENVIRONMENT` and `BASE_URL`. RevenueCat keys are removed. Checkout URLs arrive from the protected backend response; merchant secrets never enter client configuration. Xcode schemes select the matching configuration; files are never copied or swapped. |
-| `ios/Firebase/` | Environment-specific Firebase configuration. A Run Script phase places the matching `GoogleService-Info.plist` in the bundle according to `$CONFIGURATION`; files are not committed. |
+| `client/ios/DoglyadAI/Application/Application/` | Entry point `Application.swift`, `ApplicationRootViewModel`, root views (`MainRootView`, `ErrorRootView`), and router (`DRouter`, `ScreenType`, `SheetType`, `FullScreenCoverType`) |
+| `client/ios/DoglyadAI/Application/Application/Manager/` | Application managers, including `PermissionManager` and `ConnectionManager` |
+| `client/ios/DoglyadAI/Application/Application/View/` | Application views reused across multiple feature modules, composed exclusively from `DoglyadAIUI` components. Views used by only one module belong in that module and use its name as their type-name prefix. |
+| `client/ios/DoglyadAI/Application/Module/` | Screen and bottom-sheet features follow the required `FeatureScreen` / `FeatureBottomSheet`, `FeatureScreenView` / `FeatureBottomSheetView`, `FeatureViewModel`, and `FeatureArguments` structure. Every module also contains a `Preview/` folder with `FeaturePreview.swift` for named previews of all states and `FeaturePreviewView.swift` for the module preview wrapper. Current feature groups: `About`, `History`, `ImportMedia`, `LegalUpdate`, `LimitExceeded`, `NewVersion`, `OnBoarding`, `Permission`, `PhotoView`, `Report`, `Scan`, `Select`, `Menu`, `SettingsAI`, `Share`, `Storage`, `Subscription`, `Template`, `WorkSettings`, and `WebDocument`. |
+| `client/ios/DoglyadAI/Application/Module/Menu/`, `SettingsAI/`, `WorkSettings/` | Independent modules for application navigation, AI configuration and work settings. |
+| `client/ios/DoglyadAI/Application/Application/ViewModel/` | `DStateViewModel<State>` publishes immutable lifecycle states through `emit`. `DModuleViewModel<State>` adds module lifecycle, analytics, coordination, and a shared subscription snapshot. Mutable data shared by different concrete states and independently owned controllers belong to the view model; data meaningful in only one state belong to that immutable state and change through `copyWith` and `emit`. Controllers are observed with `NestedObservableObject`. |
+| `client/ios/DoglyadAI/Application/Application/ViewModel/Subscription/`, `client/ios/DoglyadAI/Application/Application/ViewModel/Ultrasound/` | `SubscriptionRootViewModel` and `UltrasoundRootViewModel` own shared state. Each root view model lives beside its `State/` composition in the corresponding feature folder; modules receive getter, update, and observation closures instead of root instances. |
+| `client/ios/DoglyadAI/Application/Module/**/ViewModel/` | Every module's view model, focus/input types, and `State/` composition: a module-specific class-bound state protocol and concrete state classes. Root features also keep their view models and state compositions in their owning application area. |
+| `client/ios/DoglyadAI/Application/Application/Coordinator/` | Navigation and flow orchestration, including initial routing, onboarding, model selection, and subscription gating; subscription state is accessed through closures |
+| `client/ios/DoglyadAI/Application/Application/Analytics/` | Analytics manager, screen and bottom-sheet destinations, event names, and structured parameters |
+| `client/ios/DoglyadAI/Application/Module/Scan/ScanSpeech/` | Voice recording, automatic parsing of finished transcripts, speech confidence and review policies, and automatic/uncertain field review plans |
+| `client/ios/DoglyadAI/Application/Module/Permission/` | One `PermissionBottomSheet` module with `PermissionArguments.Kind` for camera, speech, or photo-library access; the `Library/` submodule adapts the system photo picker. |
+| `client/ios/DoglyadAI/Application/Module/Subscription/` | `SubscriptionPaywall`, `SubscriptionManage` and `SubscriptionRecovery` screens with backend UI strings. Management displays the current plan, expiry, server-owned benefits and provider renewal actions; management copies the permanent recovery key; the recovery screen only accepts a key and restores access. Settings opens `SubscriptionManage` directly; its change-plan action pushes `SubscriptionPaywall` and returns to management afterward. SubscriptionPaywall fetches its catalog through the repository factory. Immutable loaded states own plans, tier metadata and selection; purchase and pending states retain those data. Initial load failures and operation failures use separate states. `SubscriptionRestoreStrategy` is shared by repositories, the root and modules. The root refreshes and publishes subscription status before returning `.completed`; modules use that shared status to distinguish restored access from no purchases, and `.recoveryKeyRequired` opens the recovery form. Root closures expose shared subscription state and operations that change it; `SubscriptionRootViewModel` owns status, the pending purchase context and generic result, and transaction/purchase tasks, without storefront state or observation. |
+| `client/ios/DoglyadAI/Repository/Subscription/` | Immutable `SubscriptionStoreKitRepository` and `SubscriptionRobokassaRepository` implement provider operations. `SubscriptionRepositoryFactory.make()` reads the current storefront through an explicitly injected getter and constructs the repository for catalogs and purchases. Provider repositories validate the selected plan's source. Before presenting payment UI they pass an immutable `SubscriptionPurchaseContextProtocol` to the root. The Robokassa context checks the exact payment and plan IDs; the StoreKit context matches already verified transaction events against the prior transaction snapshot. The root caches generic results and refreshes access after confirmation, without inspecting provider references. A separate injected StoreKit repository observes, synchronizes, restores and manages Apple purchases independently of storefront. Initialization retains the factory and the StoreKit dependency without a storefront snapshot. `SubscriptionBackendRepository` owns shared HTTP/Keychain access. StoreKit supplies Apple prices and periods. |
+| `client/ios/DoglyadAI/Application/Module/Report/` | `ReportDetail` and `ReportReceived`: saved and newly generated reports, previous model responses, photos, copying, and delivery to work email |
+| `client/ios/DoglyadAI/Application/Module/PhotoView/`, `client/ios/DoglyadAI/Application/Module/PhotoRemark/` | Zoomable photos with normalized remark points, persisted visibility, and a Blur bottom sheet for the selected image remark |
+| `client/ios/DoglyadAI/Application/Module/Template/ReadyMadeTemplateList/` | Downloading, searching, and selecting localized templates supplied by the backend |
+| `client/ios/DoglyadAI/Core/DependencyContainer.swift` | Dependency-injection container for repositories, managers, configuration, the neural model, the initial screen, and subscription state |
+| `client/ios/DoglyadAI/Core/Initialization/` | Initialization through the `DependencyInitializer` package. `InitializationProcess` is filled by `StepSet` values in `stepsTier1…stepsTier6`, each with synchronous and asynchronous steps; Tier 2 handles the optional Local-Clean reset, and Tier 6 awaits repository reads and provides the initial settings snapshots; `toContainer` produces the final `DependencyContainer`. |
+| `client/ios/DoglyadAI/Core/Environment/` | `EnvironmentProtocol` and `EnvironmentType` for development and production configuration |
+| `client/ios/DoglyadAI/Domain/` | Domain models: `Ultrasound/`, `Config/`, `Localization/`, `Subscription/`, `Billing/`, `SettingsAI`, `TranscriberType`, `TranscriptParserType`, and `PatientGender` |
+| `client/ios/DoglyadAI/Domain/Subscription/` | Subscription models, including `SubscriptionPaidFeature`, `SubscriptionPeriod`, entitlements and access status. |
+| `client/ios/DoglyadAI/Domain/Billing/` | All application-owned `Billing*` models: backend request/response models and payment state shared by repositories and the browser checkout adapter. This folder is a sibling of `Subscription/`; application models have no `DTO` suffix. |
+| `client/ios/DoglyadAI/Domain/Config/*Config.swift`, `backend/main/app/model/*_config.py` | Independent module settings for Scan, ScanSpeech, template creation/editing/list, WorkSettings and SettingsAI. Input maxima come from the matching public `application.json` section. `ApplicationModuleConfig` validates the backend subset; client decoding requires each module section. |
+| `client/ios/DoglyadAI/Repository/` | Repository protocols and implementations for reports, drafts and draft photos, AI settings, shared data, StoreKit/backend subscriptions, ready-made and saved templates, and user settings. `Report/` also contains the application HTTP transport for server voice parsing. |
+| `client/ios/DoglyadAI/Utility/` | Framework and package extensions in `Extension/`, mock data and factories in `Mock/`, view modifiers in `Modifier/`, and integration classes tightly coupled to external packages, such as `AppCheckProviderFactory` and `AppCheckHttpInterceptor` in `AppCheck/` |
+| `client/ios/DoglyadAI/Utility/Extension/` | Extensions of types from frameworks and external packages used by the client |
+| `client/ios/DoglyadAI/Assets.xcassets` | Application bundle images, icons, and other visual assets permitted alongside resources supplied through `DoglyadAIUI` |
+| `client/ios/DoglyadAI/Application/Application/L10N/L10N.swift` | Immutable server catalog in `DependencyContainer`, enum `L10NKey`, UI resources and literal template substitution. Downloaded in Tier 5 from protected `/v1/l10n`. |
+| `client/ios/DoglyadAI/Resources/Localizable.xcstrings` | Bootstrap strings for initialization errors and mandatory major-version updates only. System permission/display-name strings remain in `InfoPlist.xcstrings` because iOS reads the installed bundle. |
+| `client/ios/DoglyadAI.xcodeproj/project.pbxproj` | DoglyadAIUI currently uses synchronized-folder membership exceptions for both app and framework targets. New DoglyadAIUI files must be listed in both exception sets to compile only in the design-system framework. `LM_SKIP_METADATA_EXTRACTION` skips the unused App Intents metadata stage in all configurations; remove it when introducing App Intents or App Shortcuts. |
+| `client/ios/DoglyadAIUI/` | Required design system for client UI: `DTheme`, Montserrat fonts, reusable controls such as `DSegment`, `DToggle`, `DDatePicker`, `DShareLink`, `DCloseButton`, and `DCard`, presentation primitives such as `DAssetScaleImage` with required `DAssetImageWidthScale`, `DProgress`, `DAudioMeter`, `DPageIndicator`, `DCardBackground`, `DCaptureFrame`, and `DTextFade`, and `DMessage`, visual resources, and loading placeholders through `DShimmerPlaceholder` and shimmer through `DShimmerModifier` / `dShimmer` |
+| `client/ios/DoglyadAIDatabase/` | `DDatabase`, SwiftData `Entity/*DB.swift` entities, actor stores in `Store/` for reports, drafts, and templates, UserDefaults wrappers, and Keychain billing identity/pending-payment persistence in `Security/` |
+| `client/ios/DoglyadAINetwork/` | Alamofire clients in `Client/`, interceptor contracts and `DLocaleInterceptor` in `Interceptor/`, `DHttpHeader`, and `DHttpErrorProtocol` |
+| `client/ios/DoglyadAINeuralModel/` | Foundation Models extraction, domain contracts, and validation for ultrasound text |
+| `client/ios/DoglyadAICamera/` | Camera implementation: `DCameraControllerProtocol`, `DCameraSessionState`, `DDeviceCameraController`, `DSimulatorCameraController` and `DCameraView` |
+| `client/ios/DoglyadAISpeech/` | Speech recognition: `DSpeechController` implementations and lexicon correction |
+| `client/ios/Config/` | Build configuration. `.xcconfig` files define `ENVIRONMENT` and `BASE_URL`. RevenueCat keys are removed. Checkout URLs arrive from the protected backend response; merchant secrets never enter client configuration. Xcode schemes select the matching configuration; files are never copied or swapped. |
+| `client/ios/Firebase/` | Environment-specific Firebase configuration. A Run Script phase places the matching `GoogleService-Info.plist` in the bundle according to `$CONFIGURATION`; files are not committed. |
 
 ### Supporting code
 
 | Path | Description |
 |---|---|
-| `ios/DoglyadTests/` | Application, localization, draft, navigation, subscription, and voice parsing checks. `VoiceSupport/` contains experimental models and comparison adapters; `LocalizationFixtures/` links to backend development catalogs. |
+| `client/ios/DoglyadAITests/` | Application, localization, draft, navigation, subscription, and voice parsing checks. `VoiceSupport/` contains experimental models and comparison adapters; `LocalizationFixtures/` links to backend development catalogs. |
 | `backend/main/tests/`, `backend/inference/tests/` | Independent backend checks for authentication, localization/configuration contracts, generation, source validation, email, and inference routing |
 | `evaluation/voice/` | Text, audio, device, replay, and end-to-end speech quality evaluations; follow `README.md` for current evaluation flows and report artifacts |
-| `tools/` | Swift and Python formatting pipelines, syntax-aware argument wrapping, and formatter regression tests; see `tools/README.md` |
+| `tools/` | Swift, Kotlin and Python formatting pipelines, syntax-aware argument wrapping, and formatter regression tests; see `tools/README.md` |
 | `deploy/` | VM bootstrap, Compose and Caddy deployment files, fleet inventory/update orchestration, verification, rollback, and deployment tests; see `deploy/README.md` |
 | `deploy/inference/` | Per-host profiles and a stdlib Compose generator; generates local vLLM routes and sequential startup files. Fleet targets reference profiles; backend updates preserve every configured engine. See `deploy/inference/README.md`. |
 | `docs/legal/` | Hosted privacy policy and terms, shared rendering code, styles, and bundled web fonts |
+
+### `client/android/` — Android application
+
+The Android project mirrors the iOS application and reusable framework boundaries.
+See [Android setup](../../client/android/README.md) and
+[the explicit parity matrix](../../client/parity.json).
+The same backend owns API camelCase fields, configuration, localization,
+model catalogs, entitlement evidence and report jobs for both clients.
+Android uses the author's Kotlin packages as Git submodules under
+`client/android/dependencies/`, pinned by Git links and connected through
+Gradle `includeBuild`. `.gitmodules` contains the upstream repository URLs.
+Apple-only SDK implementations retain explicit Android alternatives.

@@ -1,6 +1,6 @@
 # TemplateAdd
 
-Исходники: [ios/Doglyad/Application/Module/Template/TemplateAdd](../../../ios/Doglyad/Application/Module/Template/TemplateAdd).
+Исходники: [client/ios/DoglyadAI/Application/Module/Template/TemplateAdd](../../../client/ios/DoglyadAI/Application/Module/Template/TemplateAdd).
 
 Сценарии и ожидаемые результаты: [cases.yaml](cases.yaml). `e2e/` содержит исполняемые Maestro-файлы, `atlas/` — только снимки Preview.
 

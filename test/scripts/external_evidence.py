@@ -43,7 +43,7 @@ def verify(
         subject = query.get("subject", [""])[0]
         body = query.get("body", [""])[0]
         if condition["kind"] == "store":
-            if event["url"] != config["appleUpdateUrl"] + config["appStoreId"]:
+            if event["url"] != config["update"]["appleUpdateUrl"]:
                 raise ValueError(
                     "App Store URL does not identify the configured application"
                 )

@@ -26,7 +26,6 @@ def parse_failure_metadata(log: str, request_id: str) -> dict[str, Any]:
 async def inference_failure_metadata(*, request_id: str, ssh_target: str, control_path: str) -> dict[str, Any]:
     if re.fullmatch(r"[a-f0-9]{32}", request_id) is None:
         return {"isModelGenerationFailure": False, "reason": "Unrecognized request ID"}
-    # Filter on the VM: neither prompts nor generated text leave through logs.
     program = """import json,re,subprocess,sys
 request_id=sys.argv[1]
 r=subprocess.run(['docker','logs','--since','5m','doglyad-voice-eval-backend_inference-1'],capture_output=True,text=True)

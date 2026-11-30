@@ -1,4 +1,4 @@
-# Doglyad infrastructure rules
+# DoglyadAI infrastructure rules
 
 ### Environments
 
@@ -11,7 +11,7 @@
 Timeouts are strictly nested from outside to inside, with each wrapper wider than the operation it contains:
 
 ```text
-iOS client                    300  application.json -> network.timeoutIntervalForRequest
+iOS / Android client          300  application.json -> network.timeoutIntervalForRequest
 main server.json operation    130  main backend waits for the GPU VM
 inference server.json         120  queue waiting and local engine request
 ```

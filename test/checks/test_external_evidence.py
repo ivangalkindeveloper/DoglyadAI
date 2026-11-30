@@ -21,16 +21,15 @@ class ExternalEvidenceTests(unittest.TestCase):
             [expected],
         )
 
-    def test_store_destination_requires_the_exact_application_id(self):
-        base = self.config["appleUpdateUrl"]
-        identity = self.config["appStoreId"]
+    def test_store_destination_requires_the_exact_configured_url(self):
+        destination = self.config["update"]["appleUpdateUrl"]
         self.assertEqual(
-            self.check(base + identity, dict(kind="store"))["status"], "passed"
+            self.check(destination, dict(kind="store"))["status"], "passed"
         )
         for url in (
-            base + "/" + identity,
-            base + "0",
-            "https://example.invalid/app/id" + identity,
+            destination + "/",
+            destination + "0",
+            "https://example.invalid/app/id123",
         ):
             with self.assertRaises(ValueError):
                 self.check(url, dict(kind="store"))

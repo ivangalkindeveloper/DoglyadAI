@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SelectTemplate
-source: ios/Doglyad/Application/Module/Select/SelectTemplate
+source: client/ios/DoglyadAI/Application/Module/Select/SelectTemplate
 cases:
 - id: SelectTemplate.select-reset
   title: Выбор подходящего шаблона

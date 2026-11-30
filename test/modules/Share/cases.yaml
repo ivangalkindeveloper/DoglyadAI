@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: Share
-source: ios/Doglyad/Application/Module/Share
+source: client/ios/DoglyadAI/Application/Module/Share
 cases:
 - id: Share.copy
   title: Копирование из меню
@@ -41,3 +41,21 @@ cases:
     - e2e-share-delivery-retry
     - e2e-share-external-email
     - e2e-share-base-email-gate
+- id: Share.reappearance
+  title: Закрытие и повторное появление при отправке
+  profiles:
+  - pro
+  preconditions:
+  - Открыть Share и начать отправку с задержанным ответом
+  steps:
+  - action: Закрыть окно кнопкой, завершить старый ответ и повторно показать тот же экземпляр
+    expect: Закрытие отменяет операцию; старый ответ не показывает успех. При повторном появлении доступна
+      исходная форма без повторной автоматической отправки
+  covers:
+  - onReappear
+  - onTapBack
+  automation:
+    kind: manual
+    requires:
+    - Проверить точную последовательность ухода и возвращения в iOS с управляемыми задержками. Android
+      native-проверки описаны отдельно в test/android; они не доказывают исполнение iOS-сценария.

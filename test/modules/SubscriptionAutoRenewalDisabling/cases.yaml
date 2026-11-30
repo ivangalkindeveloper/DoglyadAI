@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SubscriptionAutoRenewalDisabling
-source: ios/Doglyad/Application/Module/Subscription/SubscriptionAutoRenewalDisabling
+source: client/ios/DoglyadAI/Application/Module/Subscription/SubscriptionAutoRenewalDisabling
 cases:
 - id: SubscriptionAutoRenewalDisabling.confirmation
   title: Подтверждение отключения автопродления

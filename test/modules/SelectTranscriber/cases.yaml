@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: SelectTranscriber
-source: ios/Doglyad/Application/Module/Select/SelectTranscriber
+source: client/ios/DoglyadAI/Application/Module/Select/SelectTranscriber
 cases:
 - id: SelectTranscriber.available-options
   title: Доступные транскрибаторы и сохранение выбора

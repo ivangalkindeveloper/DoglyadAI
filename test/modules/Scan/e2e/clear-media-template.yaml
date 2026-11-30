@@ -3,6 +3,12 @@ name: e2e-scan-clear-media-template
 tags: [e2e, Scan, SelectTemplate]
 ---
 - runFlow: ../../../maestro/support/one-photo.yaml
+- scrollUntilVisible:
+    element: {id: scan.patientName}
+    direction: UP
+- assertVisible: {id: scan.patientName, text: '^Пациент#[0-9]+$'}
+- copyTextFrom: {id: scan.patientName}
+- evalScript: ${output.defaultPatientName = maestro.copiedText}
 - runFlow: ../../../maestro/support/fill-scan.yaml
 - scrollUntilVisible:
     element: {id: scan.template}
@@ -25,7 +31,7 @@ tags: [e2e, Scan, SelectTemplate]
     element: {id: scan.importMedia}
     direction: UP
 - assertNotVisible: {id: 'scan.photo\..*'}
-- assertVisible: {id: scan.patientName, text: '^Пациент#1$'}
+- assertVisible: {id: scan.patientName, text: '${output.defaultPatientName}'}
 - assertVisible: {id: scan.patientGender.male}
 - takeScreenshot: Scan-cleared-media-retained-template
 - runFlow: ../../../maestro/support/main.yaml

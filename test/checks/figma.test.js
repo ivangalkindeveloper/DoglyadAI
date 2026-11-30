@@ -55,8 +55,8 @@ test('first import clears only the target page and works at the page limit', asy
   assert.equal(e.messages.at(-1).type, 'ready');
   assert.equal(e.figma.root.children.length, 3);
   const collection = e.page.children.at(-1);
-  assert.equal(collection.x, 0);
-  assert.equal(collection.y, 0);
+  assert.equal(collection.x, -60000);
+  assert.equal(collection.y, -120000);
   assert.equal(e.page.getPluginData('doglyadRegression'), '');
   for (const id of ['one', 'two']) await e.figma.ui.onmessage({ type: 'image', id, bytes: [1] });
   await e.figma.ui.onmessage({ type: 'commit' });
@@ -79,12 +79,12 @@ test('an interrupted first import does not claim or remove the current page', as
   assert.equal(e.figma.root.children.length, 3);
 });
 
-test('replacement starts at the cleared page origin', async () => {
+test('replacement starts at the fixed upper canvas origin', async () => {
   const e = environment();
   await e.figma.ui.onmessage({ type: 'begin', manifest: e.manifest });
   const collection = e.page.children.at(-1);
-  assert.equal(collection.x, 0);
-  assert.equal(collection.y, 0);
+  assert.equal(collection.x, -60000);
+  assert.equal(collection.y, -120000);
 });
 
 test('Preview precedes regression with quadrupled gap, transparent frames, white text and correct module names', async () => {
@@ -152,9 +152,9 @@ test('preview cards sort numerically before images arrive; regression retains sc
   assert.deepEqual(cards(preview).map(n => n.name), ['01 First', '02 Middle', '03 Last']);
   for (const card of cards(preview)) {
     assert.equal(card.children.length, 1, 'A caption must not shift the screenshot');
-    assert.equal(card.children[0].name, card.name);
+    assert.equal(card.children[0].name, card.name + " · iOS");
   }
-  assert.deepEqual(cards(regression).map(n => n.children[0].name), ['Регресс · B · B-first', 'Регресс · B · B-second']);
+  assert.deepEqual(cards(regression).map(n => n.children[0].name), ['Регресс · B · B-first · iOS', 'Регресс · B · B-second · iOS']);
 });
 
 test('same run is rebuilt after a layout upgrade, then reused on acknowledgment retry', async () => {
@@ -297,7 +297,7 @@ test('iPhone 17 outlines update retained regression images without replacing the
   await publish(e, e.manifest);
   const owner = e.page.children[0];
   const regression = owner.children[0];
-  regression.setPluginData('doglyadSection', ''); // Historical collections predate section metadata.
+  regression.setPluginData('doglyadSection', '');
   const cards = regression.children[1].children[1].children;
   const originals = cards.map((card, index) => {
     card.children[0].remove();
@@ -327,7 +327,7 @@ test('iPhone 17 outlines update retained regression images without replacing the
     const image = card.children[0];
     assert.equal(originals[index].removed, true);
     assert.equal(image.type, 'VECTOR');
-    assert.equal(image.name, originals[index].name);
+    assert.equal(image.name, originals[index].name + " · iOS");
     assert.equal(image.width, originals[index].width);
     assert.equal(image.height, originals[index].height);
     assert.deepEqual(image.fills, originals[index].fills);
@@ -339,4 +339,25 @@ test('iPhone 17 outlines update retained regression images without replacing the
   assert.equal(unrelated.removed, false);
   assert.equal(unrelated.type, 'RECTANGLE');
   assert.equal(unrelated.getPluginData('doglyadScreenShape'), '');
+});
+
+
+test('complete collection starts near the upper canvas edge and retains reachable regression', async () => {
+  const e = environment();
+  e.manifest.images = Array.from({ length: 80 }, (_, index) => ({
+    id: `module-${index}`, screen: `Module${index}`, module: `Module${index}`,
+    state: 'Content', width: 390, height: 844,
+  }));
+  e.manifest.expectedScreenshots = e.manifest.images.length;
+  await e.figma.ui.onmessage({ type: 'begin', manifest: e.manifest });
+  for (const image of e.manifest.images) await e.figma.ui.onmessage({ type: 'image', id: image.id, bytes: [1] });
+  await e.figma.ui.onmessage({ type: 'commit' });
+  const receipt = e.messages.at(-1);
+  assert.equal(receipt.type, 'done');
+  const bounds = receipt.collectionBounds;
+  assert.equal(bounds.y, -120000);
+  assert.equal(bounds.x, -60000);
+  assert.ok(bounds.height > 65000);
+  assert.ok(bounds.y + bounds.height < 125000);
+  assert.equal(e.page.children[0].y, bounds.y);
 });

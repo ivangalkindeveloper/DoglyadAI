@@ -1,26 +1,6 @@
 #!/usr/bin/env bash
-#
-# Prepares a fresh VM to run one of the services. Installs Docker, the private
-# network agent, the GPU stack where it is needed, and lays out /opt/doglyad.
-#
-# Run on the VM as root, straight from the repository:
-#
-#   curl -fsSL --retry 10 --retry-all-errors --retry-delay 3 \
-#     -o /tmp/doglyad-bootstrap.sh \
-#     https://raw.githubusercontent.com/ivangalkindeveloper/DoglyadAI/master/deploy/bootstrap.sh
-#   sudo bash /tmp/doglyad-bootstrap.sh main
-#   sudo bash /tmp/doglyad-bootstrap.sh inference
-#
-# Or run it from the repository on your laptop without opening an interactive SSH
-# session:
-#
-#   deploy/init-vm.sh inference LOGIN@HOST
-#
-# The cloud-init files call exactly this, so a provider with user-data and one
-# without end up with the same machine. Safe to re-run: every step checks first.
-#
-# Deliberately stops short of starting anything. Secrets arrive separately through
-# deploy/sync-secrets.sh, and without them the service would not come up anyway.
+
+
 
 set -euo pipefail
 
@@ -91,10 +71,6 @@ fi
 TEMP_DIR="$(mktemp -d /tmp/doglyad-bootstrap.XXXXXX)"
 trap 'rm -rf -- "$TEMP_DIR"' EXIT
 
-# --- apt ---------------------------------------------------------------------
-# A freshly booted Ubuntu runs unattended-upgrades, which holds the dpkg lock for
-# a few minutes. Waiting is the only correct answer: removing the lock file or
-# killing the process leaves a half-configured package manager behind.
 log "waiting for the dpkg lock"
 while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do
     sleep 5
@@ -104,10 +80,6 @@ log "installing base packages"
 apt-get -o DPkg::Lock::Timeout=300 update
 apt_install ca-certificates curl gnupg
 
-# --- Docker ------------------------------------------------------------------
-# `docker` alone is not enough: every deployment command uses the Compose v2
-# plugin. Some provider images ship the engine without it, so only skip the
-# installation when the complete CLI we need is usable.
 if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
     log "docker and the Compose plugin already present, skipping"
 else
@@ -125,11 +97,6 @@ if ! docker compose version >/dev/null 2>&1; then
     exit 1
 fi
 
-# --- Tailscale ---------------------------------------------------------------
-# The private link between the machines: they live at different providers, so
-# there is no shared subnet, and this link carries patient scans.
-# Install only — `tailscale up` is run by hand so the auth key never lands in the
-# metadata service.
 if command -v tailscale >/dev/null 2>&1 && systemctl cat tailscaled.service >/dev/null 2>&1; then
     log "tailscale already present, skipping"
 else
@@ -140,9 +107,6 @@ fi
 systemctl enable --now tailscaled
 tailscale version >/dev/null
 
-# --- Stack files -------------------------------------------------------------
-# Fetched from the repository rather than written here, so they cannot drift from
-# deploy/ in git. The repository is the source of truth.
 log "laying out $TARGET_DIR"
 mkdir -p "$TARGET_DIR/logs"
 download "$RAW/docker-compose.$ROLE.yml" "$TARGET_DIR/docker-compose.yml"
@@ -162,7 +126,6 @@ PY
     )
 fi
 
-# --- GPU stack ---------------------------------------------------------------
 if [ "$ROLE" = inference ]; then
     DRIVER_READY=no
     if nvidia-smi >/dev/null 2>&1; then
@@ -175,10 +138,6 @@ if [ "$ROLE" = inference ]; then
         NEEDS_REBOOT=yes
     fi
 
-    # Package presence, rather than a network call, makes this genuinely safe to
-    # re-run. GPU provider images sometimes hold container-toolkit packages even
-    # though they are not installed; release only that exact package family and
-    # install all of it at one matching version. Driver packages remain untouched.
     if command -v nvidia-ctk >/dev/null 2>&1 \
         && command -v nvidia-container-cli >/dev/null 2>&1 \
         && dpkg-query -W -f='${Status}' nvidia-container-toolkit 2>/dev/null \
@@ -242,9 +201,6 @@ if [ "$ROLE" = inference ]; then
     if [ "$DRIVER_READY" = yes ]; then
         nvidia-container-cli info >/dev/null
 
-        # Toolkit 1.18+ normally maintains the CDI file through this path unit.
-        # Generate it explicitly as a fallback: recent Docker versions use CDI for
-        # `--gpus all` and fail with "no known GPU vendor" when the file is absent.
         systemctl daemon-reload
         if systemctl cat nvidia-cdi-refresh.path >/dev/null 2>&1; then
             if ! systemctl enable --now nvidia-cdi-refresh.path; then
@@ -280,14 +236,6 @@ if [ "$ROLE" = inference ]; then
     fi
 fi
 
-# --- Rights ------------------------------------------------------------------
-# Given to every non-system user rather than to a named login, which keeps this
-# script identical across machines and providers.
-#
-# UID 1000 is not a reliable stand-in for "the user I log in as" — measured on
-# Yandex Cloud: their Ubuntu image already ships a built-in `ubuntu` at 1000, so
-# the login from the creation form lands on 1001 and the rights went to the wrong
-# account.
 log "granting rights to the machine's users"
 while IFS= read -r user_name; do
     usermod -aG docker "$user_name"

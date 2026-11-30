@@ -27,16 +27,11 @@ TEXT_FIELDS = {"patientName", "patientComplaints", "examinationDescription"}
 
 
 def _normalized_text(value: str, *, fold_yo: bool = False) -> str:
-    # Ignore typography, case, and sentence boundaries, while retaining every
-    # word and digit. A decimal separator inside a number stays significant.
     value = value.casefold()
     if fold_yo:
-        # Russian ASR commonly omits the dots in ё; this does not change a
-        # dictated clinical finding, but names retain their literal spelling.
         value = value.replace("ё", "е")
     value = value.replace("≤", "<=").replace("≥", ">=")
     value = re.sub(r"(?<=\d)[,.](?=\d)", "<decimal>", value)
-    # Numeric punctuation changes meaning: 1–2 != 1.2 != 1/2; -5 != +5.
     value = value.translate(str.maketrans({"−": "-", "–": "-", "—": "-"}))
     value = re.sub(r"(?<=[^\W\d_])-(?=[^\W\d_])", " ", value)
     return " ".join(

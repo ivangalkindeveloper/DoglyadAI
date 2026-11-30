@@ -32,9 +32,9 @@ tags:
     timeout: 20000
 - tapOn:
     id: paywall.plan.base_six_months
-- assertVisible:
-    id: paywall.plan.base_six_months
-    selected: true
+- runFlow:
+    file: ../../../maestro/support/assert-selected-plan.yaml
+    env: {PLAN_ID: base_six_months}
 - assertVisible:
     id: paywall.continue
     enabled: true

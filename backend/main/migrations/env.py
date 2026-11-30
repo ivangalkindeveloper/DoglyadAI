@@ -6,7 +6,7 @@ from alembic import context
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
 
-import app.database  # noqa: F401 - register application metadata
+import app.database  # noqa: F401
 from app.core.configuration.variables import Variables
 from app.database.application_base import ApplicationBase
 

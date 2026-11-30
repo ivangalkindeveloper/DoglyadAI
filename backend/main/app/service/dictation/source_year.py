@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from app.model.ultrasound.us_voice_source_localization import USVoiceSourceLocalization
+from app.model.ultrasound.ultrasound_voice_source_localization import UltrasoundVoiceSourceLocalization
 from app.service.dictation.source_number import source_number
 
 
 def source_year(
     text: str,
     *,
-    localization: USVoiceSourceLocalization,
+    localization: UltrasoundVoiceSourceLocalization,
 ) -> int | None:
     words = (
         text.casefold()

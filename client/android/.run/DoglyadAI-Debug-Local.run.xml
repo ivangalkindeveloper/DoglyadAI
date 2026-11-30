@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="DoglyadAI-Debug-Local" type="AndroidRunConfigurationType" factoryName="Android App">
+    <module name="DoglyadAI.DoglyadAI.main" />
+    <option name="DEPLOY" value="true" />
+    <option name="MODE" value="default_activity" />
+    <option name="ACTIVITY_EXTRA_FLAGS" value="" />
+    <method v="2">
+      <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>

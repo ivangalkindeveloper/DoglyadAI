@@ -1,6 +1,6 @@
 schemaVersion: 1
 module: WorkSettings
-source: ios/Doglyad/Application/Module/WorkSettings
+source: client/ios/DoglyadAI/Application/Module/WorkSettings
 cases:
 - id: WorkSettings.patient-consent
   title: Включить и выключить запрос согласия пациента

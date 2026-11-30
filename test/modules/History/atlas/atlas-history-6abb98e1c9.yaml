@@ -11,4 +11,5 @@ tags:
     visible:
       id: regression.atlas-history-6abb98e1c9
     timeout: 15000
+- waitForAnimationToEnd
 - takeScreenshot: 06-History-6abb98e1c9

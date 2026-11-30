@@ -8,7 +8,9 @@ from app.core.application.service_dependencies import ServiceDependencies
 from app.core.http.http_header import HttpHeader
 from app.core.localization.language_code import LanguageCode
 from app.core.localization.localization_dependencies import LocalizationDependencies
-from app.model.ultrasound.us_examination_ready_made_template_response import USExaminationReadyMadeTemplateResponse
+from app.model.ultrasound.ultrasound_examination_ready_made_template_response import (
+    UltrasoundExaminationReadyMadeTemplateResponse,
+)
 from app.service.configuration.configuration_response_service import ConfigurationResponseService
 
 router = APIRouter()
@@ -16,7 +18,7 @@ router = APIRouter()
 
 @router.get(
     "/ready_made_list",
-    response_model=list[USExaminationReadyMadeTemplateResponse],
+    response_model=list[UltrasoundExaminationReadyMadeTemplateResponse],
 )
 async def ready_made_list(
     response: Response,
@@ -32,7 +34,7 @@ async def ready_made_list(
             LocalizationDependencies.language,
         ),
     ],
-) -> list[USExaminationReadyMadeTemplateResponse]:
+) -> list[UltrasoundExaminationReadyMadeTemplateResponse]:
     response.headers[HttpHeader.CONTENT_LANGUAGE.value] = language.value
     response.headers[HttpHeader.VARY.value] = HttpHeader.ACCEPT_LANGUAGE.value
     return service.ready_made_templates(

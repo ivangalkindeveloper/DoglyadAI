@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""security-check — a Doglyad guard hook keeping secrets and Xcode noise out of git.
+"""security-check — a DoglyadAI guard hook keeping secrets and Xcode noise out of git.
 
 Registered by the generated Codex and Claude PreToolUse adapters. It intercepts
 staging and commit commands and blocks them (exit 2) when forbidden files would
@@ -30,15 +30,17 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# Forbidden path patterns (matched against the full file path in the repository).
 DENY_PATTERNS: list[tuple[str, str]] = [
     (r"(^|/)(backend/(main|inference)|deploy)/secrets(/|$)", "service secrets"),
     (r"(^|/)\.env(\.|$)", "backend environment secrets (.env)"),
+    (r"(^|/)google-services\.json$", "Android Firebase configuration"),
+    (r"(^|/)client/android/(config|firebase)(/|$)", "Android local configuration"),
+    (r"(^|/)local\.properties$", "Android local configuration"),
     (r"(^|/)GoogleService-Info\.plist$", "Firebase configuration"),
     (r"(^|/)Config/[^/]*\.xcconfig$", "build configuration (BASE_URL, keys)"),
     (r"\.xcuserstate$", "Xcode user-state noise"),
     (r"(^|/)xcschememanagement\.plist$", "Xcode scheme-management noise"),
-    (r"DoglyadNeuralModel/Resources/", "MLX model weights"),
+    (r"DoglyadAINeuralModel/Resources/", "MLX model weights"),
     (r"\.(pem|p8|p12|keystore|jks)$", "private key or certificate"),
     (r"(^|/)id_rsa(\.|$)", "private SSH key"),
     (r"(^|/)(secrets?|credentials?)\.(json|ya?ml|txt)$", "secrets file"),
@@ -75,7 +77,6 @@ def porcelain_paths() -> list[str]:
     bulk staging would capture."""
     paths: list[str] = []
     for line in run_git(["status", "--porcelain"]):
-        # Format: XY <path>, or XY <old> -> <new> for renames.
         rest = line[3:] if len(line) > 3 else line
         if " -> " in rest:
             rest = rest.split(" -> ", 1)[1]
@@ -140,7 +141,6 @@ def main() -> int:
 
     root = repo_root()
 
-    # Candidates for landing in the commit: {path: reason}.
     flagged: dict[str, str] = {}
 
     def flag(path: str) -> None:
@@ -149,17 +149,14 @@ def main() -> int:
         if reason and exists_in_worktree(path, root):
             flagged[path] = reason
 
-    # 1. commit — whatever is already staged (`d` excludes deletions).
     if has_git_commit(command):
         for path in run_git(["diff", "--cached", "--name-only", "--diff-filter=d"]):
             flag(path)
 
-    # 2. bulk staging — everything that would be staged at once.
     if is_broad_add(command):
         for path in porcelain_paths():
             flag(path)
 
-    # 3. Explicitly named paths.
     for path in explicit_add_paths(command):
         flag(path)
 

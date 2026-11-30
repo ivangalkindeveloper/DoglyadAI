@@ -209,7 +209,6 @@ pg1-database=doglyad_database
             capture_output=True,
             check=True,
         )
-        # Backup selection uses metadata recorded in whole seconds.
         completed = max(
             item["timestamp"]["stop"] for item in json.loads(inventory)[0]["backup"]
         )
@@ -291,7 +290,6 @@ pg1-database=doglyad_database
         self.assertEqual(
             sql(recovered, "SELECT version_num FROM alembic_version;"), "0001_initial"
         )
-        # A completed replacement expires the old full copy; recover its newer WAL.
         execute("docker", "start", source)
         ready(source)
         previous_label = json.loads(inventory)[0]["backup"][0]["label"]

@@ -3,7 +3,7 @@ from __future__ import annotations
 # ruff: noqa: RUF001
 import pytest
 
-from app.model.ultrasound.us_voice_form_generation import USVoiceFormGeneration
+from app.model.ultrasound.ultrasound_voice_form_generation import UltrasoundVoiceFormGeneration
 from app.service.dictation.normalize_patient_name import normalize_patient_name
 from app.service.dictation.source_birth_date import source_birth_date
 from app.service.dictation.voice_form_validator import VoiceFormValidator
@@ -70,7 +70,7 @@ def test_name_formatting_changes_only_case(
 
 def test_source_date_overrides_wrong_model_date_and_name_retains_evidence() -> None:
     text = "Пациент сидорова анна львовна. Дата рождения: 23 0 8 2014 год."
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [
             {
                 "field_id": "patient_name",
@@ -117,7 +117,7 @@ def test_generation_grammar_rejects_noncanonical_values(
     with pytest.raises(
         ValueError,
     ):
-        USVoiceFormGeneration.model_validate(
+        UltrasoundVoiceFormGeneration.model_validate(
             [{"field_id": field, "value": value, "evidence": "source", "accuracy": "full"}],
         )
 
@@ -138,7 +138,7 @@ def test_model_clinical_value_is_retained_and_changed_content_requires_review(
 ) -> None:
     raw = "стенка 2,7 мм объём 180 мл включений нет"
     text = f"Жалобы: жалоб нет. Описание исследования: {raw}"
-    generated = USVoiceFormGeneration.model_validate(
+    generated = UltrasoundVoiceFormGeneration.model_validate(
         [{"field_id": "examination_description", "value": formatted, "evidence": raw, "accuracy": "full"}],
     )
     response = VoiceFormValidator(

@@ -68,7 +68,7 @@ class BackendEvidenceTests(unittest.TestCase):
     def test_examination_assertions_check_each_named_field_in_the_full_request(self):
         self.event["request"]["examinationData"] = {
             "patientName": "Regression Patient",
-            "usExaminationTypeId": "thyroidGland",
+            "ultrasoundExaminationTypeId": "thyroidGland",
             "isPatientPreparedForExamination": True,
         }
         expected = {"examinationData": {"isPatientPreparedForExamination": True}}
@@ -116,7 +116,9 @@ class BackendEvidenceTests(unittest.TestCase):
             verify_requests(
                 [
                     dict(
-                        method="POST", path="/v1/ultrasound/parse_transcript", status=499
+                        method="POST",
+                        path="/v1/ultrasound/parse_transcript",
+                        status=499,
                     )
                 ],
                 expected,
@@ -131,17 +133,28 @@ class BackendEvidenceTests(unittest.TestCase):
             request=dict(transcript="Edited transcript"),
         )
         expected = dict(dictationText="Edited transcript")
+        original = json.loads(
+            (
+                Path(__file__).resolve().parents[2]
+                / "backend/main/mock/ru/voice_form.json"
+            ).read_text()
+        )["transcript"]
+        recorded = {**event, "request": {"transcript": original}}
+        ordered = [recorded, event, recorded]
         self.assertEqual(
-            verify_requests([event], expected, "doglyad-regression-unit")[
+            verify_requests(ordered, expected, "doglyad-regression-unit")[
                 "dictationRequests"
             ],
-            1,
+            3,
         )
         for events in [
             [],
-            [event, event],
-            [{**event, "status": 500}],
-            [{**event, "request": {"transcript": "old text"}}],
+            [event],
+            [recorded, recorded, event],
+            [*ordered, recorded],
+            [recorded, {**event, "status": 500}, recorded],
+            [{**recorded, "truncated": True}, event, recorded],
+            [*ordered, {**event, "path": "/v1/ultrasound/parse_audio"}],
         ]:
             with self.subTest(events=events), self.assertRaises(ValueError):
                 verify_requests(events, expected, "doglyad-regression-unit")
