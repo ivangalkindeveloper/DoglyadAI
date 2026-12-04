@@ -67,7 +67,6 @@ struct ReportEmailTests {
 
         let email = try report.makeEmail(
             recipientEmail: "doctor@example.com",
-            examinationTypesById: [:],
             scanPhotoEncodingOptions: ScanPhotoEncodingOptions(
                 resizeMaxDimension: 10,
                 compressionQuality: 0.8,
@@ -79,6 +78,13 @@ struct ReportEmailTests {
 
         #expect(
             email.recipientEmail == "doctor@example.com",
+        )
+        #expect(
+            try report.shareSubject(
+                l10n: VoiceLocalizationTestSupport.l10n(
+                    code: "ru",
+                ),
+            ) == "Протокол исследования: Examination#0",
         )
         #expect(
             email.attachments.count == 1,
@@ -114,6 +120,11 @@ struct ReportEmailTests {
             JSONSerialization.jsonObject(
                 with: payload,
             ) as? [String: Any],
+        )
+        #expect(
+            json[
+                "subject",
+            ] as? String == "Examination report: Examination#0",
         )
         let attachments = try #require(
             json[

@@ -89,10 +89,10 @@ def generate() -> str:
             "        self.faults = faults",
             "    }",
         ]
-        methods = re.findall(r"func (\w+)\(([^)]*)\) async throws( -> [^\n]+)?", source)
+        methods = re.findall(r"func (\w+)\(([^)]*)\)( async throws)?( -> [^\n]+)?[ \t]*$", source, re.MULTILINE)
         if len(methods) != len(re.findall(r"\bfunc ", source)):
             raise ValueError(f"Unsupported repository signature: {path}")
-        for method, parameters, returns in methods:
+        for method, parameters, effects, returns in methods:
             args = []
             for param in parameters.split(","):
                 if not param.strip():
@@ -102,15 +102,16 @@ def generate() -> str:
                     names[-1] if names[0] == "_" else names[0] + ": " + names[-1]
                 )
             result += [
-                f"    func {method}({parameters}) async throws{returns} {{",
-                f'        try await faults.check(name: "{prop}.{method}")',
+                f"    func {method}({parameters}){effects}{returns} {{",
             ]
+            if effects:
+                result.append(f'        try await faults.check(name: "{prop}.{method}")')
             if name == "Template" and method == "getReadyMadeTemplates":
                 result.append(
                     '        if UserDefaults.standard.bool(forKey: "regressionEmptyReadyMadeTemplates") { return [] }'
                 )
             result += [
-                f"        return try await wrapped.{method}(" + ", ".join(args) + ")",
+                f"        return {'try await ' if effects else ''}wrapped.{method}(" + ", ".join(args) + ")",
                 "    }",
             ]
         result += ["}", ""]

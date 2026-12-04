@@ -73,90 +73,6 @@ object DStreamingMarkdownParser {
             .filterNot { it is LinkReferenceDefinition }
             .toList()
 
-    internal fun imageRuns(
-        node: Node,
-        style: Inline.Style =
-            Inline.Style(
-                0,
-            ),
-        link: String? = null,
-    ): List<DMarkdownInlineRun> {
-        if (node is Image)
-            return listOf(
-                DMarkdownInlineRun.Image(
-                    node.destination,
-                    inlines(
-                            node,
-                        )
-                        .joinToString(
-                            "",
-                        ) {
-                            it.text
-                        },
-                    link,
-                ),
-            )
-        if (
-            !contains(
-                node,
-            ) {
-                it is Image
-            }
-        )
-            return listOf(
-                DMarkdownInlineRun.Text(
-                    inlines(
-                        node,
-                        style,
-                        link,
-                    ),
-                ),
-            )
-        val nestedStyle =
-            when (node) {
-                is StrongEmphasis ->
-                    style.union(
-                        Inline.Style.strong,
-                    )
-                is Emphasis ->
-                    style.union(
-                        Inline.Style.emphasis,
-                    )
-                is Strikethrough ->
-                    style.union(
-                        Inline.Style.strikethrough,
-                    )
-                else -> style
-            }
-        val runs =
-            children(
-                    node,
-                )
-                .flatMap {
-                    imageRuns(
-                        it,
-                        nestedStyle,
-                        if (node is Link) node.destination
-                        else link,
-                    )
-                }
-        return runs.fold(
-            mutableListOf(),
-        ) { result, run ->
-            val previous = result.lastOrNull()
-            if (previous is DMarkdownInlineRun.Text && run is DMarkdownInlineRun.Text)
-                result[result.lastIndex] =
-                    DMarkdownInlineRun.Text(
-                        previous.inlines + run.inlines,
-                    )
-            else
-                result.add(
-                    run,
-                )
-            result
-        }
-    }
-
     internal fun inlines(
         node: Node,
         style: Inline.Style =
@@ -308,7 +224,7 @@ object DStreamingMarkdownParser {
                 !contains(
                     node,
                 ) {
-                    it is Image || it is HtmlInline
+                    it is HtmlInline
                 }
         ) {
             val kind =

@@ -10,6 +10,10 @@ final class UltrasoundDraftRepository: UltrasoundDraftRepositoryProtocol {
         self.database = database
     }
 
+    func getGeneration() -> Int {
+        database.examinationDraft.generation
+    }
+
     func getDraft() async throws -> UltrasoundExaminationDraft? {
         try await database.examinationDraft.fetchDraft { draft in
             draft.map {
@@ -21,25 +25,33 @@ final class UltrasoundDraftRepository: UltrasoundDraftRepositoryProtocol {
     }
 
     func saveForm(
+        generation: Int,
         form: UltrasoundExaminationDraftForm,
     ) async throws {
         try await database.examinationDraft.upsertDraftForm(
+            generation: generation,
             value: form.toDB(),
         )
     }
 
     func savePhotos(
+        generation: Int,
         photos: [UltrasoundExaminationScanPhoto],
         currentForm: UltrasoundExaminationDraftForm,
     ) async throws {
         let values = photos.toDraftDB()
         try await database.examinationDraft.replaceDraftPhotos(
+            generation: generation,
             values: values,
             currentForm: currentForm.toDB(),
         )
     }
 
-    func clearDraft() async throws {
-        try await database.examinationDraft.clearDraft()
+    func clearDraft(
+        generation: Int,
+    ) async throws {
+        try await database.examinationDraft.clearDraft(
+            generation: generation,
+        )
     }
 }

@@ -43,13 +43,14 @@ services:
   backend_inference:
     build: .
     ports:
-      - "${INFERENCE_BACKEND_BIND:-0.0.0.0}:${INFERENCE_BACKEND_PORT:-8100}:8000"
+      - "${INFERENCE_BACKEND_BIND:-127.0.0.1}:${INFERENCE_BACKEND_PORT:-8100}:8000"
     volumes:
       - ./secrets:/app/secrets:ro
       - ./logs:/app/logs
     env_file:
       - secrets/.env
     environment:
+      MAIN_TAILSCALE_IPS: ${MAIN_TAILSCALE_IPS:?Set main node Tailscale IPv4 addresses as a JSON array}
       VLLM_BASE_URL: http://vllm:8000
       LOG_DIR: /app/logs
       LOG_RETENTION_DAYS: 365

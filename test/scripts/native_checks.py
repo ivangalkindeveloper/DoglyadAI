@@ -73,6 +73,8 @@ REQUIRED_TESTS = [
     "PatientReadinessTests/voiceReadinessRequiresOneExplicitStatement(scenario:)",
     "PatientReadinessTests/generatedReadinessCannotInvertNegation()",
     "ScanDraftRestorationTests/restoredReadinessRemainsFalseUntilFormClear()",
+    "DatabaseClearTests/failedClinicalClearKeepsAllRecordsAndCanRetry()",
+    "DatabaseClearTests/reopeningCompletesInterruptedPreferenceResetOnlyOnce()",
     "StorageConfirmationTests/speechModelDeletionRequiresConfirmationAndCancellationKeepsTheModel()",
     "StorageConfirmationTests/speechModelConfirmationDismissesBeforeCallingBack()",
     "StorageConfirmationTests/failedDeletionDoesNotClearSharedStateAndRetryNotifiesAfterCommit()",

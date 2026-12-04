@@ -16,14 +16,14 @@ class DeliveryEvidenceTests(unittest.TestCase):
             ).read_text()
         )["report"]
         self.body = (
-            "Photo regression\n" + fixture["description"] + "\n" + fixture["conclusion"]
+            'Номер исследования\nREG-TEST\nPhoto regression\n' + fixture["description"] + "\n" + fixture["conclusion"]
         )
         self.before = dict(messages=[], rejectedCount=0, pendingFailure=False)
         self.after = dict(
             messages=[
                 dict(
                     id="new",
-                    subject="Photo regression",
+                    subject="Протокол исследования: REG-TEST",
                     body=self.body + "\n",
                     recipient="regression@example.invalid",
                     recipients=["regression@example.invalid"],
@@ -59,6 +59,7 @@ class DeliveryEvidenceTests(unittest.TestCase):
 
     def test_wrong_content_transport_attachment_or_retry_cannot_pass(self):
         for key, value in [
+            ("subject", "Протокол исследования: OTHER"),
             ("recipient", "wrong@example.invalid"),
             ("tls", False),
             ("authenticated", False),
@@ -88,9 +89,9 @@ class DeliveryEvidenceTests(unittest.TestCase):
                 / "backend/main/config/development/ru/l10n_application.json"
             ).read_text()
         )
-        model = self.body.split("\n", 1)[1]
+        model = self.body.split("\n", 3)[3]
         self.after["messages"][0]["body"] = (
-            "Photo regression\n\n"
+            "Номер исследования\nREG-TEST\nPhoto regression\n\n"
             + catalog["reportActualModelResponseTitle"]
             + "\n"
             + model

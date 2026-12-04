@@ -36,7 +36,7 @@ def main() -> int:
     for name in ("start.py", "host_profile.py", "compose_document.py", "start.sh"):
         files[name] = (source / name).read_text()
     files[".env.example"] = (
-        "INFERENCE_BACKEND_IMAGE=\nINFERENCE_BACKEND_BIND=\nINFERENCE_BACKEND_PORT=8100\n"
+        "INFERENCE_BACKEND_IMAGE=\nINFERENCE_BACKEND_BIND=\nINFERENCE_BACKEND_PORT=8100\nMAIN_TAILSCALE_IPS=\n"
     )
     if args.is_check:
         for name, content in files.items():

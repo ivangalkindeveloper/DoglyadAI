@@ -1,9 +1,19 @@
+{
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 120s
+			idle 2m
+		}
+	}
+}
+
 {$DOMAIN} {
-    @billing path /payments/return /webhooks/apple /webhooks/robokassa
-    handle @billing {
-        reverse_proxy billing_gateway:8000
-    }
-    handle {
-        reverse_proxy backend_main:8000
-    }
+	@billing path /payments/return /webhooks/apple /webhooks/robokassa
+	handle @billing {
+		reverse_proxy billing_gateway:8000
+	}
+	handle {
+		reverse_proxy backend_main:8000
+	}
 }

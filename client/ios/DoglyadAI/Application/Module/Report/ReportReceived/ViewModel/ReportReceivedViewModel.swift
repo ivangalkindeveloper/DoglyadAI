@@ -341,7 +341,6 @@ final class ReportReceivedViewModel: DModuleViewModel<any ReportReceivedStatePro
             try await self.container.userSettingsRepository.sendEmail(
                 email: report.makeEmail(
                     recipientEmail: userEmail,
-                    examinationTypesById: self.container.ultrasoundExaminationTypesById,
                     scanPhotoEncodingOptions: ScanPhotoEncodingOptions(
                         resizeMaxDimension: ultrasoundConfig.scanPhotoResizeMaxDimension,
                         compressionQuality: ultrasoundConfig.scanPhotoCompressionQuality,

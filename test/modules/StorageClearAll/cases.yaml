@@ -7,14 +7,18 @@ cases:
   profiles:
   - pro
   preconditions:
-  - Есть история, шаблоны, настройки и принятый onboarding
+  - Сохранены протокол, шаблон, черновик с фото и рабочая почта. Пользователь прошёл onboarding.
   steps:
+  - action: В нативном тесте вызвать ошибку записи при полной очистке
+    expect: После повторного открытия базы протокол, шаблон, черновик с фото и рабочая почта доступны. Очистку можно повторить.
   - action: Подтвердить полную очистку
     expect: Приложение возвращается к onboarding; локальные данные и настройки удалены согласно контракту
       StorageRepository.
   - action: Перезапустить приложение
     expect: Onboarding остаётся обязательным; удалённые данные не восстанавливаются сами; серверная платёжная
       история не удалена.
+  - action: В нативном тесте iOS восстановить прежние настройки после очистки базы и снова открыть базу
+    expect: Приложение завершает сброс настроек. При следующем запуске новые настройки сохраняются.
   covers:
   - onTapConfirm
   automation:
@@ -23,6 +27,8 @@ cases:
     - e2e-storageclearall-clear-all
     nativeTests:
     - HistoryTests/historyClearRemovesOwnedAndLegacyOrphanRecordsButKeepsTemplates()
+    - DatabaseClearTests/failedClinicalClearKeepsAllRecordsAndCanRetry()
+    - DatabaseClearTests/reopeningCompletesInterruptedPreferenceResetOnlyOnce()
 - id: StorageClearAll.cancel
   title: Отменить полную очистку
   profiles:

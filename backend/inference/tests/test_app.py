@@ -7,6 +7,7 @@ import re
 import httpx
 import pytest
 from fastapi import FastAPI
+from fastapi.testclient import TestClient
 
 from app.core.variables import Variables
 from app.error import ApiError
@@ -130,19 +131,21 @@ def test_generation_is_behind_app_check(
     assert verify_app_check in dependencies
 
 
-def test_missing_token_is_rejected() -> None:
-    from app.core.verify_app_check import verify_app_check
-
-    with pytest.raises(
-        ApiError,
-    ) as error:
-        asyncio.run(
-            verify_app_check(
-                None,
-            ),
+def test_missing_token_is_rejected(
+    app: FastAPI,
+) -> None:
+    client = TestClient(
+        app,
+    )
+    try:
+        response = client.post(
+            "/v1/generation",
+            json={},
         )
-
-    assert error.value.status_code == 401
+    finally:
+        client.close()
+    assert response.status_code == 401
+    assert response.json()["code"] == "missingAppCheckToken"
 
 
 def test_generate_rejects_another_model(
@@ -316,3 +319,91 @@ def test_generate_omits_optional_fields_and_accepts_plain_text(
             }
         ],
     }
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["/v1/generation", "/v1/generation/stream"],
+)
+@pytest.mark.parametrize(
+    "peer, expected",
+    [("100.64.0.11", 200), ("100.64.0.12", 403)],
+)
+def test_generation_requires_configured_connection_peer(
+    app: FastAPI,
+    path: str,
+    peer: str,
+    expected: int,
+) -> None:
+    from unittest.mock import Mock, patch
+
+    from app.service.vllm_service import VLLMService
+
+    async def run() -> None:
+        engine = Mock(
+            return_value=vllm_stream_response(
+                "fixture result",
+            ),
+        )
+        async with (
+            httpx.AsyncClient(
+                transport=httpx.MockTransport(
+                    engine,
+                ),
+            ) as upstream,
+            httpx.AsyncClient(
+                transport=httpx.ASGITransport(
+                    app=app,
+                    client=(peer, 1234),
+                ),
+                base_url="http://test",
+            ) as client,
+        ):
+            app.state.vllm_service = VLLMService(
+                upstream,
+                app.state.variables,
+                app.state.server_config,
+            )
+            with patch(
+                "app.core.verify_app_check.app_check.verify_token",
+                return_value={"sub": "fixture"},
+            ) as verify:
+                response = await client.post(
+                    path,
+                    json={"modelId": "example/served-model", "prompt": "Synthetic input"},
+                    headers={"X-Firebase-AppCheck": "fixture", "X-Forwarded-For": "100.64.0.11"},
+                )
+            assert response.status_code == expected
+            if expected == 403:
+                verify.assert_not_called()
+                engine.assert_not_called()
+            else:
+                verify.assert_called_once_with(
+                    "fixture",
+                )
+                engine.assert_called_once()
+                assert "fixture result" in response.text
+
+    asyncio.run(
+        run(),
+    )
+
+
+@pytest.mark.parametrize(
+    "addresses",
+    [[], ["0.0.0.0"], ["192.168.1.1"], ["100.64.0.0/10"]],
+)
+def test_main_addresses_require_individual_tailscale_nodes(
+    monkeypatch: pytest.MonkeyPatch,
+    addresses: list[str],
+) -> None:
+    monkeypatch.setenv(
+        "MAIN_TAILSCALE_IPS",
+        json.dumps(
+            addresses,
+        ),
+    )
+    with pytest.raises(
+        ValueError,
+    ):
+        Variables()

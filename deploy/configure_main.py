@@ -236,6 +236,7 @@ def configure_main(root: Path, *, is_check_only: bool = False) -> None:
     if backups.is_symlink() or (backups / "repository").is_symlink():
         raise ValueError("Backup storage must not be a symlink")
     backups.mkdir(mode=0o700, exist_ok=True)
+    os.chown(backups, 0, 0)
     backups.chmod(0o700)
     repository = backups / "repository"
     repository.mkdir(mode=0o700, exist_ok=True)
@@ -319,8 +320,27 @@ def configure_main(root: Path, *, is_check_only: bool = False) -> None:
         "database_migrate",
         timeout=900,
     )
-    _run("bash", "main-compose.sh", "up", "-d", "--no-deps", *SERVICES)
+    _run(
+        "bash",
+        "main-compose.sh",
+        "up",
+        "-d",
+        "--force-recreate",
+        "--no-deps",
+        *SERVICES,
+    )
     _run("bash", "main-compose.sh", "up", "-d", "caddy")
+    _run(
+        "bash",
+        "main-compose.sh",
+        "exec",
+        "-T",
+        "caddy",
+        "caddy",
+        "reload",
+        "--config",
+        "/etc/caddy/Caddyfile",
+    )
     _run("systemctl", "enable", "--now", *TIMERS)
     _run("systemctl", "start", "doglyad-database-status.service", timeout=300)
     print(f"Main {environment}: database, migrations and backup timers initialized")

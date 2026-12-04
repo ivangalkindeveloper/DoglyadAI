@@ -11,7 +11,9 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from appstoreserverlibrary.models.Environment import Environment
-from sqlalchemy import case, func, or_, select, update
+from appstoreserverlibrary.models.JWSTransactionDecodedPayload import JWSTransactionDecodedPayload
+from appstoreserverlibrary.models.Status import Status
+from sqlalchemy import case, func, literal, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.configuration.configuration import Configuration
@@ -244,6 +246,14 @@ class SubscriptionService:
                     BillingSubscriptionDB.is_revoked.is_(
                         False,
                     ),
+                    or_(
+                        literal(
+                            self._variables.is_apple_sandbox_enabled,
+                        ),
+                        BillingSubscriptionDB.apple_environment.is_distinct_from(
+                            Environment.SANDBOX.value,
+                        ),
+                    ),
                     BillingSubscriptionDB.starts_at <= now,
                     BillingSubscriptionDB.paid_until > now,
                 )
@@ -331,6 +341,14 @@ class SubscriptionService:
                     BillingSubscriptionDB.owner_id == owner_id,
                     BillingSubscriptionDB.is_revoked.is_(
                         False,
+                    ),
+                    or_(
+                        literal(
+                            self._variables.is_apple_sandbox_enabled,
+                        ),
+                        BillingSubscriptionDB.apple_environment.is_distinct_from(
+                            Environment.SANDBOX.value,
+                        ),
                     ),
                     BillingSubscriptionDB.starts_at <= now,
                     BillingSubscriptionDB.paid_until > now,
@@ -1603,7 +1621,7 @@ class SubscriptionService:
         transaction, environment = await self._apple.transaction(
             signed,
         )
-        if environment is Environment.SANDBOX and not self._variables.is_apple_sandbox_allowed:
+        if environment is Environment.SANDBOX and not self._variables.is_apple_sandbox_enabled:
             raise BillingPurchaseError()
         original_id = str(
             transaction.originalTransactionId or "",
@@ -1614,6 +1632,10 @@ class SubscriptionService:
             owner_id,
             original_id,
             environment,
+            original_owner=self._apple.owner_id(
+                transaction,
+            ),
+            purchase=transaction,
         )
 
     async def _sync_apple_state(
@@ -1621,40 +1643,67 @@ class SubscriptionService:
         owner_id: str,
         original_id: str,
         environment: Environment,
+        *,
+        original_owner: str,
+        purchase: JWSTransactionDecodedPayload | None = None,
     ) -> BillingIdentityResponse | None:
-        current, renewal = await self._apple.current(
-            original_id,
-            environment,
-        )
-        product_id = str(
-            current.productId or "",
-        )
-        product_tier = next(
-            (
-                tier
-                for tier in self._catalog.root
-                if any(
-                    (product.id == product_id for product in tier.products),
-                )
-            ),
-            None,
-        )
-        if (
-            not current.expiresDate
-            or str(
-                current.originalTransactionId,
-            )
-            != original_id
-        ):
-            raise BillingPurchaseError()
-        original_owner = self._apple.owner_id(
-            current,
-        )
         restored: BillingIdentityResponse | None = None
         async with self.database.session() as session, session.begin():
             await self.database.lock_owner(
                 session,
                 original_owner,
+            )
+            current, renewal, status = await self._apple.current(
+                original_id,
+                environment,
+            )
+            product_id = str(
+                current.productId or "",
+            )
+            product_tier = next(
+                (
+                    tier
+                    for tier in self._catalog.root
+                    if any(
+                        (product.id == product_id for product in tier.products),
+                    )
+                ),
+                None,
+            )
+            if (
+                not current.expiresDate
+                or str(
+                    current.originalTransactionId,
+                )
+                != original_id
+            ):
+                raise BillingPurchaseError()
+            if (
+                self._apple.owner_id(
+                    current,
+                )
+                != original_owner
+            ):
+                raise BillingPurchaseError()
+            is_restoring = owner_id != original_owner
+            is_current_purchase = (
+                purchase is not None
+                and status == Status.ACTIVE
+                and bool(
+                    purchase.transactionId,
+                )
+                and purchase.transactionId == current.transactionId
+                and purchase.productId == product_id
+                and purchase.revocationDate is None
+                and current.revocationDate is None
+                and min(
+                    purchase.expiresDate or 0,
+                    current.expiresDate,
+                )
+                > datetime.now(
+                    UTC,
+                ).timestamp()
+                * 1000
             )
             subscription = await session.scalar(
                 select(
@@ -1667,6 +1716,11 @@ class SubscriptionService:
                 )
                 .with_for_update(),
             )
+            if subscription is None:
+                if purchase is None:
+                    return None
+                if is_restoring:
+                    raise BillingPurchaseError()
             if product_tier is None:
                 if subscription is None or subscription.plan_id != product_id:
                     raise BillingPurchaseError()
@@ -1674,13 +1728,11 @@ class SubscriptionService:
             else:
                 entitlement = product_tier.id
             if subscription is None:
-                if original_owner != owner_id:
-                    raise BillingPurchaseError()
                 subscription = BillingSubscriptionDB(
                     id=str(
                         uuid4(),
                     ),
-                    owner_id=owner_id,
+                    owner_id=original_owner,
                     source="apple",
                     apple_environment=environment.value,
                     external_id=original_id,
@@ -1694,16 +1746,22 @@ class SubscriptionService:
                 )
             elif subscription.owner_id != original_owner:
                 raise BillingPurchaseError()
-            elif (
-                subscription.owner_id != owner_id
-                and not current.revocationDate
-                and int(
-                    current.expiresDate,
+            confirmation: BillingEventDB | None = None
+            if is_current_purchase:
+                confirmation_id = f"apple-owner:{subscription.id}"
+                confirmation = await session.get(
+                    BillingEventDB,
+                    confirmation_id,
                 )
-                > int(
-                    self._now().timestamp() * 1000,
-                )
-            ):
+                if confirmation is None and not is_restoring:
+                    session.add(
+                        BillingEventDB(
+                            id=confirmation_id,
+                            source="apple",
+                            received_at=self._now(),
+                        ),
+                    )
+            if is_restoring and is_current_purchase and confirmation is not None:
                 token = secrets.token_urlsafe(
                     48,
                 )
@@ -1721,44 +1779,66 @@ class SubscriptionService:
                     ),
                     accessToken=token,
                 )
-            expiry = max(
-                int(
-                    current.expiresDate,
-                ),
-                int(
-                    renewal.gracePeriodExpiresDate or 0,
-                ),
+            expiry = int(
+                current.expiresDate,
             )
-            subscription.paid_until = datetime.fromtimestamp(
+            if status == Status.BILLING_GRACE_PERIOD:
+                expiry = max(
+                    expiry,
+                    int(
+                        renewal.gracePeriodExpiresDate or 0,
+                    ),
+                )
+            paid_until = datetime.fromtimestamp(
                 expiry / 1000,
                 UTC,
             ).replace(
                 microsecond=0,
             )
-            subscription.is_revoked = current.revocationDate is not None
+            if status not in (Status.ACTIVE, Status.BILLING_GRACE_PERIOD):
+                paid_until = min(
+                    paid_until,
+                    self._now(),
+                )
+            subscription.paid_until = paid_until
+            subscription.is_revoked = current.revocationDate is not None or status == Status.REVOKED
             subscription.is_auto_renewing = renewal.autoRenewStatus == 1
             subscription.plan_id = product_id
             subscription.entitlement = entitlement
             subscription.updated_at = self._now()
+        if is_restoring and restored is None:
+            raise BillingPurchaseError()
         return restored
 
     async def apple_notification(
         self,
         signed: str,
     ) -> None:
-        notification, _ = await self._apple.notification(
+        notification, environment = await self._apple.notification(
             signed,
         )
         data = notification.data
         if data and data.signedTransactionInfo:
-            transaction, _ = await self._apple.transaction(
+            transaction, transaction_environment = await self._apple.transaction(
                 data.signedTransactionInfo,
             )
-            await self.sync_apple(
-                self._apple.owner_id(
-                    transaction,
-                ),
-                data.signedTransactionInfo,
+            if environment != transaction_environment or (
+                environment is Environment.SANDBOX and not self._variables.is_apple_sandbox_enabled
+            ):
+                raise BillingPurchaseError()
+            original_id = str(
+                transaction.originalTransactionId or "",
+            )
+            if not original_id:
+                raise BillingPurchaseError()
+            owner = self._apple.owner_id(
+                transaction,
+            )
+            await self._sync_apple_state(
+                owner,
+                original_id,
+                environment,
+                original_owner=owner,
             )
 
     async def tick(
@@ -2066,6 +2146,14 @@ class SubscriptionService:
                     )
                     .where(
                         BillingSubscriptionDB.source == "apple",
+                        or_(
+                            literal(
+                                self._variables.is_apple_sandbox_enabled,
+                            ),
+                            BillingSubscriptionDB.apple_environment.is_distinct_from(
+                                Environment.SANDBOX.value,
+                            ),
+                        ),
                         BillingSubscriptionDB.updated_at
                         < self._now()
                         - timedelta(
@@ -2084,13 +2172,12 @@ class SubscriptionService:
             environment = Environment(
                 subscription.apple_environment,
             )
-            if environment is Environment.SANDBOX and not self._variables.is_apple_sandbox_allowed:
-                continue
             try:
                 await self._sync_apple_state(
                     subscription.owner_id,
                     subscription.external_id,
                     environment,
+                    original_owner=subscription.owner_id,
                 )
             except (BillingPurchaseError, BillingUnavailableError):
                 logging.getLogger(

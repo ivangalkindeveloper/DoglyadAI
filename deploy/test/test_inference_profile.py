@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -234,6 +235,76 @@ class InferenceProfileTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     HostProfile(data, self.profile.server_config)
 
+    def test_inference_image_uses_socket_peer(self) -> None:
+        dockerfile = DIRECTORY.parents[1] / "backend/inference/Dockerfile"
+        command = next(
+            line.removeprefix("CMD ")
+            for line in dockerfile.read_text().splitlines()
+            if line.startswith("CMD ")
+        )
+        arguments = json.loads(command)
+        self.assertIn("--no-proxy-headers", arguments)
+        self.assertNotIn("--proxy-headers", arguments)
+        self.assertNotIn("--forwarded-allow-ips", arguments)
+
+    @unittest.skipUnless(shutil.which("docker"), "Docker Compose CLI is not installed")
+    def test_source_compose_defaults_to_loopback_and_keeps_engines_private(
+        self,
+    ) -> None:
+        root = Path(self.temporary.name)
+        (root / "secrets").mkdir()
+        (root / "secrets/.env").write_text("")
+        (root / "secrets/.env.development").write_text("")
+        environment = root / ".env"
+        environment.write_text(
+            'MAIN_TAILSCALE_IPS=["100.64.0.11"]\nSERVED_MODEL_ID=example/model\nHF_TOKEN=fixture\n'
+        )
+        for role in ("main", "inference"):
+            manifest = DIRECTORY.parents[1] / "backend" / role / "docker-compose.yml"
+            result = subprocess.run(
+                [
+                    "docker",
+                    "compose",
+                    "--env-file",
+                    str(environment),
+                    "--project-directory",
+                    str(root),
+                    "-f",
+                    str(manifest),
+                    "config",
+                    "--format",
+                    "json",
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+                env={
+                    key: value
+                    for key, value in os.environ.items()
+                    if key
+                    not in {
+                        "BACKEND_BIND",
+                        "INFERENCE_BACKEND_BIND",
+                        "ENV_FILE",
+                        "MAIN_TAILSCALE_IPS",
+                    }
+                },
+            )
+            services = json.loads(result.stdout)["services"]
+            self.assertEqual(
+                services["backend_" + role]["ports"][0]["host_ip"], "127.0.0.1"
+            )
+            if role == "inference":
+                self.assertFalse(services["vllm"].get("ports"))
+                self.assertEqual(
+                    json.loads(
+                        services["backend_inference"]["environment"][
+                            "MAIN_TAILSCALE_IPS"
+                        ]
+                    ),
+                    ["100.64.0.11"],
+                )
+
     @unittest.skipUnless(shutil.which("docker"), "Docker Compose CLI is not installed")
     def test_docker_compose_accepts_generated_arm64_and_amd64_stacks(self) -> None:
         for name in ["dgx-spark", "medgemma-4b-amd64"]:
@@ -257,6 +328,7 @@ class InferenceProfileTests(unittest.TestCase):
                 "INFERENCE_BACKEND_IMAGE=sha256:"
                 + "a" * 64
                 + "\nINFERENCE_BACKEND_BIND=100.64.0.10\n"
+                + 'MAIN_TAILSCALE_IPS=["100.64.0.11"]\n'
             )
             result = subprocess.run(
                 [
@@ -281,6 +353,10 @@ class InferenceProfileTests(unittest.TestCase):
                 json.loads(backend["environment"]["VLLM_ENDPOINTS"]), profile.endpoints
             )
             self.assertEqual(backend["ports"][0]["host_ip"], "100.64.0.10")
+            self.assertEqual(
+                json.loads(backend["environment"]["MAIN_TAILSCALE_IPS"]),
+                ["100.64.0.11"],
+            )
             for service in profile.models.values():
                 self.assertFalse(resolved["services"][service].get("ports"))
 

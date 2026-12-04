@@ -10,18 +10,62 @@ enum DStreamingMarkdownParser {
     static func parse(
         markdown: String,
     ) -> [DStreamingMarkdownBlock.Content] {
-        guard !markdown.isEmpty else {
+        guard !markdown.isEmpty, let document = makeDocument(
+            markdown: markdown,
+        ) else {
             return []
         }
+        defer {
+            cmark_node_free(
+                document,
+            )
+        }
+        return children(
+            of: document,
+        ).flatMap {
+            blocks(
+                from: $0,
+            )
+        }
+    }
+
+    static func markdownWithoutImages(
+        markdown: String,
+    ) -> String {
+        guard markdown.range(
+            of: "![",
+            options: .literal,
+        ) != nil else {
+            return markdown
+        }
+        guard let document = makeDocument(
+            markdown: markdown,
+        ) else {
+            return ""
+        }
+        defer {
+            cmark_node_free(
+                document,
+            )
+        }
+        guard removeImages(
+            from: document,
+        ) else {
+            return markdown
+        }
+        return serialized(
+            node: document,
+        )
+    }
+
+    private static func makeDocument(
+        markdown: String,
+    ) -> Node? {
         cmark_gfm_core_extensions_ensure_registered()
         guard let parser = cmark_parser_new(
             CMARK_OPT_DEFAULT,
         ) else {
-            return [Content(
-                kind: .fallback,
-                markdown: markdown,
-                inlines: [],
-            )]
+            return nil
         }
         defer {
             cmark_parser_free(
@@ -43,27 +87,41 @@ enum DStreamingMarkdownParser {
             markdown,
             markdown.utf8.count,
         )
-        guard let document = cmark_parser_finish(
+        return cmark_parser_finish(
             parser,
-        ) else {
-            return [Content(
-                kind: .fallback,
-                markdown: markdown,
-                inlines: [],
-            )]
+        )
+    }
+
+    private static func removeImages(
+        from node: Node,
+    ) -> Bool {
+        var isChanged = false
+        for child in children(
+            of: node,
+        ) {
+            if removeImages(
+                from: child,
+            ) {
+                isChanged = true
+            }
+            if cmark_node_get_type(
+                child,
+            ) == CMARK_NODE_IMAGE {
+                for label in children(
+                    of: child,
+                ) {
+                    cmark_node_insert_before(
+                        child,
+                        label,
+                    )
+                }
+                cmark_node_free(
+                    child,
+                )
+                isChanged = true
+            }
         }
-        defer {
-            cmark_node_free(
-                document,
-            )
-        }
-        return children(
-            of: document,
-        ).flatMap {
-            blocks(
-                from: $0,
-            )
-        }
+        return isChanged
     }
 
     private static func blocks(
@@ -135,7 +193,7 @@ enum DStreamingMarkdownParser {
             type,
         ), !contains(
             node: node,
-            types: ["image", "html_inline"],
+            types: ["html_inline"],
         ) {
             let isHeading = type == "heading"
             return [Content(

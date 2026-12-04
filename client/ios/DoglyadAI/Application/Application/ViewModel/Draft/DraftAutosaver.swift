@@ -96,6 +96,12 @@ final class DraftAutosaver<Draft> {
                     try await operation()
                     pendingWrites.removeFirst()
                     lastError = nil
+                } catch let error as CancellationError {
+                    if Task.isCancelled {
+                        return
+                    }
+                    pendingWrites.removeFirst()
+                    lastError = error
                 } catch {
                     lastError = error
                     onFailure?(

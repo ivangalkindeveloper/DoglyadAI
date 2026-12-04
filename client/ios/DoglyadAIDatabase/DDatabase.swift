@@ -3,59 +3,82 @@ import Foundation
 import SwiftData
 
 public final class DDatabase: DDatabaseProtocol {
+    static let reportModels: [any PersistentModel.Type] = [
+        UltrasoundExaminationReportDB.self,
+        UltrasoundExaminationDataDB.self,
+        SettingsAIDB.self,
+        UltrasoundExaminationScanPhotoDB.self,
+        UltrasoundExaminationModelReportDB.self,
+        UltrasoundExaminationPhotoRemarksDB.self,
+        UltrasoundExaminationPhotoRemarkPointDB.self,
+        UltrasoundReportGenerationDB.self,
+    ]
+    static let draftModels: [any PersistentModel.Type] = [
+        UltrasoundExaminationDraftDB.self,
+        UltrasoundExaminationDraftPhotoDB.self,
+    ]
+    static let clinicalModels = reportModels + [UltrasoundExaminationTemplateDB.self] + draftModels
+    private static let appliedResetKey = "DoglyadAI.appliedClinicalResetID"
+    private let defaultsLock = NSLock()
     private let defaults: UserDefaults
-    private(set) var container: ModelContainer
+    let container: ModelContainer
     public let examinationReports: DExaminationReportsStore
     public let examinationTemplates: DExaminationTemplatesStore
     public let examinationDraft: DExaminationDraftStore
 
-    public init(
+    public convenience init(
         defaults: UserDefaults = .standard,
         isStoredInMemoryOnly: Bool = false,
     ) throws {
         let schema = Schema(
-            [
-                SettingsAIDB.self,
-                UltrasoundExaminationReportDB.self,
-                UltrasoundExaminationDataDB.self,
-                UltrasoundExaminationScanPhotoDB.self,
-                UltrasoundExaminationModelReportDB.self,
-                UltrasoundReportGenerationDB.self,
-                UltrasoundExaminationPhotoRemarksDB.self,
-                UltrasoundExaminationPhotoRemarkPointDB.self,
-                UltrasoundExaminationTemplateDB.self,
-                UltrasoundExaminationDraftDB.self,
-                UltrasoundExaminationDraftPhotoDB.self,
-            ],
+            Self.clinicalModels + [ClinicalDataResetDB.self],
         )
-        self.defaults = defaults
-        container = try ModelContainer(
-            for: schema,
-            configurations: ModelConfiguration(
-                schema: schema,
-                isStoredInMemoryOnly: isStoredInMemoryOnly,
+        try self.init(
+            defaults: defaults,
+            container: ModelContainer(
+                for: schema,
+                configurations: ModelConfiguration(
+                    schema: schema,
+                    isStoredInMemoryOnly: isStoredInMemoryOnly,
+                ),
             ),
-        )
-        examinationReports = DExaminationReportsStore(
-            modelContainer: container,
-        )
-        examinationTemplates = DExaminationTemplatesStore(
-            modelContainer: container,
-        )
-        examinationDraft = DExaminationDraftStore(
-            modelContainer: container,
         )
     }
 
-    public func clearAll() async throws {
-        try await examinationReports.clearAllExaminationReports()
-        try await examinationTemplates.clearAllExaminationTemplates()
-        try await examinationDraft.clearDraft()
-        for key in DKeyValueKey.allCases {
-            removeValue(
-                key: key,
+    init(
+        defaults: UserDefaults,
+        container: ModelContainer,
+    ) throws {
+        self.defaults = defaults
+        self.container = container
+        let draftStore = DExaminationDraftStore(
+            modelContainer: container,
+        )
+        examinationReports = DExaminationReportsStore(
+            sharing: draftStore,
+        )
+        examinationTemplates = DExaminationTemplatesStore(
+            sharing: draftStore,
+        )
+        examinationDraft = draftStore
+        if let reset = try ModelContext(
+            container,
+        ).fetch(
+            FetchDescriptor<ClinicalDataResetDB>(),
+        ).first {
+            finishPreferenceReset(
+                id: reset.id,
             )
         }
+    }
+
+    public func clearAll() async throws {
+        try await clearAll(
+            draftStore: examinationDraft,
+            save: {
+                try $0.save()
+            },
+        )
     }
 
     public func getAcceptedLegalDocumentDate() throws -> Date? {
@@ -74,19 +97,21 @@ public final class DDatabase: DDatabaseProtocol {
         documentDate: Date,
         acceptedAt: Date,
     ) {
-        setValue(
-            value: documentDate.timeIntervalSince1970,
-            key: .acceptedLegalDocumentDate,
-        )
-        setValue(
-            value: acceptedAt.timeIntervalSince1970,
-            key: .legalAcceptedAt,
-        )
+        defaultsLock.withLock {
+            defaults.set(
+                documentDate.timeIntervalSince1970,
+                forKey: DKeyValueKey.acceptedLegalDocumentDate.rawValue,
+            )
+            defaults.set(
+                acceptedAt.timeIntervalSince1970,
+                forKey: DKeyValueKey.legalAcceptedAt.rawValue,
+            )
+        }
     }
 
     public func getSettingsAIData() throws -> Data? {
-        guard let value = defaults.object(
-            forKey: DKeyValueKey.settingsAI.rawValue,
+        guard let value = value(
+            for: .settingsAI,
         ) else {
             return nil
         }
@@ -164,8 +189,8 @@ public final class DDatabase: DDatabaseProtocol {
     }
 
     public func getRecentUltrasoundExaminationTypeIds() throws -> [String] {
-        guard let value = defaults.object(
-            forKey: DKeyValueKey.recentUltrasoundExaminationTypeIds.rawValue,
+        guard let value = value(
+            for: .recentUltrasoundExaminationTypeIds,
         ) else {
             return []
         }
@@ -187,8 +212,9 @@ public final class DDatabase: DDatabaseProtocol {
     }
 
     public func getIsPhotoRemarks() throws -> Bool {
-        try getUserSettingsFlag(
+        try getBool(
             key: .isPhotoRemarks,
+            defaultValue: true,
         )
     }
 
@@ -202,8 +228,9 @@ public final class DDatabase: DDatabaseProtocol {
     }
 
     public func getIsDescriptionRemarks() throws -> Bool {
-        try getUserSettingsFlag(
+        try getBool(
             key: .isDescriptionRemarks,
+            defaultValue: true,
         )
     }
 
@@ -217,8 +244,9 @@ public final class DDatabase: DDatabaseProtocol {
     }
 
     public func getIsRemarksVisible() throws -> Bool {
-        try getUserSettingsFlag(
+        try getBool(
             key: .isRemarksVisible,
+            defaultValue: true,
         )
     }
 
@@ -253,8 +281,9 @@ public final class DDatabase: DDatabaseProtocol {
     }
 
     public func getIsNeedPatientConsent() throws -> Bool {
-        try getUserSettingsFlag(
+        try getBool(
             key: .isNeedPatientConsent,
+            defaultValue: true,
         )
     }
 
@@ -268,13 +297,9 @@ public final class DDatabase: DDatabaseProtocol {
     }
 
     public func getIsRecommendationsIncluded() throws -> Bool {
-        guard defaults.object(
-            forKey: DKeyValueKey.isRecommendationsIncluded.rawValue,
-        ) != nil else {
-            return true
-        }
-        return try getBool(
+        try getBool(
             key: .isRecommendationsIncluded,
+            defaultValue: true,
         )
     }
 
@@ -287,13 +312,74 @@ public final class DDatabase: DDatabaseProtocol {
         )
     }
 
+    func clearAll(
+        draftStore: isolated DExaminationDraftStore,
+        save: @Sendable (ModelContext) throws -> Void,
+    ) throws {
+        let context = try ModelContext.prepareDeletion(
+            of: Self.clinicalModels,
+            in: draftStore.modelContainer,
+        )
+        let id = UUID()
+        if let reset = try context.fetch(
+            FetchDescriptor<ClinicalDataResetDB>(),
+        ).first {
+            reset.id = id
+        } else {
+            context.insert(
+                ClinicalDataResetDB(
+                    id: id,
+                ),
+            )
+        }
+        try save(
+            context,
+        )
+        finishPreferenceReset(
+            id: id,
+        )
+        draftStore.advanceGeneration()
+    }
+
+    private func finishPreferenceReset(
+        id: UUID,
+    ) {
+        defaultsLock.withLock {
+            guard defaults.string(
+                forKey: Self.appliedResetKey,
+            ) != id.uuidString else {
+                return
+            }
+            for key in DKeyValueKey.allCases {
+                defaults.removeObject(
+                    forKey: key.rawValue,
+                )
+            }
+            defaults.set(
+                id.uuidString,
+                forKey: Self.appliedResetKey,
+            )
+        }
+    }
+
+    private func value(
+        for key: DKeyValueKey,
+    ) -> Any? {
+        defaultsLock.withLock {
+            defaults.object(
+                forKey: key.rawValue,
+            )
+        }
+    }
+
     private func getBool(
         key: DKeyValueKey,
+        defaultValue: Bool = false,
     ) throws -> Bool {
-        guard let value = defaults.object(
-            forKey: key.rawValue,
+        guard let value = value(
+            for: key,
         ) else {
-            return false
+            return defaultValue
         }
         guard let number = value as? NSNumber, CFGetTypeID(
             number,
@@ -308,8 +394,8 @@ public final class DDatabase: DDatabaseProtocol {
     private func getString(
         key: DKeyValueKey,
     ) throws -> String? {
-        guard let value = defaults.object(
-            forKey: key.rawValue,
+        guard let value = value(
+            for: key,
         ) else {
             return nil
         }
@@ -324,8 +410,8 @@ public final class DDatabase: DDatabaseProtocol {
     private func getDouble(
         key: DKeyValueKey,
     ) throws -> Double? {
-        guard let value = defaults.object(
-            forKey: key.rawValue,
+        guard let value = value(
+            for: key,
         ) else {
             return nil
         }
@@ -343,18 +429,22 @@ public final class DDatabase: DDatabaseProtocol {
         value: some Any,
         key: DKeyValueKey,
     ) {
-        defaults.set(
-            value,
-            forKey: key.rawValue,
-        )
+        defaultsLock.withLock {
+            defaults.set(
+                value,
+                forKey: key.rawValue,
+            )
+        }
     }
 
     private func removeValue(
         key: DKeyValueKey,
     ) {
-        defaults.removeObject(
-            forKey: key.rawValue,
-        )
+        defaultsLock.withLock {
+            defaults.removeObject(
+                forKey: key.rawValue,
+            )
+        }
     }
 
     private func date(
@@ -367,19 +457,6 @@ public final class DDatabase: DDatabaseProtocol {
         }
         return Date(
             timeIntervalSince1970: interval,
-        )
-    }
-
-    private func getUserSettingsFlag(
-        key: DKeyValueKey,
-    ) throws -> Bool {
-        guard defaults.object(
-            forKey: key.rawValue,
-        ) != nil else {
-            return true
-        }
-        return try getBool(
-            key: key,
         )
     }
 }

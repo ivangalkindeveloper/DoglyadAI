@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 import pytest
 from appstoreserverlibrary.models.Environment import Environment
+from appstoreserverlibrary.models.Status import Status
 from fastapi import FastAPI
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -643,6 +644,7 @@ def test_retired_apple_product_restores_only_an_existing_verified_subscription(
                 (await ctx.service.register()).ownerId,
             )
             current = SimpleNamespace(
+                transactionId="latest-renewal",
                 appAccountToken=owner,
                 originalTransactionId="retired-original",
                 productId="test.monthly",
@@ -664,7 +666,7 @@ def test_retired_apple_product_restores_only_an_existing_verified_subscription(
                 autoRenewStatus=1,
             )
             ctx.apple.transaction.return_value = (current, Environment.SANDBOX)
-            ctx.apple.current.return_value = (current, renewal)
+            ctx.apple.current.return_value = (current, renewal, Status.ACTIVE)
             await ctx.service.sync_apple(
                 owner,
                 "verified-transaction",

@@ -47,6 +47,7 @@ final_message: |
        VLLM_TENSOR_PARALLEL_SIZE=1
        INFERENCE_BACKEND_BIND=<tailscale address of this machine>
        INFERENCE_BACKEND_PORT=8100
+       MAIN_TAILSCALE_IPS='["<development main Tailscale IPv4>","<production main Tailscale IPv4>"]'
        EOF
 
     4. Secrets, and the first start:

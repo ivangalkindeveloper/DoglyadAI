@@ -251,6 +251,7 @@ enum class L10NKey {
     settingsAITranscriptParserTitle,
     shareExaminationCopyMessageDescription,
     shareExaminationCopyMessageTitle,
+    shareExaminationSubjectLabel,
     shareTitle,
     shareUserEmailSuccessMessageDescription,
     shareUserEmailSuccessMessageTitle,

@@ -128,20 +128,24 @@ class DatabaseParityTest constructor() {
                 position = 1,
             )
         db.examinationDraft.upsertDraftForm(
+            db.examinationDraft.generation,
             form,
         )
         db.examinationDraft.replaceDraftPhotos(
+            db.examinationDraft.generation,
             listOf(
                 first,
             ),
             form,
         )
         db.examinationDraft.upsertDraftForm(
+            db.examinationDraft.generation,
             form.copy(
                 patientName = "latest",
             ),
         )
         db.examinationDraft.replaceDraftPhotos(
+            db.examinationDraft.generation,
             listOf(
                 second,
                 first,
@@ -168,6 +172,77 @@ class DatabaseParityTest constructor() {
     }
 
     @Test
+    fun globalClearRejectsOldFormPhotosAndClear() = runTest {
+        val db = MemoryDatabase()
+        val store = db.examinationDraft
+        val old = store.generation
+        val form =
+            draft(
+                "previous",
+            )
+        val photo =
+            UltrasoundExaminationDraftPhotoDB(
+                "first",
+                0,
+                "image",
+                null,
+            )
+        store.replaceDraftPhotos(
+            old,
+            listOf(
+                photo,
+            ),
+            form,
+        )
+        db.clearAll()
+        assertTrue(
+            runCatching {
+                    store.upsertDraftForm(
+                        old,
+                        form,
+                    )
+                }
+                .exceptionOrNull()
+                is kotlinx.coroutines.CancellationException,
+        )
+        assertTrue(
+            runCatching {
+                    store.replaceDraftPhotos(
+                        old,
+                        listOf(
+                            photo,
+                        ),
+                        form,
+                    )
+                }
+                .exceptionOrNull()
+                is kotlinx.coroutines.CancellationException,
+        )
+        assertNull(
+            store.fetchDraft { it },
+        )
+        store.upsertDraftForm(
+            store.generation,
+            draft(
+                "new",
+            ),
+        )
+        assertTrue(
+            runCatching {
+                    store.clearDraft(
+                        old,
+                    )
+                }
+                .exceptionOrNull()
+                is kotlinx.coroutines.CancellationException,
+        )
+        assertEquals(
+            "new",
+            store.fetchDraft { it?.patientName },
+        )
+    }
+
+    @Test
     fun failedPhotoReplacementPreservesOriginalFormAndPhotos() = runTest {
         val db = MemoryDatabase()
         val photo =
@@ -188,6 +263,7 @@ class DatabaseParityTest constructor() {
                         ),
                 )
         db.examinationDraft.upsertDraftForm(
+            db.examinationDraft.generation,
             original,
         )
         db.storage.beforeCommit = {
@@ -197,6 +273,7 @@ class DatabaseParityTest constructor() {
         }
         try {
             db.examinationDraft.replaceDraftPhotos(
+                db.examinationDraft.generation,
                 emptyList(),
                 draft(
                     "other",
@@ -453,6 +530,77 @@ class DatabaseParityTest constructor() {
     }
 
     @Test
+    fun failedClinicalClearKeepsAllRecordsAndCanRetry() = runTest {
+        val db = MemoryDatabase()
+        val generation = db.examinationDraft.generation
+        val form =
+            draft(
+                "Fixture",
+            )
+        val photo =
+            UltrasoundExaminationDraftPhotoDB(
+                "first",
+                0,
+                "data",
+                null,
+            )
+        db.examinationReports.setExaminationReport(
+            report(
+                "test",
+            ),
+        )
+        db.examinationTemplates.upsertExaminationTemplate(
+            UltrasoundExaminationTemplateDB(
+                "template",
+                "test",
+                "Template",
+                "Body",
+            ),
+        )
+        db.examinationDraft.replaceDraftPhotos(
+            generation,
+            listOf(
+                photo,
+            ),
+            form,
+        )
+        db.setUserEmail(
+            "fixture@example.invalid",
+        )
+        val before = db.values.toMap()
+        db.storage.beforeCommit = {
+            throw IOException(
+                "synthetic write failure",
+            )
+        }
+        try {
+            db.clearAll()
+            fail(
+                "Clear must propagate the error",
+            )
+        } catch (
+        _: IOException,
+        ) {}
+        assertEquals(
+            before,
+            db.values.toMap(),
+        )
+        assertEquals(
+            generation,
+            db.examinationDraft.generation,
+        )
+        db.storage.beforeCommit = {}
+        db.clearAll()
+        assertTrue(
+            db.values.isEmpty(),
+        )
+        assertNotEquals(
+            generation,
+            db.examinationDraft.generation,
+        )
+    }
+
+    @Test
     fun clinicalClearPreservesBillingIdentityAndPendingCheckout() = runTest {
         val clinical = MemoryDatabase()
         val security =
@@ -473,6 +621,7 @@ class DatabaseParityTest constructor() {
             "fixture@example.invalid",
         )
         clinical.examinationDraft.upsertDraftForm(
+            clinical.examinationDraft.generation,
             draft(
                 "patient",
             ),
@@ -513,6 +662,7 @@ class DatabaseParityTest constructor() {
             "acceptance",
         )
         clinical.examinationDraft.upsertDraftForm(
+            clinical.examinationDraft.generation,
             draft(
                 "Fixture",
             ),

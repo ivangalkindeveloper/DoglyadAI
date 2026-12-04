@@ -124,13 +124,11 @@ struct DStreamingMarkdownTests {
 
             > Цитата
 
-            ![Снимок](https://example.com/image.png)
-
             - [x] Проверено
             """,
         )
         #expect(
-            blocks.count == 5,
+            blocks.count == 4,
         )
         #expect(
             blocks.allSatisfy {
@@ -153,10 +151,20 @@ struct DStreamingMarkdownTests {
         )
         #expect(
             blocks[
-                3,
+                2,
             ].markdown.contains(
-                "https://example.com/image.png",
+                "Цитата",
             ),
+        )
+    }
+
+    @Test
+    func textOnlyMarkdownPreservesFormattingAndLiteralPunctuation() {
+        let markdown = "**Важно!** См. [описание](https://example.com)."
+        #expect(
+            DStreamingMarkdownParser.markdownWithoutImages(
+                markdown: markdown,
+            ) == markdown,
         )
     }
 

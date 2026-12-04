@@ -48,7 +48,6 @@ constructor(
     ) {
     val report = arguments.report
     val userEmail = getUserEmail()
-    private val examinationTypesById = container.ultrasoundExaminationTypesById
 
     val userEmailButtonTitle: String
         get() =
@@ -65,7 +64,6 @@ constructor(
     val subject: String
         get() =
             report.shareSubject(
-                examinationTypesById,
                 l10n,
             )
 
@@ -189,7 +187,6 @@ constructor(
                 container.userSettingsRepository.sendEmail(
                     report.makeEmail(
                         userEmail,
-                        examinationTypesById,
                         ScanPhotoEncodingOptions(
                             config
                                 .scanPhotoResizeMaxDimension,

@@ -37,7 +37,7 @@ class ApiErrorHandler:
     def responses() -> dict[int | str, dict[str, Any]]:
         return {
             status: {"model": ApiErrorResponse}
-            for status in (400, 401, 403, 404, 405, 409, 413, 422, 429, 500, 502, 503, 504)
+            for status in (400, 401, 403, 404, 405, 408, 409, 413, 422, 429, 500, 502, 503, 504)
         }
 
     def register(

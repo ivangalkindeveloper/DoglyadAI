@@ -36,15 +36,12 @@ constructor(
 
     suspend fun makeEmail(
         recipientEmail: String,
-        examinationTypesById:
-            Map<String, UltrasoundExaminationType>,
         scanPhotoEncodingOptions: ScanPhotoEncodingOptions,
         l10n: L10N,
     ): ReportEmail =
         ReportEmail(
             recipientEmail,
             shareSubject(
-                examinationTypesById,
                 l10n,
             ),
             shareMessage(
@@ -62,11 +59,15 @@ constructor(
         )
 
     fun shareSubject(
-        examinationTypesById:
-            Map<String, UltrasoundExaminationType>,
         l10n: L10N,
     ): String =
-        "${l10n[L10NKey.applicationNameLabel]}: ${Instant.parse(date).localized(l10n.locale)} ${examinationData.patientName} ${examinationTypesById[examinationData.ultrasoundExaminationTypeId]?.title.orEmpty()}"
+        l10n.text(
+            L10NKey.shareExaminationSubjectLabel,
+            mapOf(
+                L10NParameter.examinationNumber to
+                    examinationData.examinationNumber,
+            ),
+        )
 
     fun shareMessage(
         l10n: L10N,

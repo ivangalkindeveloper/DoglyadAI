@@ -175,6 +175,8 @@ class ApplicationFactory:
             RequestBodyLimitMiddleware,
             limits={path: policy.max_body_bytes for path, policy in endpoints.items()},
             default_limit=server.default_max_body_bytes,
+            max_buffered_bytes=server.max_buffered_body_bytes,
+            body_read_timeout_seconds=server.body_read_timeout_seconds,
             error_handler=handler,
         )
         app.add_middleware(

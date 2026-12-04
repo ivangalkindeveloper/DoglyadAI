@@ -54,14 +54,12 @@ extension UltrasoundExaminationReport {
 
     func makeEmail(
         recipientEmail: String,
-        examinationTypesById: [String: UltrasoundExaminationType],
         scanPhotoEncodingOptions: ScanPhotoEncodingOptions,
         l10n: L10N,
     ) -> ReportEmail {
         ReportEmail(
             recipientEmail: recipientEmail,
             subject: shareSubject(
-                examinationTypesById: examinationTypesById,
                 l10n: l10n,
             ),
             body: shareMessage(
@@ -83,25 +81,12 @@ extension UltrasoundExaminationReport {
     }
 
     func shareSubject(
-        examinationTypesById: [String: UltrasoundExaminationType],
         l10n: L10N,
     ) -> String {
-        let applicationNameLabel = String(
-            localized: l10n[
-                .applicationNameLabel,
-            ],
+        l10n.text(
+            key: .shareExaminationSubjectLabel,
+            values: [.examinationNumber: examinationData.examinationNumber],
         )
-        let date = date.localized(
-            locale: l10n.locale,
-        )
-        let patientName = examinationData.patientName
-        let examinationType = String(
-            localized: .forExaminationTypeById(
-                types: examinationTypesById,
-                id: examinationData.ultrasoundExaminationTypeId,
-            ),
-        )
-        return "\(applicationNameLabel): \(date) \(patientName) \(examinationType)"
     }
 
     func shareMessage(

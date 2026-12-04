@@ -15,48 +15,32 @@ internal fun DMarkdownInlineContentView(
     textStyle: TextStyle?,
 ) {
     val theme = DTheme.current
-    val runs =
+    val block =
         remember(
             node,
+            kind,
         ) {
-            DStreamingMarkdownParser.imageRuns(
-                node,
+            DStreamingMarkdownBlock(
+                "document",
+                DStreamingMarkdownBlock.Content(
+                    kind,
+                    "",
+                    DStreamingMarkdownParser.inlines(
+                        node,
+                    ),
+                ),
+                emptyList(),
             )
         }
-    Column {
-        runs.forEach { run ->
-            when (run) {
-                is DMarkdownInlineRun.Image ->
-                    DMarkdownImageView(
-                        run,
-                    )
-                is DMarkdownInlineRun.Text -> {
-                    val block =
-                        DStreamingMarkdownBlock(
-                            "document",
-                            DStreamingMarkdownBlock.Content(
-                                kind,
-                                "",
-                                run.inlines,
-                            ),
-                            emptyList(),
-                        )
-                    DText(
-                        DStreamingMarkdownTextRenderer.text(
-                            block,
-                            Double.POSITIVE_INFINITY,
-                            theme.color,
-                            textColor,
-                            textStyle,
-                        ),
-                        font =
-                            textStyle
-                                ?: theme.typography
-                                    .textMedium,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-        }
-    }
+    DText(
+        DStreamingMarkdownTextRenderer.text(
+            block,
+            Double.POSITIVE_INFINITY,
+            theme.color,
+            textColor,
+            textStyle,
+        ),
+        font = textStyle ?: theme.typography.textMedium,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }

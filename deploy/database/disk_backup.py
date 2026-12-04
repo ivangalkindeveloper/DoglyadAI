@@ -5,17 +5,21 @@ from __future__ import annotations
 import argparse
 import configparser
 import fcntl
+import hashlib
 import json
 import os
 import re
+import stat
 import sys
 import tarfile
 import tempfile
 import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, BinaryIO
 
 from yandex_disk import YandexDisk
 
@@ -53,23 +57,20 @@ class DiskBackup:
         with tempfile.TemporaryDirectory(dir=self.state.parent) as directory:
             work = Path(directory)
             archive = work / "snapshot.tar.gz"
-            with tarfile.open(
-                archive, "w:gz", compresslevel=1, dereference=True
-            ) as output:
-                for path in sorted(self.repository.rglob("*")):
-                    relative = path.relative_to(self.repository)
-                    if path.is_symlink():
-                        if (
-                            relative == Path("backup/doglyad_database/latest")
-                            and os.readlink(path) == backup["label"]
-                        ):
-                            continue
-                        raise ValueError("Backup repository must not contain symlinks")
-                    if path.is_file() and (
-                        relative.parts[0] == "backup"
-                        or path.name in {"archive.info", "archive.info.copy"}
+            with tarfile.open(archive, "w:gz", compresslevel=1) as output:
+                for relative, parent_fd, info in self._files(
+                    backup_label=backup["label"]
+                ):
+                    if relative.parts[0] == "backup" or (
+                        relative.parts[0] == "archive"
+                        and relative.name in {"archive.info", "archive.info.copy"}
                     ):
-                        output.add(path, arcname=str(relative), recursive=False)
+                        with self._open_file(parent_fd, relative.name, info) as source:
+                            member = tarfile.TarInfo(relative.as_posix())
+                            member.size = info.st_size
+                            member.mode = 0o600
+                            member.mtime = int(info.st_mtime)
+                            output.addfile(member, source)
             parts = []
             with archive.open("rb") as source:
                 index = 0
@@ -176,27 +177,45 @@ class DiskBackup:
         generation = manifest["generation"]
         entries = []
         directories: dict[str, dict[str, Any]] = {}
-        for path in sorted((self.repository / "archive").rglob("*")):
-            if path.is_symlink():
-                raise ValueError("WAL repository must not contain symlinks")
-            if not path.is_file() or path.name in {"archive.info", "archive.info.copy"}:
-                continue
-            if not re.fullmatch(
-                r"(?:[0-9A-F]{24}-[0-9a-f]{40}(?:\.[a-z0-9]+)?|[0-9A-F]{8}\.history)",
-                path.name,
-            ):
-                continue
-            relative = path.relative_to(self.repository).as_posix()
-            parent = str(PurePosixPath(generation + "/" + relative).parent)
-            if parent not in directories:
-                self.disk.mkdir(parent)
-                directories[parent] = {
-                    item["name"]: item for item in self.disk.list(parent)
-                }
-            metadata = self.disk.upload(
-                path, generation + "/" + relative, directories[parent].get(path.name)
-            )
-            entries.append(self._entry(relative, metadata))
+        with tempfile.TemporaryDirectory(dir=self.state.parent) as directory:
+            staged = Path(directory) / "wal"
+            for path, parent_fd, info in self._files(is_wal=True):
+                if not re.fullmatch(
+                    r"(?:[0-9A-F]{24}-[0-9a-f]{40}(?:\.[a-z0-9]+)?|[0-9A-F]{8}\.history)",
+                    path.name,
+                ):
+                    continue
+                if info.st_size == 0:
+                    raise ValueError("Empty archived WAL file")
+                relative = path.as_posix()
+                parent = str(PurePosixPath(generation) / path.parent)
+                if parent not in directories:
+                    self.disk.mkdir(parent)
+                    directories[parent] = {
+                        item["name"]: item for item in self.disk.list(parent)
+                    }
+                existing = directories[parent].get(path.name)
+                digest = hashlib.sha256()
+                with (
+                    self._open_file(parent_fd, path.name, info) as source,
+                    staged.open("wb") if existing is None else nullcontext() as target,
+                ):
+                    remaining = info.st_size
+                    while remaining:
+                        chunk = source.read(min(remaining, 1024 * 1024))
+                        if not chunk:
+                            raise ValueError("Incomplete WAL file")
+                        if target is None:
+                            digest.update(chunk)
+                        else:
+                            target.write(chunk)
+                        remaining -= len(chunk)
+                if existing is None:
+                    metadata = self.disk.upload(staged, generation + "/" + relative)
+                else:
+                    YandexDisk._verify(existing, digest.hexdigest(), info.st_size)
+                    metadata = existing
+                entries.append(self._entry(relative, metadata))
         if not entries:
             raise ValueError("No archived WAL found")
         checkpoint = {"generation": generation, "time": time.time(), "wal": entries}
@@ -205,6 +224,74 @@ class DiskBackup:
         for item in self.disk.list(generation):
             if CHECKPOINT.fullmatch(item["name"]) and item["name"] != name:
                 self.disk.delete(generation + "/" + item["name"])
+
+    def _files(
+        self, *, is_wal: bool = False, backup_label: str | None = None
+    ) -> Iterator[tuple[PurePosixPath, int, os.stat_result]]:
+        directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        root_fd = os.open(self.repository, directory_flags)
+
+        def walk(
+            parent_fd: int, relative: PurePosixPath
+        ) -> Iterator[tuple[PurePosixPath, int, os.stat_result]]:
+            for name in sorted(os.listdir(parent_fd)):
+                path = relative / name
+                if is_wal and path.parts[0] != "archive":
+                    continue
+                info = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+                if stat.S_ISDIR(info.st_mode):
+                    child_fd = os.open(name, directory_flags, dir_fd=parent_fd)
+                    try:
+                        if (
+                            not os.path.samestat(info, os.fstat(child_fd))
+                            or info.st_dev != device
+                        ):
+                            raise ValueError("Backup repository directory changed")
+                        yield from walk(child_fd, path)
+                    finally:
+                        os.close(child_fd)
+                elif stat.S_ISREG(info.st_mode):
+                    if info.st_dev != device or info.st_nlink != 1:
+                        raise ValueError("Expected an unshared backup repository file")
+                    yield path, parent_fd, info
+                elif not (
+                    stat.S_ISLNK(info.st_mode)
+                    and path == PurePosixPath("backup/doglyad_database/latest")
+                    and os.readlink(name, dir_fd=parent_fd) == backup_label
+                ):
+                    raise ValueError("Unexpected entry in backup repository")
+
+        try:
+            device = os.fstat(root_fd).st_dev
+            yield from walk(root_fd, PurePosixPath())
+        finally:
+            os.close(root_fd)
+
+    @staticmethod
+    @contextmanager
+    def _open_file(
+        parent_fd: int, name: str, info: os.stat_result
+    ) -> Iterator[BinaryIO]:
+        fd = os.open(
+            name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent_fd
+        )
+        with os.fdopen(fd, "rb") as source:
+
+            def check_file() -> None:
+                current = os.fstat(fd)
+                if (
+                    not stat.S_ISREG(current.st_mode)
+                    or not os.path.samestat(info, current)
+                    or current.st_nlink != 1
+                    or current.st_size != info.st_size
+                    or current.st_ctime_ns != info.st_ctime_ns
+                    or current.st_mtime_ns != info.st_mtime_ns
+                ):
+                    raise ValueError("Backup repository file changed")
+
+            check_file()
+            yield source
+            check_file()
 
     def _latest(self) -> tuple[dict[str, Any], dict[str, Any]]:
         for generation in reversed(self._generations()):
@@ -337,6 +424,13 @@ def _main() -> None:
         raise ValueError("Disk folder must match the environment")
     state_directory = Path("database-backups")
     state_directory.mkdir(mode=0o700, exist_ok=True)
+    state_info = state_directory.lstat()
+    if (
+        not stat.S_ISDIR(state_info.st_mode)
+        or state_info.st_uid != os.geteuid()
+        or state_info.st_mode & 0o077
+    ):
+        raise ValueError("Backup state directory must be private to the backup process")
     with (state_directory / "disk.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         service = DiskBackup(

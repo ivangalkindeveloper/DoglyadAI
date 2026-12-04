@@ -255,6 +255,69 @@ def test_body_limit_checks_actual_bytes_before_json_parsing(
     assert calls == []
 
 
+def test_concurrent_body_budget_and_read_deadline_release_capacity() -> None:
+    async def run() -> None:
+        app = FastAPI()
+
+        @app.post(
+            "/body",
+        )
+        async def endpoint(
+            request: Request,
+        ) -> dict[str, int]:
+            return {
+                "size": len(
+                    await request.body(),
+                )
+            }
+
+        app.add_middleware(
+            RequestBodyLimitMiddleware,
+            limits={},
+            default_limit=8,
+            max_buffered_bytes=8,
+            body_read_timeout_seconds=0.25,
+            error_handler=ApiErrorHandler(),
+        )
+        waiting = asyncio.Event()
+
+        async def slow_upload():
+            yield b"12345678"
+            waiting.set()
+            await asyncio.Event().wait()
+
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(
+                app=app,
+            ),
+            base_url="http://test",
+        ) as client:
+            interrupted = asyncio.create_task(
+                client.post(
+                    "/body",
+                    content=slow_upload(),
+                ),
+            )
+            await waiting.wait()
+            assert (
+                await client.post(
+                    "/body",
+                    content=b"a",
+                )
+            ).status_code == 429
+            assert (await interrupted).status_code == 408
+            assert (
+                await client.post(
+                    "/body",
+                    content=b"12345678",
+                )
+            ).json() == {"size": 8}
+
+    asyncio.run(
+        run(),
+    )
+
+
 def test_body_at_exact_limit_is_delivered_unchanged() -> None:
     application = FastAPI()
 

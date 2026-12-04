@@ -3,6 +3,13 @@ import SwiftData
 
 @ModelActor
 public actor DExaminationReportsStore {
+    init(
+        sharing store: any ModelActor,
+    ) {
+        modelContainer = store.modelContainer
+        modelExecutor = store.modelExecutor
+    }
+
     public func fetchExaminationReports<T: Sendable>(
         limit: Int,
         offset: Int,
@@ -116,49 +123,10 @@ public actor DExaminationReportsStore {
     }
 
     public func clearAllExaminationReports() throws {
-        do {
-            try deleteAll(
-                type: UltrasoundExaminationReportDB.self,
-            )
-
-            try deleteAll(
-                type: UltrasoundExaminationDataDB.self,
-            )
-            try deleteAll(
-                type: SettingsAIDB.self,
-            )
-            try deleteAll(
-                type: UltrasoundExaminationScanPhotoDB.self,
-            )
-            try deleteAll(
-                type: UltrasoundExaminationModelReportDB.self,
-            )
-            try deleteAll(
-                type: UltrasoundExaminationPhotoRemarksDB.self,
-            )
-            try deleteAll(
-                type: UltrasoundExaminationPhotoRemarkPointDB.self,
-            )
-            try deleteAll(
-                type: UltrasoundReportGenerationDB.self,
-            )
-            try saveChanges()
-        } catch {
-            modelContext.rollback()
-            throw error
-        }
-    }
-
-    private func deleteAll<T: PersistentModel>(
-        type _: T.Type,
-    ) throws {
-        for value in try modelContext.fetch(
-            FetchDescriptor<T>(),
-        ) {
-            modelContext.delete(
-                value,
-            )
-        }
+        try ModelContext.prepareDeletion(
+            of: DDatabase.reportModels,
+            in: modelContainer,
+        ).save()
     }
 
     private func saveChanges() throws {

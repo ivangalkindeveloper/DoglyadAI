@@ -77,27 +77,17 @@ if [ "$ROLE" = main ]; then
 fi
 
 echo "==> $ROLE: $LOCAL_SECRETS  ->  $TARGET:$REMOTE_DIR/secrets"
-for secret_file in "$LOCAL_SECRETS"/.[!.]* "$LOCAL_SECRETS"/*; do
-    [[ -e "$secret_file" ]] && printf '      %s\n' "${secret_file##*/}"
-done
-
-package_secrets() {
-    if [ "$ROLE" = main ]; then
-        python3 "$REPO_ROOT/deploy/package_main_secrets.py" "$LOCAL_SECRETS" "$MAIN_ENVIRONMENT"
-    else
-        tar -C "$(dirname "$LOCAL_SECRETS")" --exclude=secrets/.env.running -czf - "$(basename "$LOCAL_SECRETS")"
-    fi
-}
-package_secrets |
-    "${SSH_COMMAND[@]}" "$TARGET" "
-        set -e
-        umask 077
-        mkdir -p '$REMOTE_DIR/secrets'
-        chmod 700 '$REMOTE_DIR/secrets'
-        if [ '$ROLE' = main ]; then mkdir -p '$REMOTE_DIR/backup-source'; chmod 700 '$REMOTE_DIR/backup-source'; fi
-        tar --no-same-permissions -C '$REMOTE_DIR' -xzf -
-        chmod -R go-rwx '$REMOTE_DIR/secrets'
-    "
+umask 077
+bundle=$(mktemp)
+trap 'rm -f "$bundle"' EXIT
+profile=inference
+if [ "$ROLE" = main ]; then profile="$MAIN_ENVIRONMENT"; fi
+python3 "$REPO_ROOT/deploy/package_main_secrets.py" "$LOCAL_SECRETS" "$profile" > "$bundle"
+digest=$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$bundle")
+if [ "$ROLE" = inference ]; then
+    "${SSH_COMMAND[@]}" "$TARGET" "set -e; umask 077; cd '$REMOTE_DIR'; helper=\$(mktemp .credential-installer.XXXXXXXX); cat > \"\$helper\" && mv -f \"\$helper\" package_main_secrets.py" < "$REPO_ROOT/deploy/package_main_secrets.py"
+fi
+"${SSH_COMMAND[@]}" "$TARGET" "set -e; umask 077; cd '$REMOTE_DIR'; python3 package_main_secrets.py '$REMOTE_DIR' '$profile' --install-digest '$digest'" < "$bundle"
 
 echo "==> applying on the VM"
 COMPOSE="docker compose"

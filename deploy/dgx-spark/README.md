@@ -77,6 +77,7 @@ logs/
 Заполните `INFERENCE_BACKEND_IMAGE` и
 `INFERENCE_BACKEND_BIND` в машинном `.env`. Адрес должен совпадать с
 `tailscale ip -4`. Порт API по умолчанию 8100. На роутере проброс портов не нужен.
+В `MAIN_TAILSCALE_IPS` внесите адреса main из `tailscale ip -4` на разрешённых узлах. Перед заменой образа обновите сгенерированный Compose и проверьте [правила Tailscale](../README.md#gpu-access-policy).
 Образ vLLM и параметры моделей заданы в исходном профиле.
 
 Для GB10 проверены ARM64, BF16 CUDA и этот образ vLLM:
@@ -188,16 +189,15 @@ bash start.sh --restart
 ## Локальный main и SSH-туннель
 
 Для локального main используйте профиль VS Code `Backend: Local Inference`.
-Облачные VM для этого не нужны. Если другой VPN мешает Tailscale на Mac,
-используйте один SSH-туннель, оставляя этот VPN включённым:
+Для прямого соединения у выделенного локального main должен быть разрешённый адрес Tailscale. Если Mac вне этой сети, откройте туннель через разрешённый development main. Для GPU источником соединения будет этот узел:
 
 ```bash
 ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
   -o ServerAliveCountMax=3 \
-  -L 127.0.0.1:18100:DGX_TAILSCALE_IP:8100 doglyad-inference
+  -L 127.0.0.1:18100:DGX_TAILSCALE_IP:8100 doglyad-development
 ```
 
-Без alias укажите `USER@DGX_LAN_IP`, `-i PATH_TO_EXISTING_KEY` и
+Без alias укажите `USER@MAIN_DEVELOPMENT_HOST`, `-i PATH_TO_EXISTING_KEY` и
 `-o IdentitiesOnly=yes`. Порт 18100 доступен только самому Mac.
 
 Все пять записей локального `backend/main/secrets/inference_endpoints.json`

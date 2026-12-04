@@ -90,7 +90,9 @@ constructor(
                         } catch (
                         error: CancellationException,
                         ) {
-                            throw error
+                            ensureActive()
+                            pendingWrites.removeFirst()
+                            lastError = error
                         } catch (
                         error: Exception,
                         ) {

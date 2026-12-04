@@ -51,7 +51,7 @@ def verify(
             matches = [
                 message
                 for message in delivered or []
-                if condition["patientName"] in message["subject"]
+                if condition["patientName"] in message["body"] and message["subject"] == subject
             ]
             if not matches or url.scheme != "mailto" or url.path:
                 raise ValueError("No delivered report matches the external email")

@@ -4,12 +4,12 @@ import asyncio
 import logging
 
 import firebase_admin
-from fastapi import Header
+from fastapi import Header, Request
 from firebase_admin import app_check, credentials
 
 from app.core.configuration.variables import Variables
 from app.core.http.http_header import HttpHeader
-from app.error import InvalidAppCheckTokenError, MissingAppCheckTokenError
+from app.error import AppCheckAccessDeniedError, InvalidAppCheckTokenError, MissingAppCheckTokenError
 
 logger = logging.getLogger(
     __name__,
@@ -48,6 +48,7 @@ class AppCheck:
 
     @staticmethod
     async def verify(
+        request: Request,
         x_firebase_app_check: str | None = Header(
             default=None,
             alias=HttpHeader.FIREBASE_APP_CHECK.value,
@@ -56,9 +57,20 @@ class AppCheck:
         if not x_firebase_app_check:
             raise MissingAppCheckTokenError()
         try:
-            await asyncio.to_thread(
+            claims = await asyncio.to_thread(
                 app_check.verify_token,
                 x_firebase_app_check,
             )
         except ValueError as error:
             raise InvalidAppCheckTokenError() from error
+        app_id = claims.get(
+            "sub",
+        )
+        if (
+            not isinstance(
+                app_id,
+                str,
+            )
+            or app_id not in request.app.state.server_config.firebase_app_ids
+        ):
+            raise AppCheckAccessDeniedError()

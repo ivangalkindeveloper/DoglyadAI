@@ -13,12 +13,15 @@ class ScanDraftRepositoryDouble constructor() : UltrasoundDraftRepositoryInterfa
     var save: suspend (UltrasoundExaminationDraftForm) -> Unit = {}
     var clear: suspend () -> Unit = {}
 
+    override fun getGeneration(): Int = 0
+
     override suspend fun getDraft(): UltrasoundExaminationDraft? {
         reads++
         return read()
     }
 
     override suspend fun saveForm(
+        generation: Int,
         form: UltrasoundExaminationDraftForm,
     ) {
         save(
@@ -35,6 +38,7 @@ class ScanDraftRepositoryDouble constructor() : UltrasoundDraftRepositoryInterfa
     }
 
     override suspend fun savePhotos(
+        generation: Int,
         photos: List<UltrasoundExaminationScanPhoto>,
         currentForm: UltrasoundExaminationDraftForm,
     ) {
@@ -48,7 +52,9 @@ class ScanDraftRepositoryDouble constructor() : UltrasoundDraftRepositoryInterfa
             )
     }
 
-    override suspend fun clearDraft() {
+    override suspend fun clearDraft(
+        generation: Int,
+    ) {
         clear()
         clears++
         draft = null

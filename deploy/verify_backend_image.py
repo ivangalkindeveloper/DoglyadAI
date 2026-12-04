@@ -130,6 +130,8 @@ def verify_backend_image(image: str, service: str) -> None:
             "--env",
             "SERVED_MODEL_ID=example/served-model",
             "--env",
+            'MAIN_TAILSCALE_IPS=["100.64.0.11"]',
+            "--env",
             "FIREBASE_CREDENTIALS_PATH=/app/secrets/firebase.json",
             "--env",
             "LOG_DIR=/app/logs",
@@ -140,6 +142,29 @@ def verify_backend_image(image: str, service: str) -> None:
             image,
         )
         try:
+            requirements = (
+                (
+                    Path(__file__).resolve().parents[1]
+                    / "backend"
+                    / service
+                    / "requirements.txt"
+                )
+                .read_text()
+                .splitlines()
+            )
+            version = next(
+                line.split("==")[1]
+                for line in requirements
+                if line.startswith("PyJWT[crypto]==")
+            )
+            docker(
+                "exec",
+                container,
+                "python",
+                "-c",
+                "import importlib.metadata as m,sys; sys.exit(m.version('PyJWT') != sys.argv[1])",
+                version,
+            )
             docker("exec", container, "python", "-c", _STORAGE_CHECK)
             for _ in range(60):
                 try:

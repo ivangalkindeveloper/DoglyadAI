@@ -28,7 +28,7 @@ constructor(
         ),
     )
 
-    override suspend fun clearAll() = storage.clear()
+    override suspend fun clearAll() = examinationDraft.clearAll()
 
     override suspend fun getAcceptedLegalDocumentDate(): String? =
         storage.read(

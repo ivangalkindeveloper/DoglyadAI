@@ -577,6 +577,10 @@
             self.faults = faults
         }
 
+        func getGeneration() -> Int {
+            wrapped.getGeneration()
+        }
+
         func getDraft() async throws -> UltrasoundExaminationDraft? {
             try await faults.check(
                 name: "ultrasoundDraftRepository.getDraft",
@@ -585,17 +589,20 @@
         }
 
         func saveForm(
+            generation: Int,
             form: UltrasoundExaminationDraftForm,
         ) async throws {
             try await faults.check(
                 name: "ultrasoundDraftRepository.saveForm",
             )
             return try await wrapped.saveForm(
+                generation: generation,
                 form: form,
             )
         }
 
         func savePhotos(
+            generation: Int,
             photos: [UltrasoundExaminationScanPhoto],
             currentForm: UltrasoundExaminationDraftForm,
         ) async throws {
@@ -603,16 +610,21 @@
                 name: "ultrasoundDraftRepository.savePhotos",
             )
             return try await wrapped.savePhotos(
+                generation: generation,
                 photos: photos,
                 currentForm: currentForm,
             )
         }
 
-        func clearDraft() async throws {
+        func clearDraft(
+            generation: Int,
+        ) async throws {
             try await faults.check(
                 name: "ultrasoundDraftRepository.clearDraft",
             )
-            return try await wrapped.clearDraft()
+            return try await wrapped.clearDraft(
+                generation: generation,
+            )
         }
     }
 

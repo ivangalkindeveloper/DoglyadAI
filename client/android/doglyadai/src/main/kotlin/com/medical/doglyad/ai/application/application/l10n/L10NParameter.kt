@@ -8,6 +8,7 @@ enum class L10NParameter {
     date,
     description,
     email,
+    examinationNumber,
     format,
     id,
     maxLength,

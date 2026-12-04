@@ -3,9 +3,11 @@ package com.medical.doglyad.ai.database
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
-import android.util.AtomicFile
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.KeyStore
+import java.util.concurrent.ConcurrentHashMap
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -24,14 +26,21 @@ constructor(
     name: String = "clinical",
 ) : DKeyValueStoreInterface {
     private val file =
-        AtomicFile(
-            File(
-                context.noBackupFilesDir,
-                "$name.db",
-            ),
+        File(
+            context.noBackupFilesDir,
+            "$name.db",
+        )
+    private val pendingFile =
+        File(
+            file.path + ".new",
         )
     private val keyAlias = "doglyad.$name"
-    private val mutex = Mutex()
+    private val mutex =
+        fileMutexes.computeIfAbsent(
+            file,
+        ) {
+            Mutex()
+        }
     private val json = Json
 
     override suspend fun read(
@@ -117,29 +126,24 @@ constructor(
                 withContext(
                     NonCancellable,
                 ) {
-                    val stream = file.startWrite()
                     try {
-                        stream.write(
-                            byteArrayOf(
-                                cipher.iv.size.toByte(),
-                            ),
+                        pendingFile.outputStream().use { stream ->
+                            stream.write(
+                                cipher.iv.size,
+                            )
+                            stream.write(
+                                cipher.iv,
+                            )
+                            stream.write(
+                                encrypted,
+                            )
+                            stream.fd.sync()
+                        }
+                        replaceFile(
+                            pendingFile,
                         )
-                        stream.write(
-                            cipher.iv,
-                        )
-                        stream.write(
-                            encrypted,
-                        )
-                        file.finishWrite(
-                            stream,
-                        )
-                    } catch (
-                    error: Exception,
-                    ) {
-                        file.failWrite(
-                            stream,
-                        )
-                        throw error
+                    } finally {
+                        if (pendingFile.isFile) pendingFile.delete()
                     }
                 }
                 result
@@ -148,15 +152,21 @@ constructor(
     }
 
     private fun load(): Map<String, String> {
+        val backup =
+            File(
+                file.path + ".bak",
+            )
+        if (backup.exists())
+            replaceFile(
+                backup,
+            )
         if (
-            !file.baseFile.exists() &&
-                !File(
-                        file.baseFile.path + ".bak",
-                    )
-                    .exists()
+            Files.notExists(
+                file.toPath(),
+            )
         )
             return emptyMap()
-        val bytes = file.openRead().use { it.readBytes() }
+        val bytes = file.readBytes()
         require(
             bytes.isNotEmpty() &&
                 bytes[0].toInt() in 12..16 &&
@@ -187,6 +197,17 @@ constructor(
                     ),
                 )
                 .decodeToString(),
+        )
+    }
+
+    private fun replaceFile(
+        source: File,
+    ) {
+        Files.move(
+            source.toPath(),
+            file.toPath(),
+            StandardCopyOption.ATOMIC_MOVE,
+            StandardCopyOption.REPLACE_EXISTING,
         )
     }
 
@@ -229,5 +250,9 @@ constructor(
                 )
             }
             .generateKey()
+    }
+
+    private companion object {
+        val fileMutexes = ConcurrentHashMap<File, Mutex>()
     }
 }

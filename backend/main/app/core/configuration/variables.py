@@ -41,6 +41,12 @@ class Variables(BaseSettings):
     is_apple_sandbox_allowed: bool = False
 
     @property
+    def is_apple_sandbox_enabled(
+        self,
+    ) -> bool:
+        return self.environment == "development" and self.is_apple_sandbox_allowed
+
+    @property
     def is_robokassa_test(
         self,
     ) -> bool:

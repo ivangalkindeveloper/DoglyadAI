@@ -49,6 +49,7 @@ services:
     env_file:
       - secrets/.env
     environment:
+      MAIN_TAILSCALE_IPS: ${MAIN_TAILSCALE_IPS:?Set main node Tailscale IPv4 addresses as a JSON array}
       VLLM_BASE_URL: http://vllm:8000
       SERVED_MODEL_ID: ${SERVED_MODEL_ID}
       LOG_DIR: /app/logs

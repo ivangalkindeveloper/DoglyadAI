@@ -3,6 +3,13 @@ import SwiftData
 
 @ModelActor
 public actor DExaminationTemplatesStore {
+    init(
+        sharing store: any ModelActor,
+    ) {
+        modelContainer = store.modelContainer
+        modelExecutor = store.modelExecutor
+    }
+
     public func fetchExaminationTemplates<T: Sendable>(
         transform: @Sendable ([UltrasoundExaminationTemplateDB]) -> T,
     ) throws -> T {
@@ -63,21 +70,10 @@ public actor DExaminationTemplatesStore {
     }
 
     public func clearAllExaminationTemplates() throws {
-        let descriptor = FetchDescriptor<UltrasoundExaminationTemplateDB>(
-            sortBy: [SortDescriptor(
-                \.ultrasoundExaminationTypeId,
-                order: .forward,
-            )],
-        )
-        let items = try modelContext.fetch(
-            descriptor,
-        )
-        for item in items {
-            modelContext.delete(
-                item,
-            )
-        }
-        try saveChanges()
+        try ModelContext.prepareDeletion(
+            of: [UltrasoundExaminationTemplateDB.self],
+            in: modelContainer,
+        ).save()
     }
 
     private func saveChanges() throws {

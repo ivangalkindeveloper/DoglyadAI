@@ -1,5 +1,11 @@
 {
+  "firebase_app_ids": [
+    "1:752690338636:ios:249b4195a71c4aaaf1cde9",
+    "1:752690338636:android:a6ff8e865de67ce5f1cde9"
+  ],
   "default_max_body_bytes": 65536,
+  "max_buffered_body_bytes": 83886080,
+  "body_read_timeout_seconds": 115,
   "endpoints": {
     "/v1/application_config": {
       "requests_per_minute": 60,

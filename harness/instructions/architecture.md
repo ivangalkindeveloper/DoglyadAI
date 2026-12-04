@@ -30,7 +30,7 @@ same environment keys; the main VM runs only CPU speech recognition, not LLM gen
 
 App Check is validated **twice**: at the system entry point (`backend/main`) and again on the model machine (`backend/inference`). The `X-Firebase-AppCheck` header is forwarded unchanged, so both services validate the same token.
 
-The main-backend check protects the public system entry point. The repeated check prevents direct access to a GPU VM that bypasses the main backend. Both VM groups are controlled by the developer.
+Main authorizes the verified token's `sub` against `firebase_app_ids` in the environment's server-only configuration. Production allows its two mobile registrations. Development allows Local and Development registrations. Inference accepts token-bearing requests only from the TCP peers listed in `MAIN_TAILSCALE_IPS` and verifies the forwarded token. Keep proxy header processing disabled on inference. Main owns subscription and quota enforcement.
 
 Validation cannot be disabled: there is no flag or mode. Every application endpoint lives under the versioned `/v1` router and is protected by App Check in every environment. This includes `/v1/application_config` and the two `/v1/ultrasound/examination_*` configuration endpoints. The iOS client configures Firebase and its App Check interceptor before downloading these documents.
 

@@ -14,7 +14,9 @@ public struct DMarkdown: DViewProtocol {
         accessibilityElement: AccessibilityChildBehavior? = nil,
         accessibilityIdentifier: String? = nil,
     ) {
-        self.content = content
+        self.content = DStreamingMarkdownParser.markdownWithoutImages(
+            markdown: content,
+        )
         self.textColor = textColor
         self.accessibilityElement = accessibilityElement
         self.accessibilityIdentifier = accessibilityIdentifier
@@ -32,6 +34,12 @@ public struct DMarkdown: DViewProtocol {
 
             Markdown(
                 content,
+            )
+            .markdownImageProvider(
+                TextOnlyImageProvider(),
+            )
+            .markdownInlineImageProvider(
+                TextOnlyImageProvider(),
             )
             .markdownTheme(
                 DMarkdownThemeFactory.make(
@@ -55,5 +63,24 @@ public struct DMarkdown: DViewProtocol {
                 identifier: accessibilityIdentifier,
             ),
         )
+    }
+
+    private struct TextOnlyImageProvider: ImageProvider, InlineImageProvider {
+        init() {}
+
+        func makeImage(
+            url _: URL?,
+        ) -> some View {
+            EmptyView()
+        }
+
+        func image(
+            with _: URL,
+            label _: String,
+        ) async throws -> Image {
+            throw URLError(
+                .unsupportedURL,
+            )
+        }
     }
 }

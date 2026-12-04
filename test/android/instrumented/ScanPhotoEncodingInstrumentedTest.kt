@@ -103,14 +103,6 @@ class ScanPhotoEncodingInstrumentedTest constructor() {
         val email =
             report.makeEmail(
                 "doctor@example.com",
-                mapOf(
-                    "type" to
-                        UltrasoundExaminationType(
-                            "type",
-                            "Server title",
-                            emptyList(),
-                        ),
-                ),
                 options,
                 fixture.l10n,
             )
@@ -146,10 +138,9 @@ class ScanPhotoEncodingInstrumentedTest constructor() {
             "doctor@example.com",
             email.recipientEmail,
         )
-        assertTrue(
-            email.subject.contains(
-                "Server title",
-            ),
+        assertEquals(
+            "Протокол исследования: ${report.examinationData.examinationNumber}",
+            email.subject,
         )
         assertTrue(
             email.body.contains(

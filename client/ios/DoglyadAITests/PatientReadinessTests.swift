@@ -76,10 +76,12 @@ struct PatientReadinessTests {
         let draft = ModulePreviewFactory.draft.toDB()
         draft.isPatientPreparedForExamination = isPrepared
         try await store.upsertDraftForm(
+            generation: store.generation,
             value: draft,
         )
 
         try await store.replaceDraftPhotos(
+            generation: store.generation,
             values: [],
             currentForm: ModulePreviewFactory.draft.toDB(),
         )
@@ -94,6 +96,7 @@ struct PatientReadinessTests {
         let updated = ModulePreviewFactory.draft.toDB()
         updated.isPatientPreparedForExamination = !isPrepared
         try await store.upsertDraftForm(
+            generation: store.generation,
             value: updated,
         )
         let changed = try await store.fetchDraft {

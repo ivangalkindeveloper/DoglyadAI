@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import hashlib
+import io
+import sys
 import importlib.util
 import os
 import tempfile
@@ -44,6 +47,61 @@ class ConfigureMainTests(unittest.TestCase):
         (self.root / "backup-source/pgbackrest.production.conf").write_text(source)
         (self.root / "backup-source/backup-monitor.production.env").write_text(
             "DATABASE_BACKUP_SUCCESS_URL=https://monitor.example/daily\nDATABASE_BACKUP_STATUS_URL=https://monitor.example/status\n"
+        )
+
+    def test_secret_delivery_rejects_partial_or_wrong_profile_before_switch(self):
+        with patch.dict(sys.modules, {"configure_main": configure}):
+            self._exercise_secret_delivery()
+
+    def _exercise_secret_delivery(self):
+        spec = importlib.util.spec_from_file_location(
+            "credential_delivery", DIRECTORY / "package_main_secrets.py"
+        )
+        delivery = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(delivery)
+        source = self.root / "incoming"
+        source.mkdir()
+        (source / ".env").write_text("FIREBASE_CREDENTIALS_PATH=secrets/firebase.json")
+        (source / "firebase.json").write_text(
+            '{"project_id":"synthetic","client_email":"synthetic@example.invalid","private_key":"synthetic"}'
+        )
+        profile = (self.root / "secrets/.env.production").read_text()
+        (source / ".env.production").write_text(profile)
+        legacy = self.root / "secrets/stale.json"
+        legacy.write_text("retired")
+        archive = io.BytesIO()
+        delivery.package_main_secrets(source, "production", archive)
+        data = archive.getvalue()
+        digest = hashlib.sha256(data).hexdigest()
+        with self.assertRaises(ValueError):
+            delivery.install_secrets(
+                self.root, "production", io.BytesIO(data[:20]), digest
+            )
+        self.assertTrue(legacy.is_file())
+        (source / ".env.production").write_text(
+            profile.replace(
+                "DATABASE_PASSWORD=synthetic", "DATABASE_PASSWORD=incorrect"
+            )
+        )
+        invalid = io.BytesIO()
+        delivery.package_main_secrets(source, "production", invalid)
+        with self.assertRaises(ValueError):
+            delivery.install_secrets(
+                self.root,
+                "production",
+                io.BytesIO(invalid.getvalue()),
+                hashlib.sha256(invalid.getvalue()).hexdigest(),
+            )
+        self.assertTrue(legacy.is_file())
+        delivery.install_secrets(self.root, "production", io.BytesIO(data), digest)
+        self.assertFalse(legacy.exists())
+        self.assertEqual(
+            {p.name for p in (self.root / "secrets").iterdir()},
+            {".env", ".env.production", "firebase.json"},
+        )
+        self.assertEqual(configure._validate(self.root)[0], "production")
+        self.assertEqual(
+            len(list(self.root.glob(".retired-secrets-*/secrets/stale.json"))), 1
         )
 
     def test_valid_config_check_never_runs_services(self):
@@ -119,7 +177,7 @@ class ConfigureMainTests(unittest.TestCase):
         with (
             patch.object(configure, "SYSTEMD_DIRECTORY", units),
             patch.object(configure.os, "geteuid", return_value=0),
-            patch.object(configure.os, "chown"),
+            patch.object(configure.os, "chown") as chown,
             patch("builtins.print"),
             patch.object(
                 configure,
@@ -128,6 +186,7 @@ class ConfigureMainTests(unittest.TestCase):
             ) as run,
         ):
             configure.configure_main(self.root)
+        chown.assert_any_call(self.root / "database-backups", 0, 0)
         calls = [call.args for call in run.call_args_list]
         stop = next(i for i, call in enumerate(calls) if "stop" in call)
         backup = next(

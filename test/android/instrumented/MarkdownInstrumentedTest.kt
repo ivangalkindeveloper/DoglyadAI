@@ -139,102 +139,44 @@ class MarkdownInstrumentedTest constructor() {
     }
 
     @Test
-    fun inlineImageLoadsAtItsAspectRatioAndKeepsSurroundingStyledText() {
-        val context =
-            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
-        val file =
-            java.io.File.createTempFile(
-                "markdown-",
-                ".png",
-                context.cacheDir,
-            )
-        val bitmap =
-            android.graphics.Bitmap.createBitmap(
-                80,
-                40,
-                android.graphics.Bitmap.Config.ARGB_8888,
-            )
-        bitmap.eraseColor(
-            android.graphics.Color.RED,
+    fun paragraphKeepsStyledTextAndLinkTogether() {
+        compose.setContent {
+            DThemeWrapperModifier {
+                DMarkdown(
+                    "**Важно!** См. [описание](https://example.com).",
+                )
+            }
+        }
+        val text =
+            compose
+                .onNodeWithText(
+                    "Важно! См. описание.",
+                )
+                .assertIsDisplayed()
+                .fetchSemanticsNode()
+                .config[androidx.compose.ui.semantics.SemanticsProperties.Text]
+                .single()
+        assertTrue(
+            text.spanStyles.any {
+                it.start == 0 &&
+                    it.end == "Важно!".length &&
+                    it.item.fontFamily == DFontFamily.MontserratSemiBold.fontFamily
+            },
         )
-        file.outputStream().use {
-            bitmap.compress(
-                android.graphics.Bitmap.CompressFormat.PNG,
-                100,
-                it,
-            )
-        }
-        bitmap.recycle()
-        try {
-            compose.setContent {
-                DThemeWrapperModifier {
-                    Box(
-                        Modifier.width(
-                            320.dp,
-                        ),
-                    ) {
-                        DMarkdown(
-                            "**До ![Снимок](${file.toURI()}) после**",
-                        )
-                    }
-                }
-            }
-            compose.waitUntil(
-                5000,
-            ) {
-                compose
-                    .onAllNodesWithText(
-                        "Снимок",
-                    )
-                    .fetchSemanticsNodes()
-                    .isEmpty() &&
-                    compose
-                        .onAllNodesWithTag(
-                            "markdown.image",
-                        )
-                        .fetchSemanticsNodes()
-                        .size == 1
-            }
-            val image =
-                compose
-                    .onNodeWithTag(
-                        "markdown.image",
-                    )
-                    .fetchSemanticsNode()
-                    .boundsInRoot
-            assertTrue(
-                image.width > 0 && image.height > 0,
-            )
-            assertEquals(
-                2f,
-                image.width / image.height,
-                .03f,
-            )
-            compose
-                .onNodeWithText(
-                    "До ",
+        val link =
+            text
+                .getLinkAnnotations(
+                    0,
+                    text.length,
                 )
-                .assertIsDisplayed()
-            compose
-                .onNodeWithText(
-                    " после",
-                )
-                .assertIsDisplayed()
-            val before =
-                compose
-                    .onNodeWithText(
-                        "До ",
-                    )
-                    .fetchSemanticsNode()
-                    .config[androidx.compose.ui.semantics.SemanticsProperties.Text]
-                    .single()
-            assertEquals(
-                DFontFamily.MontserratSemiBold.fontFamily,
-                before.spanStyles.first().item.fontFamily,
-            )
-        } finally {
-            file.delete()
-        }
+                .single()
+        assertEquals(
+            "описание",
+            text.text.substring(
+                link.start,
+                link.end,
+            ),
+        )
     }
 
     @Test

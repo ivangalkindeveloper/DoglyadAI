@@ -353,8 +353,6 @@ constructor(
                 container.userSettingsRepository.sendEmail(
                     capturedReport.makeEmail(
                         userEmail,
-                        container
-                            .ultrasoundExaminationTypesById,
                         ScanPhotoEncodingOptions(
                             config
                                 .scanPhotoResizeMaxDimension,

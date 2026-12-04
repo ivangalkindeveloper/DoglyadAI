@@ -8,6 +8,7 @@ from uuid import UUID
 import httpx
 import jwt
 from appstoreserverlibrary.models.Environment import Environment
+from appstoreserverlibrary.models.Status import Status
 from appstoreserverlibrary.signed_data_verifier import SignedDataVerifier, VerificationException
 
 from app.core.configuration.variables import Variables
@@ -92,7 +93,7 @@ class AppleSubscriptionVerifier:
         self,
         original_id: str,
         environment: Environment,
-    ) -> tuple[Any, Any]:
+    ) -> tuple[Any, Any, Status]:
         settings = self._variables
         if not (settings.apple_issuer_id and settings.apple_key_id and settings.apple_private_key_path):
             raise BillingUnavailableError()
@@ -149,7 +150,13 @@ class AppleSubscriptionVerifier:
                             verifier.verify_and_decode_renewal_info,
                             item["signedRenewalInfo"],
                         )
-                        return transaction, renewal
+                        return (
+                            transaction,
+                            renewal,
+                            Status(
+                                item["status"],
+                            ),
+                        )
         except (httpx.HTTPError, ValueError, KeyError, VerificationException, TimeoutError) as error:
             raise BillingPurchaseError() from error
         raise BillingPurchaseError()

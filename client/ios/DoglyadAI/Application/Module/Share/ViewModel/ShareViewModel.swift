@@ -11,7 +11,6 @@ import UIKit
 final class ShareViewModel: DModuleViewModel<any ShareStateProtocol> {
     let report: UltrasoundExaminationReport
     let userEmail: String?
-    private let examinationTypesById: [String: UltrasoundExaminationType]
     private let messager: DMessager
 
     init(
@@ -29,7 +28,6 @@ final class ShareViewModel: DModuleViewModel<any ShareStateProtocol> {
         report = (arguments.report)
         userEmail = getUserEmail()
 
-        examinationTypesById = container.ultrasoundExaminationTypesById
         self.messager = messager
 
         super.init(
@@ -58,7 +56,6 @@ final class ShareViewModel: DModuleViewModel<any ShareStateProtocol> {
 
     private var subject: String {
         report.shareSubject(
-            examinationTypesById: examinationTypesById,
             l10n: l10n,
         )
     }
@@ -178,7 +175,6 @@ final class ShareViewModel: DModuleViewModel<any ShareStateProtocol> {
             try await self.container.userSettingsRepository.sendEmail(
                 email: self.report.makeEmail(
                     recipientEmail: userEmail,
-                    examinationTypesById: self.container.ultrasoundExaminationTypesById,
                     scanPhotoEncodingOptions: ScanPhotoEncodingOptions(
                         resizeMaxDimension: ultrasoundConfig.scanPhotoResizeMaxDimension,
                         compressionQuality: ultrasoundConfig.scanPhotoCompressionQuality,

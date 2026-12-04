@@ -5,6 +5,7 @@
   "prepare_backend_storage.py": "prepare_backend_storage.py",
   "database/Dockerfile": "database/Dockerfile",
   "Caddyfile": "Caddyfile",
+  "package_main_secrets.py": "package_main_secrets.py",
   "configure_main.py": "configure_main.py",
   "database/backup.sh": "database/backup.sh",
   "database/backup-status.sh": "database/backup-status.sh",

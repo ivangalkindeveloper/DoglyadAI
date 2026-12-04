@@ -505,6 +505,7 @@ def test_invalid_app_check_token_has_safe_error_contract(
     secret = "Sensitive data in SDK exception"
     client = TestClient(
         app,
+        client=("100.64.0.11", 1234),
     )
     try:
         with patch(

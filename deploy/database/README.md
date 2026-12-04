@@ -37,6 +37,7 @@ completion time and pgBackRest label. The unique ID prevents collisions.
   filenames and backup manifests remain visible to the storage account.
 - Archive parts are at most 512 MiB, to avoid relying on a paid plan's larger
   per-file limit. All parts and the accompanying WAL are needed for recovery.
+- The publisher walks from the repository directory descriptor. It reads regular files through checked descriptors, skips only pgBackRest's matching `latest` link and rejects linked or changing source files. A new WAL segment is staged in a private host directory before transfer. Existing WAL is checked against its remote size and digest.
 - Uploads use TLS. Each remote file must match its local SHA-256 and size.
   A completed WAL checkpoint marks a usable generation. Interrupted generations
   are ignored by recovery. OAuth never accompanies signed transfer URLs.

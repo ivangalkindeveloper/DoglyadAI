@@ -13,6 +13,10 @@ final class StateDraftRepository: UltrasoundDraftRepositoryProtocol {
 
     init() {}
 
+    func getGeneration() -> Int {
+        0
+    }
+
     func getDraft() async throws -> UltrasoundExaminationDraft? {
         if let onRead {
             return try await onRead()
@@ -26,6 +30,7 @@ final class StateDraftRepository: UltrasoundDraftRepositoryProtocol {
     }
 
     func saveForm(
+        generation _: Int,
         form: UltrasoundExaminationDraftForm,
     ) async throws {
         savedForms.append(
@@ -38,6 +43,7 @@ final class StateDraftRepository: UltrasoundDraftRepositoryProtocol {
     }
 
     func savePhotos(
+        generation _: Int,
         photos: [UltrasoundExaminationScanPhoto],
         currentForm: UltrasoundExaminationDraftForm,
     ) async throws {
@@ -50,7 +56,9 @@ final class StateDraftRepository: UltrasoundDraftRepositoryProtocol {
         )
     }
 
-    func clearDraft() async throws {
+    func clearDraft(
+        generation _: Int,
+    ) async throws {
         clearCount += 1
         try await onClear?()
         draft = nil

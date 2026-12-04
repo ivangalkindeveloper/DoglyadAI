@@ -165,3 +165,44 @@ def test_invalid_schema_is_rejected() -> None:
         StructuredOutputReader(
             {"type": "not-a-json-type"},
         )
+
+
+def test_request_enforces_schema_budgets_and_preserves_a_supported_schema() -> None:
+    from app.model.generation_request import GenerationRequest
+
+    schema = {"type": "object", "properties": {"value": {"type": "string"}}}
+    request = GenerationRequest(
+        modelId="fixture",
+        prompt="fixture",
+        structuredOutput=json.dumps(
+            schema,
+        ),
+    )
+    assert request.structured_output_schema() == schema
+    nested = {"type": "string"}
+    for _ in range(
+        32,
+    ):
+        nested = {"items": nested}
+    for oversized in (
+        nested,
+        {"description": "é" * 65536},
+        {
+            "enum": list(
+                range(
+                    4096,
+                ),
+            )
+        },
+    ):
+        with pytest.raises(
+            ValueError,
+        ):
+            GenerationRequest(
+                modelId="fixture",
+                prompt="fixture",
+                structuredOutput=json.dumps(
+                    oversized,
+                    ensure_ascii=False,
+                ),
+            )

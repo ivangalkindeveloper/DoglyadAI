@@ -116,6 +116,7 @@ DGX использует свой server config с восемью выполня
   переноса также допустим проверенный `sha256:...` image ID;
 - `INFERENCE_BACKEND_BIND`: текущий результат `tailscale ip -4`;
 - `INFERENCE_BACKEND_PORT`: порт приватного API, по умолчанию 8100.
+- `MAIN_TAILSCALE_IPS` содержит JSON-массив адресов IPv4 узлов main. Получите каждый адрес командой `tailscale ip -4` на соответствующем узле. Укажите список до обновления образа. Порядок применения и правила доступа приведены в [руководстве по сети](../README.md#gpu-access-policy).
 
 Доставьте `secrets/.env` с HF_TOKEN и `secrets/firebase_credentials.json`
 отдельно. Подготовьте права secrets/logs для UID/GID 10001 через

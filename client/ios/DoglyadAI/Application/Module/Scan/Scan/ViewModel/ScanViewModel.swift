@@ -39,6 +39,7 @@ final class ScanViewModel: DModuleViewModel<any ScanStateProtocol>, DTextFieldFo
     private let getNeuralModel: () -> UltrasoundExaminationNeuralModel
     private let onNeuralModelSelected: (UltrasoundExaminationNeuralModel) async throws -> Void
     private let onStartReportGeneration: (UltrasoundExaminationRequest) async throws -> UltrasoundExaminationReport
+    private let draftGeneration: Int
     let draftAutosaver = DraftAutosaver<UltrasoundExaminationDraftForm>(
         delay: .seconds(
             1,
@@ -222,6 +223,7 @@ final class ScanViewModel: DModuleViewModel<any ScanStateProtocol>, DTextFieldFo
         self.getNeuralModel = getNeuralModel
         self.onNeuralModelSelected = onNeuralModelSelected
         self.onStartReportGeneration = onStartReportGeneration
+        draftGeneration = container.ultrasoundDraftRepository.getGeneration()
 
         super.init(
             state: ScanInitialState(),
@@ -896,7 +898,9 @@ final class ScanViewModel: DModuleViewModel<any ScanStateProtocol>, DTextFieldFo
     }
 
     func clearDraft() async throws {
-        try await container.ultrasoundDraftRepository.clearDraft()
+        try await container.ultrasoundDraftRepository.clearDraft(
+            generation: draftGeneration,
+        )
     }
 
     func makeDraftSnapshot() -> UltrasoundExaminationDraftForm {
@@ -917,6 +921,7 @@ final class ScanViewModel: DModuleViewModel<any ScanStateProtocol>, DTextFieldFo
         draft: UltrasoundExaminationDraftForm,
     ) async throws {
         try await container.ultrasoundDraftRepository.saveForm(
+            generation: draftGeneration,
             form: draft,
         )
     }
@@ -1215,6 +1220,7 @@ final class ScanViewModel: DModuleViewModel<any ScanStateProtocol>, DTextFieldFo
             )
             if isPhotosChanged {
                 try await container.ultrasoundDraftRepository.savePhotos(
+                    generation: draftGeneration,
                     photos: currentPhotos,
                     currentForm: form,
                 )
@@ -1270,6 +1276,7 @@ final class ScanViewModel: DModuleViewModel<any ScanStateProtocol>, DTextFieldFo
             }
 
             try await container.ultrasoundDraftRepository.savePhotos(
+                generation: draftGeneration,
                 photos: draftPhotos,
                 currentForm: currentForm,
             )

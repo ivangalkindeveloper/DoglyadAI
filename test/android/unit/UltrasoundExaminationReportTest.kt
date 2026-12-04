@@ -166,27 +166,11 @@ class UltrasoundExaminationReportTest constructor() {
     }
 
     @Test
-    fun emailSubjectUsesTheServerTypeTitle() {
-        val subject =
+    fun emailSubjectContainsOnlyTheExaminationNumber() {
+        assertEquals(
+            "Протокол исследования: ${report.examinationData.examinationNumber}",
             report.shareSubject(
-                mapOf(
-                    "type" to
-                        UltrasoundExaminationType(
-                            "type",
-                            "Server title",
-                            emptyList(),
-                        ),
-                ),
                 l10n,
-            )
-        assertTrue(
-            subject.contains(
-                "Server title",
-            ),
-        )
-        assertTrue(
-            subject.contains(
-                "Test Patient",
             ),
         )
     }

@@ -2,6 +2,11 @@
 
 The main backend runs FastAPI through Uvicorn on port `8000`. VS Code launch profiles run it directly on the Mac using `debugpy`, with `--host 0.0.0.0` so a physical iPhone can connect over the local network.
 
+Source Compose publishes main on loopback by default. For local devices, set `BACKEND_BIND` to the Mac's LAN address. Managed installations expose HTTPS through Caddy.
+
+Main verifies the App Check token with Firebase Admin, then compares its signed `sub` with `firebase_app_ids` in the selected server-only `server.json`. Production accepts the iOS and Android Production registrations. Development accepts Local and Development registrations on both platforms. A valid token from another registration receives HTTP 403. When registering a replacement app, update the matching list before distributing the build. In Firebase Console, keep registered debug tokens limited to non-production App IDs. [Firebase backend verification](https://firebase.google.com/docs/app-check/custom-resource-backend)
+
+
 Docker runs the backend as UID/GID `10001:10001`. `make start-backend-main-development` and `make start-backend-main-production` build the image, prepare mounted directory permissions with a temporary root helper, and start the backend. The helper preserves host file owners, grants the application group read access to credentials and write access to logs, and removes world access. Credentials remain mounted read-only. VS Code launches continue to run as the local user.
 
 ## Launch profiles
@@ -27,9 +32,8 @@ this profile. See [BILLING_LOCAL.md](BILLING_LOCAL.md#чистый-локаль�
 For a local main backend connected to DGX, select `Backend: Local Inference`
 instead. This profile prepares the same local PostgreSQL database as Local Mock,
 but routes generation through the existing `INFERENCE_ENDPOINTS_PATH` map.
-The Mac must reach the DGX Tailscale address, or use local ports forwarded through
-SSH when another VPN prevents Tailscale from connecting. See the
-[DGX setup guide](../../deploy/dgx-spark/README.md). Cloud main VMs are not required.
+A dedicated local main node can reach the DGX from its configured Tailscale address. Alternatively, forward a loopback port through an authorized development main node. See the
+[DGX setup guide](../../deploy/dgx-spark/README.md).
 
 To use local fixture generation:
 
@@ -124,7 +128,7 @@ Each environment has `config/<environment>/server.json`, baked into the image al
 - `voice_form_parsing.maxTokens`: generation token limit for voice parsing. The transcript length comes from the public `application.json` module configuration.
 - `email`: SMTP socket timeout (15 seconds), attachment count, per-attachment bytes and total decoded attachment bytes. TLS verifies the SMTP server certificate and hostname. SMTP exceptions are logged by category without addresses or remote replies. Session shutdown errors do not turn an accepted send into a failed operation. SMTP acceptance does not establish delivery to the final mailbox or deduplicate separate client requests.
 
-The report and email body limit is 40 MiB. Six images of up to 4 MiB occupy about 32 MiB after Base64 encoding, leaving roughly 8 MiB for text and JSON. All fields contribute to the actual UTF-8 body size, including JSON escaping. This body bound and the selected model's token/context capacity are separate from per-field character limits.
+Main and the billing gateway each allow up to 80 MiB of concurrent request bodies and 115 seconds to receive a body. The deployed Uvicorn processes limit concurrency to 128. Caddy allows 10 seconds for request headers and 120 seconds for the body. The report and email body limit is 40 MiB. Six images of up to 4 MiB occupy about 32 MiB after Base64 encoding, leaving roughly 8 MiB for text and JSON. All fields contribute to the actual UTF-8 body size, including JSON escaping. This body bound and the selected model's token/context capacity are separate from per-field character limits.
 
 ## Module configuration and input lengths
 

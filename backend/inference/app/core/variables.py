@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
+from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
 from typing import Any, Self
 
-from pydantic import AnyHttpUrl, field_validator, model_validator
+from pydantic import AnyHttpUrl, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.model.non_blank_string import NonBlankString
@@ -18,6 +19,9 @@ class Variables(BaseSettings):
     log_dir: Path | None = None
     log_retention_days: int = 365
     firebase_credentials_path: Path | None = None
+    main_tailscale_ips: frozenset[IPv4Address] = Field(
+        min_length=1,
+    )
     served_model_id: NonBlankString | None = None
     vllm_endpoints: dict[NonBlankString, AnyHttpUrl] | None = None
     vllm_base_url: AnyHttpUrl = AnyHttpUrl(
@@ -63,6 +67,25 @@ class Variables(BaseSettings):
             .parents[2]
             / "config"
         )
+
+    @field_validator(
+        "main_tailscale_ips",
+    )
+    @classmethod
+    def validate_main_addresses(
+        cls,
+        addresses: frozenset[IPv4Address],
+    ) -> frozenset[IPv4Address]:
+        network = IPv4Network(
+            "100.64.0.0/10",
+        )
+        if any(
+            (address not in network for address in addresses),
+        ):
+            raise ValueError(
+                "MAIN_TAILSCALE_IPS must contain individual main node Tailscale IPv4 addresses",
+            )
+        return addresses
 
     @field_validator(
         "served_model_id",

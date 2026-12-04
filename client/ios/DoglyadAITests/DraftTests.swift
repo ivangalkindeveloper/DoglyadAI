@@ -12,22 +12,13 @@ struct DraftTests {
 
     @Test
     func databaseStoresDraftFieldsAndOrderedPhotos() async throws {
-        let schema = Schema(
-            [
-                UltrasoundExaminationDraftDB.self,
-                UltrasoundExaminationDraftPhotoDB.self,
-            ],
-        )
-        let configuration = ModelConfiguration(
+        let database = try DDatabase(
+            defaults: UserDefaults(
+                suiteName: UUID().uuidString,
+            )!,
             isStoredInMemoryOnly: true,
         )
-        let container = try ModelContainer(
-            for: schema,
-            configurations: configuration,
-        )
-        let store = DExaminationDraftStore(
-            modelContainer: container,
-        )
+        let store = database.examinationDraft
         let date = Date(
             timeIntervalSince1970: 1000000000,
         )
@@ -72,9 +63,11 @@ struct DraftTests {
         ]
 
         try await store.upsertDraftForm(
+            generation: store.generation,
             value: form.toDB(),
         )
         try await store.replaceDraftPhotos(
+            generation: store.generation,
             values: photos.toDraftDB(),
             currentForm: form.toDB(),
         )
@@ -121,6 +114,7 @@ struct DraftTests {
             isPatientPreparedForExamination: true,
         )
         try await store.upsertDraftForm(
+            generation: store.generation,
             value: updatedForm.toDB(),
         )
         let updatedSnapshot = try await store.fetchDraft { draft in
@@ -147,12 +141,124 @@ struct DraftTests {
             updatedSnapshot.photoIds == [firstPhotoId, secondPhotoId],
         )
 
-        try await store.clearDraft()
+        let previousGeneration = store.generation
+        try await database.clearAll()
+        await #expect(
+            throws: CancellationError.self,
+        ) {
+            try await store.upsertDraftForm(
+                generation: previousGeneration,
+                value: form.toDB(),
+            )
+        }
+        await #expect(
+            throws: CancellationError.self,
+        ) {
+            try await store.replaceDraftPhotos(
+                generation: previousGeneration,
+                values: photos.toDraftDB(),
+                currentForm: form.toDB(),
+            )
+        }
         let isEmpty = try await store.fetchDraft {
             $0 == nil
         }
         #expect(
             isEmpty,
+        )
+        try await store.upsertDraftForm(
+            generation: store.generation,
+            value: updatedForm.toDB(),
+        )
+        let restoredNumber = try await store.fetchDraft {
+            $0?.examinationNumber
+        }
+        #expect(
+            restoredNumber == updatedForm.examinationNumber,
+        )
+    }
+
+    @Test
+    func clearedDraftRemainsAbsentAfterReopeningStore() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
+            UUID().uuidString,
+        )
+        try FileManager.default.createDirectory(
+            at: directory,
+            withIntermediateDirectories: true,
+        )
+        defer {
+            try? FileManager.default.removeItem(
+                at: directory,
+            )
+        }
+        let schema = Schema(
+            [UltrasoundExaminationDraftDB.self, UltrasoundExaminationDraftPhotoDB.self],
+        )
+        let configuration = ModelConfiguration(
+            schema: schema,
+            url: directory.appendingPathComponent(
+                "draft.store",
+            ),
+        )
+        let container = try ModelContainer(
+            for: schema,
+            configurations: configuration,
+        )
+        let store = DExaminationDraftStore(
+            modelContainer: container,
+        )
+        let generation = store.generation
+        let photo = UltrasoundExaminationDraftPhotoDB(
+            id: UUID(),
+            position: 0,
+            data: Data(
+                [1],
+            ),
+            thumbnailData: nil,
+        )
+        let form = UltrasoundExaminationDraftDB(
+            examinationNumber: "007",
+            patientName: "Fixture",
+            patientGenderRawValue: "female",
+            patientDateOfBirth: Date(),
+            patientHeightCM: "",
+            patientWeightKG: "",
+            patientComplaints: "",
+            examinationDescription: "",
+            isPatientPreparedForExamination: true,
+            photos: [],
+        )
+        try await store.replaceDraftPhotos(
+            generation: generation,
+            values: [photo],
+            currentForm: form,
+        )
+        try await store.clearAll()
+        await #expect(
+            throws: CancellationError.self,
+        ) {
+            try await store.upsertDraftForm(
+                generation: generation,
+                value: form,
+            )
+        }
+        let reopened = try ModelContainer(
+            for: schema,
+            configurations: configuration,
+        )
+        let context = ModelContext(
+            reopened,
+        )
+        #expect(
+            try context.fetchCount(
+                FetchDescriptor<UltrasoundExaminationDraftDB>(),
+            ) == 0,
+        )
+        #expect(
+            try context.fetchCount(
+                FetchDescriptor<UltrasoundExaminationDraftPhotoDB>(),
+            ) == 0,
         )
     }
 
@@ -296,6 +402,28 @@ struct DraftTests {
         try await autosaver.waitForPendingSave()
         #expect(
             savedDrafts == [1, 2],
+        )
+    }
+
+    @Test @MainActor
+    func invalidatedWriteDoesNotBlockLaterDrafts() async throws {
+        let autosaver = DraftAutosaver<Int>()
+        var attempts = 0
+        autosaver.enqueue {
+            attempts += 1
+            throw CancellationError()
+        }
+        await #expect(
+            throws: CancellationError.self,
+        ) {
+            try await autosaver.waitForPendingSave()
+        }
+        autosaver.enqueue {
+            attempts += 1
+        }
+        try await autosaver.waitForPendingSave()
+        #expect(
+            attempts == 2,
         )
     }
 

@@ -78,10 +78,10 @@ class DStreamingMarkdownTest constructor() {
     fun preservesComplexMarkdownAsFallbackBlocks() {
         val blocks =
             DStreamingMarkdownParser.parse(
-                "| Доля | Размер |\n| --- | --- |\n| Правая | 45 мм |\n\n```json\n{\"value\": 45}\n```\n\n> Цитата\n\n![Снимок](https://example.com/image.png)\n\n- [x] Проверено",
+                "| Доля | Размер |\n| --- | --- |\n| Правая | 45 мм |\n\n```json\n{\"value\": 45}\n```\n\n> Цитата\n\n- [x] Проверено",
             )
         assertEquals(
-            5,
+            4,
             blocks.size,
         )
         assertTrue(
@@ -104,14 +104,14 @@ class DStreamingMarkdownTest constructor() {
                 ),
         )
         assertTrue(
-            blocks[3]
+            blocks[2]
                 .markdown
                 .contains(
-                    "https://example.com/image.png",
+                    "Цитата",
                 ),
         )
         assertTrue(
-            blocks[4]
+            blocks[3]
                 .markdown
                 .contains(
                     "[x]",

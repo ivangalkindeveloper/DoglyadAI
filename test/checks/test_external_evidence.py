@@ -52,10 +52,10 @@ class ExternalEvidenceTests(unittest.TestCase):
 
         expected = [dict(kind="report", patientName="Patient ABC")]
         message = dict(
-            subject="Patient ABC report", body="Full report\r\nConclusion\r\n"
+            subject="Протокол исследования: REG-TEST", body="Patient ABC\r\nFull report\r\nConclusion\r\n"
         )
 
-        def event(body="Full report\nConclusion", subject=message["subject"]):
+        def event(body="Patient ABC\nFull report\nConclusion", subject=message["subject"]):
             return {
                 "event": dict(
                     url="mailto:?" + urlencode(dict(subject=subject, body=body)),

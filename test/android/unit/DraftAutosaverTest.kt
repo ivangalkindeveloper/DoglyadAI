@@ -13,6 +13,29 @@ import org.junit.Test
 )
 class DraftAutosaverTest constructor() {
     @Test
+    fun invalidatedWriteDoesNotBlockLaterDrafts() = runTest {
+        val autosaver =
+            DraftAutosaver<Int>(
+                backgroundScope,
+            )
+        var attempts = 0
+        autosaver.enqueue {
+            attempts += 1
+            throw CancellationException()
+        }
+        assertTrue(
+            runCatching { autosaver.waitForPendingSave() }.exceptionOrNull()
+                is CancellationException,
+        )
+        autosaver.enqueue { attempts += 1 }
+        autosaver.waitForPendingSave()
+        assertEquals(
+            2,
+            attempts,
+        )
+    }
+
+    @Test
     fun debounceCapturesTheLatestFormAndFlushDoesNotWaitForTheTimer() = runTest {
         val inputTextController = DTextFieldController()
         val saved = mutableListOf<String>()

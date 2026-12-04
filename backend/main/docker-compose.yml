@@ -2,7 +2,7 @@ services:
   backend_main:
     build: .
     ports:
-      - "${BACKEND_PORT:-8000}:8000"
+      - "${BACKEND_BIND:-127.0.0.1}:${BACKEND_PORT:-8000}:8000"
     volumes:
       - ./secrets:/app/secrets:ro
       - ./logs:/app/logs

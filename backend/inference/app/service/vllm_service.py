@@ -90,17 +90,18 @@ class VLLMService:
         completed_content: str | None = None
         try:
             schema = request.structured_output_schema()
-            reader = (
-                StructuredOutputReader(
-                    schema,
-                )
-                if schema is not None
-                else None
-            )
             async with asyncio.timeout(
                 self._http_config.operation_timeout_seconds,
             ):
                 async with self._capacities[request.modelId].slot():
+                    reader = (
+                        await asyncio.to_thread(
+                            StructuredOutputReader,
+                            schema,
+                        )
+                        if schema is not None
+                        else None
+                    )
                     async with self._http_client.stream(
                         "POST",
                         f"{base_url}/v1/chat/completions",
@@ -186,17 +187,19 @@ class VLLMService:
                                     )
                                     if size > self._max_response_bytes:
                                         raise InvalidInferenceResponseError()
+                                    accepted: str = content
                                     if reader is not None:
-                                        content = reader.append(
+                                        accepted = await asyncio.to_thread(
+                                            reader.append,
                                             content,
                                         )
                                     pieces.append(
-                                        content,
+                                        accepted,
                                     )
                                     if reader is not None and reader.is_complete:
-                                        completed_content = content
+                                        completed_content = accepted
                                         break
-                                    yield content
+                                    yield accepted
                             if completed_content is not None:
                                 break
                         if completed_content is None:
@@ -209,7 +212,9 @@ class VLLMService:
                             ):
                                 raise InvalidInferenceResponseError()
                             if reader is not None:
-                                reader.finish()
+                                await asyncio.to_thread(
+                                    reader.finish,
+                                )
             logger.info(
                 "vLLM stream completed: model=%s, chars=%d, reason=%s",
                 request.modelId,

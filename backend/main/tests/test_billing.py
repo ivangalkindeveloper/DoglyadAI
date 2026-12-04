@@ -11,6 +11,7 @@ from uuid import uuid4
 import httpx
 import pytest
 from appstoreserverlibrary.models.Environment import Environment
+from appstoreserverlibrary.models.Status import Status
 from fastapi import FastAPI
 from sqlalchemy import select
 
@@ -20,6 +21,7 @@ from app.core.configuration.configuration import Configuration
 from app.core.configuration.variables import Variables
 from app.core.localization.language_code import LanguageCode
 from app.database.billing_credential_db import BillingCredentialDB
+from app.database.billing_event_db import BillingEventDB
 from app.database.billing_subscription_db import BillingSubscriptionDB
 from app.database.billing_usage_db import BillingUsageDB
 from app.error.billing_conflict_error import BillingConflictError
@@ -778,6 +780,7 @@ def test_apple_verification_restore_and_revocation(
                 (await ctx.service.register()).ownerId,
             )
             current = SimpleNamespace(
+                transactionId="latest-renewal",
                 appAccountToken=owner,
                 originalTransactionId="100001",
                 productId="test.monthly",
@@ -799,7 +802,24 @@ def test_apple_verification_restore_and_revocation(
                 autoRenewStatus=1,
             )
             ctx.apple.transaction.return_value = (current, environment)
-            ctx.apple.current.return_value = (current, renewal)
+            ctx.apple.current.return_value = (current, renewal, Status.ACTIVE)
+            ctx.apple.notification.return_value = (
+                SimpleNamespace(
+                    data=SimpleNamespace(
+                        signedTransactionInfo="signed-proof",
+                    ),
+                ),
+                environment,
+            )
+            await ctx.service.apple_notification(
+                "signed-notification",
+            )
+            assert (
+                await ctx.service.status(
+                    owner,
+                )
+                is None
+            )
             with pytest.raises(
                 BillingPurchaseError,
             ):
@@ -823,6 +843,29 @@ def test_apple_verification_restore_and_revocation(
                     ),
                 )
                 assert recorded is not None and recorded.apple_environment == environment.value
+            async with ctx.database.session() as session, session.begin():
+                confirmation = await session.get(
+                    BillingEventDB,
+                    f"apple-owner:{recorded.id}",
+                )
+                assert confirmation is not None
+                await session.delete(
+                    confirmation,
+                )
+            await ctx.service.apple_notification(
+                "signed-notification",
+            )
+            with pytest.raises(
+                BillingPurchaseError,
+            ):
+                await ctx.service.sync_apple(
+                    other,
+                    "signed-proof",
+                )
+            await ctx.service.sync_apple(
+                owner,
+                "signed-proof",
+            )
             restored = await ctx.service.sync_apple(
                 other,
                 "signed-proof",
@@ -840,11 +883,33 @@ def test_apple_verification_restore_and_revocation(
                 )
                 == owner
             )
-            current.revocationDate = current.expiresDate - 1
-            await ctx.service.sync_apple(
-                owner,
-                "signed-proof",
-            )
+            for attribute, value in (("transactionId", "previous-renewal"), ("expiresDate", 1), ("revocationDate", 1)):
+                previous = SimpleNamespace(
+                    **{
+                        **vars(
+                            current,
+                        ),
+                        attribute: value,
+                    },
+                )
+                ctx.apple.transaction.return_value = (previous, environment)
+                with pytest.raises(
+                    BillingPurchaseError,
+                ):
+                    await ctx.service.sync_apple(
+                        other,
+                        "signed-previous",
+                    )
+            ctx.apple.transaction.return_value = (current, environment)
+            for status_value in (Status.EXPIRED, Status.BILLING_RETRY, Status.BILLING_GRACE_PERIOD, Status.REVOKED):
+                ctx.apple.current.return_value = (current, renewal, status_value)
+                with pytest.raises(
+                    BillingPurchaseError,
+                ):
+                    await ctx.service.sync_apple(
+                        other,
+                        "signed-proof",
+                    )
             assert (
                 await ctx.service.status(
                     owner,

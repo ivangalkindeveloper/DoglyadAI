@@ -98,8 +98,9 @@ class YandexDiskTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             files = {
-                ".env": "common",
-                ".env.production": "production",
+                ".env": "APPLE_PRIVATE_KEY_PATH=secrets/apple/key.p8\nFIREBASE_CREDENTIALS_PATH=secrets/firebase.json",
+                "firebase.json": '{"project_id":"synthetic","client_email":"synthetic@example.invalid","private_key":"synthetic"}',
+                ".env.production": "ENVIRONMENT=production",
                 ".env.development": "development",
                 ".env.running": "generated",
                 "yandex-disk.production.conf": "synthetic-token",
@@ -107,6 +108,8 @@ class YandexDiskTests(unittest.TestCase):
                 "pgbackrest.production.conf": "synthetic-key",
                 "backup-monitor.production.env": "synthetic-heartbeat",
                 "apple/key.p8": "synthetic-apple",
+                "old-key.p8": "irrelevant",
+                "unused.json": "irrelevant",
             }
             for name, payload in files.items():
                 target = root / name
@@ -121,6 +124,7 @@ class YandexDiskTests(unittest.TestCase):
                     {
                         "secrets/.env",
                         "secrets/.env.production",
+                        "secrets/firebase.json",
                         "secrets/apple/key.p8",
                         "backup-source/yandex-disk.production.conf",
                         "backup-source/pgbackrest.production.conf",

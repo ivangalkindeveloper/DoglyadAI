@@ -24,9 +24,9 @@ The main backend selects an inference service by model ID through `backend/main/
 
 The token is verified twice: once at the system entry point (`backend/main`) and once here. `backend/main` reads `X-Firebase-AppCheck` from the incoming request and forwards it **unchanged**, so both services validate the same token.
 
-The second check protects the VM that hosts the model. Network access to its port must not be enough to run generation. The first check protects the public system entry point; the second prevents callers from bypassing the main backend and reaching inference directly.
+Inference accepts a token-bearing request only when its TCP peer matches an individual main node in `MAIN_TAILSCALE_IPS`. Uvicorn ignores forwarded client addresses. Both generation routes apply the same check before verifying the Firebase token. Main enforces the Firebase App ID list for its environment, the owner, subscription and quota. The shared GPU accepts requests from the authorized main nodes of both environments.
 
-Validation is **unconditional**. There is no bypass flag, and the service cannot start without `secrets/firebase_credentials.json`. Consequently, the service has no unauthenticated endpoints. A fresh VM cannot be tested with an anonymous `curl`; use a valid token from a running app. Observe model readiness in the logs with `make start-backend-inference-logs`.
+Validation is **unconditional**. There is no bypass flag, and the service cannot start without `secrets/firebase_credentials.json`. Consequently, the service has no unauthenticated endpoints. A fresh VM cannot be tested with an anonymous `curl`; send a normal request through main for an authenticated end-to-end check. Observe model readiness in the logs with `make start-backend-inference-logs`.
 
 ## API
 
@@ -108,6 +108,7 @@ The commands below build from the repository using `backend/inference/docker-com
 3. Create `backend/inference/secrets/`:
    - `.env` with `SERVED_MODEL_ID`, `HF_TOKEN`, `FIREBASE_CREDENTIALS_PATH`, `INFERENCE_BACKEND_*`, and `VLLM_*` values;
    - `firebase_credentials.json` with the Firebase service account.
+   - Set `MAIN_TAILSCALE_IPS` in the Compose environment file to a JSON array containing the Tailscale IPv4 address of each authorized main node. The server requires at least one address. Set `INFERENCE_BACKEND_BIND` to the GPU node's own Tailscale IPv4 for main-to-GPU traffic. Source Compose defaults to loopback. Keep the container on the Linux bridge with the original TCP source address visible.
 4. Start the stack:
 
 ```bash
@@ -183,3 +184,5 @@ profiles do not inherit this setting.
 ## API errors
 
 Inference follows the shared [API error contract](../main/ERRORS.md): `code`, `detail`, `requestId`, and optional validation `fields`. Error definitions live in its own `app/error/`; each definition owns its public description and status. The same `ApiErrorHandler` formats route, validation and body-limit failures. An outer `ApiErrorMiddleware` sanitizes unexpected errors before they reach the server logger. Public errors omit provider response bodies, prompts, images, App Check tokens and raw exception text. Cancellation continues to propagate and release capacity slots. Shared schema and error metadata are checked against main by contract tests.
+
+Structured-output schemas have a 128 KiB UTF-8 limit, a depth limit of 32 and a limit of 4096 JSON values. Schema validation runs in a worker thread within the existing per-model generation slots.

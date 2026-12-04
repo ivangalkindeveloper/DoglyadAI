@@ -7,6 +7,11 @@ os.environ.setdefault(
     "example/served-model",
 )
 
+os.environ.setdefault(
+    "MAIN_TAILSCALE_IPS",
+    '["100.64.0.11"]',
+)
+
 import pytest
 from fastapi import FastAPI
 

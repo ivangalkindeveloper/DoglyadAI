@@ -1,8 +1,19 @@
 import Foundation
+import os
 import SwiftData
 
 @ModelActor
 public actor DExaminationDraftStore {
+    private nonisolated let generationLock = OSAllocatedUnfairLock(
+        initialState: 0,
+    )
+
+    public nonisolated var generation: Int {
+        generationLock.withLock {
+            $0
+        }
+    }
+
     public func fetchDraft<T: Sendable>(
         transform: @Sendable (UltrasoundExaminationDraftDB?) -> T,
     ) throws -> T {
@@ -12,8 +23,12 @@ public actor DExaminationDraftStore {
     }
 
     public func upsertDraftForm(
+        generation: Int,
         value: UltrasoundExaminationDraftDB,
     ) throws {
+        try checkGeneration(
+            generation: generation,
+        )
         if let draft = try fetchDraft() {
             draft.examinationNumber = value.examinationNumber
             draft.patientName = value.patientName
@@ -33,9 +48,13 @@ public actor DExaminationDraftStore {
     }
 
     public func replaceDraftPhotos(
+        generation: Int,
         values: [UltrasoundExaminationDraftPhotoDB],
         currentForm: UltrasoundExaminationDraftDB,
     ) throws {
+        try checkGeneration(
+            generation: generation,
+        )
         if let draft = try fetchDraft() {
             let previousPhotos = draft.photos
             draft.photos = values
@@ -53,28 +72,36 @@ public actor DExaminationDraftStore {
         try saveChanges()
     }
 
-    public func clearDraft() throws {
-        do {
-            let drafts = try modelContext.fetch(
-                FetchDescriptor<UltrasoundExaminationDraftDB>(),
-            )
-            for draft in drafts {
-                modelContext.delete(
-                    draft,
-                )
-            }
-            let photos = try modelContext.fetch(
-                FetchDescriptor<UltrasoundExaminationDraftPhotoDB>(),
-            )
-            for photo in photos {
-                modelContext.delete(
-                    photo,
-                )
-            }
-            try saveChanges()
-        } catch {
-            modelContext.rollback()
-            throw error
+    public func clearAll() throws {
+        try clearDraft(
+            generation: generation,
+        )
+        advanceGeneration()
+    }
+
+    func advanceGeneration() {
+        generationLock.withLock {
+            $0 += 1
+        }
+    }
+
+    public func clearDraft(
+        generation: Int,
+    ) throws {
+        try checkGeneration(
+            generation: generation,
+        )
+        try ModelContext.prepareDeletion(
+            of: DDatabase.draftModels,
+            in: modelContainer,
+        ).save()
+    }
+
+    private func checkGeneration(
+        generation: Int,
+    ) throws {
+        guard self.generation == generation else {
+            throw CancellationError()
         }
     }
 

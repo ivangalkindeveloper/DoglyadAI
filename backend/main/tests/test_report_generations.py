@@ -13,7 +13,7 @@ import httpx
 import pytest
 from cryptography.fernet import Fernet
 from fastapi import FastAPI
-from sqlalchemy import select
+from sqlalchemy import event, select
 
 from app.core.app_check.app_check import AppCheck
 from app.core.application.service_dependencies import ServiceDependencies
@@ -330,6 +330,48 @@ def test_idempotency_owner_isolation_encryption_and_snapshot_recovery(
                 "google/medgemma-4b-it",
             )
             assert first == duplicate
+            statements = []
+
+            def record_query(
+                conn,
+                cursor,
+                statement,
+                params,
+                context,
+                many,
+            ):
+                statements.append(
+                    statement,
+                )
+
+            event.listen(
+                ctx.database.engine.sync_engine,
+                "before_cursor_execute",
+                record_query,
+            )
+            try:
+                assert (
+                    await store.get(
+                        owner,
+                        str(
+                            first.generationId,
+                        ),
+                    )
+                    == first
+                )
+            finally:
+                event.remove(
+                    ctx.database.engine.sync_engine,
+                    "before_cursor_execute",
+                    record_query,
+                )
+            assert (
+                len(
+                    statements,
+                )
+                == 1
+            )
+            assert ".payload" not in statements[0]
             with pytest.raises(
                 ReportGenerationNotFoundError,
             ):

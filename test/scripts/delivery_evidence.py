@@ -42,13 +42,16 @@ def verify_delivery_digest(
         ).read_text()
     )["report"]
     mode = expected.get("clipboardMode", "full-report")
+    catalog = json.loads(
+        (Path(__file__).resolve().parents[2] / "backend/main/config/development/ru/l10n_application.json").read_text()
+    )
+    lines = body.splitlines()
+    number_label = catalog["scanExaminationNumberLabel"]
+    number_index = lines.index(number_label) + 1 if number_label in lines else len(lines)
+    if number_index >= len(lines) or not lines[number_index].strip():
+        raise ValueError("Missing examination number in the delivered report")
+    expected_subject = catalog["shareExaminationSubjectLabel"].replace("{examinationNumber}", lines[number_index])
     if mode == "model-report":
-        catalog = json.loads(
-            (
-                Path(__file__).resolve().parents[2]
-                / "backend/main/config/development/ru/l10n_application.json"
-            ).read_text()
-        )
         separator = catalog["reportActualModelResponseTitle"] + "\n"
         model_text = body.split(separator, 1)[1] if separator in body else ""
         clipboard_matches = (
@@ -66,7 +69,7 @@ def verify_delivery_digest(
         or message["recipients"] != [expected["recipient"]]
         or message["tls"] is not True
         or message["authenticated"] is not True
-        or expected["patientName"] not in message["subject"]
+        or message["subject"] != expected_subject
         or expected["patientName"] not in body
         or fixture["description"] not in body
         or fixture["conclusion"] not in body

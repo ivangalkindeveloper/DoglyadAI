@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import tarfile
 import tempfile
@@ -87,6 +88,73 @@ class DiskBackupTests(unittest.TestCase):
                 json.loads((self.root / "current.json").read_text())["generation"]
             )
         )
+
+    def test_latest_link_is_omitted_from_full_backup(self):
+        latest = self.repository / "backup/doglyad_database/latest"
+        latest.symlink_to(self.information[0]["backup"][0]["label"])
+        self.service.publish(self.information)
+        restored = self.root / "restored"
+        self.service.fetch(restored)
+        self.assertFalse(
+            os.path.lexists(restored / latest.relative_to(self.repository))
+        )
+
+    def test_full_snapshot_refuses_linked_or_special_entries(self):
+        entry = self.repository / "backup/doglyad_database/full/unexpected"
+        for create in (
+            lambda: entry.symlink_to("data"),
+            lambda: entry.hardlink_to(entry.parent / "data"),
+            lambda: os.mkfifo(entry),
+        ):
+            create()
+            try:
+                with self.assertRaises(ValueError):
+                    self.service.publish(self.information)
+                self.assertFalse(self.service.state.exists())
+                self.assertFalse(any("checkpoint-" in name for name in self.disk.files))
+            finally:
+                entry.unlink()
+
+    def test_wal_sync_rejects_symbolic_archive_root_and_preserves_checkpoint(self):
+        self.service.publish(self.information)
+        old = self.disk.files.copy()
+        archive = self.repository / "archive"
+        archive.rename(self.repository / "saved")
+        archive.symlink_to("saved", target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.service.synchronize(self.information)
+        self.assertEqual(self.disk.files, old)
+
+    def test_wal_transport_receives_a_private_snapshot(self):
+        upload = self.disk.upload
+        received = []
+
+        def capture(path, relative):
+            if "/archive/" in relative:
+                self.assertFalse(path.is_relative_to(self.repository))
+                self.assertEqual(path.parent.stat().st_mode & 0o777, 0o700)
+                self.wal.write_bytes(b"later-value")
+                received.append(path.read_bytes())
+            return upload(path, relative)
+
+        with patch.object(self.disk, "upload", side_effect=capture):
+            self.service.publish(self.information)
+        self.assertEqual(received, [b"encrypted-wal"])
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            self.service.synchronize(self.information)
+
+    def test_changed_open_file_cannot_complete_snapshot(self):
+        parent = self.wal.parent
+        fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            with self.assertRaisesRegex(ValueError, "changed"):
+                with self.service._open_file(
+                    fd, self.wal.name, self.wal.stat()
+                ) as source:
+                    self.assertEqual(source.read(), b"encrypted-wal")
+                    self.wal.write_bytes(b"updated-wal")
+        finally:
+            os.close(fd)
 
     def test_failed_replacement_preserves_previous_remote_copy(self):
         self.service.publish(self.information)

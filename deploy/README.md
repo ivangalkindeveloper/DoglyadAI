@@ -64,6 +64,7 @@ VLLM_GPU_MEMORY_UTILIZATION=0.90
 VLLM_TENSOR_PARALLEL_SIZE=1
 INFERENCE_BACKEND_BIND=<tailscale ip>
 INFERENCE_BACKEND_PORT=8100
+MAIN_TAILSCALE_IPS='["<development main IPv4>","<production main IPv4>"]'
 ```
 
 Then run the following from the repository root on the Mac:
@@ -72,7 +73,31 @@ Then run the following from the repository root on the Mac:
 make sync-secrets-inference TARGET=USER@GPU_HOST
 ```
 
-The script transfers `backend/inference/secrets/` and starts vLLM and the inference backend. The first run downloads the image and model weights, so it takes several minutes.
+The script transfers the inference environment file and its configured Firebase credential and starts vLLM and the inference backend. The first run downloads the image and model weights, so it takes several minutes.
+
+## GPU access policy
+
+On each permitted main VM, run `tailscale ip -4`. Put those individual addresses in `MAIN_TAILSCALE_IPS` on each GPU that serves those nodes. The GPU's own address belongs in `INFERENCE_BACKEND_BIND`. Keep the published inference port on that address and leave vLLM ports internal to Docker. The API reads the TCP peer directly. A proxy or a tunnel must preserve the main node's identity or exit at an authorized main node.
+
+In the Tailscale policy, restrict tag assignment to administrators. Assign `tag:doglyad-main` only to authorized main nodes and `tag:doglyad-gpu` to the corresponding GPUs. Merge the following entries into the existing policy. Remove any overlapping grant or legacy ACL that gives other nodes access to the GPU port. Replace the sample user with an existing ordinary tailnet user for the negative policy test. Match the port to `INFERENCE_BACKEND_PORT`. [Tailscale grants](https://tailscale.com/docs/reference/syntax/grants) · [Policy tests](https://tailscale.com/docs/reference/syntax/policy-file#tests)
+
+```json
+{
+  "tagOwners": {
+    "tag:doglyad-main": ["autogroup:admin"],
+    "tag:doglyad-gpu": ["autogroup:admin"]
+  },
+  "grants": [
+    {"src": ["tag:doglyad-main"], "dst": ["tag:doglyad-gpu"], "ip": ["tcp:8100"]}
+  ],
+  "tests": [
+    {"src": "tag:doglyad-main", "proto": "tcp", "accept": ["tag:doglyad-gpu:8100"]},
+    {"src": "ordinary-user@example.com", "proto": "tcp", "deny": ["tag:doglyad-gpu:8100"]}
+  ]
+}
+```
+
+For an existing GPU deployment, set the machine variable and install the updated Compose file (regenerate a profiled stack) before updating the inference image. Recreate the inference API with these settings. Verify the running API's port binding and that no vLLM engine publishes a port with `make check-infrastructure`. Exercise generation through both main environments after rollout. Update the peer list when replacing a main node.
 
 ## Connect the main backend to the GPU VM
 
@@ -110,7 +135,7 @@ For production, use the environment-specific target:
 make sync-secrets-main-production TARGET=USER@MAIN_PRODUCTION_HOST
 ```
 
-For main, first fill the environment-specific pgBackRest, Yandex Disk OAuth and monitoring files described in [the database guide](database/README.md). `sync-secrets.sh` delivers the public main stack and only the selected environment credentials, then initializes PostgreSQL, a pre-migration backup, Alembic, all four main processes and the backup timers. The endpoint map is loaded when these processes start. A `401` response from both `/v1/application_config` and `/v1/ultrasound/report_generations` without a token confirms that the public stack is reachable and App Check is enforced after the update.
+For main, first fill the environment-specific pgBackRest, Yandex Disk OAuth and monitoring files described in [the database guide](database/README.md). `sync-secrets.sh` delivers the public main stack and only the selected environment credentials, then initializes PostgreSQL, a pre-migration backup, Alembic, all four main processes and the backup timers. Files are selected from the shared and selected profile settings. Configured Firebase, endpoint and Apple files enter the application mount. Backup credentials stay in `backup-source/`. Delivery verifies the transfer digest and validates the staged main configuration before switching the application directory. Backup settings already present on the VM are reused when omitted locally. The previous application directory moves to a private `.retired-secrets-*/secrets` directory outside the mount. After service verification, review the retired files, revoke obsolete credentials and remove the retired directory. The endpoint map is loaded when these processes start. A `401` response from both `/v1/application_config` and `/v1/ultrasound/report_generations` without a token confirms that the public stack is reachable and App Check is enforced after the update.
 
 ## Update all backend services
 

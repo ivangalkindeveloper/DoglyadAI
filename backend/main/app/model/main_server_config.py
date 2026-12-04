@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.model.billing.billing_service_config import BillingServiceConfig
 from app.model.email_config import EmailConfig
@@ -17,6 +19,17 @@ class MainServerConfig(BaseModel):
         frozen=True,
     )
 
+    firebase_app_ids: tuple[
+        Annotated[
+            str,
+            StringConstraints(
+                pattern=r"^1:[0-9]+:(?:ios|android):[a-f0-9]+$",
+            ),
+        ],
+        ...,
+    ] = Field(
+        min_length=1,
+    )
     report_generation: UltrasoundReportGenerationConfig = Field(
         default_factory=UltrasoundReportGenerationConfig,
     )
@@ -32,5 +45,13 @@ class MainServerConfig(BaseModel):
         gt=0,
     )
     default_max_body_bytes: int = Field(
+        gt=0,
+    )
+    max_buffered_body_bytes: int = Field(
+        default=80 * 1024 * 1024,
+        gt=0,
+    )
+    body_read_timeout_seconds: int = Field(
+        default=115,
         gt=0,
     )

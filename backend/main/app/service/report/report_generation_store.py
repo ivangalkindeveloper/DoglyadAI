@@ -8,6 +8,7 @@ from uuid import UUID
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import defer
 
 from app.database.application_database import ApplicationDatabase
 from app.database.billing_usage_db import BillingUsageDB
@@ -167,20 +168,26 @@ class ReportGenerationStore:
         generation_id: str,
     ) -> UltrasoundReportGenerationResponse:
         async with self.database.session() as session:
-            job = await session.get(
-                ReportGenerationDB,
-                generation_id,
+            job = await session.scalar(
+                select(
+                    ReportGenerationDB,
+                )
+                .where(
+                    ReportGenerationDB.id == generation_id,
+                    ReportGenerationDB.owner_id == owner_id,
+                    ReportGenerationDB.expires_at
+                    > datetime.now(
+                        UTC,
+                    ),
+                )
+                .options(
+                    defer(
+                        ReportGenerationDB.payload,
+                        raiseload=True,
+                    ),
+                ),
             )
-            if (
-                job is None
-                or job.owner_id != owner_id
-                or job.expires_at.replace(
-                    tzinfo=UTC,
-                )
-                <= datetime.now(
-                    UTC,
-                )
-            ):
+            if job is None:
                 raise ReportGenerationNotFoundError()
             is_expired = not Status(
                 job.status,

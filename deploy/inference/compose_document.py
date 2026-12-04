@@ -143,6 +143,7 @@ def compose_document(profile: HostProfile) -> dict[str, Any]:
             "./config:/app/host-config:ro",
         ],
         "environment": {
+            "MAIN_TAILSCALE_IPS": "${MAIN_TAILSCALE_IPS:?Set main node Tailscale IPv4 addresses as a JSON array}",
             "SERVED_MODEL_ID": "",
             "VLLM_ENDPOINTS": json.dumps(profile.endpoints, separators=(",", ":")),
             "FIREBASE_CREDENTIALS_PATH": "/app/secrets/firebase_credentials.json",

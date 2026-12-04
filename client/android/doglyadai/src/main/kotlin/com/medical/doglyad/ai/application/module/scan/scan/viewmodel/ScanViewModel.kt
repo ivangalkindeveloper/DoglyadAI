@@ -307,6 +307,7 @@ constructor(
 
     private val draftRestorationChangedFields = mutableSetOf<DraftField>()
     private val draftRestorationCancellables = mutableListOf<AutoCloseable>()
+    private val draftGeneration = container.ultrasoundDraftRepository.getGeneration()
     override val draftAutosaver =
         DraftAutosaver<UltrasoundExaminationDraftForm>(
             viewModelScope,
@@ -900,8 +901,9 @@ constructor(
         )
     }
 
-    override suspend fun loadDraft(): UltrasoundExaminationDraft? =
-        container.ultrasoundDraftRepository.getDraft()
+    override suspend fun loadDraft(): UltrasoundExaminationDraft? {
+        return container.ultrasoundDraftRepository.getDraft()
+    }
 
     override fun applyDraft(
         draft: UltrasoundExaminationDraft,
@@ -944,7 +946,10 @@ constructor(
         )
     }
 
-    override suspend fun clearDraft() = container.ultrasoundDraftRepository.clearDraft()
+    override suspend fun clearDraft() =
+        container.ultrasoundDraftRepository.clearDraft(
+            draftGeneration,
+        )
 
     override fun makeDraftSnapshot(): UltrasoundExaminationDraftForm =
         UltrasoundExaminationDraftForm(
@@ -963,6 +968,7 @@ constructor(
         draft: UltrasoundExaminationDraftForm,
     ) =
         container.ultrasoundDraftRepository.saveForm(
+            draftGeneration,
             draft,
         )
 
@@ -1156,6 +1162,7 @@ constructor(
             if (isPhotosChanged)
                 container.ultrasoundDraftRepository
                     .savePhotos(
+                        draftGeneration,
                         currentPhotos,
                         form,
                     )
@@ -1187,6 +1194,7 @@ constructor(
         val currentForm = makeDraftSnapshot()
         draftAutosaver.enqueue {
             container.ultrasoundDraftRepository.savePhotos(
+                draftGeneration,
                 draftPhotos,
                 currentForm,
             )

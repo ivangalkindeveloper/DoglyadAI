@@ -250,6 +250,7 @@ enum L10NKey: String, CaseIterable, Sendable {
     case settingsAITranscriptParserTitle
     case shareExaminationCopyMessageDescription
     case shareExaminationCopyMessageTitle
+    case shareExaminationSubjectLabel
     case shareTitle
     case shareUserEmailSuccessMessageDescription
     case shareUserEmailSuccessMessageTitle
