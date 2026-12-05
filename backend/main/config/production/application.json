@@ -27,6 +27,9 @@
         "timeoutIntervalForRequest": 300,
         "timeoutIntervalForResource": 300
     },
+    "subscriptionMode": {
+        "type": "standard"
+    },
     "entitlements": {
         "base": {
             "requestCountPerDay": 15,

@@ -12,6 +12,8 @@ import kotlinx.serialization.json.*
 data class ApplicationConfig
 constructor(
     val isServiceAvailable: Boolean,
+    val serviceAvailability: ServiceAvailability,
+    val subscriptionMode: SubscriptionMode,
     val contactEmail: String,
     val locale: LocaleConfig,
     val actualVersion: Version,

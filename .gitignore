@@ -45,3 +45,7 @@
 /.mcp.json
 /.mobilebuildmcp/
 /CLAUDE.md
+
+# Local GeoLite2 Country databases
+/backend/main/geoip/
+/deploy/geoip/

@@ -80,6 +80,9 @@ internal val InitializationProcess.Companion.stepsTier5: StepSet<InitializationP
                     AsyncInitializationStep(
                         title = "Subscription",
                     ) { process: InitializationProcess ->
+                        process.subscriptionBackendRepository.configureIdentity()
+                        if (process.applicationConfig.subscriptionMode.isFullAccess)
+                            return@AsyncInitializationStep
                         process.initialSubscriptionStatus =
                             process.subscriptionBackendRepository
                                 .fetchStatus(

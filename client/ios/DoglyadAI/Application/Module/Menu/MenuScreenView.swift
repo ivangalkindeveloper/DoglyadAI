@@ -72,16 +72,19 @@ struct MenuScreenView: DViewProtocol {
                         ],
                         action: viewModel.onTapSettingsAI,
                     )
-                    DListButtonCard(
-                        image: .iconMail,
-                        title: l10n[
-                            .buttonSubscriptionManage,
-                        ],
-                        description: l10n[
-                            .menuSubscriptionManageDescription,
-                        ],
-                        action: viewModel.onTapSubscription,
-                    )
+                    if !viewModel.isFullAccess {
+                        DListButtonCard(
+                            image: .iconMail,
+                            title: l10n[
+                                .buttonSubscriptionManage,
+                            ],
+                            description: l10n[
+                                .menuSubscriptionManageDescription,
+                            ],
+                            action: viewModel.onTapSubscription,
+                        )
+                    }
+
                     DListButtonCard(
                         image: .iconFile,
                         title: l10n[

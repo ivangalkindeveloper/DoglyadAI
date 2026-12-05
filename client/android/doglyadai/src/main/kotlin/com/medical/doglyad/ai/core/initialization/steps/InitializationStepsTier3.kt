@@ -9,11 +9,6 @@ internal val InitializationProcess.Companion.stepsTier3: StepSet<InitializationP
             async =
                 listOf(
                     AsyncInitializationStep(
-                        title = "Anonymous billing identity",
-                    ) { process: InitializationProcess ->
-                        process.subscriptionBackendRepository.configureIdentity()
-                    },
-                    AsyncInitializationStep(
                         title = "Application config",
                     ) { process: InitializationProcess ->
                         process.applicationConfig =

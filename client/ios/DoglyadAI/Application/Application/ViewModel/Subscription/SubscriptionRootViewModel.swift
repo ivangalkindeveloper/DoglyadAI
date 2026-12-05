@@ -57,7 +57,7 @@ final class SubscriptionRootViewModel: DStateViewModel<any SubscriptionRootState
     }
 
     func onInit() {
-        guard !isInitialized else {
+        guard !container.applicationConfig.subscriptionMode.isFullAccess, !isInitialized else {
             return
         }
         isInitialized = true
@@ -102,6 +102,9 @@ final class SubscriptionRootViewModel: DStateViewModel<any SubscriptionRootState
         plan: SubscriptionPlan,
         isAutoRenewing: Bool = true,
     ) async throws -> SubscriptionPurchaseOutcome {
+        guard !container.applicationConfig.subscriptionMode.isFullAccess else {
+            throw SubscriptionError.offeringsUnavailable
+        }
         guard purchaseID == nil, identityOperationID == nil else {
             throw SubscriptionError.purchasePending
         }
@@ -281,6 +284,9 @@ final class SubscriptionRootViewModel: DStateViewModel<any SubscriptionRootState
     }
 
     func fetchStatus() async throws -> SubscriptionStatus? {
+        guard !container.applicationConfig.subscriptionMode.isFullAccess else {
+            return nil
+        }
         let revision = identityRevision
         try await restorePendingPayment()
         if pendingContext != nil {
@@ -350,7 +356,7 @@ final class SubscriptionRootViewModel: DStateViewModel<any SubscriptionRootState
     func resolveSettingsAI() -> SettingsAI {
         let neuralModelConfig = container.applicationConfig.ultrasound.neuralModel
         let settings = getStoredSettingsAI()
-        if status?.isReportGenerationSettingsAvailable == true {
+        if container.applicationConfig.subscriptionMode.isFullAccess || status?.isReportGenerationSettingsAvailable == true {
             return SettingsAI(
                 transcriberType: settings.transcriberType,
                 transcriptParserType: settings.transcriptParserType,

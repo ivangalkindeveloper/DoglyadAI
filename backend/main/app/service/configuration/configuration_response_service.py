@@ -6,6 +6,7 @@ from typing import Any
 
 from app.core.configuration.configuration import Configuration
 from app.core.localization.language_code import LanguageCode
+from app.model.service_availability import ServiceAvailability
 from app.model.ultrasound.ultrasound_examination_neural_model_response import UltrasoundExaminationNeuralModelResponse
 from app.model.ultrasound.ultrasound_examination_ready_made_template_response import (
     UltrasoundExaminationReadyMadeTemplateResponse,
@@ -59,11 +60,14 @@ class ConfigurationResponseService:
     def application_document(
         self,
         language: LanguageCode,
+        availability: ServiceAvailability = ServiceAvailability.AVAILABLE,
     ) -> str:
+        document = self.application(
+            language,
+        )
+        document["serviceAvailability"] = availability.value
         return json.dumps(
-            self.application(
-                language,
-            ),
+            document,
             ensure_ascii=False,
         )
 

@@ -1,5 +1,6 @@
 package com.medical.doglyad.ai.core.initialization
 
+import com.medical.doglyad.ai.domain.ServiceAvailability
 import io.ivangalkindeveloper.dependencyinitializer.*
 
 internal val InitializationProcess.Companion.stepsTier4: StepSet<InitializationProcess>
@@ -10,12 +11,25 @@ internal val InitializationProcess.Companion.stepsTier4: StepSet<InitializationP
                     SyncInitializationStep(
                         title = "Service availability",
                     ) { process: InitializationProcess ->
-                        if (!process.applicationConfig.isServiceAvailable)
+                        val config = process.applicationConfig
+                        if (!config.isServiceAvailable)
                             throw InitializationError
                                 .serviceUnavailable(
-                                    process.applicationConfig
-                                        .contactEmail,
+                                    config.contactEmail,
                                 )
+                        when (config.serviceAvailability) {
+                            ServiceAvailability.available -> Unit
+                            ServiceAvailability.countryUnavailable ->
+                                throw InitializationError
+                                    .serviceUnavailableFromCountry(
+                                        config.contactEmail,
+                                    )
+                            ServiceAvailability.countryUnknown ->
+                                throw InitializationError
+                                    .serviceUnavailableFromUnknownCountry(
+                                        config.contactEmail,
+                                    )
+                        }
                     },
                     SyncInitializationStep(
                         title = "Application version",

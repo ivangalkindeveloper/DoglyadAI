@@ -4,6 +4,8 @@ from enum import StrEnum
 
 
 class HttpHeader(StrEnum):
+    APP_PLATFORM = "X-App-Platform"
+    APP_VERSION = "X-App-Version"
     ACCEPT_LANGUAGE = "Accept-Language"
     AUTHORIZATION = "Authorization"
     CONTENT_LANGUAGE = "Content-Language"

@@ -62,7 +62,8 @@ internal val InitializationProcess.Companion.stepsTier6: StepSet<InitializationP
                                 when (selected.entitlement) {
                                     SubscriptionType.base -> true
                                     SubscriptionType.pro ->
-                                        process.initialSubscriptionStatus?.type ==
+                                        (process.applicationConfig.subscriptionMode.tier
+                                            ?: process.initialSubscriptionStatus?.type) ==
                                             SubscriptionType.pro
                                 }
                         val resolvedModelId =

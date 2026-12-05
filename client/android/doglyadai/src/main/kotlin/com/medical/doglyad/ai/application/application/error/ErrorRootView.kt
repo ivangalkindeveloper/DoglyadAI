@@ -95,8 +95,7 @@ fun ErrorRootView(
                 ) {
                     DText(
                         stringResource(
-                            R.string
-                                .service_unavailable_description,
+                            current.descriptionResource,
                         ),
                         theme.typography.textSmall,
                         color =

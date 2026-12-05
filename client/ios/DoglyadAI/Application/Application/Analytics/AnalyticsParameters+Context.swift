@@ -86,6 +86,8 @@ extension AnalyticsParameters {
         let name = switch error as? InitializationError {
         case .noInternetConnection: "no_internet_connection"
         case .serviceUnavailable: "service_unavailable"
+        case .serviceUnavailableFromCountry: "service_unavailable_from_country"
+        case .serviceUnavailableFromUnknownCountry: "service_unavailable_from_unknown_country"
         case .newVersion: "new_version"
         case .ultrasoundExaminationTypesEmpty: "examination_types_empty"
         case .ultrasoundExaminationNeuralModelsEmpty: "neural_models_empty"

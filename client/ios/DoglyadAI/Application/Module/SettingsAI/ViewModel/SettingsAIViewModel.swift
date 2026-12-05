@@ -135,7 +135,7 @@ final class SettingsAIViewModel: DModuleViewModel<any SettingsAIStateProtocol>, 
     }
 
     var isReportGenerationSettingsEnabled: Bool {
-        subscriptionStatus?.isReportGenerationSettingsAvailable == true
+        isFullAccess || subscriptionStatus?.isReportGenerationSettingsAvailable == true
     }
 
     var isTranscriptParserSelectionEnabled: Bool {

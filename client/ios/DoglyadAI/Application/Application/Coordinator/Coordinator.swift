@@ -26,6 +26,11 @@ final class Coordinator {
         screen: ScreenType,
         arguments: RouteArgumentsProtocol? = nil,
     ) {
+        if applicationConfig.subscriptionMode.isFullAccess, [.subscriptionPaywall, .subscriptionManage, .subscriptionRecovery].contains(
+            screen,
+        ) {
+            return
+        }
         router.push(
             route: RouteScreen(
                 type: screen,
@@ -83,6 +88,13 @@ final class Coordinator {
     }
 
     func navigateAfterOnBoarding() async throws {
+        if applicationConfig.subscriptionMode.isFullAccess {
+            root(
+                screen: .scan,
+                isAnimated: true,
+            )
+            return
+        }
         let status = try await refreshSubscriptionStatus()
         try Task.checkCancellation()
         switch status {
@@ -108,6 +120,9 @@ final class Coordinator {
     }
 
     func prepareReportGeneration() async throws -> NavigationResolution {
+        if applicationConfig.subscriptionMode.isFullAccess {
+            return .proceed
+        }
         let status = try await refreshSubscriptionStatus()
         guard let status else {
             screen(
@@ -132,9 +147,10 @@ final class Coordinator {
         isSheetDismissedOnSubscriptionPaywall: Bool = false,
         onAvailable: () -> Void,
     ) {
-        switch getSubscriptionStatus()?.availability(
+        switch applicationConfig.subscriptionMode.availability(
             of: feature,
-        ) ?? .unavailable {
+            status: getSubscriptionStatus(),
+        ) {
         case .available:
             onAvailable()
         case .offered:
@@ -168,6 +184,9 @@ final class Coordinator {
     }
 
     func refreshSubscriptionStatus() async throws -> SubscriptionStatus? {
+        guard !applicationConfig.subscriptionMode.isFullAccess else {
+            return nil
+        }
         let status = try await subscriptionBackendRepository.fetchStatus(
             configEntitlements: applicationConfig.entitlements,
         )
@@ -197,7 +216,7 @@ final class Coordinator {
             try Task.checkCancellation()
             dismissSheet()
         case .pro:
-            switch getSubscriptionStatus()?.type {
+            switch applicationConfig.subscriptionMode.tier ?? getSubscriptionStatus()?.type {
             case .some(
                 .pro,
             ):
@@ -236,7 +255,7 @@ final class Coordinator {
             )
         }
 
-        if context.conclusionsCount == 0,
+        if !applicationConfig.subscriptionMode.isFullAccess, context.conclusionsCount == 0,
            context.subscriptionStatus == nil
         {
             return RouteScreen(

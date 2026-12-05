@@ -17,9 +17,7 @@ fun StorageClearAllBottomSheetView(
             com.medical.doglyad.ai.ui.R.drawable
                 .doglyad_question,
         description =
-            viewModel.l10n[
-                    L10NKey
-                        .storageClearAllWarningDescription],
+            viewModel.l10n[viewModel.descriptionKey],
         buttonTitle = viewModel.l10n[L10NKey.buttonClearAll],
         onTap = viewModel::onTapConfirm,
         onDismiss = viewModel::onTapBack,

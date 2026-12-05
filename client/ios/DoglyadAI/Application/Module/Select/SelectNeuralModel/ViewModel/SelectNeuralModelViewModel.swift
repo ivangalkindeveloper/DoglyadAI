@@ -58,7 +58,7 @@ final class SelectNeuralModelViewModel: DModuleViewModel<any SelectNeuralModelSt
         case .base:
             false
         case .pro:
-            switch subscriptionStatus?.type {
+            switch container.applicationConfig.subscriptionMode.tier ?? subscriptionStatus?.type {
             case .some(
                 .pro,
             ):

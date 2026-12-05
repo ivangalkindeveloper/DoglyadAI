@@ -61,7 +61,7 @@ extension InitializationProcess {
                         let isEntitled = switch selected.entitlement {
                         case .base: true
                         case .pro:
-                            switch process.initialSubscriptionStatus?.type {
+                            switch process.applicationConfig!.subscriptionMode.tier ?? process.initialSubscriptionStatus?.type {
                             case .some(
                                 .pro,
                             ): true

@@ -12,6 +12,7 @@ from app.model.application_module_config import ApplicationModuleConfig
 from app.model.l10n import L10n
 from app.model.l10n_response import L10nResponse
 from app.model.main_server_config import MainServerConfig
+from app.model.subscription_mode import SubscriptionMode
 from app.model.ultrasound.ultrasound_examination_contextual_strings import UltrasoundExaminationContextualStrings
 from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
 from app.model.ultrasound.ultrasound_examination_neural_model_accessibility import (
@@ -29,6 +30,7 @@ from app.model.ultrasound.ultrasound_voice_source_localization import Ultrasound
 class Configuration:
     server: MainServerConfig
     application: dict[str, Any]
+    subscription_mode: SubscriptionMode
     locale: ApplicationLocaleConfig
     modules: ApplicationModuleConfig
     l10n: L10n

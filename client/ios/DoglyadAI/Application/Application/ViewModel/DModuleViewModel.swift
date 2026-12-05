@@ -66,8 +66,12 @@ class DModuleViewModel<State>: DStateViewModel<State> {
         container.l10n
     }
 
-    var availableRequestCount: Int {
-        subscriptionStatus?.availableCountPerDay ?? 0
+    var isFullAccess: Bool {
+        container.applicationConfig.subscriptionMode.isFullAccess
+    }
+
+    var availableRequestCount: Int? {
+        isFullAccess ? nil : subscriptionStatus?.availableCountPerDay ?? 0
     }
 
     var settingsAI: SettingsAI {
@@ -214,9 +218,10 @@ class DModuleViewModel<State>: DStateViewModel<State> {
     func subscriptionAvailability(
         of feature: SubscriptionPaidFeature,
     ) -> SubscriptionFeatureAvailability {
-        subscriptionStatus?.availability(
+        container.applicationConfig.subscriptionMode.availability(
             of: feature,
-        ) ?? .unavailable
+            status: subscriptionStatus,
+        )
     }
 
     func refreshStatus() async {

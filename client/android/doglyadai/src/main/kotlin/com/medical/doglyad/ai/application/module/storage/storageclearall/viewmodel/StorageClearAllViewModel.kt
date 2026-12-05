@@ -1,6 +1,7 @@
 package com.medical.doglyad.ai.module.storageclearall
 
 import com.medical.doglyad.ai.application.analytics.*
+import com.medical.doglyad.ai.application.l10n.L10NKey
 import com.medical.doglyad.ai.application.router.DRouter
 import com.medical.doglyad.ai.application.viewmodel.DModuleViewModel
 import com.medical.doglyad.ai.core.DependencyContainer
@@ -38,6 +39,11 @@ constructor(
                 AnalyticsBottomSheet.storageClearAll,
             ),
     ) {
+    val descriptionKey: L10NKey
+        get() =
+            if (isFullAccess) L10NKey.storageClearAllFullAccessWarningDescription
+            else L10NKey.storageClearAllWarningDescription
+
     fun onTapBack() = coordinator.dismissSheet()
 
     fun onTapConfirm() {

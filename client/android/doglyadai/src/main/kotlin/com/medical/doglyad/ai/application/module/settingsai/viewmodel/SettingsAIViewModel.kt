@@ -163,10 +163,11 @@ constructor(
 
     val isReportGenerationSettingsEnabled: Boolean
         get() =
-            subscriptionStatus?.type?.let {
-                container.applicationConfig.entitlements[it]?.settingsAI ==
-                    SubscriptionFeatureAvailability.available
-            } == true
+            isFullAccess ||
+                subscriptionStatus?.type?.let {
+                    container.applicationConfig.entitlements[it]?.settingsAI ==
+                        SubscriptionFeatureAvailability.available
+                } == true
 
     val isTranscriptParserSelectionEnabled: Boolean
         get() = transcriberType != TranscriberType.tOne

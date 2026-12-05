@@ -11,6 +11,7 @@ from app.core.configuration.configuration_loader import ConfigurationLoader
 from app.core.configuration.variables import Variables
 from app.core.http.api_error_handler import ApiErrorHandler
 from app.core.http.api_error_middleware import ApiErrorMiddleware
+from app.core.http.country_access import CountryAccess
 from app.core.http.http_request_policy import HttpRequestPolicy
 from app.core.http.request_body_limit_middleware import RequestBodyLimitMiddleware
 from app.core.http.request_id_middleware import RequestIdMiddleware
@@ -23,6 +24,7 @@ from app.route.subscription import router as subscription_router
 from app.route.templates import router as templates_router
 from app.route.ultrasound import router as ultrasound_router
 from app.service.billing.payment_gateway import PaymentGateway
+from app.service.configuration.availability_service import AvailabilityService
 from app.service.http.request_limiter import RequestLimiter
 
 
@@ -38,9 +40,10 @@ class ApplicationFactory:
         variables: Variables | None = None,
     ) -> FastAPI:
         settings = variables if variables is not None else Variables()
-        server = ConfigurationLoader(
+        loader = ConfigurationLoader(
             settings.configuration_directory,
-        ).load_server()
+        )
+        server = loader.load_server()
         handler = ApiErrorHandler()
         app = FastAPI(
             responses=handler.responses(),
@@ -63,8 +66,14 @@ class ApplicationFactory:
                 ),
             ],
         )
-        for child in (
+        app.state.availability_service = AvailabilityService(
+            loader.load_service_availability(),
+            settings.geoip_country_database_path,
+        )
+        router.include_router(
             application_config_router,
+        )
+        for child in (
             l10n_router,
             ultrasound_router,
             templates_router,
@@ -73,6 +82,11 @@ class ApplicationFactory:
         ):
             router.include_router(
                 child,
+                dependencies=[
+                    Depends(
+                        CountryAccess.require,
+                    )
+                ],
             )
         app.include_router(
             router,

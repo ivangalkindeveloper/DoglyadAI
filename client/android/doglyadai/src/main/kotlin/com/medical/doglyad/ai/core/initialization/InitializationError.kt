@@ -8,6 +8,16 @@ sealed class InitializationError protected constructor() : Exception() {
         val email: String,
     ) : InitializationError()
 
+    data class serviceUnavailableFromCountry
+    constructor(
+        val email: String,
+    ) : InitializationError()
+
+    data class serviceUnavailableFromUnknownCountry
+    constructor(
+        val email: String,
+    ) : InitializationError()
+
     data class newVersion
     constructor(
         val update:

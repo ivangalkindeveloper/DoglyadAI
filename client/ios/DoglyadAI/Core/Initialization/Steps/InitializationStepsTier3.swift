@@ -6,12 +6,6 @@ extension InitializationProcess {
     static let stepsTier3 = StepSet(
         async: [
             AsyncInitializationStep<InitializationProcess>(
-                title: "Anonymous billing identity",
-                run: { (process: InitializationProcess) async throws in
-                    try await process.subscriptionBackendRepository!.configureIdentity()
-                },
-            ),
-            AsyncInitializationStep<InitializationProcess>(
                 title: "Application config",
                 run: { (process: InitializationProcess) async throws in
                     let preferredLanguageIdentifiers = Locale.preferredLanguages

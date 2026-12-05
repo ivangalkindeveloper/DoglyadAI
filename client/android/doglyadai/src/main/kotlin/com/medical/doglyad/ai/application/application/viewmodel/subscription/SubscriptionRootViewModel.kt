@@ -51,6 +51,7 @@ constructor(
     }
 
     fun onResume() {
+        if (container.applicationConfig.subscriptionMode.isFullAccess) return
         if (reconciliationTask?.isActive == true) return
         reconciliationTask =
             viewModelScope.launch {
@@ -70,6 +71,8 @@ constructor(
         plan: SubscriptionPlan,
         isAutoRenewing: Boolean = true,
     ): SubscriptionPurchaseOutcome {
+        if (container.applicationConfig.subscriptionMode.isFullAccess)
+            throw SubscriptionError.offeringsUnavailable
         if (purchaseID != null || identityOperationID != null)
             throw SubscriptionError.purchasePending
         restorePendingPayment()
@@ -224,6 +227,7 @@ constructor(
     }
 
     suspend fun fetchStatus(): SubscriptionStatus? {
+        if (container.applicationConfig.subscriptionMode.isFullAccess) return null
         val revision = identityRevision
         restorePendingPayment()
         if (pendingContext != null) checkPendingPurchase { it.check() }
@@ -271,7 +275,10 @@ constructor(
     fun resolveSettingsAI(): SettingsAI {
         val config = container.applicationConfig.ultrasound.neuralModel
         val stored = getStoredSettingsAI()
-        return if (status?.isReportGenerationSettingsAvailable == true)
+        return if (
+            container.applicationConfig.subscriptionMode.isFullAccess ||
+                status?.isReportGenerationSettingsAvailable == true
+        )
             stored.copy(
                 temperature =
                     stored.temperature ?: config.temperature,

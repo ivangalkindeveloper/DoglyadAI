@@ -13,6 +13,17 @@ extension InitializationProcess {
                             email: applicationConfig.contactEmail,
                         )
                     }
+                    switch applicationConfig.serviceAvailability {
+                    case .available: break
+                    case .countryUnavailable:
+                        throw InitializationError.serviceUnavailableFromCountry(
+                            email: applicationConfig.contactEmail,
+                        )
+                    case .countryUnknown:
+                        throw InitializationError.serviceUnavailableFromUnknownCountry(
+                            email: applicationConfig.contactEmail,
+                        )
+                    }
                 },
             ),
             SyncInitializationStep<InitializationProcess>(

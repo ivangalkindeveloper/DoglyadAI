@@ -1,6 +1,7 @@
 package com.medical.doglyad.ai.application.error
 
 import android.net.Uri
+import com.medical.doglyad.ai.R
 import com.medical.doglyad.ai.application.analytics.*
 import com.medical.doglyad.ai.application.viewmodel.DStateViewModel
 import com.medical.doglyad.ai.core.initialization.InitializationError
@@ -28,6 +29,22 @@ constructor(
             is InitializationError.serviceUnavailable ->
                 ErrorRootServiceUnavailableErrorState(
                     error,
+                    error.email,
+                    R.string.service_unavailable_description,
+                )
+            is InitializationError.serviceUnavailableFromCountry ->
+                ErrorRootServiceUnavailableErrorState(
+                    error,
+                    error.email,
+                    R.string
+                        .service_country_unavailable_description,
+                )
+            is InitializationError.serviceUnavailableFromUnknownCountry ->
+                ErrorRootServiceUnavailableErrorState(
+                    error,
+                    error.email,
+                    R.string
+                        .service_country_unknown_description,
                 )
             else ->
                 ErrorRootUnknownErrorState(

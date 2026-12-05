@@ -5,6 +5,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.model.non_blank_string import NonBlankString
+from app.model.subscription_tier import SubscriptionTier
 
 
 class BillingStatusResponse(BaseModel):
@@ -14,7 +15,7 @@ class BillingStatusResponse(BaseModel):
         str_strip_whitespace=True,
     )
 
-    type: NonBlankString
+    type: SubscriptionTier
     source: str | None = None
     planId: NonBlankString
     expiresAt: datetime | None = None

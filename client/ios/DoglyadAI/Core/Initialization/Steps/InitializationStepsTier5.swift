@@ -98,6 +98,10 @@ extension InitializationProcess {
             AsyncInitializationStep<InitializationProcess>(
                 title: "Subscription",
                 run: { (process: InitializationProcess) async throws in
+                    try await process.subscriptionBackendRepository!.configureIdentity()
+                    guard await !process.applicationConfig!.subscriptionMode.isFullAccess else {
+                        return
+                    }
                     let configEntitlements = await process.applicationConfig!.entitlements
                     let status = try await process.subscriptionBackendRepository!.fetchStatus(
                         configEntitlements: configEntitlements,

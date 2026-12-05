@@ -41,10 +41,14 @@ class InitialNavigationContextTest constructor() {
         typeID: String?,
         acceptedDate: String?,
         count: Int,
+        subscriptionMode: SubscriptionMode =
+            config.subscriptionMode,
     ): ScreenType =
         Coordinator.initialRoute(
                 InitialNavigationContext(
-                    config,
+                    config.copy(
+                        subscriptionMode = subscriptionMode,
+                    ),
                     isCompleted,
                     typeID,
                     acceptedDate?.let(
@@ -55,6 +59,32 @@ class InitialNavigationContextTest constructor() {
                 ),
             )
             .type
+
+    @Test
+    fun fullAccessOpensScanWithoutPurchase() {
+        val mode =
+            SubscriptionMode(
+                SubscriptionMode.Mode.fullAccess,
+                SubscriptionType.pro,
+            )
+        assertEquals(
+            ScreenType.scan,
+            route(
+                true,
+                "type",
+                date,
+                0,
+                mode,
+            ),
+        )
+        assertEquals(
+            SubscriptionFeatureAvailability.available,
+            mode.availability(
+                SubscriptionPaidFeature.sendingReportByEmail,
+                null,
+            ),
+        )
+    }
 
     @Test
     fun newInstallOpensOnboarding() =

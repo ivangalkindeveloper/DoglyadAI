@@ -225,6 +225,8 @@ def test_config_document_resolves_locale_keys(
         expected = deepcopy(
             source,
         )
+        expected["serviceAvailability"] = "available"
+        assert "no-store" in response.headers["cache-control"]
         settings = expected["ultrasound"]["examinationNeuralModel"]
         settings["prompt"] = texts[
             settings.pop(

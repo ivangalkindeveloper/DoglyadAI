@@ -5,13 +5,13 @@ struct NeuralModelCardView: DViewProtocol {
     @EnvironmentObject private var l10n: L10N
     @EnvironmentObject var theme: DTheme
     private let modelTitle: String
-    private let availableRequestCount: Int
+    private let availableRequestCount: Int?
     private let onTap: () -> Void
     private var isDisabled: Bool = false
 
     init(
         modelTitle: String,
-        availableRequestCount: Int,
+        availableRequestCount: Int?,
         onTap: @escaping () -> Void,
         isDisabled: Bool = false,
     ) {
@@ -58,12 +58,14 @@ struct NeuralModelCardView: DViewProtocol {
                             value: modelTitle,
                         )
 
-                        NeuralModelValueRowView(
-                            title: l10n[
-                                .neuralModelCardAvailableRequestsLabel,
-                            ],
-                            value: "\(availableRequestCount)",
-                        )
+                        if let availableRequestCount {
+                            NeuralModelValueRowView(
+                                title: l10n[
+                                    .neuralModelCardAvailableRequestsLabel,
+                                ],
+                                value: "\(availableRequestCount)",
+                            )
+                        }
                     }
                     .frame(
                         maxWidth: .infinity,

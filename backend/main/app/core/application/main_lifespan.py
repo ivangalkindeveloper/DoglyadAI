@@ -11,6 +11,7 @@ from app.core.application.service_factory import ServiceFactory
 from app.core.configuration.configuration_loader import ConfigurationLoader
 from app.core.configuration.variables import Variables
 from app.database.application_database import ApplicationDatabase
+from app.service.configuration.availability_service import AvailabilityService
 from app.service.speech.t_one_transcription_service import TOneTranscriptionService
 
 
@@ -23,6 +24,11 @@ class MainLifespan(AbstractAsyncContextManager[None]):
     ) -> None:
         self._app = app
         self._is_speech_enabled = is_speech_enabled
+        self._availability_service: AvailabilityService | None = getattr(
+            app.state,
+            "availability_service",
+            None,
+        )
         self._http_client = httpx.AsyncClient(
             timeout=app.state.server_config.inference.timeout(),
         )
@@ -33,6 +39,8 @@ class MainLifespan(AbstractAsyncContextManager[None]):
         self,
     ) -> None:
         try:
+            if self._availability_service is not None:
+                self._availability_service.open()
             variables: Variables = self._app.state.variables
             configuration = ConfigurationLoader(
                 variables.configuration_directory,
@@ -70,6 +78,8 @@ class MainLifespan(AbstractAsyncContextManager[None]):
                 if self._database is not None:
                     await self._database.close()
             finally:
+                if self._availability_service is not None:
+                    self._availability_service.close()
                 await self._http_client.aclose()
             raise
 
@@ -85,4 +95,6 @@ class MainLifespan(AbstractAsyncContextManager[None]):
             if self._database is not None:
                 await self._database.close()
         finally:
+            if self._availability_service is not None:
+                self._availability_service.close()
             await self._http_client.aclose()

@@ -39,6 +39,7 @@ from app.model.billing.billing_identity_response import BillingIdentityResponse
 from app.model.billing.billing_product_config import BillingProductConfig
 from app.model.billing.billing_products_response import BillingProductsResponse
 from app.model.billing.billing_status_response import BillingStatusResponse
+from app.model.subscription_tier import SubscriptionTier
 from app.model.ultrasound.ultrasound_examination_request import UltrasoundExaminationRequest
 from app.service.billing.apple_subscription_verifier import AppleSubscriptionVerifier
 from app.service.billing.billing_catalog_response_service import BillingCatalogResponseService
@@ -259,7 +260,7 @@ class SubscriptionService:
                 )
                 .order_by(
                     case(
-                        (BillingSubscriptionDB.entitlement == "pro", 1),
+                        (BillingSubscriptionDB.entitlement == SubscriptionTier.PRO, 1),
                         else_=0,
                     ).desc(),
                     BillingSubscriptionDB.paid_until.desc(),
@@ -285,7 +286,9 @@ class SubscriptionService:
                     ),
                 ),
             )
-            subscription_type = subscription.entitlement
+            subscription_type = SubscriptionTier(
+                subscription.entitlement,
+            )
             entitlement = self._configuration.application["entitlements"][subscription_type]
             return BillingStatusResponse(
                 type=subscription_type,
@@ -314,6 +317,8 @@ class SubscriptionService:
         owner_id: str,
         operation_id: str,
     ) -> None:
+        if self._configuration.subscription_mode.is_full_access:
+            return
         try:
             operation_id = str(
                 UUID(
@@ -355,7 +360,7 @@ class SubscriptionService:
                 )
                 .order_by(
                     case(
-                        (BillingSubscriptionDB.entitlement == "pro", 1),
+                        (BillingSubscriptionDB.entitlement == SubscriptionTier.PRO, 1),
                         else_=0,
                     ).desc(),
                 )
@@ -365,9 +370,11 @@ class SubscriptionService:
             )
             if subscription is None:
                 raise BillingLimitError()
-            period = subscription.entitlement
+            tier = SubscriptionTier(
+                subscription.entitlement,
+            )
             limit = int(
-                self._configuration.application["entitlements"][period]["requestCountPerDay"],
+                self._configuration.application["entitlements"][tier]["requestCountPerDay"],
             )
             used = await session.scalar(
                 select(
@@ -421,6 +428,8 @@ class SubscriptionService:
         owner_id: str,
         feature: str,
     ) -> None:
+        if self._configuration.subscription_mode.is_full_access:
+            return
         status = await self.status(
             owner_id,
         )
@@ -432,6 +441,11 @@ class SubscriptionService:
         owner_id: str,
         body: UltrasoundExaminationRequest,
     ) -> None:
+        if self._configuration.subscription_mode.is_full_access:
+            self._configuration.resolve_neural_model(
+                body.settingsAI.selectedNeuralModelId,
+            )
+            return
         status = await self.status(
             owner_id,
         )
@@ -440,7 +454,7 @@ class SubscriptionService:
         model = self._configuration.resolve_neural_model(
             body.settingsAI.selectedNeuralModelId,
         )
-        if model.entitlement == "pro" and status.type != "pro":
+        if model.entitlement is SubscriptionTier.PRO and status.type is not SubscriptionTier.PRO:
             raise BillingLimitError()
         if self._configuration.application["entitlements"][status.type]["settingsAI"] != "Available":
             defaults = self._configuration.application["ultrasound"]["neuralModel"]

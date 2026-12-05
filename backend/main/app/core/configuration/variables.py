@@ -15,6 +15,9 @@ class Variables(BaseSettings):
 
     environment: Literal["development", "production"]
     t_one_model_path: Path | None = None
+    geoip_country_database_path: Path = Path(
+        "geoip/GeoLite2-Country.mmdb",
+    )
     config_dir: Path | None = None
     log_dir: Path | None = None
     log_retention_days: int = 365

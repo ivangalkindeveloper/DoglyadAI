@@ -70,8 +70,11 @@ constructor(
     val l10n
         get() = container.l10n
 
-    val availableRequestCount: Int
-        get() = subscriptionStatus?.availableCountPerDay ?: 0
+    val isFullAccess: Boolean
+        get() = container.applicationConfig.subscriptionMode.isFullAccess
+
+    val availableRequestCount: Int?
+        get() = if (isFullAccess) null else subscriptionStatus?.availableCountPerDay ?: 0
 
     open val settingsAI: SettingsAI
         get() = getSettingsAI()
@@ -139,9 +142,11 @@ constructor(
     fun subscriptionAvailability(
         feature: SubscriptionPaidFeature,
     ): SubscriptionFeatureAvailability =
-        subscriptionStatus?.availability(
-            feature,
-        ) ?: SubscriptionFeatureAvailability.unavailable
+        container.applicationConfig.subscriptionMode
+            .availability(
+                feature,
+                subscriptionStatus,
+            )
 
     suspend fun refreshStatus() {
         onRefreshSubscriptionStatus()

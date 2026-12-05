@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from app.model.billing.billing_period import BillingPeriod
 from app.model.billing.billing_price import BillingPrice
 from app.model.non_blank_string import NonBlankString
+from app.model.subscription_tier import SubscriptionTier
 
 
 class BillingProductResponse(BaseModel):
@@ -18,7 +19,7 @@ class BillingProductResponse(BaseModel):
         min_length=1,
     )
     period: BillingPeriod
-    entitlement: NonBlankString
+    entitlement: SubscriptionTier
     price: BillingPrice
     title: NonBlankString
     priceTemplate: NonBlankString

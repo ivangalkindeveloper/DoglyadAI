@@ -30,7 +30,7 @@ def documents() -> dict[str, str]:
     result = {}
     for language in LanguageCode:
         data = {
-            "application": responses.application(language),
+            "application": json.loads(responses.application_document(language)),
             "localization": json.loads(responses.l10n_document(language)),
             "examinationTypes": [
                 item.model_dump(mode="json")

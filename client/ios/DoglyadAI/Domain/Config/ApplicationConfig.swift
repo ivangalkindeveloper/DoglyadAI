@@ -2,6 +2,8 @@ import Foundation
 
 struct ApplicationConfig: Codable {
     let isServiceAvailable: Bool
+    let serviceAvailability: ServiceAvailability
+    let subscriptionMode: SubscriptionMode
     let contactEmail: String
     let locale: LocaleConfig
     let actualVersion: Version
@@ -21,6 +23,8 @@ struct ApplicationConfig: Codable {
 
     init(
         isServiceAvailable: Bool,
+        serviceAvailability: ServiceAvailability,
+        subscriptionMode: SubscriptionMode,
         contactEmail: String,
         locale: LocaleConfig,
         actualVersion: Version,
@@ -39,6 +43,8 @@ struct ApplicationConfig: Codable {
         settingsAI: SettingsAIConfig,
     ) {
         self.isServiceAvailable = isServiceAvailable
+        self.serviceAvailability = serviceAvailability
+        self.subscriptionMode = subscriptionMode
         self.contactEmail = contactEmail
         self.locale = locale
         self.actualVersion = actualVersion
@@ -61,6 +67,8 @@ struct ApplicationConfig: Codable {
 extension ApplicationConfig {
     static let `default` = ApplicationConfig(
         isServiceAvailable: false,
+        serviceAvailability: .available,
+        subscriptionMode: SubscriptionMode(),
         contactEmail: "support@doglyad.ru",
         locale: .default,
         actualVersion: .default,
@@ -98,6 +106,14 @@ extension ApplicationConfig {
             Bool.self,
             forKey: .isServiceAvailable,
         ) ?? Self.default.isServiceAvailable
+        serviceAvailability = try container.decode(
+            ServiceAvailability.self,
+            forKey: .serviceAvailability,
+        )
+        subscriptionMode = try container.decode(
+            SubscriptionMode.self,
+            forKey: .subscriptionMode,
+        )
         contactEmail = try container.decode(
             String.self,
             forKey: .contactEmail,
@@ -204,6 +220,8 @@ extension ApplicationConfig {
 
     private enum CodingKeys: String, CodingKey {
         case isServiceAvailable
+        case serviceAvailability
+        case subscriptionMode
         case contactEmail
         case locale
         case actualVersion
@@ -231,6 +249,14 @@ extension ApplicationConfig {
         try container.encode(
             isServiceAvailable,
             forKey: .isServiceAvailable,
+        )
+        try container.encode(
+            serviceAvailability,
+            forKey: .serviceAvailability,
+        )
+        try container.encode(
+            subscriptionMode,
+            forKey: .subscriptionMode,
         )
         try container.encode(
             contactEmail,

@@ -3,30 +3,24 @@ import Foundation
 @MainActor
 final class ErrorRootServiceUnavailableErrorState: ErrorRootStateProtocol, @MainActor Equatable {
     let error: Error
+    let email: String
+    let descriptionResource: LocalizedStringResource
 
     init(
         error: Error,
+        email: String,
+        descriptionResource: LocalizedStringResource,
     ) {
         self.error = error
-    }
-
-    var email: String {
-        switch error as? InitializationError {
-        case let .serviceUnavailable(
-            email,
-        ): email
-        case .newVersion, .noInternetConnection, .ultrasoundExaminationTypesEmpty, .ultrasoundExaminationNeuralModelsEmpty, .common, .none:
-            preconditionFailure(
-                "Expected serviceUnavailable",
-            )
-        }
+        self.email = email
+        self.descriptionResource = descriptionResource
     }
 
     static func == (
         lhs: ErrorRootServiceUnavailableErrorState,
         rhs: ErrorRootServiceUnavailableErrorState,
     ) -> Bool {
-        lhs === rhs || lhs.error.isEqual(
+        lhs === rhs || lhs.email == rhs.email && lhs.descriptionResource == rhs.descriptionResource && lhs.error.isEqual(
             to: rhs.error,
         )
     }

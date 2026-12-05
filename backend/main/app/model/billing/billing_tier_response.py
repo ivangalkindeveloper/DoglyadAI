@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.model.non_blank_string import NonBlankString
+from app.model.subscription_tier import SubscriptionTier
 
 
 class BillingTierResponse(BaseModel):
@@ -14,7 +13,7 @@ class BillingTierResponse(BaseModel):
         str_strip_whitespace=True,
     )
 
-    id: Literal["base", "pro"]
+    id: SubscriptionTier
     title: NonBlankString
     features: list[NonBlankString] = Field(
         min_length=1,

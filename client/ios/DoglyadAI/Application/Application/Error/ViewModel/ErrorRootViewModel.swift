@@ -19,9 +19,29 @@ final class ErrorRootViewModel: DStateViewModel<any ErrorRootStateProtocol> {
             ErrorRootOfflineErrorState(
                 error: error,
             )
-        case .serviceUnavailable:
+        case let .serviceUnavailable(
+            email,
+        ):
             ErrorRootServiceUnavailableErrorState(
                 error: error,
+                email: email,
+                descriptionResource: .serviceUnavailableDescription,
+            )
+        case let .serviceUnavailableFromCountry(
+            email,
+        ):
+            ErrorRootServiceUnavailableErrorState(
+                error: error,
+                email: email,
+                descriptionResource: .serviceCountryUnavailableDescription,
+            )
+        case let .serviceUnavailableFromUnknownCountry(
+            email,
+        ):
+            ErrorRootServiceUnavailableErrorState(
+                error: error,
+                email: email,
+                descriptionResource: .serviceCountryUnknownDescription,
             )
         case .ultrasoundExaminationTypesEmpty, .ultrasoundExaminationNeuralModelsEmpty, .common, .none:
             ErrorRootUnknownErrorState(

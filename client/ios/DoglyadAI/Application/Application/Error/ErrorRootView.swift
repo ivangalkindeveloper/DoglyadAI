@@ -52,7 +52,7 @@ struct ErrorRootView: DViewProtocol {
                         spacing: size.s8,
                     ) {
                         DText(
-                            text: .serviceUnavailableDescription,
+                            text: state.descriptionResource,
                         )
                         .dStyle(
                             font: typography.textSmall,

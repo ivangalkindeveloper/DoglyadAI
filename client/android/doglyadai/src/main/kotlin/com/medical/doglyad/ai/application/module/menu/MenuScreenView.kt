@@ -121,23 +121,27 @@ fun MenuScreenView(
                             accessibilityIdentifier =
                                 "menu.settingsAI",
                         )
-                        DListButtonCard(
-                            title =
-                                viewModel.l10n[
-                                        L10NKey
-                                            .buttonSubscriptionManage],
-                            description =
-                                viewModel.l10n[
-                                        L10NKey
-                                            .menuSubscriptionManageDescription],
-                            action =
-                                viewModel::onTapSubscription,
-                            image =
-                                com.medical.doglyad.ai.R.drawable
-                                    .icon_mail,
-                            accessibilityIdentifier =
-                                "menu.subscription",
-                        )
+                        if (!viewModel.isFullAccess) {
+                            DListButtonCard(
+                                title =
+                                    viewModel.l10n[
+                                            L10NKey
+                                                .buttonSubscriptionManage],
+                                description =
+                                    viewModel.l10n[
+                                            L10NKey
+                                                .menuSubscriptionManageDescription],
+                                action =
+                                    viewModel::
+                                        onTapSubscription,
+                                image =
+                                    com.medical.doglyad.ai.R.drawable
+                                        .icon_mail,
+                                accessibilityIdentifier =
+                                    "menu.subscription",
+                            )
+                        }
+
                         DListButtonCard(
                             title =
                                 viewModel.l10n[

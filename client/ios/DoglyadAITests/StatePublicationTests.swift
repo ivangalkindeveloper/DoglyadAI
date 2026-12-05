@@ -406,11 +406,12 @@ struct StatePublicationTests {
     @Test
     func errorsWithDifferentAssociatedValuesPublishTheirChanges() {
         let model = DStateViewModel<any ErrorRootStateProtocol>(
-            state: ErrorRootServiceUnavailableErrorState(
+            state: ErrorRootViewModel(
                 error: InitializationError.serviceUnavailable(
                     email: "first@example.com",
                 ),
-            ),
+                analytics: nil,
+            ).state,
         )
         var publications = 0
         let observation = model.$state.dropFirst().sink { _ in
@@ -421,17 +422,19 @@ struct StatePublicationTests {
         }
 
         model.emit(
-            newState: ErrorRootServiceUnavailableErrorState(
+            newState: ErrorRootViewModel(
                 error: InitializationError.serviceUnavailable(
                     email: "first@example.com",
                 ),
-            ),
+                analytics: nil,
+            ).state,
         )
-        let next = ErrorRootServiceUnavailableErrorState(
+        let next = ErrorRootViewModel(
             error: InitializationError.serviceUnavailable(
                 email: "second@example.com",
             ),
-        )
+            analytics: nil,
+        ).state
         model.emit(
             newState: next,
         )

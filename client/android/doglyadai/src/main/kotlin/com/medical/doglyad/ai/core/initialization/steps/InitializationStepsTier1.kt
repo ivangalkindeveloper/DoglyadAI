@@ -96,6 +96,10 @@ internal val InitializationProcess.Companion.stepsTier1: StepSet<InitializationP
                                             process
                                                 .preferredLanguageIdentifiers,
                                         ),
+                                        DAppVersionInterceptor(
+                                            BuildConfig
+                                                .VERSION_NAME,
+                                        ),
                                         AppCheckHttpInterceptor(
                                             {
                                             FirebaseAppCheck.getInstance()

@@ -1,5 +1,6 @@
 package com.medical.doglyad.ai.application.analytics
 
+import com.medical.doglyad.ai.core.initialization.InitializationError
 import com.medical.doglyad.ai.domain.SubscriptionType
 import com.medical.doglyad.ai.neuralmodel.*
 import com.medical.doglyad.ai.speech.*
@@ -34,18 +35,18 @@ constructor(
                     AnalyticsParameter.error to
                         AnalyticsValue.String(
                             when (error) {
-                                com.medical.doglyad.ai.core.initialization.InitializationError
-                                    .noInternetConnection -> "no_internet_connection"
-                                is com.medical.doglyad.ai.core.initialization.InitializationError.serviceUnavailable ->
-                                    "service_unavailable"
-                                is com.medical.doglyad.ai.core.initialization.InitializationError.newVersion ->
-                                    "new_version"
-                                com.medical.doglyad.ai.core.initialization.InitializationError
-                                    .ultrasoundExaminationTypesEmpty -> "examination_types_empty"
-                                com.medical.doglyad.ai.core.initialization.InitializationError
-                                    .ultrasoundExaminationNeuralModelsEmpty -> "neural_models_empty"
-                                com.medical.doglyad.ai.core.initialization.InitializationError
-                                    .common -> "common"
+                                InitializationError.noInternetConnection -> "no_internet_connection"
+                                is InitializationError.serviceUnavailable -> "service_unavailable"
+                                is InitializationError.serviceUnavailableFromCountry ->
+                                    "service_unavailable_from_country"
+                                is InitializationError.serviceUnavailableFromUnknownCountry ->
+                                    "service_unavailable_from_unknown_country"
+                                is InitializationError.newVersion -> "new_version"
+                                InitializationError.ultrasoundExaminationTypesEmpty ->
+                                    "examination_types_empty"
+                                InitializationError.ultrasoundExaminationNeuralModelsEmpty ->
+                                    "neural_models_empty"
+                                InitializationError.common -> "common"
                                 else -> "unknown"
                             },
                         ),

@@ -1,6 +1,7 @@
 x-main-app: &main-app
   image: ghcr.io/ivangalkindeveloper/doglyad-main:${TAG:-latest}
   volumes:
+    - ./geoip:/app/geoip:ro
     - ./secrets:/app/secrets:ro
     - ./logs:/app/logs
   env_file:

@@ -1,5 +1,6 @@
 package com.medical.doglyad.ai.tests
 
+import com.medical.doglyad.ai.R
 import com.medical.doglyad.ai.application.analytics.*
 import com.medical.doglyad.ai.application.error.*
 import com.medical.doglyad.ai.application.root.*
@@ -17,6 +18,64 @@ class InitializationStateTest constructor() {
             "https://example.invalid/rustore",
             "https://example.invalid/google?token=secret",
         )
+
+    @Test
+    fun availabilityErrorsSelectTheirDescriptionAndAnalyticsCategory() {
+        val email = "support@example.com"
+        val cases =
+            listOf(
+                Triple(
+                    InitializationError.serviceUnavailable(
+                        email,
+                    ),
+                    R.string.service_unavailable_description,
+                    "service_unavailable",
+                ),
+                Triple(
+                    InitializationError
+                        .serviceUnavailableFromCountry(
+                            email,
+                        ),
+                    R.string
+                        .service_country_unavailable_description,
+                    "service_unavailable_from_country",
+                ),
+                Triple(
+                    InitializationError
+                        .serviceUnavailableFromUnknownCountry(
+                            email,
+                        ),
+                    R.string
+                        .service_country_unknown_description,
+                    "service_unavailable_from_unknown_country",
+                ),
+            )
+        for ((error, description, category) in cases) {
+            val model =
+                ErrorRootViewModel(
+                    error,
+                    null,
+                    {},
+                    StoreFactory { null },
+                )
+            val state = model.state.value as ErrorRootServiceUnavailableErrorState
+            assertEquals(
+                description,
+                state.descriptionResource,
+            )
+            assertEquals(
+                email,
+                state.email,
+            )
+            assertEquals(
+                category,
+                AnalyticsParameters.initializationError(
+                        state.error,
+                    )
+                    .firebaseParameters["error"],
+            )
+        }
+    }
 
     @Test
     fun typedErrorsDrivePresentationAndDoNotTreatStorageFailuresAsOffline() {

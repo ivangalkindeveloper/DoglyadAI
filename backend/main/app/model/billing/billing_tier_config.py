@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.model.billing.billing_product_config import BillingProductConfig
 from app.model.non_blank_string import NonBlankString
+from app.model.subscription_tier import SubscriptionTier
 
 
 class BillingTierConfig(BaseModel):
@@ -15,7 +14,7 @@ class BillingTierConfig(BaseModel):
         str_strip_whitespace=True,
     )
 
-    id: Literal["base", "pro"]
+    id: SubscriptionTier
     titleLocaleKey: NonBlankString
     featureLocaleKeys: list[NonBlankString] = Field(
         min_length=1,

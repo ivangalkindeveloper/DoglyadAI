@@ -22,7 +22,7 @@ struct StorageClearAllBottomSheetView: DViewProtocol {
             ],
             image: .doglyadAIQuestion,
             description: l10n[
-                .storageClearAllWarningDescription,
+                viewModel.descriptionKey,
             ],
             buttonTitle: l10n[
                 .buttonClearAll,

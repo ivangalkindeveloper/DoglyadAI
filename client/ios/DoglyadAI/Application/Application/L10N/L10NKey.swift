@@ -225,6 +225,8 @@ enum L10NKey: String, CaseIterable, Sendable {
     case selectTranscriptParserServerDescription
     case selectTranscriptParserServerTitle
     case selectTranscriptParserTitle
+    case serviceCountryUnavailableDescription
+    case serviceCountryUnknownDescription
     case serviceUnavailableDescription
     case serviceUnavailableTitle
     case settingsAICardMarkdownLabel
@@ -256,6 +258,7 @@ enum L10NKey: String, CaseIterable, Sendable {
     case shareUserEmailSuccessMessageTitle
     case shareWorkEmailButton
     case storageClearAllDescription
+    case storageClearAllFullAccessWarningDescription
     case storageClearAllSuccessMessageDescription
     case storageClearAllSuccessMessageTitle
     case storageClearAllTitle

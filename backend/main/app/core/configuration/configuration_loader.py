@@ -16,6 +16,8 @@ from app.model.l10n import L10n
 from app.model.l10n_response import L10nResponse
 from app.model.legal_config import LegalConfig
 from app.model.main_server_config import MainServerConfig
+from app.model.service_availability_config import ServiceAvailabilityConfig
+from app.model.subscription_mode import SubscriptionMode
 from app.model.ultrasound.ultrasound_examination_contextual_strings import UltrasoundExaminationContextualStrings
 from app.model.ultrasound.ultrasound_examination_neural_model import UltrasoundExaminationNeuralModel
 from app.model.ultrasound.ultrasound_examination_ready_made_template import UltrasoundExaminationReadyMadeTemplate
@@ -36,6 +38,15 @@ class ConfigurationLoader:
     ) -> None:
         self._directory = directory
 
+    def load_service_availability(
+        self,
+    ) -> ServiceAvailabilityConfig:
+        return ServiceAvailabilityConfig.model_validate(
+            self._load_json_object(
+                self._directory / "service_availability.json",
+            ),
+        )
+
     def load_server(
         self,
     ) -> MainServerConfig:
@@ -54,6 +65,25 @@ class ConfigurationLoader:
             application = self._load_json_object(
                 self._directory / "application.json",
             )
+            subscription_mode = SubscriptionMode.model_validate(
+                application.get(
+                    "subscriptionMode",
+                ),
+            )
+            if subscription_mode.tier is not None:
+                entitlement = application["entitlements"][subscription_mode.tier]
+                if not all(
+                    (
+                        entitlement.get(
+                            feature,
+                        )
+                        == "Available"
+                        for feature in ("formCompletionViaMicrophone", "sendingReportByEmail", "settingsAI")
+                    ),
+                ):
+                    raise ValueError(
+                        "The fullAccess tier must include every subscription feature",
+                    )
             UpdateConfig.model_validate(
                 application.get(
                     "update",
@@ -251,6 +281,7 @@ class ConfigurationLoader:
                     )
 
             configuration = Configuration(
+                subscription_mode=subscription_mode,
                 server=server,
                 application=application,
                 locale=locale_config,

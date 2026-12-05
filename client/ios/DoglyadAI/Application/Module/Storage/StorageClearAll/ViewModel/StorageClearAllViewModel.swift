@@ -30,6 +30,10 @@ final class StorageClearAllViewModel: DModuleViewModel<any StorageClearAllStateP
         )
     }
 
+    var descriptionKey: L10NKey {
+        isFullAccess ? .storageClearAllFullAccessWarningDescription : .storageClearAllWarningDescription
+    }
+
     func onTapConfirm() {
         analytics.buttonTapped(
             button: .storageClearAllConfirm,

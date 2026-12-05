@@ -64,7 +64,9 @@ constructor(
     ): Boolean =
         when (model.entitlement) {
             SubscriptionType.base -> false
-            SubscriptionType.pro -> subscriptionStatus?.type != SubscriptionType.pro
+            SubscriptionType.pro ->
+                (container.applicationConfig.subscriptionMode.tier ?: subscriptionStatus?.type) !=
+                    SubscriptionType.pro
         }
 
     fun isComingSoonBadgeVisible(

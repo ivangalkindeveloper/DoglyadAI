@@ -9,16 +9,14 @@ final class ErrorRootNewVersionState: ErrorRootStateProtocol, @MainActor Equatab
         error: Error,
     ) {
         self.error = error
-        switch error as? InitializationError {
-        case let .newVersion(
+        guard case let .newVersion(
             update,
-        ):
-            self.update = update
-        case .noInternetConnection, .serviceUnavailable, .ultrasoundExaminationTypesEmpty, .ultrasoundExaminationNeuralModelsEmpty, .common, .none:
+        ) = error as? InitializationError else {
             preconditionFailure(
                 "Expected a mandatory version update",
             )
         }
+        self.update = update
     }
 
     static func == (

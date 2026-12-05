@@ -24,6 +24,16 @@ constructor(
         screen: ScreenType,
         arguments: RouteArgumentsProtocol? = null,
     ) {
+        if (
+            applicationConfig.subscriptionMode.isFullAccess &&
+                screen in
+                    setOf(
+                        ScreenType.subscriptionPaywall,
+                        ScreenType.subscriptionManage,
+                        ScreenType.subscriptionRecovery,
+                    )
+        )
+            return
         router.push(
             RouteScreen(
                 screen,
@@ -69,6 +79,12 @@ constructor(
     }
 
     suspend fun navigateAfterOnBoarding() {
+        if (applicationConfig.subscriptionMode.isFullAccess) {
+            root(
+                ScreenType.scan,
+            )
+            return
+        }
         val status = refreshSubscriptionStatus()
         currentCoroutineContext().ensureActive()
         root(
@@ -85,6 +101,7 @@ constructor(
     }
 
     suspend fun prepareReportGeneration(): NavigationResolution {
+        if (applicationConfig.subscriptionMode.isFullAccess) return NavigationResolution.proceed
         val status = refreshSubscriptionStatus()
         currentCoroutineContext().ensureActive()
         if (status == null) {
@@ -109,10 +126,10 @@ constructor(
         onAvailable: () -> Unit,
     ) {
         when (
-            getSubscriptionStatus()
-                ?.availability(
-                    feature,
-                ) ?: SubscriptionFeatureAvailability.unavailable
+            applicationConfig.subscriptionMode.availability(
+                feature,
+                getSubscriptionStatus(),
+            )
         ) {
             SubscriptionFeatureAvailability.available -> onAvailable()
             SubscriptionFeatureAvailability.offered ->
@@ -141,6 +158,7 @@ constructor(
     }
 
     suspend fun refreshSubscriptionStatus(): SubscriptionStatus? {
+        if (applicationConfig.subscriptionMode.isFullAccess) return null
         val status =
             subscriptionBackendRepository.fetchStatus(
                 applicationConfig.entitlements,
@@ -173,7 +191,7 @@ constructor(
                 dismissSheet()
             }
             SubscriptionType.pro ->
-                when (getSubscriptionStatus()?.type) {
+                when (applicationConfig.subscriptionMode.tier ?: getSubscriptionStatus()?.type) {
                     SubscriptionType.pro -> {
                         onSelected(
                             model,
@@ -203,8 +221,9 @@ constructor(
                             context.applicationConfig.legal
                                 .legalDate,
                         ) -> ScreenType.legalUpdate
-                    context.conclusionsCount == 0 && context.subscriptionStatus == null ->
-                        ScreenType.subscriptionPaywall
+                    !context.applicationConfig.subscriptionMode.isFullAccess &&
+                        context.conclusionsCount == 0 &&
+                        context.subscriptionStatus == null -> ScreenType.subscriptionPaywall
                     else -> ScreenType.scan
                 },
             )

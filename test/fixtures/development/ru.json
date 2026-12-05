@@ -28,6 +28,9 @@
       "timeoutIntervalForRequest": 300,
       "timeoutIntervalForResource": 300
     },
+    "subscriptionMode": {
+      "type": "standard"
+    },
     "entitlements": {
       "base": {
         "requestCountPerDay": 15,
@@ -90,7 +93,8 @@
     "settingsAI": {
       "temperatureMaxLength": 8,
       "maxTokensMaxLength": 4
-    }
+    },
+    "serviceAvailability": "available"
   },
   "localization": {
     "code": "ru",
@@ -320,6 +324,8 @@
       "selectTranscriptParserServerDescription": "Разбор транскрипта на сервере. Поля формы извлекает та же модель, которая выбрана для генерации протоколов. Требуется интернет-соединение.",
       "selectTranscriptParserServerTitle": "Серверный парсинг",
       "selectTranscriptParserTitle": "Парсер разбора транскрипта",
+      "serviceCountryUnavailableDescription": "Сервис недоступен в стране подключения",
+      "serviceCountryUnknownDescription": "Не удалось определить страну подключения",
       "serviceUnavailableDescription": "В скором времени мы продолжим работу.\nВ случае возникновения вопросов, пожалуйста, свяжитесь с нами:",
       "serviceUnavailableTitle": "Сервис сейчас недоступен",
       "settingsAICardMarkdownLabel": "Разметка Markdown:",
@@ -351,6 +357,7 @@
       "shareUserEmailSuccessMessageTitle": "Протокол отправлен",
       "shareWorkEmailButton": "{prefix} {email}",
       "storageClearAllDescription": "Удалить с устройства протоколы, черновик, снимки, шаблоны и настройки",
+      "storageClearAllFullAccessWarningDescription": "С этого устройства будут удалены протоколы, черновик, снимки, шаблоны и настройки приложения. Отправленные письма и ранее созданные резервные копии сохранятся. Продолжить?",
       "storageClearAllSuccessMessageDescription": "Протоколы, черновик, снимки, шаблоны и настройки удалены с этого устройства",
       "storageClearAllSuccessMessageTitle": "Данные удалены",
       "storageClearAllTitle": "Очистить все данные",

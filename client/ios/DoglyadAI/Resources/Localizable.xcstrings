@@ -144,6 +144,40 @@
         }
       }
     },
+    "serviceCountryUnavailableDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service is unavailable in your country of connection"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервис недоступен в стране подключения"
+          }
+        }
+      }
+    },
+    "serviceCountryUnknownDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We could not determine the country of your connection"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось определить страну подключения"
+          }
+        }
+      }
+    },
     "serviceUnavailableDescription" : {
       "extractionState" : "manual",
       "localizations" : {

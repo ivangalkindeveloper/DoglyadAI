@@ -370,6 +370,11 @@ def test_endpoint_rate_is_loaded_from_json_and_counters_are_per_application(
 ) -> None:
     directory = tmp_path / "development"
     directory.mkdir()
+    (directory / "service_availability.json").write_text(
+        json.dumps(
+            {"defaultAllowedCountryCodes": None, "overrides": []},
+        ),
+    )
     server = configuration.server.model_dump()
     server["endpoints"][path]["requests_per_minute"] = 1
     (directory / "server.json").write_text(

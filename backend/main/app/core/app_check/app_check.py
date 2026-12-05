@@ -53,7 +53,7 @@ class AppCheck:
             default=None,
             alias=HttpHeader.FIREBASE_APP_CHECK.value,
         ),
-    ) -> None:
+    ) -> str:
         if not x_firebase_app_check:
             raise MissingAppCheckTokenError()
         try:
@@ -74,3 +74,4 @@ class AppCheck:
             or app_id not in request.app.state.server_config.firebase_app_ids
         ):
             raise AppCheckAccessDeniedError()
+        return app_id

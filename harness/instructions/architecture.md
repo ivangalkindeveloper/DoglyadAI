@@ -39,7 +39,7 @@ Validation cannot be disabled: there is no flag or mode. Every application endpo
 The subscription ledger lives in `backend/main` with PostgreSQL and an independent
 reconciliation worker. All client `/v1/subscriptions/*` routes retain App Check;
 owner-specific operations additionally require an anonymous bearer secret. Base
-and Pro are paid tiers. UUIDs and browser redirects never prove access.
+and Pro are paid tiers in standard mode. In fullAccess mode, both clients and the main backend grant the configured Pro access without a paid period or daily quota. Report jobs still require their anonymous owner. UUIDs and browser redirects never prove access.
 
 `billing.json` is a root array of tiers with `id`, `titleLocaleKey`,
 `featureLocaleKeys` and nested `products`. Each product declares `id`, `period`,

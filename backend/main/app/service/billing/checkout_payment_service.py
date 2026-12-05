@@ -41,6 +41,8 @@ class CheckoutPaymentService:
         is_auto_renewing: bool = True,
         expected_price: BillingPrice | None = None,
     ) -> BillingPreparePaymentResponse:
+        if self._configuration.subscription_mode.is_full_access:
+            raise BillingPurchaseError()
         if (
             legal_date.tzinfo is None
             or legal_date.astimezone(

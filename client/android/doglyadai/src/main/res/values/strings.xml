@@ -12,6 +12,8 @@ Please try again later.</string>
     <string name="new_version_title">New version</string>
     <string name="new_version_update_description">A new version of the app is available.
 Please update application, to continue using service.</string>
+    <string name="service_country_unavailable_description">The service is unavailable in your country of connection</string>
+    <string name="service_country_unknown_description">We could not determine the country of your connection</string>
     <string name="service_unavailable_description">We will resume operation shortly.
 If you have any questions, please contact us at:</string>
     <string name="service_unavailable_title">The service is currently unavailable</string>

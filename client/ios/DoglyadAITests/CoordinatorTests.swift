@@ -61,6 +61,31 @@ struct CoordinatorTests {
         )
     }
 
+    @Test
+    func fullAccessOpensScanWithoutPurchase() throws {
+        let mode = try JSONDecoder().decode(
+            SubscriptionMode.self,
+            from: Data(
+                #"{"type":"fullAccess","tier":"pro"}"#.utf8,
+            ),
+        )
+        let route = Coordinator.initialRoute(
+            for: context(
+                conclusionsCount: 0,
+                subscriptionMode: mode,
+            ),
+        )
+        #expect(
+            route.type == .scan,
+        )
+        #expect(
+            mode.availability(
+                of: .sendingReportByEmail,
+                status: nil,
+            ) == .available,
+        )
+    }
+
     @Test(
         arguments: [0.0, 1.0, 2.0],
     )
@@ -89,10 +114,12 @@ struct CoordinatorTests {
         acceptedLegalDocumentDate: Date? = .distantPast,
         conclusionsCount: Int = 1,
         subscriptionStatus: SubscriptionStatus? = nil,
+        subscriptionMode: SubscriptionMode = SubscriptionMode(),
     ) -> InitialNavigationContext {
         InitialNavigationContext(
             applicationConfig: applicationConfig(
                 legalDate: legalDate,
+                subscriptionMode: subscriptionMode,
             ),
             isOnBoardingCompleted: isOnBoardingCompleted,
             selectedUltrasoundExaminationTypeId: selectedUltrasoundExaminationTypeId,
@@ -104,10 +131,13 @@ struct CoordinatorTests {
 
     private func applicationConfig(
         legalDate: Date = .distantPast,
+        subscriptionMode: SubscriptionMode = SubscriptionMode(),
     ) -> ApplicationConfig {
         let defaultConfig = ApplicationConfig.default
         return ApplicationConfig(
             isServiceAvailable: true,
+            serviceAvailability: .available,
+            subscriptionMode: subscriptionMode,
             contactEmail: defaultConfig.contactEmail,
             locale: defaultConfig.locale,
             actualVersion: Version(

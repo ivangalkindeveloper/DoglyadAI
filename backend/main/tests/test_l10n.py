@@ -281,6 +281,8 @@ def test_client_bundles_only_bootstrap_localization() -> None:
         "errorUnknownTitle",
         "errorUnknownDescription",
         "serviceUnavailableTitle",
+        "serviceCountryUnknownDescription",
+        "serviceCountryUnavailableDescription",
         "serviceUnavailableDescription",
         "newVersionTitle",
         "newVersionUpdateDescription",

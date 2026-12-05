@@ -12,7 +12,7 @@ import com.medical.doglyad.ai.ui.*
 @Composable
 fun NeuralModelCardView(
     modelTitle: String,
-    availableRequestCount: Int,
+    availableRequestCount: Int?,
     onTap: () -> Unit,
     isDisabled: Boolean = false,
 ) {
@@ -47,12 +47,14 @@ fun NeuralModelCardView(
                                 .settingsAICardModelLabel],
                         modelTitle,
                     )
-                    NeuralModelValueRowView(
-                        l10n[
-                            L10NKey
-                                .neuralModelCardAvailableRequestsLabel],
-                        availableRequestCount.toString(),
-                    )
+                    if (availableRequestCount != null) {
+                        NeuralModelValueRowView(
+                            l10n[
+                                L10NKey
+                                    .neuralModelCardAvailableRequestsLabel],
+                            availableRequestCount.toString(),
+                        )
+                    }
                 }
             },
             isDisabled = isDisabled,

@@ -3,6 +3,11 @@
   "scope": "Native iOS/Android source synchronization: shared architecture, contracts and workflows reviewed across 42 modules and reusable libraries; platform differences and runtime verification limits remain explicit",
   "platformDifferences": [
     {
+      "area": "serviceAvailabilityAndSubscriptionMode",
+      "difference": "Both clients send their native platform and installed version, check the global flag before the server country decision during startup, and distinguish global shutdown, an unsupported country and an unknown country on the same localized screen. In fullAccess, the anonymous owner retains report access, Pro features open without a purchase or daily quota, and subscription navigation is hidden.",
+      "verification": "Native tests check the description, support email and analytics category for each availability error. Coordinator tests cover initial routing without a purchase. Backend tests cover country decisions, version bounds, protected routes, quota-free report access and blocked checkout. Device location and provider billing remain outside these tests."
+    },
+    {
       "area": "applicationIdentity",
       "difference": "Android uses com.medical.doglyad.ai with .local and .development flavor suffixes; iOS retains com.medical.doglyad and its existing bundle IDs. Own Android Kotlin packages and the application namespace use com.medical.doglyad.ai; reusable namespaces append ui, database, network, camera, speech or neuralmodel. Vendor packages retain their upstream names.",
       "verification": "Gradle configuration tests check all three Android IDs. Local Debug and Production Release APKs are built separately."
@@ -461,7 +466,7 @@
         "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/storage/storageclearall/viewmodel/StorageClearAllViewModel.kt"
       ],
       "status": "partial",
-      "difference": "Matching Default state and optional owner callback. Confirmation dismisses the sheet before invoking the owner; the owner performs deletion. Title, warning artwork, description and primary button follow iOS.",
+      "difference": "Matching Default state and optional owner callback. Confirmation dismisses the sheet before invoking the owner; the owner performs deletion. Both view models select the warning description from the subscription mode. The fullAccess warning omits subscription wording.",
       "verification": "Eight Android Storage behavior cases now include WhisperKit cache deletion. Existing clinical cleanup checks preserve callback order, confirmation dismissal, stale-result rejection, failure/retry and preference scope. Three existing confirmation previews remain registered. Native materials remain platform-specific; complete paired regression was not rerun."
     },
     {

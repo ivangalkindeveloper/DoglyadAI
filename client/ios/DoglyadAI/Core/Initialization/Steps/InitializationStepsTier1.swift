@@ -62,6 +62,11 @@ extension InitializationProcess {
                             baseVersionPrefix: process.environment!.baseVersionPrefix,
                             interceptors: [
                                 DLocaleInterceptor(),
+                                DAppVersionInterceptor(
+                                    version: Bundle.dictionaryString(
+                                        key: .CFBundleShortVersionString,
+                                    ),
+                                ),
                                 AppCheckHttpInterceptor(),
                                 BillingHttpInterceptor(
                                     baseUrl: process.environment!.baseUrl,
