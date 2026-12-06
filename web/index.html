@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fcfcfc">
+    <title>Догляд AI — протоколы УЗИ с ваших слов</title>
+    <meta name="description" content="Мобильный AI-ассистент для врачей УЗД. Голосовое заполнение, свои шаблоны, медицинские модели и отправка протокола на рабочую почту.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Догляд AI — протоколы УЗИ с ваших слов">
+    <meta property="og:description" content="Мобильный AI-ассистент для врачей УЗД. Голосовое заполнение, свои шаблоны, медицинские модели и отправка протокола на рабочую почту.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preload" href="assets/fonts/montserrat-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/montserrat-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-copy="skip">Перейти к содержимому</a>
+    <header class="site-header glass" id="site-header">
+      <a class="brand" href="#home" data-label="home" aria-label="Догляд AI — на главную"><img src="assets/app-icon.png" width="40" height="40" alt=""><span data-copy="brandName">Догляд AI</span></a>
+      <nav class="navigation" id="navigation" aria-label="Основная навигация" data-label="navigation">
+        <a href="#advantages" data-copy="advantages">Преимущества</a>
+        <a href="#pricing" data-copy="pricing">Цены</a>
+        <a href="#features" data-copy="features">Возможности</a>
+        <a href="#models" data-copy="models">LLM-Модели</a>
+      </nav>
+      <div class="language-picker" id="language-picker">
+        <button id="language-button" class="language-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-options" data-label="language" aria-label="Выбрать язык"><span id="language-value">RU</span><span class="icon icon-down" aria-hidden="true"></span></button>
+        <div class="language-options glass" id="language-options" role="listbox" data-label="language" aria-label="Выбрать язык" hidden>
+          <button type="button" role="option" data-language="ru" lang="ru" aria-selected="true" tabindex="0"><span>Русский</span><span class="icon icon-check" aria-hidden="true"></span></button>
+          <button type="button" role="option" data-language="en" lang="en" aria-selected="false" tabindex="-1"><span>English</span><span class="icon icon-check" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="navigation" data-label="openMenu" aria-label="Открыть меню" hidden><span class="icon icon-menu" aria-hidden="true"></span></button>
+    </header>
+
+    <main id="main">
+      <section class="page hero-page" id="home" data-page aria-labelledby="hero-title">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <h1 id="hero-title"><span data-copy="heroStart" >От ваших слов</span><span data-copy="heroMiddle" >к готовому</span><span data-copy="heroEnd" class="text-primary">протоколу УЗИ</span></h1>
+            <p data-copy="heroDescription" class="hero-description">Диктуйте исследование в мобильном приложении. Догляд AI заполнит форму и подготовит протокол по вашему шаблону.</p>
+            <div class="store-links">
+              <a class="store-link" data-store="apple" href="https://apps.apple.com/app/id6794941559" data-label="appleBadge" aria-label="Скачать в App Store"><span class="store-icon store-icon-apple" aria-hidden="true"></span><span class="store-text"><span data-copy="storeDownload" class="store-caption">Скачать в</span><span class="store-name">App Store</span></span></a>
+              <a class="store-link" data-store="google" href="https://play.google.com/store/apps/details?id=com.medical.doglyad.ai" data-label="googleBadge" aria-label="Скачать в Google Play"><span class="store-icon store-icon-google" aria-hidden="true"></span><span class="store-text"><span data-copy="storeDownload" class="store-caption">Скачать в</span><span class="store-name">Google Play</span></span></a>
+              <a class="store-link" data-store="rustore" href="https://www.rustore.ru/catalog/app/com.medical.doglyad.ai" data-label="rustoreBadge" aria-label="Скачать в RuStore"><span class="store-icon store-icon-rustore" aria-hidden="true"></span><span class="store-text"><span data-copy="storeDownload" class="store-caption">Скачать в</span><span class="store-name">RuStore</span></span></a>
+            </div>
+          </div>
+          <figure class="hero-visual" data-label="phoneLabel" aria-label="Демонстрация приложения: исследование, запись голоса и генерация протокола">
+            <div class="phone-stage" id="phone-stage">
+              <div class="phone-glow" aria-hidden="true"></div>
+              <div class="phone-shadow" aria-hidden="true"></div>
+              <div class="phone-perspective">
+                <div class="phone-object" id="phone-object" data-phase="scan" aria-hidden="true">
+                  <div class="phone-back"></div><div class="phone-edge"></div><div class="phone-button phone-button-volume"></div><div class="phone-button phone-button-power"></div>
+                  <div class="phone-front">
+                    <div class="phone-screen">
+                      <div class="phone-status"><span>9:41</span><span class="phone-battery"></span></div>
+                      <div class="phone-scan">
+                        <div class="phone-scan-toolbar"><span class="icon icon-menu" aria-hidden="true"></span><div><span class="icon icon-down" aria-hidden="true"></span><span data-copy="phoneExamination">Щитовидная железа</span></div></div>
+                        <div class="phone-form">
+                          <div class="phone-attachment"><span class="icon icon-camera" aria-hidden="true"></span><span data-copy="phoneAttach">Приложите снимки УЗИ</span></div>
+                          <div class="phone-field"><span data-copy="phoneNumberLabel">Номер исследования</span><strong data-copy="phoneNumber">Исследование #001</strong></div>
+                          <div class="phone-field"><span data-copy="phonePatientLabel">Пациент</span><strong data-copy="phonePatient">Пациент #001</strong></div>
+                          <div class="phone-field phone-observation"><span data-copy="phoneObservation">Описание исследования</span><p data-copy="phonePlaceholder">Продиктуйте ваши наблюдения</p></div>
+                          <div class="phone-field"><span data-copy="phoneTemplate">Шаблон протокола</span><strong data-copy="phoneExamination">Щитовидная железа</strong></div>
+                        </div>
+                        <div class="phone-scan-footer"><div class="phone-voice-action"><span class="icon icon-microphone" aria-hidden="true"></span><span data-copy="phoneVoiceAction">Заполнить голосом</span></div><div class="phone-primary"><span data-copy="phoneGenerate">Сформировать протокол</span></div></div>
+                      </div>
+                      <div class="phone-dimmer"></div>
+                      <div class="phone-recording">
+                        <div class="phone-toolbar"><span data-copy="phoneRecording">Запись голоса</span><span class="icon icon-close" aria-hidden="true"></span></div>
+                        <div class="phone-recording-body">
+                          <div class="phone-waveform"><i style="--bar: 0"></i><i style="--bar: 1"></i><i style="--bar: 2"></i><i style="--bar: 3"></i><i style="--bar: 4"></i><i style="--bar: 5"></i><i style="--bar: 6"></i><i style="--bar: 0"></i><i style="--bar: 1"></i><i style="--bar: 2"></i><i style="--bar: 3"></i><i style="--bar: 4"></i><i style="--bar: 5"></i><i style="--bar: 6"></i><i style="--bar: 0"></i><i style="--bar: 1"></i><i style="--bar: 2"></i><i style="--bar: 3"></i><i style="--bar: 4"></i></div>
+                          <p data-copy="phoneDictation">Щитовидная железа расположена обычно. Контуры ровные, чёткие. Правая доля — 45 на 16 на 17 миллиметров…</p>
+                        </div>
+                        <div class="phone-recording-footer"><div class="phone-primary"><span class="icon icon-check" aria-hidden="true"></span><span data-copy="phoneParse">Разобрать диктовку</span></div></div>
+                      </div>
+                      <div class="phone-report-screen">
+                        <div class="phone-toolbar"><span data-copy="phoneTitle">Протокол</span><span class="icon icon-close" aria-hidden="true"></span></div>
+                        <div class="phone-report">
+                          <h3 data-copy="phoneDescription">Описание</h3>
+                          <p id="report-description">Щитовидная железа расположена обычно. Контуры ровные, чёткие. Правая доля — 45 × 16 × 17 мм. Левая доля — 43 × 15 × 16 мм. Перешеек — 3 мм. Эхогенность обычная, структура однородная. Очаговые образования не выявлены.</p>
+                          <h3 data-copy="phoneConclusion" class="conclusion-title">Заключение</h3>
+                          <p id="report-conclusion">Ультразвуковых признаков структурных изменений щитовидной железы не выявлено</p>
+                        </div>
+                        <div class="phone-footer">
+                          <div class="phone-footer-actions">
+                            <div data-copy="phoneAction" class="phone-primary">К протоколу</div>
+                            <div><span class="icon icon-mail" aria-hidden="true"></span><span data-copy="phoneEmail">На рабочую почту</span></div>
+                            <div><span class="icon icon-copy" aria-hidden="true"></span><span data-copy="phoneCopy">Копировать</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <img class="hero-mascot" src="assets/assistant.png" width="1080" height="1080" alt="" decoding="async">
+            </div>
+            <figcaption class="phone-caption"><span data-copy="phoneSample">Демонстрация приложения</span><span class="generation-status" id="generation-status">Исследование</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="page advantages-page" id="advantages" data-page aria-labelledby="advantages-title">
+        <div class="container section-content">
+          <h2 data-copy="advantageTitle" id="advantages-title" class="section-title">Меньше оформления.
+Больше внимания исследованию.</h2>
+          <div class="advantages-grid"><article class="advantage-card"><span class="feature-icon"><span class="icon icon-check" aria-hidden="true"></span></span><h3 data-copy="advantageReviewTitle" >Генерирует и подглядывает</h3><p data-copy="advantageReviewBody" >Готовит протокол, отмечает противоречия в описании и области снимков, требующие внимания. Врач проверяет замечания и рекомендации.</p></article>
+<article class="advantage-card"><span class="feature-icon"><span class="icon icon-file" aria-hidden="true"></span></span><h3 data-copy="advantageModelsTitle" >Медицинские AI-модели</h3><p data-copy="advantageModelsBody" >MedGemma и Hulu-Med обучены на медицинских текстах и изображениях. Выбирайте модель для подготовки протокола.</p></article>
+<article class="advantage-card"><span class="feature-icon"><span class="icon icon-camera" aria-hidden="true"></span></span><h3 data-copy="advantageMobileTitle" >Рядом с аппаратом УЗИ</h3><p data-copy="advantageMobileBody" >Голос, камера и история исследований в телефоне. Работайте там, где проходит исследование, и отправляйте результат на рабочую почту.</p></article>
+<article class="advantage-card"><span class="feature-icon"><span class="icon icon-microphone" aria-hidden="true"></span></span><h3 data-copy="advantageVoiceTitle" >Главный ввод — ваш голос</h3><p data-copy="advantageVoiceBody" >Продиктуйте данные пациента и наблюдения. Догляд AI распределит их по полям формы, которую можно проверить перед генерацией.</p></article></div>
+        </div>
+      </section>
+
+      <section class="page advantages-page" id="workflow" data-page data-section="advantages" aria-labelledby="workflow-title">
+        <div class="container section-content">
+          <h2 class="section-title" id="workflow-title" data-copy="advantageWorkflowTitle">Выбирайте шаблоны, распознавание и способ передачи</h2>
+          <div class="advantages-grid"><article class="advantage-card"><span class="feature-icon"><span class="icon icon-bookmark" aria-hidden="true"></span></span><h3 data-copy="advantageTemplatesTitle" >Шаблоны под исследование</h3><p data-copy="advantageTemplatesBody" >Выбирайте шаблоны из библиотеки или создавайте свои. Сохраняйте нужную структуру и редактируйте формулировки.</p></article>
+<article class="advantage-card"><span class="feature-icon"><span class="icon icon-settings" aria-hidden="true"></span></span><h3 data-copy="advantageSpeechTitle" >Выбор распознавания речи</h3><p data-copy="advantageSpeechBody" >Выбирайте доступный транскрибатор под язык, устройство и свою диктовку. Способ распознавания можно изменить в настройках.</p></article>
+<article class="advantage-card"><span class="feature-icon"><span class="icon icon-mail" aria-hidden="true"></span></span><h3 data-copy="advantageIndependentTitle" >Без привязки к МИС</h3><p data-copy="advantageIndependentBody" >Используйте Догляд AI в разных клиниках. Копируйте готовый текст в свою медицинскую систему или отправляйте его по почте.</p></article>
+<article class="advantage-card"><span class="feature-icon"><span class="icon icon-lock" aria-hidden="true"></span></span><h3 data-copy="advantagePrivacyTitle" >Модели в своём контуре</h3><p data-copy="advantagePrivacyBody" >Протоколы генерируются на развёрнутых нами моделях. Для генерации мы не отправляем исследования во внешние API поставщиков LLM.</p></article></div>
+        </div>
+      </section>
+
+      <section class="page pricing-page" id="pricing" data-page aria-labelledby="pricing-title">
+        <div class="container pricing-layout">
+          <div class="pricing-header">
+            <h2 class="section-title" id="pricing-title" data-copy="pricingTitle">Выберите подходящую подписку</h2>
+            <div class="pricing-periods" role="radiogroup" data-label="pricingPeriods" aria-label="Период оплаты">
+              <button type="button" role="radio" data-pricing-period="weekly" aria-checked="true" tabindex="0" data-copy="pricingWeekly">Неделя</button>
+              <button type="button" role="radio" data-pricing-period="monthly" aria-checked="false" tabindex="-1" data-copy="pricingMonthly">Месяц</button>
+              <button type="button" role="radio" data-pricing-period="sixMonth" aria-checked="false" tabindex="-1" data-copy="pricingSixMonth">6 месяцев</button>
+              <button type="button" role="radio" data-pricing-period="annual" aria-checked="false" tabindex="-1" data-copy="pricingAnnual">Год</button>
+            </div>
+          </div>
+          <div class="pricing-grid horizontal-cards" role="region" tabindex="0" data-label="pricing" aria-label="Цены">
+            <article class="pricing-card" data-pricing-plan="base">
+              <div class="pricing-card-heading"><h3>Base</h3><p data-copy="pricingBaseBody">Протоколы на медицинских AI-моделях</p></div>
+              <p class="price" data-price aria-live="polite" aria-atomic="true"><strong data-price-amount>149 ₽</strong><span data-price-period>/ неделю</span></p>
+              <ul class="pricing-features"><li class="pricing-limit"><span class="icon icon-check" aria-hidden="true"></span><span data-pricing-limit>До 15 генераций в день</span></li><li><span class="icon icon-check" aria-hidden="true"></span><span data-copy="pricingBaseModels">MedGemma 4B и Hulu-Med 7B</span></li><li><span class="icon icon-check" aria-hidden="true"></span><span data-copy="pricingTemplates">Библиотека и свои шаблоны</span></li><li><span class="icon icon-check" aria-hidden="true"></span><span data-copy="pricingHistory">История исследований на устройстве</span></li><li><span class="icon icon-check" aria-hidden="true"></span><span data-copy="pricingCopy">Копирование протоколов</span></li></ul>
+              <a class="pricing-action" href="#download" data-copy="pricingBaseAction">Оформить Base</a>
+            </article>
+            <article class="pricing-card pricing-card-pro" data-pricing-plan="pro">
+              <div class="download-glow" aria-hidden="true"></div>
+              <div class="pricing-card-heading"><h3>Pro</h3><p data-copy="pricingProBody">Всё из Base, голос и расширенные настройки</p></div>
+              <p class="price" data-price aria-live="polite" aria-atomic="true"><strong data-price-amount>249 ₽</strong><span data-price-period>/ неделю</span></p>
+              <ul class="pricing-features"><li class="pricing-limit"><span class="icon icon-check" aria-hidden="true"></span><span data-pricing-limit>До 40 генераций в день</span></li><li><span class="icon icon-check" aria-hidden="true"></span><span data-copy="pricingProModels">Все медицинские модели</span></li><li><span class="icon icon-check" aria-hidden="true"></span><span data-copy="pricingVoice">Голосовое заполнение исследования</span></li><li><span class="icon icon-check" aria-hidden="true"></span><span data-copy="pricingEmail">Отправка протокола на рабочую почту</span></li><li><span class="icon icon-check" aria-hidden="true"></span><span data-copy="pricingSettings">Настройки распознавания и генерации</span></li></ul>
+              <a class="pricing-action" href="#download" data-copy="pricingProAction">Оформить Pro</a>
+            </article>
+          </div>
+          <p class="section-note pricing-note" data-copy="pricingNote">Указана полная цена в рублях за выбранный период. Итоговая стоимость отображается в приложении и может отличаться в зависимости от магазина и региона.</p>
+        </div>
+      </section>
+
+      <section class="page features-page" id="features" data-page aria-labelledby="features-title">
+        <div class="container section-content">
+          <h2 data-copy="featuresTitle" id="features-title" class="section-title">От исследования к готовому протоколу</h2>
+          <div class="feature-workspace">
+            <div class="feature-tabs" role="tablist" data-label="features" aria-label="Возможности">
+              <button type="button" role="tab" id="feature-tab-input" data-feature-tab="input" aria-controls="feature-panel-input" aria-selected="true" tabindex="0"><span class="icon icon-microphone" aria-hidden="true"></span><span data-copy="featureInputTab">Данные</span></button>
+              <button type="button" role="tab" id="feature-tab-setup" data-feature-tab="setup" aria-controls="feature-panel-setup" aria-selected="false" tabindex="-1"><span class="icon icon-bookmark" aria-hidden="true"></span><span data-copy="featureSetupTab">Шаблоны</span></button>
+              <button type="button" role="tab" id="feature-tab-report" data-feature-tab="report" aria-controls="feature-panel-report" aria-selected="false" tabindex="-1"><span class="icon icon-file" aria-hidden="true"></span><span data-copy="featureReportTab">Протокол</span></button>
+              <button type="button" role="tab" id="feature-tab-delivery" data-feature-tab="delivery" aria-controls="feature-panel-delivery" aria-selected="false" tabindex="-1"><span class="icon icon-folder" aria-hidden="true"></span><span data-copy="featureDeliveryTab">История</span></button>
+            </div>
+            <div class="feature-panels">
+              <div class="feature-panel" id="feature-panel-input" data-feature-panel="input" role="tabpanel" aria-labelledby="feature-tab-input" tabindex="0">
+                <div class="feature-copy"><h3 data-copy="featureInputTitle">Диктуйте, пока исследуете</h3><p data-copy="featureInputBody">Заполняйте форму голосом или вручную, проверяйте распознанные фрагменты и добавляйте снимки с камеры или из галереи</p><div class="feature-tags"><span data-copy="featureInputTag1">Диктовка</span><span data-copy="featureInputTag2">Измерения</span><span data-copy="featureInputTag3">Просмотр снимков</span></div></div>
+                <div class="feature-preview" aria-hidden="true"><div class="preview-voice"><div class="preview-heading"><span class="icon icon-microphone" aria-hidden="true"></span><span data-copy="featureVoiceTitle">Голосовое заполнение</span></div><div class="preview-wave"><i style="--bar: 2"></i><i style="--bar: 4"></i><i style="--bar: 7"></i><i style="--bar: 3"></i><i style="--bar: 5"></i><i style="--bar: 8"></i><i style="--bar: 4"></i><i style="--bar: 6"></i><i style="--bar: 9"></i><i style="--bar: 5"></i><i style="--bar: 3"></i><i style="--bar: 7"></i><i style="--bar: 4"></i><i style="--bar: 2"></i><i style="--bar: 4"></i><i style="--bar: 7"></i><i style="--bar: 3"></i><i style="--bar: 5"></i><i style="--bar: 8"></i><i style="--bar: 4"></i><i style="--bar: 6"></i><i style="--bar: 9"></i><i style="--bar: 5"></i><i style="--bar: 3"></i><i style="--bar: 7"></i></div><div class="preview-field"><small data-copy="phoneObservation">Описание исследования</small><p data-copy="featureVoiceText">Контуры ровные, чёткие</p></div><div class="preview-status"><span class="icon icon-check" aria-hidden="true"></span><span data-copy="featureVoiceStatus">Описание заполнено</span></div></div></div>
+              </div>
+              <div class="feature-panel" id="feature-panel-setup" data-feature-panel="setup" role="tabpanel" aria-labelledby="feature-tab-setup" tabindex="0" hidden>
+                <div class="feature-copy"><h3 data-copy="featureSetupTitle">Ваш шаблон.
+Ваши настройки.</h3><p data-copy="featureSetupBody">Выберите шаблон из библиотеки или создайте свой. Настройте распознавание речи, модель и параметры генерации.</p><div class="feature-tags"><span data-copy="featureSetupTag1">Свои шаблоны</span><span data-copy="featureSetupTag2">Настройки AI</span><span data-copy="featureSetupTag3">RU / EN</span></div></div>
+                <div class="feature-preview" aria-hidden="true"><div class="preview-templates"><div class="preview-heading"><span class="icon icon-bookmark" aria-hidden="true"></span><span data-copy="phoneTemplate">Шаблон протокола</span></div><div class="preview-template is-selected"><span class="icon icon-file" aria-hidden="true"></span><div><strong data-copy="phoneExamination">Щитовидная железа</strong><small data-copy="featureTemplateLibrary">Из библиотеки</small></div><span class="icon icon-check" aria-hidden="true"></span></div><div class="preview-template"><span class="icon icon-edit" aria-hidden="true"></span><strong data-copy="featureTemplateCustom">Свой шаблон</strong></div><div class="preview-model"><span>Google MedGemma 4B</span><span class="icon icon-down" aria-hidden="true"></span></div></div></div>
+              </div>
+              <div class="feature-panel" id="feature-panel-report" data-feature-panel="report" role="tabpanel" aria-labelledby="feature-tab-report" tabindex="0" hidden>
+                <div class="feature-copy"><h3 data-copy="featureReportTitle">Протокол по вашим данным</h3><p data-copy="featureReportBody">Описание, заключение и рекомендации появляются на экране. Замечания помогают проверить текст и снимки.</p><div class="feature-tags"><span data-copy="featureReportTag1">Генерация текста</span><span data-copy="featureReportTag2">Замечания</span><span data-copy="featureReportTag3">Версии</span></div></div>
+                <div class="feature-preview" aria-hidden="true"><div class="preview-paper"><div class="preview-heading"><span class="icon icon-file" aria-hidden="true"></span><span data-copy="phoneTitle">Протокол</span></div><div class="preview-report-body"><h4 data-copy="phoneDescription">Описание</h4><p data-copy="featureVoiceText">Контуры ровные, чёткие</p><h4 data-copy="phoneConclusion">Заключение</h4><p data-copy="phoneResult">Ультразвуковых признаков структурных изменений щитовидной железы не выявлено</p></div></div></div>
+              </div>
+              <div class="feature-panel" id="feature-panel-delivery" data-feature-panel="delivery" role="tabpanel" aria-labelledby="feature-tab-delivery" tabindex="0" hidden>
+                <div class="feature-copy"><h3 data-copy="featureDeliveryTitle">Результат под рукой</h3><p data-copy="featureDeliveryBody">Храните историю на устройстве, копируйте протоколы и отправляйте их со снимками на почту. Управляйте сохранёнными данными.</p><div class="feature-tags"><span data-copy="featureDeliveryTag1">Черновики</span><span data-copy="featureDeliveryTag2">Копирование</span><span data-copy="featureDeliveryTag3">Рабочая почта</span></div></div>
+                <div class="feature-preview" aria-hidden="true"><div class="preview-delivery"><div class="preview-saved"><span class="icon icon-file" aria-hidden="true"></span><div><strong data-copy="featureReportName">Протокол УЗИ</strong><small data-copy="featureHistorySaved">Сохранено в истории</small></div><span class="icon icon-check" aria-hidden="true"></span></div><div class="preview-delivery-actions"><div class="preview-primary"><span class="icon icon-mail" aria-hidden="true"></span><span data-copy="phoneEmail">На рабочую почту</span></div><div><span class="icon icon-copy" aria-hidden="true"></span><span data-copy="phoneCopy">Копировать</span></div></div></div></div>
+              </div>
+            </div>
+          </div>
+          <p data-copy="featureAvailability" class="section-note">Голос, почта и расширенные настройки — в Pro. Распознавание зависит от устройства и языка.</p>
+        </div>
+      </section>
+
+      <section class="page models-page" id="models" data-page aria-labelledby="models-title">
+        <div class="container section-content">
+          <div class="model-intro"><h2 data-copy="modelsTitle" id="models-title" class="section-title">Медицинские модели.
+Осознанный выбор.</h2></div>
+          <div class="models-track horizontal-cards" id="models-list" tabindex="0" role="region" data-label="models" aria-label="LLM-Модели">
+            <article class="model-card" data-model="google/medgemma-4b-it"><div class="model-heading"><span class="model-author">Google</span><span class="plan-label">Base</span></div><h3>MedGemma<span class="model-size">4B</span></h3><p data-copy="model4BBody">Компактная модель Google, обученная на медицинских текстах и изображениях разных специальностей</p></article>
+            <article class="model-card model-card-pro" data-model="google/medgemma-1.5-4b-it"><div class="download-glow" aria-hidden="true"></div><div class="model-heading"><span class="model-author">Google</span><span class="plan-label">Pro</span></div><h3>MedGemma 1.5<span class="model-size">4B</span></h3><p data-copy="model15Body">Обновлённая MedGemma. Обучение включает медкарты, лабораторные отчёты и медицинские изображения.</p></article>
+            <article class="model-card model-card-pro" data-model="google/medgemma-27b-it"><div class="download-glow" aria-hidden="true"></div><div class="model-heading"><span class="model-author">Google</span><span class="plan-label">Pro</span></div><h3>MedGemma<span class="model-size">27B</span></h3><p data-copy="model27Body">Модель Google с 27 млрд параметров. Обучена на медицинских вопросах, медкартах и изображениях.</p></article>
+            <article class="model-card" data-model="ZJU-AI4H/Hulu-Med-7B"><div class="model-heading"><span class="model-author">ZJU · AI4H</span><span class="plan-label">Base</span></div><h3>Hulu-Med<span class="model-size">7B</span></h3><p data-copy="model7Body">Модель на основе Qwen2.5. В обучении использованы клинические тексты, научные публикации, изображения и видео.</p></article>
+            <article class="model-card model-card-pro" data-model="ZJU-AI4H/Hulu-Med-32B"><div class="download-glow" aria-hidden="true"></div><div class="model-heading"><span class="model-author">ZJU · AI4H</span><span class="plan-label">Pro</span></div><h3>Hulu-Med<span class="model-size">32B</span></h3><p data-copy="model32Body">Старшая модель Hulu-Med. Обучена на медицинских и общих данных: текстах, изображениях и видео.</p></article>
+          </div>
+          <p data-copy="modelsNote" class="section-note">Модель помогает подготовить документ. Врач проверяет результат и принимает клиническое решение.</p>
+        </div>
+      </section>
+
+      <section class="page download-page" id="download" data-page aria-labelledby="download-title">
+        <div class="container download-layout">
+          <div class="download-card">
+            <div class="download-glow" aria-hidden="true"></div>
+            <h2 id="download-title"><span data-copy="downloadStart" >Ваш следующий протокол</span><span data-copy="downloadEnd" >начинается с голоса</span></h2>
+            <p data-copy="downloadDescription" >Установите Догляд AI и оформляйте исследования в привычном для вас формате</p>
+            <div class="store-links">
+              <a class="store-link" data-store="apple" href="https://apps.apple.com/app/id6794941559" data-label="appleBadge" aria-label="Скачать в App Store"><span class="store-icon store-icon-apple" aria-hidden="true"></span><span class="store-text"><span data-copy="storeDownload" class="store-caption">Скачать в</span><span class="store-name">App Store</span></span></a>
+              <a class="store-link" data-store="google" href="https://play.google.com/store/apps/details?id=com.medical.doglyad.ai" data-label="googleBadge" aria-label="Скачать в Google Play"><span class="store-icon store-icon-google" aria-hidden="true"></span><span class="store-text"><span data-copy="storeDownload" class="store-caption">Скачать в</span><span class="store-name">Google Play</span></span></a>
+              <a class="store-link" data-store="rustore" href="https://www.rustore.ru/catalog/app/com.medical.doglyad.ai" data-label="rustoreBadge" aria-label="Скачать в RuStore"><span class="store-icon store-icon-rustore" aria-hidden="true"></span><span class="store-text"><span data-copy="storeDownload" class="store-caption">Скачать в</span><span class="store-name">RuStore</span></span></a>
+            </div>
+          </div>
+          <footer class="site-footer">
+            <div class="footer-links"><button type="button" data-legal="privacy" data-copy="privacy">Политика конфиденциальности</button><button type="button" data-legal="terms" data-copy="terms">Условия использования</button></div>
+            <small>© <span id="current-year">2026</span> <span data-copy="brandName">Догляд AI</span></small>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <dialog class="legal-dialog" id="legal-dialog" aria-labelledby="legal-title">
+      <div class="legal-header glass"><h2 id="legal-title">Политика конфиденциальности</h2><button class="icon-button" id="close-legal" type="button" data-label="closeDocument" aria-label="Закрыть документ" autofocus><span class="icon icon-close" aria-hidden="true"></span></button></div>
+      <article class="legal-content" id="legal-document" tabindex="0"></article>
+    </dialog>
+    <nav class="page-navigation" aria-label="Разделы страницы" data-label="pagination">
+      <a href="#home" data-page-link="home" data-label="home" aria-label="Догляд AI — на главную" aria-current="location"><span></span></a><a href="#advantages" data-page-link="advantages" data-label="advantages" aria-label="Преимущества"><span></span></a><a href="#workflow" data-page-link="workflow" data-label="advantageWorkflowTitle" aria-label="Выбирайте шаблоны, распознавание и способ передачи"><span></span></a><a href="#pricing" data-page-link="pricing" data-label="pricing" aria-label="Цены"><span></span></a><a href="#features" data-page-link="features" data-label="features" aria-label="Возможности"><span></span></a><a href="#models" data-page-link="models" data-label="models" aria-label="LLM-Модели"><span></span></a><a href="#download" data-page-link="download" data-label="download" aria-label="Скачать приложение"><span></span></a>
+    </nav>
+  </body>
+</html>

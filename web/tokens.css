@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  --primary-default: #610bef;
+  --primary-default-strong: #4700ab;
+  --primary-default-weak: #a996ff;
+  --primary-background-strong: #bfbefc;
+  --grayscale-header: #14142b;
+  --grayscale-header-weak: #262338;
+  --grayscale-body: #4e4b66;
+  --grayscale-label: #6e7191;
+  --grayscale-placehold: #a0a3bd;
+  --grayscale-line: #d9dbe9;
+  --grayscale-input: #eff0f6;
+  --grayscale-background-weak: #f7f7fc;
+  --grayscale-background: #fcfcfc;
+  --success-default: #008a00;
+  --success-background: #eaf9de;
+  --gradient-primary-start: #7433ff;
+  --gradient-primary-end: #ffa3fd;
+  --gradient-primary-weak-end: #de5efc;
+  --gradient-primary: linear-gradient(135deg, var(--gradient-primary-start), var(--gradient-primary-end));
+  --gradient-primary-weak: linear-gradient(135deg, var(--gradient-primary-start), var(--gradient-primary-weak-end));
+  --card-radius: 20px;
+}
