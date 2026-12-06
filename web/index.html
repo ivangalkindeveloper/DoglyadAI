@@ -60,73 +60,90 @@
                   <div class="phone-back"></div><div class="phone-edge"></div><div class="phone-button phone-button-volume"></div><div class="phone-button phone-button-power"></div>
                   <div class="phone-front">
                     <div class="phone-screen">
-                      <div class="phone-status"><span>9:41</span><span class="phone-battery"></span></div>
+                      <svg class="phone-art" width="0" height="0" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="ultrasound-shading" cx="50%" cy="15%" r="85%"><stop stop-color="var(--grayscale-header)"/><stop offset="65%" stop-color="var(--grayscale-label)"/><stop offset="100%" stop-color="var(--grayscale-header)"/></radialGradient>
+                          <pattern id="ultrasound-speckle" width="68" height="59" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r="2"/><circle cx="44" cy="29" r="1.5"/><circle cx="25" cy="50" r="2.5"/><circle cx="59" cy="8" r="1"/></pattern>
+                          <clipPath id="ultrasound-field"><path d="M512 92C660 210 850 480 918 682C690 724 334 724 106 682C174 480 364 210 512 92Z"/></clipPath>
+                        </defs>
+                        <symbol id="demo-ultrasound-image" viewBox="0 0 1024 768">
+                          <rect width="1024" height="768" fill="var(--grayscale-header)"/>
+                          <g clip-path="url(#ultrasound-field)">
+                            <rect width="1024" height="768" fill="url(#ultrasound-shading)"/>
+                            <rect width="1024" height="768" fill="url(#ultrasound-speckle)" opacity="0.36"/>
+                            <ellipse cx="505" cy="408" rx="225" ry="57" fill="none" stroke="var(--grayscale-line)" stroke-width="4" opacity="0.35"/>
+                            <ellipse cx="510" cy="516" rx="150" ry="41" fill="var(--grayscale-header)" stroke="var(--grayscale-placehold)" stroke-width="4"/>
+                            <ellipse cx="512" cy="599" rx="82" ry="24" fill="none" stroke="var(--grayscale-line)" stroke-width="3" opacity="0.4"/>
+                          </g>
+                          <path d="M512 92C660 210 850 480 918 682C690 724 334 724 106 682C174 480 364 210 512 92Z" fill="none" stroke="var(--grayscale-line)" stroke-width="3" opacity="0.5"/>
+                        </symbol>
+                      </svg>
+                      <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><span class="phone-signal"><i></i><i></i><i></i><i></i></span><svg class="phone-wifi" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 5Q12-3 22 5M6 10Q12 5 18 10M10 15Q12 13 14 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="phone-battery"></span></span></div>
                       <div class="phone-scan">
-                        <div class="phone-scan-toolbar"><span class="icon icon-menu" aria-hidden="true"></span><div><span class="icon icon-down" aria-hidden="true"></span><span data-copy="phoneExamination">Щитовидная железа</span></div></div>
+                        <div class="phone-scan-toolbar"><span class="phone-menu"><span class="icon icon-menu" aria-hidden="true"></span></span><div><span class="icon icon-down" aria-hidden="true"></span><span data-copy="phoneExamination">Щитовидная железа</span></div></div>
                         <div class="phone-form">
-                          <div class="phone-attachment"><span class="icon icon-camera" aria-hidden="true"></span><span data-copy="phoneAttach">Приложите снимки УЗИ</span></div>
-                          <div class="phone-field"><span data-copy="phoneNumberLabel">Номер исследования</span><strong data-copy="phoneNumber">Исследование #001</strong></div>
-                          <div class="phone-field"><span data-copy="phonePatientLabel">Пациент</span><strong data-copy="phonePatient">Пациент #001</strong></div>
-                          <div class="phone-field phone-observation"><span data-copy="phoneObservation">Описание исследования</span><p data-copy="phonePlaceholder">Продиктуйте ваши наблюдения</p></div>
+                          <div class="phone-media">
+                            <div class="phone-media-row">
+                              <div class="phone-attachment"><span class="icon icon-import" aria-hidden="true"></span><span data-copy="phoneAttach">Приложите снимки УЗИ</span></div>
+                              <div class="phone-photo phone-scan-photo"><svg viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#demo-ultrasound-image"/></svg><span class="phone-photo-delete"><span class="icon icon-close" aria-hidden="true"></span></span></div>
+                            </div>
+                            <p class="phone-photo-limit" data-copy="phonePhotoLimit">Максимальное количество фото: 6</p>
+                          </div>
+                          <div class="phone-field"><span data-copy="phoneNumberLabel">Номер исследования</span><strong data-copy="phoneNumber">Исследование#1</strong></div>
+                          <div class="phone-field"><span data-copy="phonePatientLabel">Имя пациента</span><strong data-copy="phonePatient">Пациент#1</strong></div>
+                          <div class="phone-gender"><span class="is-selected" data-copy="phoneMale">Мужчина</span><span data-copy="phoneFemale">Женщина</span></div>
+                          <div class="phone-date"><strong data-copy="phoneBirthDate">Дата рождения: 01.01.1984</strong><span data-copy="phoneAge">(42 лет)</span></div>
+                          <div class="phone-field"><span data-copy="phoneHeightLabel">Рост пациента (см)</span><strong>175</strong></div>
+                          <div class="phone-field"><span data-copy="phoneWeightLabel">Вес пациента (кг)</span><strong>72</strong></div>
+                          <div class="phone-field phone-multiline"><span data-copy="phoneComplaintsLabel">Жалобы пациента</span><p class="phone-placeholder" data-copy="phoneComplaintsPlaceholder">Пациент жалуется на боли в области...</p></div>
+                          <div class="phone-field phone-multiline"><span data-copy="phoneObservation">Описание исследования</span><p class="phone-placeholder" data-copy="phonePlaceholder">Объем и форма исследуемых объектов, состояние кривизны показывает...</p></div>
                           <div class="phone-field"><span data-copy="phoneTemplate">Шаблон протокола</span><strong data-copy="phoneExamination">Щитовидная железа</strong></div>
                         </div>
-                        <div class="phone-scan-footer"><div class="phone-voice-action"><span class="icon icon-microphone" aria-hidden="true"></span><span data-copy="phoneVoiceAction">Заполнить голосом</span></div><div class="phone-primary"><span data-copy="phoneGenerate">Сформировать протокол</span></div></div>
+                        <div class="phone-scan-footer"><div class="phone-voice-action phone-primary"><span class="icon icon-microphone" aria-hidden="true"></span><span data-copy="phoneVoiceAction">Заполнить голосом</span></div><div class="phone-scan-bottom"><div class="phone-primary"><span data-copy="phoneGenerate">Сгенерировать протокол</span></div></div></div>
                       </div>
                       <div class="phone-dimmer"></div>
                       <div class="phone-camera">
-                        <div class="phone-toolbar"><span data-copy="phoneCamera">Камера</span><span class="icon icon-close" aria-hidden="true"></span></div>
+                        <div class="phone-toolbar">
+                          <div class="phone-camera-material"><div class="phone-camera-material-scene"><div class="phone-camera-image"><div class="phone-camera-monitor"><svg viewBox="0 0 1024 768" aria-hidden="true"><use href="#demo-ultrasound-image"/></svg></div></div></div></div>
+                          <span data-copy="phoneCamera">Камера</span><span class="phone-close"><span class="icon icon-close" aria-hidden="true"></span></span>
+                        </div>
+                        <div class="phone-camera-feed"><div class="phone-camera-image"><div class="phone-camera-monitor"><svg viewBox="0 0 1024 768" aria-hidden="true"><use href="#demo-ultrasound-image"/></svg></div></div></div>
                         <div class="phone-camera-preview">
-                          <div class="phone-camera-feed">
-                            <div class="phone-camera-monitor">
-                              <svg viewBox="0 0 1024 768" aria-hidden="true">
-                                <defs>
-                                  <radialGradient id="ultrasound-shading" cx="50%" cy="15%" r="85%"><stop stop-color="var(--grayscale-header)"/><stop offset="65%" stop-color="var(--grayscale-label)"/><stop offset="100%" stop-color="var(--grayscale-header)"/></radialGradient>
-                                  <pattern id="ultrasound-speckle" width="68" height="59" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r="2"/><circle cx="44" cy="29" r="1.5"/><circle cx="25" cy="50" r="2.5"/><circle cx="59" cy="8" r="1"/></pattern>
-                                  <clipPath id="ultrasound-field"><path d="M512 92C660 210 850 480 918 682C690 724 334 724 106 682C174 480 364 210 512 92Z"/></clipPath>
-                                </defs>
-                                <g id="demo-ultrasound-image">
-                                  <rect width="1024" height="768" fill="var(--grayscale-header)"/>
-                                  <g clip-path="url(#ultrasound-field)">
-                                    <rect width="1024" height="768" fill="url(#ultrasound-shading)"/>
-                                    <rect width="1024" height="768" fill="url(#ultrasound-speckle)" opacity="0.36"/>
-                                    <ellipse cx="505" cy="408" rx="225" ry="57" fill="none" stroke="var(--grayscale-line)" stroke-width="4" opacity="0.35"/>
-                                    <ellipse cx="510" cy="516" rx="150" ry="41" fill="var(--grayscale-header)" stroke="var(--grayscale-placehold)" stroke-width="4"/>
-                                    <ellipse cx="512" cy="599" rx="82" ry="24" fill="none" stroke="var(--grayscale-line)" stroke-width="3" opacity="0.4"/>
-                                  </g>
-                                  <path d="M512 92C660 210 850 480 918 682C690 724 334 724 106 682C174 480 364 210 512 92Z" fill="none" stroke="var(--grayscale-line)" stroke-width="3" opacity="0.5"/>
-                                </g>
-                              </svg>
-                            </div>
-                          </div>
-                          <div class="phone-camera-frame"><i></i><i></i><i></i><i></i></div>
-                          <div class="phone-camera-flash"></div>
+                          <div class="phone-camera-frame-area"><div class="phone-camera-frame"><i></i><i></i><i></i><i></i></div></div>
                           <div class="phone-camera-shutter"><span class="icon icon-camera" aria-hidden="true"></span></div>
                         </div>
                         <div class="phone-camera-footer">
-                          <p data-copy="phoneCameraHint">Поместите снимок УЗИ в рамку</p>
-                          <div class="phone-camera-photo"><svg viewBox="0 0 1024 768" aria-hidden="true"><use href="#demo-ultrasound-image"/></svg><span class="icon icon-check" aria-hidden="true"></span><span data-copy="phoneCaptured">Снимок добавлен</span></div>
+                          <div class="phone-camera-material"><div class="phone-camera-material-scene"><div class="phone-camera-image"><div class="phone-camera-monitor"><svg viewBox="0 0 1024 768" aria-hidden="true"><use href="#demo-ultrasound-image"/></svg></div></div></div></div>
+                          <p data-copy="phoneCameraHint">Поместите снимок УЗИ в рамку и сфотографируйте для дальнейшей обработки</p>
+                          <div class="phone-camera-photos"><div><div class="phone-photo"><svg viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#demo-ultrasound-image"/></svg><span class="phone-photo-delete"><span class="icon icon-close" aria-hidden="true"></span></span></div><p data-copy="phonePhotoLimit">Максимальное количество фото: 6</p></div></div>
                         </div>
+                        <div class="phone-camera-flash"></div>
                       </div>
                       <div class="phone-recording">
-                        <div class="phone-toolbar"><span data-copy="phoneRecording">Запись голоса</span><span class="icon icon-close" aria-hidden="true"></span></div>
+                        <div class="phone-toolbar"><span data-copy="phoneRecording">Запись голоса</span><span class="phone-close"><span class="icon icon-close" aria-hidden="true"></span></span></div>
                         <div class="phone-recording-body">
-                          <div class="phone-waveform"><i style="--bar: 0"></i><i style="--bar: 1"></i><i style="--bar: 2"></i><i style="--bar: 3"></i><i style="--bar: 4"></i><i style="--bar: 5"></i><i style="--bar: 6"></i><i style="--bar: 0"></i><i style="--bar: 1"></i><i style="--bar: 2"></i><i style="--bar: 3"></i><i style="--bar: 4"></i><i style="--bar: 5"></i><i style="--bar: 6"></i><i style="--bar: 0"></i><i style="--bar: 1"></i><i style="--bar: 2"></i><i style="--bar: 3"></i><i style="--bar: 4"></i></div>
-                          <p data-copy="phoneDictation">Щитовидная железа расположена обычно. Контуры ровные, чёткие. Правая доля — 45 на 16 на 17 миллиметров…</p>
+                          <div class="phone-waveform"><i style="--bar: 0.3"></i><i style="--bar: 0.55"></i><i style="--bar: 0.8"></i><i style="--bar: 1"></i><i style="--bar: 0.7"></i><i style="--bar: 0.85"></i><i style="--bar: 1"></i><i style="--bar: 0.75"></i><i style="--bar: 0.5"></i><i style="--bar: 0.3"></i></div>
+                          <p data-copy="phoneRecordingHint">«Номер исследования: …; пациент: …; пол: мужчина/женщина; дата рождения: …; рост: … сантиметров; вес: … килограммов; жалобы: …; описание исследования: …; пациент подготовлен к исследованию»</p>
                         </div>
                         <div class="phone-recording-footer"><div class="phone-primary"><span class="icon icon-check" aria-hidden="true"></span><span data-copy="phoneParse">Разобрать диктовку</span></div></div>
                       </div>
                       <div class="phone-report-screen">
-                        <div class="phone-toolbar"><span data-copy="phoneTitle">Протокол</span><span class="icon icon-close" aria-hidden="true"></span></div>
+                        <div class="phone-toolbar"><span data-copy="phoneTitle">Протокол</span><span class="phone-close"><span class="icon icon-close" aria-hidden="true"></span></span></div>
                         <div class="phone-report">
-                          <h3 data-copy="phoneDescription">Описание</h3>
-                          <p id="report-description">Щитовидная железа расположена обычно. Контуры ровные, чёткие. Правая доля — 45 × 16 × 17 мм. Левая доля — 43 × 15 × 16 мм. Перешеек — 3 мм. Эхогенность обычная, структура однородная. Очаговые образования не выявлены.</p>
-                          <h3 data-copy="phoneConclusion" class="conclusion-title">Заключение</h3>
-                          <p id="report-conclusion">Ультразвуковых признаков структурных изменений щитовидной железы не выявлено</p>
+                          <p class="phone-report-loading" data-copy="phoneGenerating">Генерируем протокол...</p>
+                          <div class="phone-report-content">
+                            <h3 data-copy="phoneDescription">Описание</h3>
+                            <p id="report-description">Щитовидная железа расположена обычно. Контуры ровные, чёткие. Правая доля — 45 × 16 × 17 мм. Левая доля — 43 × 15 × 16 мм. Перешеек — 3 мм. Эхогенность обычная, структура однородная. Очаговые образования не выявлены.</p>
+                            <h3 data-copy="phoneConclusion" class="conclusion-title">Заключение</h3>
+                            <p id="report-conclusion">Ультразвуковых признаков структурных изменений щитовидной железы не выявлено</p>
+                            <h3 data-copy="phoneRecommendations" class="recommendations-title">Рекомендации</h3>
+                            <p id="report-recommendations">Сопоставить результат с жалобами и данными предыдущих исследований</p>
+                          </div>
                         </div>
                         <div class="phone-footer">
                           <div class="phone-footer-actions">
                             <div data-copy="phoneAction" class="phone-primary">К протоколу</div>
-                            <div><span class="icon icon-mail" aria-hidden="true"></span><span data-copy="phoneEmail">На рабочую почту</span></div>
+                            <div><span class="icon icon-send" aria-hidden="true"></span><span data-copy="phoneEmail">Отправить на</span><span class="phone-email-address">doctor@example.com</span></div>
                             <div><span class="icon icon-copy" aria-hidden="true"></span><span data-copy="phoneCopy">Копировать</span></div>
                           </div>
                         </div>
@@ -225,7 +242,7 @@
                   <div class="phone-object">
                     <div class="phone-back"></div><div class="phone-edge"></div><div class="phone-button phone-button-volume"></div><div class="phone-button phone-button-power"></div>
                     <div class="phone-front">
-                      <div class="phone-screen"><img src="assets/screens/input.png" width="1206" height="2622" loading="lazy" decoding="async" data-alt="featureInputScreen" alt="Экран исследования с заполненной формой и кнопкой голосового ввода" lang="ru"></div>
+                      <div class="phone-screen"><img src="assets/screens/input.png" data-feature-screen="input" width="1206" height="2622" loading="lazy" decoding="async" data-alt="featureInputScreen" alt="Экран исследования с заполненной формой и кнопкой голосового ввода" lang="ru"></div>
                     </div>
                   </div>
                 </figure>
@@ -241,7 +258,7 @@
                   <div class="phone-object">
                     <div class="phone-back"></div><div class="phone-edge"></div><div class="phone-button phone-button-volume"></div><div class="phone-button phone-button-power"></div>
                     <div class="phone-front">
-                      <div class="phone-screen"><img src="assets/screens/templates.png" width="1206" height="2622" loading="lazy" decoding="async" data-alt="featureSetupScreen" alt="Библиотека готовых шаблонов протоколов" lang="ru"></div>
+                      <div class="phone-screen"><img src="assets/screens/templates.png" data-feature-screen="templates" width="1206" height="2622" loading="lazy" decoding="async" data-alt="featureSetupScreen" alt="Библиотека готовых шаблонов протоколов" lang="ru"></div>
                     </div>
                   </div>
                 </figure>
@@ -256,7 +273,7 @@
                   <div class="phone-object">
                     <div class="phone-back"></div><div class="phone-edge"></div><div class="phone-button phone-button-volume"></div><div class="phone-button phone-button-power"></div>
                     <div class="phone-front">
-                      <div class="phone-screen"><img src="assets/screens/report.png" width="1206" height="2622" loading="lazy" decoding="async" data-alt="featureReportScreen" alt="Готовый протокол с описанием, заключением и кнопками передачи" lang="ru"></div>
+                      <div class="phone-screen"><img src="assets/screens/report.png" data-feature-screen="report" width="1206" height="2622" loading="lazy" decoding="async" data-alt="featureReportScreen" alt="Готовый протокол с описанием, заключением и кнопками передачи" lang="ru"></div>
                     </div>
                   </div>
                 </figure>
@@ -271,7 +288,7 @@
                   <div class="phone-object">
                     <div class="phone-back"></div><div class="phone-edge"></div><div class="phone-button phone-button-volume"></div><div class="phone-button phone-button-power"></div>
                     <div class="phone-front">
-                      <div class="phone-screen"><img src="assets/screens/history.png" width="1206" height="2622" loading="lazy" decoding="async" data-alt="featureDeliveryScreen" alt="История исследований, сгруппированная по датам" lang="ru"></div>
+                      <div class="phone-screen"><img src="assets/screens/history.png" data-feature-screen="history" width="1206" height="2622" loading="lazy" decoding="async" data-alt="featureDeliveryScreen" alt="История исследований, сгруппированная по датам" lang="ru"></div>
                     </div>
                   </div>
                 </figure>

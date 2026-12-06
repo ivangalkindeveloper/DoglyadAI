@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { content } from "../src/data/content.js";
 import { createLanguagePicker } from "../src/components/language.js";
-import { initializeFeatureTabs, initializeIntegrationTabs, initializeModelTabs } from "../src/components/features.js";
+import { initializeFeatureTabs, localizeFeatureScreens, initializeIntegrationTabs, initializeModelTabs } from "../src/components/features.js";
 import { initializeCarousels } from "../src/components/carousel.js";
 import { createLegalDialog } from "../src/components/legal.js";
 import { createBenefits } from "../src/components/benefits.js";
@@ -111,6 +112,27 @@ function captureAnimations(element) {
   };
   return animations;
 }
+
+test("all feature screenshots follow the language on first load and subsequent switches", (context) => {
+  const webRoot = new URL("../", import.meta.url);
+  const html = readFileSync(new URL("index.html", webRoot), "utf8");
+  const images = [...html.matchAll(/<img\b[^>]*data-feature-screen="([^"]+)"[^>]*>/g)].map(([, name]) => node({ featureScreen: name }));
+  assert.equal(images.length, 4);
+  environment(context, {}, { "[data-feature-screen]": images });
+  const russianImages = images.map((image) => readFileSync(new URL(`assets/screens/${image.dataset.featureScreen}.png`, webRoot)));
+
+  for (const language of ["en", "ru", "en"]) {
+    localizeFeatureScreens(language);
+    images.forEach((image, index) => {
+      assert.equal(image.lang, language);
+      const capture = readFileSync(new URL(image.src, webRoot));
+      assert.equal(capture.subarray(1, 4).toString(), "PNG");
+      assert.equal(capture.readUInt32BE(16), 1206);
+      assert.equal(capture.readUInt32BE(20), 2622);
+      assert.equal(capture.equals(russianImages[index]), language === "ru", `${image.dataset.featureScreen}: ${language}`);
+    });
+  }
+});
 
 function benefitsEnvironment(context) {
   const section = node();

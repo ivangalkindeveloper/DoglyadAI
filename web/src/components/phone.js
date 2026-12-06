@@ -8,6 +8,8 @@ export function createPhoneDemo(initialCopy, motionPreference) {
   const body = document.querySelector("#report-description");
   const conclusion = document.querySelector("#report-conclusion");
   const conclusionTitle = document.querySelector(".conclusion-title");
+  const recommendations = document.querySelector("#report-recommendations");
+  const recommendationsTitle = document.querySelector(".recommendations-title");
   const report = document.querySelector(".phone-report");
   const pointerMotion = createPhoneMotion(stage, phone, motionPreference, mascot, stars);
   let copy = initialCopy;
@@ -51,28 +53,57 @@ export function createPhoneDemo(initialCopy, motionPreference) {
   }
 
   function finishReport() {
-    body.textContent = copy.phoneBody;
-    conclusion.textContent = copy.phoneResult;
-    conclusionTitle.style.visibility = "";
+    if (motionPreference.matches) {
+      body.textContent = copy.phoneBody;
+      conclusion.textContent = copy.phoneResult;
+      recommendations.textContent = copy.phoneAdvice;
+    }
+    conclusionTitle.hidden = false;
+    conclusion.hidden = false;
+    recommendationsTitle.hidden = false;
+    recommendations.hidden = false;
+    phone.classList.remove("is-waiting");
     phone.classList.remove("is-generating");
-    report.scrollTop = 0;
     if (!motionPreference.matches) schedule(restart, 3600);
   }
 
   function writeNextChunk() {
     const chunk = chunks[chunkIndex];
-    if (chunk.target === conclusion) conclusionTitle.style.visibility = "";
-    chunk.target.append(document.createTextNode(chunk.value));
-    report.scrollTop = report.scrollHeight;
+    phone.classList.remove("is-waiting");
+    if (chunk.target === conclusion) {
+      conclusionTitle.hidden = false;
+      conclusion.hidden = false;
+    }
+    if (chunk.target === recommendations) {
+      recommendationsTitle.hidden = false;
+      recommendations.hidden = false;
+    }
+    const token = document.createElement("span");
+    token.className = "phone-token";
+    token.textContent = chunk.value;
+    chunk.target.append(token);
     chunkIndex += 1;
     if (chunkIndex === chunks.length) finishReport();
     else schedule(writeNextChunk, 65 + (chunkIndex % 4) * 25);
   }
 
   function showReport() {
+    chunkIndex = 0;
+    chunks = [[body, copy.phoneBody], [conclusion, copy.phoneResult], [recommendations, copy.phoneAdvice]].flatMap(([target, value]) => {
+      return (value.match(/\S+\s*/g) ?? []).map((part) => ({ target, value: part }));
+    });
+    body.replaceChildren();
+    conclusion.replaceChildren();
+    recommendations.replaceChildren();
+    conclusionTitle.hidden = true;
+    conclusion.hidden = true;
+    recommendationsTitle.hidden = true;
+    recommendations.hidden = true;
+    report.scrollTop = 0;
     phone.dataset.phase = "report";
     phone.classList.add("is-generating");
-    schedule(writeNextChunk, 450);
+    phone.classList.add("is-waiting");
+    schedule(writeNextChunk, 1100);
   }
 
   function showRecording() {
@@ -100,16 +131,11 @@ export function createPhoneDemo(initialCopy, motionPreference) {
     stopTimer();
     pendingAction = undefined;
     chunkIndex = 0;
-    chunks = [[body, copy.phoneBody], [conclusion, copy.phoneResult]].flatMap(([target, value]) => {
-      return (value.match(/\S+\s*/g) ?? []).map((part) => ({ target, value: part }));
-    });
-    body.replaceChildren();
-    conclusion.replaceChildren();
-    conclusionTitle.style.visibility = "hidden";
+    chunks = [];
+    phone.classList.remove("is-waiting");
     phone.classList.remove("is-generating");
     phone.classList.remove("is-capturing");
     phone.classList.remove("is-captured");
-    report.scrollTop = 0;
     if (motionPreference.matches) {
       phone.dataset.phase = "report";
       finishReport();

@@ -4,6 +4,13 @@ export function initializeFeatureTabs() {
   initializeTabs("feature");
 }
 
+export function localizeFeatureScreens(language) {
+  document.querySelectorAll("[data-feature-screen]").forEach((image) => {
+    image.src = `assets/screens/${language === "en" ? "en/" : ""}${image.dataset.featureScreen}.png`;
+    image.lang = language;
+  });
+}
+
 export function initializeIntegrationTabs() {
   initializeTabs("integration");
 }

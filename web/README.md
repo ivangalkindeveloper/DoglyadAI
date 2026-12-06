@@ -53,6 +53,7 @@ web/
 │   ├── fonts/
 │   ├── icons/
 │   ├── screens/
+│   │   └── en/
 │   ├── stores/
 │   ├── app-icon.png
 │   ├── assistant.png
@@ -91,6 +92,7 @@ web/
 | Цвета | `web/src/styles/tokens.css` |
 | Вёрстка, компоненты и адаптивность | `web/index.html`, `web/src/styles/main.css` |
 | Сценарий демо телефона | `web/src/components/phone.js` |
+| Снимки в разделе возможностей | `web/assets/screens/` для RU, `web/assets/screens/en/` для EN; переключение — `web/src/components/features.js` |
 | Общие анимации телефонов | `web/src/shared/phone-motion.js` |
 | Движение фоновых градиентов от курсора | `web/src/shared/gradient-motion.js`; общий обработчик курсора — `web/src/shared/pointer-motion.js` |
 | Цены, лимиты и функции | Конфигурация `backend/main/config/production/`, затем `sync-assets` |

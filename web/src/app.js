@@ -7,7 +7,7 @@ import { initializeGradientMotion } from "./shared/gradient-motion.js";
 import { createLegalDialog } from "./components/legal.js";
 import { initializeCarousels } from "./components/carousel.js";
 import { createLanguagePicker } from "./components/language.js";
-import { initializeFeatureTabs, initializeIntegrationTabs, initializeModelTabs } from "./components/features.js";
+import { initializeFeatureTabs, localizeFeatureScreens, initializeIntegrationTabs, initializeModelTabs } from "./components/features.js";
 import { createPricing } from "./components/pricing.js";
 import { createBenefits } from "./components/benefits.js";
 import { animateElement, reveal, initializeSectionMotion } from "./shared/motion.js";
@@ -131,6 +131,7 @@ function applyLanguage(nextLanguage, isRemembered = false) {
   document.querySelectorAll("[data-alt]").forEach((element) => {
     element.alt = copy[element.dataset.alt];
   });
+  localizeFeatureScreens(language);
   languagePicker.setLanguage(language);
   legalDialog.setLanguage(language, copy);
   pricing.setLanguage(language, copy);

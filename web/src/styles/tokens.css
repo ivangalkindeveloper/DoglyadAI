@@ -15,6 +15,8 @@
   --grayscale-background: #fcfcfc;
   --success-default: #008a00;
   --success-background: #eaf9de;
+  --danger-default: #ca024f;
+  --danger-default-weak: #ff75cb;
   --gradient-primary-start: #7433ff;
   --gradient-primary-end: #ffa3fd;
   --gradient-primary-weak-end: #de5efc;

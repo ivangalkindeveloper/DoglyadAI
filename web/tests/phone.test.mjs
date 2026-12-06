@@ -27,7 +27,7 @@ function createHarness(context, isReducedMotion = false) {
         contains(name) { return classes.has(name); },
         toggle(name, isEnabled) { if (isEnabled) classes.add(name); else classes.delete(name); },
       },
-      append(text) { this.textContent += text; },
+      append(token) { this.textContent += token.textContent; },
       replaceChildren() { this.textContent = ""; },
       addEventListener() {},
     };
@@ -39,7 +39,7 @@ function createHarness(context, isReducedMotion = false) {
     hidden: false,
     documentElement: element("html"),
     querySelector: element,
-    createTextNode: (text) => text,
+    createElement: () => ({ textContent: "", className: "" }),
     addEventListener(name, action) {
       if (!documentEvents.has(name)) documentEvents.set(name, []);
       documentEvents.get(name).push(action);
@@ -123,16 +123,43 @@ test("the phone loops through examination, camera capture, recording and a strea
   assert.equal(phone.dataset.phase, "voice");
   harness.next();
   assert.equal(phone.dataset.phase, "report");
+  assert.equal(phone.classList.contains("is-waiting"), true);
+  assert.equal(phone.classList.contains("is-generating"), true);
+  assert.equal(harness.element(".conclusion-title").hidden, true);
+  assert.equal(harness.element("#report-conclusion").hidden, true);
+  assert.equal(harness.element(".recommendations-title").hidden, true);
+  assert.equal(harness.element("#report-recommendations").hidden, true);
   assert.equal(harness.element("#report-description").textContent, "");
   harness.next();
+  assert.equal(phone.classList.contains("is-waiting"), false);
+  assert.equal(harness.element(".conclusion-title").hidden, true);
   const firstChunk = harness.element("#report-description").textContent;
   assert.ok(firstChunk.length > 0 && firstChunk.length < content.ru.phoneBody.length);
+  for (let index = 0; index < 200 && !harness.element("#report-recommendations").textContent; index += 1) {
+    assert.equal(phone.classList.contains("is-generating"), true);
+    assert.equal(harness.element(".recommendations-title").hidden, true);
+    harness.next();
+  }
+  const firstRecommendationChunk = harness.element("#report-recommendations").textContent;
+  assert.ok(firstRecommendationChunk.length > 0 && firstRecommendationChunk.length < content.ru.phoneAdvice.length);
+  assert.equal(harness.element("#report-description").textContent, content.ru.phoneBody);
+  assert.equal(harness.element("#report-conclusion").textContent, content.ru.phoneResult);
+  assert.equal(harness.element(".recommendations-title").hidden, false);
+  assert.equal(harness.element("#report-recommendations").hidden, false);
+  assert.equal(phone.classList.contains("is-generating"), true);
   harness.finishReport();
   assert.equal(harness.element("#report-description").textContent, content.ru.phoneBody);
   assert.equal(harness.element("#report-conclusion").textContent, content.ru.phoneResult);
+  assert.equal(harness.element("#report-recommendations").textContent, content.ru.phoneAdvice);
+  assert.equal(harness.element(".conclusion-title").hidden, false);
+  assert.equal(harness.element("#report-conclusion").hidden, false);
   harness.next();
   assert.equal(phone.dataset.phase, "scan");
   assert.equal(phone.classList.contains("is-captured"), false);
+  assert.equal(harness.element("#report-description").textContent, content.ru.phoneBody);
+  assert.equal(harness.element("#report-conclusion").textContent, content.ru.phoneResult);
+  assert.equal(harness.element(".conclusion-title").hidden, false);
+  assert.equal(harness.element("#report-recommendations").textContent, content.ru.phoneAdvice);
 });
 
 test("visibility pauses the cycle and language changes discard unfinished text", (context) => {
@@ -150,6 +177,7 @@ test("visibility pauses the cycle and language changes discard unfinished text",
   assert.equal(harness.timers.size, 0);
   assert.equal(harness.element("#phone-object").dataset.phase, "scan");
   assert.equal(harness.element("#phone-object").classList.contains("is-captured"), false);
+  assert.equal(harness.element("#phone-object").classList.contains("is-waiting"), false);
   harness.setVisible(true);
   harness.setHidden(true);
   assert.equal(harness.timers.size, 0);
@@ -157,13 +185,19 @@ test("visibility pauses the cycle and language changes discard unfinished text",
   harness.finishReport();
   assert.equal(harness.element("#report-description").textContent, content.en.phoneBody);
   assert.equal(harness.element("#report-conclusion").textContent, content.en.phoneResult);
+  assert.equal(harness.element("#report-recommendations").textContent, content.en.phoneAdvice);
 });
 
 test("reduced motion presents a complete static report and cancels pending animation", (context) => {
   const harness = createHarness(context, true);
   harness.setVisible(true);
   assert.equal(harness.element("#phone-object").dataset.phase, "report");
+  assert.equal(harness.element("#phone-object").classList.contains("is-waiting"), false);
+  assert.equal(harness.element("#phone-object").classList.contains("is-generating"), false);
+  assert.equal(harness.element(".conclusion-title").hidden, false);
   assert.equal(harness.element("#report-conclusion").textContent, content.ru.phoneResult);
+  assert.equal(harness.element("#report-recommendations").textContent, content.ru.phoneAdvice);
+  assert.equal(harness.element(".recommendations-title").hidden, false);
   assert.equal(harness.timers.size, 0);
   harness.setReducedMotion(false);
   harness.next();
@@ -171,5 +205,6 @@ test("reduced motion presents a complete static report and cancels pending anima
   harness.next();
   harness.setReducedMotion(true);
   assert.equal(harness.element("#report-description").textContent, content.ru.phoneBody);
+  assert.equal(harness.element("#report-recommendations").textContent, content.ru.phoneAdvice);
   assert.equal(harness.timers.size, 0);
 });
