@@ -3,6 +3,7 @@ import { storeLinks } from "./config.js";
 import { resolveLanguage, getPageTarget, createWheelGesture } from "./shared/navigation.js";
 import { createPhoneDemo } from "./components/phone.js";
 import { createPhoneMotion } from "./shared/phone-motion.js";
+import { initializeGradientMotion } from "./shared/gradient-motion.js";
 import { createLegalDialog } from "./components/legal.js";
 import { initializeCarousels } from "./components/carousel.js";
 import { createLanguagePicker } from "./components/language.js";
@@ -163,6 +164,7 @@ initializeFeatureTabs();
 initializeIntegrationTabs();
 initializeModelTabs();
 initializeSectionMotion(motionPreference);
+initializeGradientMotion(motionPreference);
 applyLanguage(resolveLanguage(new URLSearchParams(location.search).get("lang"), readStoredLanguage()));
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
 document.querySelectorAll("[data-store]").forEach((link) => {

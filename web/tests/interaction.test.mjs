@@ -8,6 +8,7 @@ import { createLegalDialog } from "../src/components/legal.js";
 import { createBenefits } from "../src/components/benefits.js";
 import { createWheelGesture } from "../src/shared/navigation.js";
 import { createPhoneMotion } from "../src/shared/phone-motion.js";
+import { initializeGradientMotion } from "../src/shared/gradient-motion.js";
 
 function node(dataset = {}) {
   const events = new Map();
@@ -327,8 +328,10 @@ test("feature tabs display one complete panel and support keyboard selection", (
   assert.equal(tabs[2].tabIndex, -1);
 });
 
-test("phones and hero decorations follow the cursor across the page and respect input preferences", (context) => {
-  const { document, window } = environment(context, {});
+test("phones, decorations and gradients follow the cursor across the page and respect input preferences", (context) => {
+  const gradientStyles = new Map();
+  const surface = { style: { setProperty: (key, value) => gradientStyles.set(key, value), removeProperty: (key) => gradientStyles.delete(key) } };
+  const { document, window } = environment(context, { "#main": surface });
   window.innerWidth = 1200;
   window.innerHeight = 800;
   const frames = new Map();
@@ -340,6 +343,7 @@ test("phones and hero decorations follow the cursor across the page and respect 
   window.matchMedia = () => pointerPreference;
   const motionPreference = node();
   motionPreference.matches = false;
+  initializeGradientMotion(motionPreference);
   const compositions = [true, false].map((isDecorationPresent) => {
     const stage = node();
     const phoneStyles = new Map();
@@ -364,8 +368,10 @@ test("phones and hero decorations follow the cursor across the page and respect 
   assert.equal(frames.size, 0);
   document.emit("pointermove", { pointerType: "mouse", clientX: 600, clientY: 400 });
   document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
-  assert.equal(frames.size, 2);
+  assert.equal(frames.size, 3);
   flushFrames();
+  assert.equal(gradientStyles.get("--gradient-x"), "-7px");
+  assert.equal(gradientStyles.get("--gradient-y"), "-6px");
   for (const { stage, phoneStyles, mascotStyles, starsStyles, isDecorationPresent } of compositions) {
     assert.equal(phoneStyles.get("--rotate-x"), "-1deg");
     assert.equal(phoneStyles.get("--rotate-y"), "-21deg");
@@ -378,6 +384,7 @@ test("phones and hero decorations follow the cursor across the page and respect 
     assert.equal(phoneStyles.get("--rotate-y"), "-21deg");
   }
   document.documentElement.emit("pointerleave");
+  assert.equal(gradientStyles.size, 0);
   for (const { phoneStyles, mascotStyles, starsStyles } of compositions) {
     assert.equal(phoneStyles.size, 0);
     assert.equal(mascotStyles.size, 0);
@@ -403,9 +410,16 @@ test("phones and hero decorations follow the cursor across the page and respect 
   flushFrames();
   assert.equal(compositions[0].phoneStyles.get("--rotate-y"), "-21deg");
   assert.equal(compositions[1].phoneStyles.size, 0);
+  compositions[0].stage.hidden = true;
+  document.emit("pointermove", { pointerType: "mouse", clientX: 900, clientY: 600 });
+  flushFrames();
+  assert.equal(compositions[0].phoneStyles.size, 0);
+  assert.equal(gradientStyles.get("--gradient-x"), "7px");
+  assert.equal(gradientStyles.get("--gradient-y"), "6px");
   document.hidden = true;
   document.emit("visibilitychange");
   assert.equal(compositions[0].phoneStyles.size, 0);
+  assert.equal(gradientStyles.size, 0);
   document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
   assert.equal(frames.size, 0);
 });
@@ -450,18 +464,21 @@ test("integration tabs animate platform changes independently of feature selecti
   animations.flat().forEach((animation) => animation.finish());
 });
 
-test("model tabs switch between the Base and Pro lists with mouse and keyboard", (context) => {
+test("model tabs preselect Pro while keeping Base first and support mouse and keyboard", (context) => {
   const tabs = ["base", "pro"].map((modelTab) => node({ modelTab }));
   const panels = ["base", "pro"].map((modelPanel) => node({ modelPanel }));
+  tabs.forEach((tab, index) => tab.setAttribute("aria-selected", String(index === 1)));
+  panels.forEach((panel, index) => { panel.hidden = index !== 1; });
   environment(context, {}, { "[data-model-tab]": tabs, "[data-model-panel]": panels });
   initializeModelTabs();
-  tabs[1].emit("click");
   assert.deepEqual(panels.map((panel) => panel.hidden), [true, false]);
-  assert.deepEqual(tabs.map((tab) => tab.getAttribute("aria-selected")), ["false", "true"]);
-  tabs[1].emit("keydown", { key: "ArrowRight" });
+  tabs[0].emit("click");
   assert.deepEqual(panels.map((panel) => panel.hidden), [false, true]);
-  assert.deepEqual(tabs.map((tab) => tab.tabIndex), [0, -1]);
-  assert.equal(document.activeElement, tabs[0]);
+  assert.deepEqual(tabs.map((tab) => tab.getAttribute("aria-selected")), ["true", "false"]);
+  tabs[0].emit("keydown", { key: "ArrowRight" });
+  assert.deepEqual(panels.map((panel) => panel.hidden), [true, false]);
+  assert.deepEqual(tabs.map((tab) => tab.tabIndex), [-1, 0]);
+  assert.equal(document.activeElement, tabs[1]);
 });
 
 test("card grids keep native input until they become horizontal carousels", (context) => {

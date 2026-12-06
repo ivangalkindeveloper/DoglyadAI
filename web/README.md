@@ -35,9 +35,11 @@ web/
 │   │   ├── phone.js
 │   │   └── pricing.js
 │   ├── shared/
+│   │   ├── gradient-motion.js
 │   │   ├── motion.js
 │   │   ├── navigation.js
-│   │   └── phone-motion.js
+│   │   ├── phone-motion.js
+│   │   └── pointer-motion.js
 │   ├── data/
 │   │   ├── content.js
 │   │   ├── legal-content.js
@@ -90,6 +92,7 @@ web/
 | Вёрстка, компоненты и адаптивность | `web/index.html`, `web/src/styles/main.css` |
 | Сценарий демо телефона | `web/src/components/phone.js` |
 | Общие анимации телефонов | `web/src/shared/phone-motion.js` |
+| Движение фоновых градиентов от курсора | `web/src/shared/gradient-motion.js`; общий обработчик курсора — `web/src/shared/pointer-motion.js` |
 | Цены, лимиты и функции | Конфигурация `backend/main/config/production/`, затем `sync-assets` |
 | Публичные цены USD | `usdAmountsMinor` в `web/scripts/sync-assets.mjs`, затем `sync-assets` |
 | Юридические тексты | `docs/legal/`, затем `sync-assets` |
