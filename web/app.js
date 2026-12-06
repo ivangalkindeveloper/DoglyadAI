@@ -2,17 +2,19 @@ import { content } from "./content.js";
 import { storeLinks } from "./config.js";
 import { resolveLanguage, getPageTarget, createWheelGesture } from "./navigation.js";
 import { createPhoneDemo } from "./phone.js";
+import { createPhoneMotion } from "./phone-motion.js";
 import { createLegalDialog } from "./legal.js";
 import { initializeCarousels } from "./carousel.js";
 import { createLanguagePicker } from "./language.js";
-import { initializeFeatureTabs } from "./features.js";
+import { initializeFeatureTabs, initializeIntegrationTabs, initializeModelTabs } from "./features.js";
 import { createPricing } from "./pricing.js";
+import { createBenefits } from "./benefits.js";
 import { animateElement, reveal, initializeSectionMotion } from "./motion.js";
 
 const pages = [...document.querySelectorAll("[data-page]")];
 const navigation = document.querySelector("#navigation");
 const menuButton = document.querySelector(".menu-toggle");
-const mobileLayout = window.matchMedia("(max-width: 900px)");
+const mobileLayout = window.matchMedia("(max-width: 960px)");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const storageKey = "doglyad-lang";
 const getWheelStep = createWheelGesture();
@@ -21,6 +23,7 @@ let language = "ru";
 let scrollFrame;
 let scrollUnlockTime = 0;
 let isUserInteracted = false;
+let previousPage = pages[0];
 
 function readStoredLanguage() {
   try {
@@ -67,10 +70,13 @@ function setMenu(isOpen) {
 function updateNavigation() {
   scrollFrame = undefined;
   const currentPage = getCurrentPage();
+  if (currentPage !== previousPage && currentPage === benefits.section) {
+    benefits.enter(pages.indexOf(currentPage) > pages.indexOf(previousPage) ? 1 : -1);
+  }
+  previousPage = currentPage;
   const currentId = currentPage.id;
   document.querySelectorAll(".navigation a, [data-page-link]").forEach((link) => {
-    const sectionId = link.hasAttribute("data-page-link") ? currentId : currentPage.dataset.section ?? currentId;
-    if (link.hash === `#${sectionId}`) {
+    if (link.hash === `#${currentId}`) {
       link.setAttribute("aria-current", "location");
     } else {
       link.removeAttribute("aria-current");
@@ -84,6 +90,22 @@ function scrollToPosition(top, isImmediate = false) {
   const maximum = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   scrollUnlockTime = performance.now() + (isAnimated ? 700 : 0);
   window.scrollTo({ top: Math.min(maximum, Math.max(0, top)), behavior: isAnimated ? "smooth" : "instant" });
+}
+
+function stepPage(direction) {
+  if (performance.now() < scrollUnlockTime || benefits.isTransitioning()) return;
+  if (getCurrentPage() === benefits.section && benefits.step(direction)) {
+    const bounds = benefits.section.getBoundingClientRect();
+    const top = bounds.top + window.scrollY;
+    const target = direction > 0 ? top : Math.max(top, bounds.bottom + window.scrollY - window.innerHeight);
+    if (Math.abs(target - window.scrollY) > 3) scrollToPosition(target, true);
+    return;
+  }
+  const sections = getSections();
+  const target = getPageTarget(sections, window.scrollY, window.innerHeight, direction);
+  const benefitsBounds = sections[pages.indexOf(benefits.section)];
+  if (getCurrentPage() !== benefits.section && target >= benefitsBounds.top && target < benefitsBounds.bottom) benefits.enter(direction);
+  scrollToPosition(target);
 }
 
 function applyLanguage(nextLanguage, isRemembered = false) {
@@ -130,10 +152,16 @@ function applyLanguage(nextLanguage, isRemembered = false) {
 }
 
 const phoneDemo = createPhoneDemo(content.ru, motionPreference);
+document.querySelectorAll(".feature-phone").forEach((stage) => {
+  createPhoneMotion(stage, stage.querySelector(".phone-object"), motionPreference);
+});
 const languagePicker = createLanguagePicker((nextLanguage) => applyLanguage(nextLanguage, true));
 const pricing = createPricing();
+const benefits = createBenefits(stepPage);
 initializeCarousels(motionPreference);
 initializeFeatureTabs();
+initializeIntegrationTabs();
+initializeModelTabs();
 initializeSectionMotion(motionPreference);
 applyLanguage(resolveLanguage(new URLSearchParams(location.search).get("lang"), readStoredLanguage()));
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
@@ -174,10 +202,10 @@ window.addEventListener("wheel", (event) => {
   isUserInteracted = true;
   const now = performance.now();
   const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-  const direction = getWheelStep(event.deltaY * multiplier, now, now < scrollUnlockTime);
+  const direction = getWheelStep(event.deltaY * multiplier, now, now < scrollUnlockTime || benefits.isTransitioning());
   if (!direction) return;
   setMenu(false);
-  scrollToPosition(getPageTarget(getSections(), window.scrollY, window.innerHeight, direction));
+  stepPage(direction);
 }, { passive: false });
 
 document.addEventListener("keydown", (event) => {
@@ -192,14 +220,13 @@ document.addEventListener("keydown", (event) => {
   if (!keys.includes(event.key)) return;
   event.preventDefault();
   isUserInteracted = true;
-  const sections = getSections();
   if (event.key === "Home") {
     scrollToPosition(0);
   } else if (event.key === "End") {
     scrollToPosition(document.documentElement.scrollHeight - window.innerHeight);
   } else {
     const direction = event.key === "PageUp" || (event.key === " " && event.shiftKey) ? -1 : 1;
-    scrollToPosition(getPageTarget(sections, window.scrollY, window.innerHeight, direction));
+    stepPage(direction);
   }
 });
 

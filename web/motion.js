@@ -29,7 +29,7 @@ export function reveal(element, options = {}) {
 
 export function initializeSectionMotion(motionPreference) {
   if (!("IntersectionObserver" in window)) return;
-  const targets = document.querySelectorAll(".page:not(.hero-page) .section-title, .advantage-card, .feature-workspace, .model-card, .pricing-periods, .pricing-card, .section-note, .download-card, .site-footer");
+  const targets = document.querySelectorAll(".page:not(.hero-page) .section-title, .advantage-card, .feature-workspace, .integration-workspace, .model-card, .section-selector, .pricing-card, .section-note, .download-card, .site-footer");
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;

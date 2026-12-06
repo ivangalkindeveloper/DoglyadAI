@@ -2,8 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { content } from "./content.js";
 import { createLanguagePicker } from "./language.js";
-import { initializeFeatureTabs } from "./features.js";
+import { initializeFeatureTabs, initializeIntegrationTabs, initializeModelTabs } from "./features.js";
+import { initializeCarousels } from "./carousel.js";
 import { createLegalDialog } from "./legal.js";
+import { createBenefits } from "./benefits.js";
+import { createWheelGesture } from "./navigation.js";
+import { createPhoneMotion } from "./phone-motion.js";
 
 function node(dataset = {}) {
   const events = new Map();
@@ -24,6 +28,10 @@ function node(dataset = {}) {
       add: (value) => classes.add(value),
       remove: (value) => classes.delete(value),
       contains: (value) => classes.has(value),
+      toggle(value, isPresent) {
+        if (isPresent) classes.add(value);
+        else classes.delete(value);
+      },
     },
     addEventListener(name, action) { events.set(name, action); },
     emit(name, values = {}) {
@@ -99,6 +107,135 @@ function captureAnimations(element) {
   return animations;
 }
 
+function benefitsEnvironment(context) {
+  const section = node();
+  const deck = node();
+  const navigation = node();
+  const panels = [node(), node()];
+  const tabs = [node(), node()];
+  tabs.forEach((tab, index) => { tab.id = `benefits-tab-${index}`; });
+  navigation.hidden = true;
+  section.querySelector = (selector) => selector === ".benefits-deck" ? deck : navigation;
+  section.querySelectorAll = (selector) => selector === "[data-benefit-panel]" ? panels : tabs;
+  section.bounds = { top: 0, bottom: 800, height: 800 };
+  section.getBoundingClientRect = () => section.bounds;
+  const env = environment(context, { "#advantages": section });
+  env.window.innerHeight = 800;
+  env.window.scrollY = 800;
+  const touchSteps = [];
+  const controller = createBenefits((direction) => {
+    touchSteps.push(direction);
+    controller.step(direction);
+  });
+  return { ...env, controller, section, deck, navigation, panels, tabs, touchSteps };
+}
+
+test("benefits change in place before leaving the section, in both directions", (context) => {
+  const { controller, panels, tabs, window, deck, navigation } = benefitsEnvironment(context);
+  assert.equal(deck.classList.contains("is-ready"), true);
+  assert.equal(navigation.hidden, false);
+  assert.deepEqual(panels.map((panel) => panel.inert), [false, true]);
+  assert.equal(controller.step(-1), false);
+  assert.equal(controller.step(1), true);
+  assert.equal(window.scrollY, 800);
+  assert.deepEqual(panels.map((panel) => panel.inert), [true, false]);
+  assert.deepEqual(tabs.map((tab) => tab.getAttribute("aria-selected")), ["false", "true"]);
+  assert.equal(controller.step(1), false);
+  controller.enter(-1);
+  assert.equal(controller.step(-1), true);
+  assert.equal(controller.step(-1), false);
+  controller.enter(-1);
+  controller.enter(1);
+  assert.deepEqual(panels.map((panel) => panel.getAttribute("aria-hidden")), ["false", "true"]);
+  assert.equal(window.scrollY, 800);
+});
+
+test("benefits retain readable tall content and handle a viewport taller than the section", (context) => {
+  const { controller, section, window } = benefitsEnvironment(context);
+  section.bounds = { top: 0, bottom: 1300, height: 1300 };
+  assert.equal(controller.step(1), false);
+  section.bounds = { top: -250, bottom: 1050, height: 1300 };
+  assert.equal(controller.step(1), false);
+  section.bounds = { top: -500, bottom: 800, height: 1300 };
+  assert.equal(controller.step(1), true);
+  assert.equal(controller.step(-1), false);
+  section.bounds = { top: 0, bottom: 1300, height: 1300 };
+  assert.equal(controller.step(-1), true);
+  section.bounds = { top: 0, bottom: 740, height: 740 };
+  assert.equal(window.innerHeight, 800);
+  assert.equal(controller.step(1), true);
+});
+
+test("benefit animations block repeated wheel steps and respect reduced motion", async (context) => {
+  const { controller, panels, window } = benefitsEnvironment(context);
+  const animations = panels.map(captureAnimations);
+  let isReducedMotion = false;
+  window.matchMedia = () => ({ matches: isReducedMotion });
+  const getStep = createWheelGesture();
+  assert.equal(getStep(100, 0, controller.isTransitioning()), 1);
+  assert.equal(controller.step(1), true);
+  assert.equal(controller.isTransitioning(), true);
+  assert.equal(controller.step(-1), false);
+  assert.equal(getStep(100, 300, controller.isTransitioning()), 0);
+  animations[0][0].finish();
+  animations[1][0].finish();
+  await animations[1][0].finished;
+  assert.equal(controller.isTransitioning(), false);
+  assert.equal(getStep(10, 316, false), 0);
+  assert.equal(getStep(100, 1000, false), 1);
+  assert.equal(controller.step(1), false);
+  isReducedMotion = true;
+  assert.equal(controller.step(-1), true);
+  assert.equal(controller.isTransitioning(), false);
+  assert.deepEqual(animations.map((items) => items.length), [1, 1]);
+});
+
+test("benefit indicators support keyboard selection and interrupted animations", async (context) => {
+  const { controller, panels, tabs, document, window } = benefitsEnvironment(context);
+  window.matchMedia = () => ({ matches: false });
+  const animations = panels.map(captureAnimations);
+  tabs[0].emit("keydown", { key: "ArrowRight" });
+  assert.equal(document.activeElement, tabs[1]);
+  assert.equal(panels[0].inert, true);
+  tabs[1].emit("keydown", { key: "Home" });
+  await Promise.resolve();
+  assert.equal(document.activeElement, tabs[0]);
+  assert.equal(panels[1].inert, true);
+  assert.equal(controller.isTransitioning(), true);
+  animations[0][1].finish();
+  animations[1][1].finish();
+  await animations[0][1].finished;
+  assert.equal(controller.isTransitioning(), false);
+  tabs[1].emit("click");
+  assert.equal(panels[1].inert, false);
+  controller.enter(1);
+  await Promise.resolve();
+  assert.equal(controller.isTransitioning(), false);
+  assert.equal(panels[0].inert, false);
+});
+
+test("a vertical benefit swipe changes one state while horizontal gestures and zoom stay native", (context) => {
+  const { section, panels, touchSteps } = benefitsEnvironment(context);
+  const start = () => section.emit("touchstart", { touches: [{ clientX: 100, clientY: 400 }] });
+  const move = (clientX, clientY) => section.emit("touchmove", { cancelable: true, touches: [{ clientX, clientY }] });
+  start();
+  assert.equal(move(180, 395).defaultPrevented, false);
+  section.emit("touchcancel");
+  start();
+  assert.equal(move(100, 390).defaultPrevented, true);
+  assert.equal(move(100, 340).defaultPrevented, true);
+  assert.equal(move(100, 280).defaultPrevented, true);
+  assert.deepEqual(touchSteps, [1]);
+  assert.equal(panels[1].inert, false);
+  section.emit("touchend");
+  start();
+  assert.equal(move(100, 340).defaultPrevented, false);
+  section.emit("touchcancel");
+  section.emit("touchstart", { touches: [{ clientX: 100, clientY: 400 }, { clientX: 200, clientY: 400 }] });
+  assert.equal(move(100, 340).defaultPrevented, false);
+  assert.deepEqual(touchSteps, [1]);
+});
+
 test("the language list supports selection, keyboard navigation and interruption of its closing animation", async (context) => {
   const button = node();
   const list = node();
@@ -159,16 +296,148 @@ test("feature tabs display one complete panel and support keyboard selection", (
   const names = ["input", "setup", "report", "delivery"];
   const tabs = names.map((featureTab) => node({ featureTab }));
   const panels = names.map((featurePanel) => node({ featurePanel }));
+  panels.forEach((panel, index) => { panel.hidden = index !== 0; });
   environment(context, {}, { "[data-feature-tab]": tabs, "[data-feature-panel]": panels });
   initializeFeatureTabs();
+  assert.deepEqual(panels.map((panel) => panel.inert), [false, true, true, true]);
   tabs[2].emit("click");
   assert.deepEqual(panels.map((panel) => panel.hidden), [true, true, false, true]);
+  assert.deepEqual(panels.map((panel) => panel.inert), [true, true, false, true]);
+  assert.deepEqual(panels.map((panel) => panel.tabIndex), [-1, -1, 0, -1]);
+  assert.deepEqual(panels.map((panel) => panel.getAttribute("aria-hidden")), ["true", "true", "false", "true"]);
   assert.equal(tabs[2].getAttribute("aria-selected"), "true");
   tabs[2].emit("keydown", { key: "ArrowLeft" });
   assert.deepEqual(panels.map((panel) => panel.hidden), [true, false, true, true]);
   assert.equal(document.activeElement, tabs[1]);
   assert.equal(tabs[1].tabIndex, 0);
   assert.equal(tabs[2].tabIndex, -1);
+});
+
+test("shared phone motion keeps the same tilt with or without a mascot and respects input preferences", (context) => {
+  const { window } = environment(context, {});
+  const frames = new Map();
+  let frameId = 0;
+  window.requestAnimationFrame = (action) => { frames.set(++frameId, action); return frameId; };
+  window.cancelAnimationFrame = (id) => frames.delete(id);
+  const pointerPreference = { matches: true };
+  window.matchMedia = () => pointerPreference;
+  for (const isMascotPresent of [true, false]) {
+    const stage = node();
+    const motionPreference = node();
+    motionPreference.matches = false;
+    const phoneStyles = new Map();
+    const mascotStyles = new Map();
+    const phone = { style: { setProperty: (key, value) => phoneStyles.set(key, value), removeProperty: (key) => phoneStyles.delete(key) } };
+    const mascot = isMascotPresent ? { style: { setProperty: (key, value) => mascotStyles.set(key, value), removeProperty: (key) => mascotStyles.delete(key) } } : undefined;
+    stage.getBoundingClientRect = () => ({ left: 100, top: 100, width: 200, height: 400 });
+    createPhoneMotion(stage, phone, motionPreference, mascot);
+    stage.emit("pointermove", { pointerType: "touch", clientX: 100, clientY: 100 });
+    assert.equal(frames.size, 0);
+    stage.emit("pointermove", { pointerType: "mouse", clientX: 200, clientY: 300 });
+    stage.emit("pointermove", { pointerType: "mouse", clientX: 100, clientY: 100 });
+    assert.equal(frames.size, 1);
+    const action = [...frames.values()][0];
+    frames.clear();
+    action();
+    assert.equal(phoneStyles.get("--rotate-x"), "2deg");
+    assert.equal(phoneStyles.get("--rotate-y"), "-26deg");
+    if (isMascotPresent) assert.equal(mascotStyles.get("--mascot-x"), "-6px");
+    stage.emit("pointerleave");
+    assert.equal(phoneStyles.size, 0);
+    assert.equal(mascotStyles.size, 0);
+    stage.emit("pointermove", { pointerType: "mouse", clientX: 100, clientY: 100 });
+    motionPreference.matches = true;
+    motionPreference.emit("change");
+    assert.equal(frames.size, 0);
+    stage.emit("pointermove", { pointerType: "mouse", clientX: 100, clientY: 100 });
+    assert.equal(frames.size, 0);
+    motionPreference.matches = false;
+    pointerPreference.matches = false;
+    stage.emit("pointermove", { pointerType: "mouse", clientX: 100, clientY: 100 });
+    assert.equal(frames.size, 0);
+    pointerPreference.matches = true;
+  }
+});
+
+test("integration tabs animate platform changes independently of feature selection", (context) => {
+  const featureTabs = ["input", "report"].map((featureTab) => node({ featureTab }));
+  const featurePanels = ["input", "report"].map((featurePanel) => node({ featurePanel }));
+  const tabs = ["apple", "android", "server"].map((integrationTab) => node({ integrationTab }));
+  const panels = ["apple", "android", "server"].map((integrationPanel) => node({ integrationPanel }));
+  const { window } = environment(context, {}, {
+    "[data-feature-tab]": featureTabs,
+    "[data-feature-panel]": featurePanels,
+    "[data-integration-tab]": tabs,
+    "[data-integration-panel]": panels,
+  });
+  let isReducedMotion = false;
+  window.matchMedia = () => ({ matches: isReducedMotion });
+  const animations = panels.map(captureAnimations);
+  initializeFeatureTabs();
+  initializeIntegrationTabs();
+  featureTabs[1].emit("click");
+  tabs[1].emit("click");
+  assert.deepEqual(panels.map((panel) => panel.hidden), [true, false, true]);
+  assert.equal(animations[1].length, 1);
+  tabs[1].emit("click");
+  assert.equal(animations[1].length, 1);
+  tabs[1].emit("keydown", { key: "End" });
+  assert.deepEqual(panels.map((panel) => panel.hidden), [true, true, false]);
+  assert.equal(document.activeElement, tabs[2]);
+  assert.deepEqual(tabs.map((tab) => tab.tabIndex), [-1, -1, 0]);
+  tabs[2].emit("keydown", { key: "ArrowRight" });
+  assert.deepEqual(panels.map((panel) => panel.hidden), [false, true, true]);
+  assert.equal(document.activeElement, tabs[0]);
+  isReducedMotion = true;
+  tabs[0].emit("keydown", { key: "ArrowLeft" });
+  assert.equal(tabs[2].getAttribute("aria-selected"), "true");
+  assert.equal(animations[2].length, 1);
+  tabs[2].emit("keydown", { key: "Home" });
+  assert.equal(tabs[0].getAttribute("aria-selected"), "true");
+  assert.deepEqual(featurePanels.map((panel) => panel.hidden), [true, false]);
+  assert.equal(featureTabs[1].getAttribute("aria-selected"), "true");
+  animations.flat().forEach((animation) => animation.finish());
+});
+
+test("model tabs switch between the Base and Pro lists with mouse and keyboard", (context) => {
+  const tabs = ["base", "pro"].map((modelTab) => node({ modelTab }));
+  const panels = ["base", "pro"].map((modelPanel) => node({ modelPanel }));
+  environment(context, {}, { "[data-model-tab]": tabs, "[data-model-panel]": panels });
+  initializeModelTabs();
+  tabs[1].emit("click");
+  assert.deepEqual(panels.map((panel) => panel.hidden), [true, false]);
+  assert.deepEqual(tabs.map((tab) => tab.getAttribute("aria-selected")), ["false", "true"]);
+  tabs[1].emit("keydown", { key: "ArrowRight" });
+  assert.deepEqual(panels.map((panel) => panel.hidden), [false, true]);
+  assert.deepEqual(tabs.map((tab) => tab.tabIndex), [0, -1]);
+  assert.equal(document.activeElement, tabs[0]);
+});
+
+test("card grids keep native input until they become horizontal carousels", (context) => {
+  const track = node();
+  track.clientWidth = 1000;
+  track.scrollWidth = 1000;
+  track.scrollLeft = 0;
+  track.children = [{ offsetLeft: 24 }, { offsetLeft: 360 }];
+  track.setPointerCapture = () => {};
+  track.hasPointerCapture = () => false;
+  let scroll;
+  track.scrollBy = (value) => { scroll = value; };
+  environment(context, {}, { ".horizontal-cards": [track] });
+  initializeCarousels({ matches: true });
+  const mouse = { pointerType: "mouse", button: 0, pointerId: 1, clientX: 100 };
+  assert.equal(track.emit("pointerdown", mouse).defaultPrevented, false);
+  assert.equal(track.emit("keydown", { key: "ArrowRight" }).defaultPrevented, false);
+  track.clientWidth = 320;
+  assert.equal(track.emit("pointerdown", { ...mouse, pointerType: "touch" }).defaultPrevented, false);
+  assert.equal(track.emit("pointerdown", mouse).defaultPrevented, true);
+  assert.equal(track.classList.contains("is-dragging"), true);
+  track.emit("pointermove", { pointerId: 1, clientX: 40 });
+  assert.equal(track.scrollLeft, 60);
+  track.emit("pointerup");
+  assert.equal(track.classList.contains("is-dragging"), false);
+  track.emit("keydown", { key: "ArrowRight" });
+  assert.deepEqual(scroll, { left: 336, behavior: "instant" });
 });
 
 test("legal dialogs localize the brand, follow document links and retain scroll locking until their closing animation ends", async (context) => {

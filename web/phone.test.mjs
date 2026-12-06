@@ -97,12 +97,20 @@ function createHarness(context, isReducedMotion = false) {
   };
 }
 
-test("the phone loops through examination, recording and a streamed report without input", (context) => {
+test("the phone loops through examination, camera capture, recording and a streamed report without input", (context) => {
   const harness = createHarness(context);
   const phone = harness.element("#phone-object");
   assert.equal(phone.dataset.phase, "scan");
   assert.equal(harness.timers.size, 0);
   harness.setVisible(true);
+  harness.next();
+  assert.equal(phone.dataset.phase, "camera");
+  assert.equal(phone.classList.contains("is-capturing"), false);
+  harness.next();
+  assert.equal(phone.classList.contains("is-capturing"), true);
+  harness.next();
+  assert.equal(phone.classList.contains("is-capturing"), false);
+  assert.equal(phone.classList.contains("is-captured"), true);
   harness.next();
   assert.equal(phone.dataset.phase, "voice");
   harness.next();
@@ -116,6 +124,7 @@ test("the phone loops through examination, recording and a streamed report witho
   assert.equal(harness.element("#report-conclusion").textContent, content.ru.phoneResult);
   harness.next();
   assert.equal(phone.dataset.phase, "scan");
+  assert.equal(phone.classList.contains("is-captured"), false);
 });
 
 test("visibility pauses the cycle and language changes discard unfinished text", (context) => {
@@ -124,18 +133,22 @@ test("visibility pauses the cycle and language changes discard unfinished text",
   harness.next();
   harness.next();
   harness.next();
+  harness.next();
+  harness.next();
+  harness.next();
   harness.setVisible(false);
   assert.equal(harness.timers.size, 0);
   harness.demo.setLanguage(content.en);
   assert.equal(harness.timers.size, 0);
   assert.equal(harness.element("#phone-object").dataset.phase, "scan");
+  assert.equal(harness.element("#phone-object").classList.contains("is-captured"), false);
   harness.setVisible(true);
   harness.setHidden(true);
   assert.equal(harness.timers.size, 0);
   harness.setHidden(false);
   harness.finishReport();
   assert.equal(harness.element("#report-description").textContent, content.en.phoneBody);
-  assert.equal(harness.element("#generation-status").textContent, content.en.phoneReady);
+  assert.equal(harness.element("#report-conclusion").textContent, content.en.phoneResult);
 });
 
 test("reduced motion presents a complete static report and cancels pending animation", (context) => {

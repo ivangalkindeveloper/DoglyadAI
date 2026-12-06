@@ -1,3 +1,5 @@
+import { createPhoneMotion } from "./phone-motion.js";
+
 export function createPhoneDemo(initialCopy, motionPreference) {
   const stage = document.querySelector("#phone-stage");
   const phone = document.querySelector("#phone-object");
@@ -6,8 +8,7 @@ export function createPhoneDemo(initialCopy, motionPreference) {
   const conclusion = document.querySelector("#report-conclusion");
   const conclusionTitle = document.querySelector(".conclusion-title");
   const report = document.querySelector(".phone-report");
-  const status = document.querySelector("#generation-status");
-  const pointerPreference = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const pointerMotion = createPhoneMotion(stage, phone, motionPreference, mascot);
   let copy = initialCopy;
   let chunks = [];
   let chunkIndex = 0;
@@ -15,8 +16,6 @@ export function createPhoneDemo(initialCopy, motionPreference) {
   let pendingAction;
   let remainingDelay = 0;
   let deadline = 0;
-  let pointerFrame;
-  let pointerPosition;
   let isVisible = false;
 
   function stopTimer() {
@@ -29,7 +28,7 @@ export function createPhoneDemo(initialCopy, motionPreference) {
     const isRunning = isVisible && !document.hidden && !motionPreference.matches;
     phone.classList.toggle("is-suspended", !isRunning);
     if (!isRunning) {
-      resetPointerMotion();
+      pointerMotion.reset();
       stopTimer();
       return;
     }
@@ -56,7 +55,6 @@ export function createPhoneDemo(initialCopy, motionPreference) {
     conclusionTitle.style.visibility = "";
     phone.classList.remove("is-generating");
     report.scrollTop = 0;
-    status.textContent = copy.phoneReady;
     if (!motionPreference.matches) schedule(restart, 3600);
   }
 
@@ -73,14 +71,28 @@ export function createPhoneDemo(initialCopy, motionPreference) {
   function showReport() {
     phone.dataset.phase = "report";
     phone.classList.add("is-generating");
-    status.textContent = copy.phoneGenerating;
     schedule(writeNextChunk, 450);
   }
 
   function showRecording() {
     phone.dataset.phase = "voice";
-    status.textContent = copy.phoneRecording;
     schedule(showReport, 4400);
+  }
+
+  function finishCapture() {
+    phone.classList.remove("is-capturing");
+    phone.classList.add("is-captured");
+    schedule(showRecording, 1000);
+  }
+
+  function captureImage() {
+    phone.classList.add("is-capturing");
+    schedule(finishCapture, 450);
+  }
+
+  function showCamera() {
+    phone.dataset.phase = "camera";
+    schedule(captureImage, 2800);
   }
 
   function restart() {
@@ -94,6 +106,8 @@ export function createPhoneDemo(initialCopy, motionPreference) {
     conclusion.replaceChildren();
     conclusionTitle.style.visibility = "hidden";
     phone.classList.remove("is-generating");
+    phone.classList.remove("is-capturing");
+    phone.classList.remove("is-captured");
     report.scrollTop = 0;
     if (motionPreference.matches) {
       phone.dataset.phase = "report";
@@ -102,22 +116,12 @@ export function createPhoneDemo(initialCopy, motionPreference) {
       return;
     }
     phone.dataset.phase = "scan";
-    status.textContent = copy.phoneScan;
-    schedule(showRecording, 2800);
-  }
-
-  function resetPointerMotion() {
-    window.cancelAnimationFrame(pointerFrame);
-    pointerFrame = undefined;
-    phone.style.removeProperty("--rotate-x");
-    phone.style.removeProperty("--rotate-y");
-    mascot.style.removeProperty("--mascot-x");
-    mascot.style.removeProperty("--mascot-y");
+    schedule(showCamera, 2800);
   }
 
   document.addEventListener("visibilitychange", resumeWhenVisible);
   motionPreference.addEventListener("change", () => {
-    resetPointerMotion();
+    pointerMotion.reset();
     restart();
   });
   const observer = new IntersectionObserver(([entry]) => {
@@ -125,22 +129,6 @@ export function createPhoneDemo(initialCopy, motionPreference) {
     resumeWhenVisible();
   }, { threshold: 0.15 });
   observer.observe(stage);
-  stage.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || motionPreference.matches || !pointerPreference.matches) return;
-    pointerPosition = { x: event.clientX, y: event.clientY };
-    if (pointerFrame !== undefined) return;
-    pointerFrame = window.requestAnimationFrame(() => {
-      pointerFrame = undefined;
-      const bounds = stage.getBoundingClientRect();
-      const x = Math.max(-0.5, Math.min(0.5, (pointerPosition.x - bounds.left) / bounds.width - 0.5));
-      const y = Math.max(-0.5, Math.min(0.5, (pointerPosition.y - bounds.top) / bounds.height - 0.5));
-      phone.style.setProperty("--rotate-x", `${-4 - y * 12}deg`);
-      phone.style.setProperty("--rotate-y", `${-16 + x * 20}deg`);
-      mascot.style.setProperty("--mascot-x", `${x * 12}px`);
-      mascot.style.setProperty("--mascot-y", `${y * 10}px`);
-    });
-  });
-  stage.addEventListener("pointerleave", resetPointerMotion);
   restart();
 
   return {

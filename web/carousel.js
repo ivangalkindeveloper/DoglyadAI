@@ -10,6 +10,7 @@ export function initializeCarousels(motionPreference) {
 
     track.addEventListener("keydown", (event) => {
       if (event.target !== track || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (track.scrollWidth <= track.clientWidth + 1) return;
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
       if (event.key === "Home" || event.key === "End") {
@@ -29,6 +30,7 @@ export function initializeCarousels(motionPreference) {
 
     track.addEventListener("pointerdown", (event) => {
       if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("a, button")) return;
+      if (track.scrollWidth <= track.clientWidth + 1) return;
       event.preventDefault();
       drag = { pointerId: event.pointerId, startX: event.clientX, scrollLeft: track.scrollLeft };
       track.classList.add("is-dragging");

@@ -18,7 +18,7 @@ test("published prices, quotas and features match the production subscriptions",
     assert.deepEqual(plan.features, Object.entries(application.entitlements[plan.id]).filter(([, value]) => value === "Available").map(([key]) => key));
     assert.deepEqual(plan.models, models.filter((model) => model.accessibility === "available" && (model.entitlement === "base" || plan.id === "pro")).map((model) => model.id));
     for (const product of tier.products) {
-      const actual = plan.products.find((item) => item.period === product.period);
+      const actual = plan.products.find((item) => item.period === product.period).prices.find((price) => price.currency === "RUB");
       assert.equal(actual.amountMinor, product.price.amountMinor);
       assert.equal(actual.currency, product.price.currencyIso2Code);
     }
@@ -29,7 +29,19 @@ test("annual prices show the complete payment instead of a monthly equivalent", 
   assert.equal(formatPlanPrice(pricingPlans[0], "monthly", "ru"), "399\u00a0₽");
   assert.equal(formatPlanPrice(pricingPlans[1], "monthly", "ru"), "799\u00a0₽");
   assert.equal(formatPlanPrice(pricingPlans[0], "annual", "ru"), "4\u00a0299\u00a0₽");
-  assert.equal(formatPlanPrice(pricingPlans[1], "annual", "en"), "RUB\u00a08,599");
+  assert.equal(formatPlanPrice(pricingPlans[1], "annual", "en"), "$108");
+});
+
+test("English prices match the approved USD amounts for every plan and period", () => {
+  const expected = {
+    base: { weekly: "$2", monthly: "$5", sixMonth: "$28", annual: "$54" },
+    pro: { weekly: "$3", monthly: "$10", sixMonth: "$57", annual: "$108" },
+  };
+  for (const plan of pricingPlans) {
+    for (const [period, price] of Object.entries(expected[plan.id])) {
+      assert.equal(formatPlanPrice(plan, period, "en"), price);
+    }
+  }
 });
 
 test("changing period updates both plans and retains the period when the language changes", (context) => {
@@ -61,6 +73,8 @@ test("changing period updates both plans and retains the period when the languag
   });
   const controller = createPricing();
   controller.setLanguage("ru", content.ru);
+  assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "149\u00a0₽");
+  assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "249\u00a0₽");
   assert.equal(cards[0].querySelector("[data-pricing-limit]").textContent, "До 15 генераций в день");
   assert.equal(cards[1].querySelector("[data-pricing-limit]").textContent, "До 40 генераций в день");
   buttons[3].emit("click");
@@ -69,9 +83,16 @@ test("changing period updates both plans and retains the period when the languag
   assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "4\u00a0299\u00a0₽");
   assert.equal(cards[1].querySelector("[data-price-period]").textContent, "/ год");
   controller.setLanguage("en", content.en);
-  assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "RUB\u00a08,599");
+  assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "$54");
+  assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "$108");
   assert.equal(cards[1].querySelector("[data-price-period]").textContent, "/ year");
+  controller.setLanguage("ru", content.ru);
+  assert.equal(buttons[3].getAttribute("aria-checked"), "true");
+  assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "8\u00a0599\u00a0₽");
+  assert.equal(cards[1].querySelector("[data-price-period]").textContent, "/ год");
+  controller.setLanguage("en", content.en);
   buttons[3].emit("keydown", { key: "Home" });
   assert.equal(document.activeElement, buttons[0]);
-  assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "RUB\u00a0149");
+  assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "$2");
+  assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "$3");
 });

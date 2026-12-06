@@ -1,8 +1,28 @@
 import { reveal } from "./motion.js";
 
 export function initializeFeatureTabs() {
-  const tabs = [...document.querySelectorAll("[data-feature-tab]")];
-  const panels = [...document.querySelectorAll("[data-feature-panel]")];
+  initializeTabs("feature");
+}
+
+export function initializeIntegrationTabs() {
+  initializeTabs("integration");
+}
+
+export function initializeModelTabs() {
+  initializeTabs("model");
+}
+
+function initializeTabs(group) {
+  const tabs = [...document.querySelectorAll(`[data-${group}-tab]`)];
+  const panels = [...document.querySelectorAll(`[data-${group}-panel]`)];
+
+  function displayPanel(panel, isSelected, isAnimated = false) {
+    panel.hidden = !isSelected;
+    panel.inert = !isSelected;
+    panel.tabIndex = isSelected ? 0 : -1;
+    panel.setAttribute("aria-hidden", String(!isSelected));
+    if (isSelected && isAnimated) reveal(panel, { distance: 10 });
+  }
 
   function select(tab) {
     if (tab.getAttribute("aria-selected") === "true") return;
@@ -12,11 +32,11 @@ export function initializeFeatureTabs() {
       item.tabIndex = isSelected ? 0 : -1;
     });
     panels.forEach((panel) => {
-      panel.hidden = panel.dataset.featurePanel !== tab.dataset.featureTab;
-      if (!panel.hidden) reveal(panel, { distance: 10 });
+      displayPanel(panel, panel.dataset[`${group}Panel`] === tab.dataset[`${group}Tab`], true);
     });
   }
 
+  panels.forEach((panel) => displayPanel(panel, !panel.hidden));
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => select(tab));
     tab.addEventListener("keydown", (event) => {

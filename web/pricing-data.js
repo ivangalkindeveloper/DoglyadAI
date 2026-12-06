@@ -10,23 +10,55 @@ export const pricingPlans = [
     "products": [
       {
         "period": "annual",
-        "amountMinor": 429900,
-        "currency": "RUB"
+        "prices": [
+          {
+            "amountMinor": 429900,
+            "currency": "RUB"
+          },
+          {
+            "amountMinor": 5400,
+            "currency": "USD"
+          }
+        ]
       },
       {
         "period": "sixMonth",
-        "amountMinor": 224900,
-        "currency": "RUB"
+        "prices": [
+          {
+            "amountMinor": 224900,
+            "currency": "RUB"
+          },
+          {
+            "amountMinor": 2800,
+            "currency": "USD"
+          }
+        ]
       },
       {
         "period": "monthly",
-        "amountMinor": 39900,
-        "currency": "RUB"
+        "prices": [
+          {
+            "amountMinor": 39900,
+            "currency": "RUB"
+          },
+          {
+            "amountMinor": 500,
+            "currency": "USD"
+          }
+        ]
       },
       {
         "period": "weekly",
-        "amountMinor": 14900,
-        "currency": "RUB"
+        "prices": [
+          {
+            "amountMinor": 14900,
+            "currency": "RUB"
+          },
+          {
+            "amountMinor": 200,
+            "currency": "USD"
+          }
+        ]
       }
     ]
   },
@@ -48,23 +80,55 @@ export const pricingPlans = [
     "products": [
       {
         "period": "annual",
-        "amountMinor": 859900,
-        "currency": "RUB"
+        "prices": [
+          {
+            "amountMinor": 859900,
+            "currency": "RUB"
+          },
+          {
+            "amountMinor": 10800,
+            "currency": "USD"
+          }
+        ]
       },
       {
         "period": "sixMonth",
-        "amountMinor": 454900,
-        "currency": "RUB"
+        "prices": [
+          {
+            "amountMinor": 454900,
+            "currency": "RUB"
+          },
+          {
+            "amountMinor": 5700,
+            "currency": "USD"
+          }
+        ]
       },
       {
         "period": "monthly",
-        "amountMinor": 79900,
-        "currency": "RUB"
+        "prices": [
+          {
+            "amountMinor": 79900,
+            "currency": "RUB"
+          },
+          {
+            "amountMinor": 1000,
+            "currency": "USD"
+          }
+        ]
       },
       {
         "period": "weekly",
-        "amountMinor": 24900,
-        "currency": "RUB"
+        "prices": [
+          {
+            "amountMinor": 24900,
+            "currency": "RUB"
+          },
+          {
+            "amountMinor": 300,
+            "currency": "USD"
+          }
+        ]
       }
     ]
   }

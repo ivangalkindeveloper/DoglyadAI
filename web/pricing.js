@@ -3,12 +3,13 @@ import { reveal } from "./motion.js";
 
 export function formatPlanPrice(plan, period, language) {
   const product = plan.products.find((item) => item.period === period);
+  const currency = language === "ru" ? "RUB" : "USD";
+  const price = product.prices.find((item) => item.currency === currency);
   return new Intl.NumberFormat(language === "ru" ? "ru-RU" : "en-US", {
     style: "currency",
-    currency: product.currency,
-    currencyDisplay: language === "ru" ? "symbol" : "code",
+    currency,
     maximumFractionDigits: 0,
-  }).format(product.amountMinor / 100);
+  }).format(price.amountMinor / 100);
 }
 
 export function createPricing() {

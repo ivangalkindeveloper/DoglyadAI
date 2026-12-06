@@ -92,10 +92,16 @@ test("every visible copy and accessible label has RU and EN translations", () =>
   }
 });
 
-test("the landing lists the models enabled in production", () => {
+test("the landing groups available production models by their subscription entitlement", () => {
   const configured = JSON.parse(readFileSync(new URL("../backend/main/config/production/ultrasound_examination_neural_models.json", import.meta.url), "utf8"));
   const actual = [...html.matchAll(/data-model="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(actual, configured.filter((model) => model.accessibility === "available").map((model) => model.id));
+  assert.deepEqual(actual.toSorted(), configured.filter((model) => model.accessibility === "available").map((model) => model.id).toSorted());
+  for (const tier of ["base", "pro"]) {
+    const panel = html.match(new RegExp(`data-model-panel="${tier}"[\\s\\S]*?(?=\\n            </div>)`));
+    assert.ok(panel, tier);
+    const models = [...panel[0].matchAll(/data-model="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(models, configured.filter((model) => model.accessibility === "available" && model.entitlement === tier).map((model) => model.id));
+  }
   const readme = readFileSync(new URL("./README.md", import.meta.url), "utf8");
   for (const id of actual) assert.ok(readme.includes(`https://huggingface.co/${id}`));
 });
