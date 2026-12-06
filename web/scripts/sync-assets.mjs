@@ -1,13 +1,16 @@
 import { cp, readFile, writeFile } from "node:fs/promises";
-import { legalDocuments } from "./config.js";
+import { legalDocuments } from "../src/config.js";
 
-await cp(new URL("../docs/legal/", import.meta.url), new URL("./legal/", import.meta.url), { recursive: true });
+const webRoot = new URL("../", import.meta.url);
+const repositoryRoot = new URL("../", webRoot);
+
+await cp(new URL("docs/legal/", repositoryRoot), new URL("legal/", webRoot), { recursive: true });
 const documents = {};
 for (const [kind, path] of Object.entries(legalDocuments)) {
-  documents[kind] = await readFile(new URL(`../docs/${path}index.html`, import.meta.url), "utf8");
+  documents[kind] = await readFile(new URL(`docs/${path}index.html`, repositoryRoot), "utf8");
 }
-await writeFile(new URL("./legal-content.js", import.meta.url), `export const legalContent = ${JSON.stringify(documents)};\n`);
-const configurationRoot = new URL("../backend/main/config/production/", import.meta.url);
+await writeFile(new URL("src/data/legal-content.js", webRoot), `export const legalContent = ${JSON.stringify(documents)};\n`);
+const configurationRoot = new URL("backend/main/config/production/", repositoryRoot);
 const billing = JSON.parse(await readFile(new URL("billing.json", configurationRoot), "utf8"));
 const application = JSON.parse(await readFile(new URL("application.json", configurationRoot), "utf8"));
 const models = JSON.parse(await readFile(new URL("ultrasound_examination_neural_models.json", configurationRoot), "utf8"));
@@ -32,7 +35,7 @@ const pricingPlans = billing.map((tier) => ({
     };
   }),
 }));
-await writeFile(new URL("./pricing-data.js", import.meta.url), `export const pricingPlans = ${JSON.stringify(pricingPlans, null, 2)};\n`);
-const icon = await readFile(new URL("./assets/app-icon.png", import.meta.url));
+await writeFile(new URL("src/data/pricing-data.js", webRoot), `export const pricingPlans = ${JSON.stringify(pricingPlans, null, 2)};\n`);
+const icon = await readFile(new URL("assets/app-icon.png", webRoot));
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 100 100"><defs><clipPath id="corners"><rect width="100" height="100" rx="30"/></clipPath></defs><image width="100" height="100" clip-path="url(#corners)" href="data:image/png;base64,${icon.toString("base64")}"/></svg>\n`;
-await writeFile(new URL("./assets/favicon.svg", import.meta.url), favicon);
+await writeFile(new URL("assets/favicon.svg", webRoot), favicon);

@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { content } from "./content.js";
-import { createLanguagePicker } from "./language.js";
-import { initializeFeatureTabs, initializeIntegrationTabs, initializeModelTabs } from "./features.js";
-import { initializeCarousels } from "./carousel.js";
-import { createLegalDialog } from "./legal.js";
-import { createBenefits } from "./benefits.js";
-import { createWheelGesture } from "./navigation.js";
-import { createPhoneMotion } from "./phone-motion.js";
+import { content } from "../src/data/content.js";
+import { createLanguagePicker } from "../src/components/language.js";
+import { initializeFeatureTabs, initializeIntegrationTabs, initializeModelTabs } from "../src/components/features.js";
+import { initializeCarousels } from "../src/components/carousel.js";
+import { createLegalDialog } from "../src/components/legal.js";
+import { createBenefits } from "../src/components/benefits.js";
+import { createWheelGesture } from "../src/shared/navigation.js";
+import { createPhoneMotion } from "../src/shared/phone-motion.js";
 
 function node(dataset = {}) {
   const events = new Map();
@@ -33,7 +33,10 @@ function node(dataset = {}) {
         else classes.delete(value);
       },
     },
-    addEventListener(name, action) { events.set(name, action); },
+    addEventListener(name, action) {
+      if (!events.has(name)) events.set(name, []);
+      events.get(name).push(action);
+    },
     emit(name, values = {}) {
       const event = {
         target: this,
@@ -42,7 +45,7 @@ function node(dataset = {}) {
         stopPropagation() {},
         ...values,
       };
-      events.get(name)?.(event);
+      events.get(name)?.forEach((action) => action(event));
       return event;
     },
     focus() { document.activeElement = this; },
@@ -72,6 +75,7 @@ function node(dataset = {}) {
 
 function environment(context, elements, lists = {}) {
   const document = node();
+  document.baseURI = "https://doglyad.example/preview/";
   document.querySelector = (selector) => elements[selector];
   document.querySelectorAll = (selector) => lists[selector] ?? [];
   document.documentElement = node();
@@ -241,13 +245,20 @@ test("the language list supports selection, keyboard navigation and interruption
   const list = node();
   const picker = node();
   const value = node();
+  const flag = node();
   list.hidden = true;
   list.children = [node({ language: "ru" }), node({ language: "en" })];
+  list.children.forEach((option, index) => {
+    const image = node();
+    image.setAttribute("src", index === 0 ? "assets/flags/ru.svg" : "assets/flags/gb.svg");
+    option.querySelector = (selector) => selector === ".language-flag" ? image : null;
+  });
   picker.children = [button, list];
-  const env = environment(context, { "#language-button": button, "#language-options": list, "#language-picker": picker, "#language-value": value });
+  const env = environment(context, { "#language-button": button, "#language-options": list, "#language-picker": picker, "#language-value": value, "#language-flag": flag });
   const selected = [];
   const control = createLanguagePicker((language) => { selected.push(language); control.setLanguage(language); });
   control.setLanguage("ru");
+  assert.equal(flag.getAttribute("src"), "assets/flags/ru.svg");
   button.emit("keydown", { key: "ArrowDown" });
   assert.equal(list.hidden, false);
   assert.equal(env.document.activeElement, list.children[0]);
@@ -256,6 +267,7 @@ test("the language list supports selection, keyboard navigation and interruption
   list.children[1].emit("click");
   assert.deepEqual(selected, ["en"]);
   assert.equal(value.textContent, "EN");
+  assert.equal(flag.getAttribute("src"), "assets/flags/gb.svg");
   assert.equal(list.children[1].getAttribute("aria-selected"), "true");
   assert.equal(list.hidden, true);
   assert.equal(env.document.activeElement, button);
@@ -290,6 +302,8 @@ test("the language list supports selection, keyboard navigation and interruption
   button.emit("click");
   assert.equal(list.hidden, true);
   assert.equal(animations.length, 4);
+  control.setLanguage("ru");
+  assert.equal(flag.getAttribute("src"), "assets/flags/ru.svg");
 });
 
 test("feature tabs display one complete panel and support keyboard selection", (context) => {
@@ -313,50 +327,87 @@ test("feature tabs display one complete panel and support keyboard selection", (
   assert.equal(tabs[2].tabIndex, -1);
 });
 
-test("shared phone motion keeps the same tilt with or without a mascot and respects input preferences", (context) => {
-  const { window } = environment(context, {});
+test("phones and hero decorations follow the cursor across the page and respect input preferences", (context) => {
+  const { document, window } = environment(context, {});
+  window.innerWidth = 1200;
+  window.innerHeight = 800;
   const frames = new Map();
   let frameId = 0;
   window.requestAnimationFrame = (action) => { frames.set(++frameId, action); return frameId; };
   window.cancelAnimationFrame = (id) => frames.delete(id);
-  const pointerPreference = { matches: true };
+  const pointerPreference = node();
+  pointerPreference.matches = true;
   window.matchMedia = () => pointerPreference;
-  for (const isMascotPresent of [true, false]) {
+  const motionPreference = node();
+  motionPreference.matches = false;
+  const compositions = [true, false].map((isDecorationPresent) => {
     const stage = node();
-    const motionPreference = node();
-    motionPreference.matches = false;
     const phoneStyles = new Map();
     const mascotStyles = new Map();
+    const starsStyles = new Map();
     const phone = { style: { setProperty: (key, value) => phoneStyles.set(key, value), removeProperty: (key) => phoneStyles.delete(key) } };
-    const mascot = isMascotPresent ? { style: { setProperty: (key, value) => mascotStyles.set(key, value), removeProperty: (key) => mascotStyles.delete(key) } } : undefined;
-    stage.getBoundingClientRect = () => ({ left: 100, top: 100, width: 200, height: 400 });
-    createPhoneMotion(stage, phone, motionPreference, mascot);
-    stage.emit("pointermove", { pointerType: "touch", clientX: 100, clientY: 100 });
-    assert.equal(frames.size, 0);
-    stage.emit("pointermove", { pointerType: "mouse", clientX: 200, clientY: 300 });
-    stage.emit("pointermove", { pointerType: "mouse", clientX: 100, clientY: 100 });
-    assert.equal(frames.size, 1);
-    const action = [...frames.values()][0];
+    const mascot = isDecorationPresent ? { style: { setProperty: (key, value) => mascotStyles.set(key, value), removeProperty: (key) => mascotStyles.delete(key) } } : undefined;
+    const stars = isDecorationPresent ? { style: { setProperty: (key, value) => starsStyles.set(key, value), removeProperty: (key) => starsStyles.delete(key) } } : undefined;
+    stage.getBoundingClientRect = () => ({ left: 700, right: 1000, top: 100, bottom: 700, width: 300, height: 600 });
+    stage.closest = () => stage.hidden ? stage : null;
+    createPhoneMotion(stage, phone, motionPreference, mascot, stars);
+    return { stage, phoneStyles, mascotStyles, starsStyles, isDecorationPresent };
+  });
+
+  function flushFrames() {
+    const actions = [...frames.values()];
     frames.clear();
-    action();
-    assert.equal(phoneStyles.get("--rotate-x"), "2deg");
-    assert.equal(phoneStyles.get("--rotate-y"), "-26deg");
-    if (isMascotPresent) assert.equal(mascotStyles.get("--mascot-x"), "-6px");
+    actions.forEach((action) => action());
+  }
+
+  document.emit("pointermove", { pointerType: "touch", clientX: 300, clientY: 200 });
+  assert.equal(frames.size, 0);
+  document.emit("pointermove", { pointerType: "mouse", clientX: 600, clientY: 400 });
+  document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
+  assert.equal(frames.size, 2);
+  flushFrames();
+  for (const { stage, phoneStyles, mascotStyles, starsStyles, isDecorationPresent } of compositions) {
+    assert.equal(phoneStyles.get("--rotate-x"), "-1deg");
+    assert.equal(phoneStyles.get("--rotate-y"), "-21deg");
+    if (isDecorationPresent) {
+      assert.equal(mascotStyles.get("--mascot-x"), "-3px");
+      assert.equal(starsStyles.get("--stars-x"), "-5px");
+      assert.equal(starsStyles.get("--stars-y"), "-4px");
+    }
     stage.emit("pointerleave");
+    assert.equal(phoneStyles.get("--rotate-y"), "-21deg");
+  }
+  document.documentElement.emit("pointerleave");
+  for (const { phoneStyles, mascotStyles, starsStyles } of compositions) {
     assert.equal(phoneStyles.size, 0);
     assert.equal(mascotStyles.size, 0);
-    stage.emit("pointermove", { pointerType: "mouse", clientX: 100, clientY: 100 });
-    motionPreference.matches = true;
-    motionPreference.emit("change");
-    assert.equal(frames.size, 0);
-    stage.emit("pointermove", { pointerType: "mouse", clientX: 100, clientY: 100 });
-    assert.equal(frames.size, 0);
-    motionPreference.matches = false;
-    pointerPreference.matches = false;
-    stage.emit("pointermove", { pointerType: "mouse", clientX: 100, clientY: 100 });
-    assert.equal(frames.size, 0);
-    pointerPreference.matches = true;
+    assert.equal(starsStyles.size, 0);
   }
+  document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
+  window.emit("blur");
+  assert.equal(frames.size, 0);
+  document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
+  motionPreference.matches = true;
+  motionPreference.emit("change");
+  assert.equal(frames.size, 0);
+  document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
+  assert.equal(frames.size, 0);
+  motionPreference.matches = false;
+  pointerPreference.matches = false;
+  pointerPreference.emit("change");
+  document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
+  assert.equal(frames.size, 0);
+  pointerPreference.matches = true;
+  compositions[1].stage.hidden = true;
+  document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
+  flushFrames();
+  assert.equal(compositions[0].phoneStyles.get("--rotate-y"), "-21deg");
+  assert.equal(compositions[1].phoneStyles.size, 0);
+  document.hidden = true;
+  document.emit("visibilitychange");
+  assert.equal(compositions[0].phoneStyles.size, 0);
+  document.emit("pointermove", { pointerType: "mouse", clientX: 300, clientY: 200 });
+  assert.equal(frames.size, 0);
 });
 
 test("integration tabs animate platform changes independently of feature selection", (context) => {
@@ -482,6 +533,7 @@ test("legal dialogs localize the brand, follow document links and retain scroll 
   buttons[0].emit("click");
   const terms = body.querySelectorAll("a[href]").find((link) => link.dataset.legalTarget === "terms");
   assert.ok(terms);
+  assert.equal(terms.href, "https://doglyad.example/preview/legal/terms-and-conditions/?lang=en");
   const event = body.emit("click", { target: terms });
   assert.equal(event.defaultPrevented, true);
   assert.equal(title.textContent, content.en.terms);

@@ -1,14 +1,15 @@
-import { createPhoneMotion } from "./phone-motion.js";
+import { createPhoneMotion } from "../shared/phone-motion.js";
 
 export function createPhoneDemo(initialCopy, motionPreference) {
   const stage = document.querySelector("#phone-stage");
   const phone = document.querySelector("#phone-object");
   const mascot = document.querySelector(".hero-mascot");
+  const stars = document.querySelector(".hero-stars");
   const body = document.querySelector("#report-description");
   const conclusion = document.querySelector("#report-conclusion");
   const conclusionTitle = document.querySelector(".conclusion-title");
   const report = document.querySelector(".phone-report");
-  const pointerMotion = createPhoneMotion(stage, phone, motionPreference, mascot);
+  const pointerMotion = createPhoneMotion(stage, phone, motionPreference, mascot, stars);
   let copy = initialCopy;
   let chunks = [];
   let chunkIndex = 0;

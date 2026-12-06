@@ -1,5 +1,5 @@
-import { pricingPlans } from "./pricing-data.js";
-import { reveal } from "./motion.js";
+import { pricingPlans } from "../data/pricing-data.js";
+import { reveal } from "../shared/motion.js";
 
 export function formatPlanPrice(plan, period, language) {
   const product = plan.products.find((item) => item.period === period);

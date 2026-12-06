@@ -3,12 +3,13 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { content } from "./content.js";
-import { storeLinks, legalDocuments } from "./config.js";
-import { getPageTarget, resolveLanguage, createWheelGesture } from "./navigation.js";
-import { legalContent } from "./legal-content.js";
+import { content } from "../src/data/content.js";
+import { storeLinks, legalDocuments } from "../src/config.js";
+import { getPageTarget, resolveLanguage, createWheelGesture } from "../src/shared/navigation.js";
+import { legalContent } from "../src/data/legal-content.js";
 
-const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+const webRoot = new URL("../", import.meta.url);
+const html = readFileSync(new URL("index.html", webRoot), "utf8");
 
 test("one page step advances and returns without skipping a section", () => {
   const sections = [{ top: 0, bottom: 800 }, { top: 800, bottom: 1600 }, { top: 1600, bottom: 2400 }];
@@ -93,7 +94,7 @@ test("every visible copy and accessible label has RU and EN translations", () =>
 });
 
 test("the landing groups available production models by their subscription entitlement", () => {
-  const configured = JSON.parse(readFileSync(new URL("../backend/main/config/production/ultrasound_examination_neural_models.json", import.meta.url), "utf8"));
+  const configured = JSON.parse(readFileSync(new URL("../../backend/main/config/production/ultrasound_examination_neural_models.json", import.meta.url), "utf8"));
   const actual = [...html.matchAll(/data-model="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(actual.toSorted(), configured.filter((model) => model.accessibility === "available").map((model) => model.id).toSorted());
   for (const tier of ["base", "pro"]) {
@@ -102,8 +103,8 @@ test("the landing groups available production models by their subscription entit
     const models = [...panel[0].matchAll(/data-model="([^"]+)"/g)].map((match) => match[1]);
     assert.deepEqual(models, configured.filter((model) => model.accessibility === "available" && model.entitlement === tier).map((model) => model.id));
   }
-  const readme = readFileSync(new URL("./README.md", import.meta.url), "utf8");
-  for (const id of actual) assert.ok(readme.includes(`https://huggingface.co/${id}`));
+  const sources = readFileSync(new URL("docs/content.md", webRoot), "utf8");
+  for (const id of actual) assert.ok(sources.includes(`https://huggingface.co/${id}`));
 });
 
 test("store links are HTTPS and each store appears in both download blocks", () => {
@@ -119,29 +120,48 @@ test("local assets and section anchors resolve", () => {
   assert.equal(new Set(ids).size, ids.length);
   for (const [, link] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (link.startsWith("#")) assert.ok(ids.includes(link.slice(1)), link);
-    else if (!link.includes(":")) assert.ok(existsSync(new URL(link, import.meta.url)), link);
+    else if (!link.includes(":")) assert.ok(existsSync(new URL(link, webRoot)), link);
   }
-  for (const file of ["styles.css", "fonts.css"]) {
-    const css = readFileSync(new URL(file, import.meta.url), "utf8");
+  for (const [, file] of html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)) {
+    const stylesheet = new URL(file, webRoot);
+    const css = readFileSync(stylesheet, "utf8");
     for (const [, link] of css.matchAll(/url\("([^"]+)"\)/g)) {
-      assert.ok(existsSync(new URL(link, import.meta.url)), link);
+      assert.ok(existsSync(new URL(link, stylesheet)), `${file}: ${link}`);
+    }
+  }
+});
+
+test("the browser entry point resolves all local module imports", () => {
+  const entries = [...html.matchAll(/<script\b[^>]*type="module"[^>]*src="([^"]+)"/g)];
+  assert.ok(entries.length > 0);
+  const pending = entries.map(([, path]) => new URL(path, webRoot));
+  const visited = new Set();
+  while (pending.length > 0) {
+    const module = pending.pop();
+    if (visited.has(module.href)) continue;
+    visited.add(module.href);
+    assert.ok(existsSync(module), module.pathname);
+    const source = readFileSync(module, "utf8");
+    for (const [, path] of source.matchAll(/^import\s+.+?\s+from\s+["']([^"']+)["'];?$/gm)) {
+      assert.ok(path.startsWith("."), `Expected a local browser module: ${path}`);
+      pending.push(new URL(path, module));
     }
   }
 });
 
 test("dialog documents match the repository legal documents and contain both languages", () => {
   for (const [kind, path] of Object.entries(legalDocuments)) {
-    const document = readFileSync(new URL(`${path}index.html`, import.meta.url), "utf8");
+    const document = readFileSync(new URL(`${path}index.html`, webRoot), "utf8");
     assert.ok(document.includes('id="content-ru"'));
     assert.ok(document.includes('id="content-en"'));
     assert.equal(legalContent[kind], document);
   }
-  const source = fileURLToPath(new URL("../docs/legal/", import.meta.url));
+  const source = fileURLToPath(new URL("../../docs/legal/", import.meta.url));
   for (const path of readdirSync(source, { recursive: true, withFileTypes: true })) {
     if (!path.isFile()) continue;
     const relativePath = relative(source, `${path.parentPath}/${path.name}`);
     const original = readFileSync(`${path.parentPath}/${path.name}`);
-    const published = readFileSync(new URL(`./legal/${relativePath}`, import.meta.url));
+    const published = readFileSync(new URL(`legal/${relativePath}`, webRoot));
     assert.deepEqual(published, original, relativePath);
   }
 });

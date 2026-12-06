@@ -13,10 +13,10 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="preload" href="assets/fonts/montserrat-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/montserrat-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="tokens.css">
-    <link rel="stylesheet" href="fonts.css">
-    <link rel="stylesheet" href="styles.css">
-    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="src/styles/tokens.css">
+    <link rel="stylesheet" href="src/styles/fonts.css">
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script type="module" src="src/app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-copy="skip">Перейти к содержимому</a>
@@ -30,10 +30,10 @@
         <a href="#integrations" data-copy="integrations">Интеграции</a>
       </nav>
       <div class="language-picker" id="language-picker">
-        <button id="language-button" class="language-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-options" data-label="language" aria-label="Выбрать язык"><span id="language-value">RU</span><span class="icon icon-down" aria-hidden="true"></span></button>
+        <button id="language-button" class="language-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-options" data-label="language" aria-label="Выбрать язык"><img id="language-flag" class="language-flag" src="assets/flags/ru.svg" width="16" height="16" alt=""><span id="language-value">RU</span><span class="icon icon-down" aria-hidden="true"></span></button>
         <div class="language-options glass" id="language-options" role="listbox" data-label="language" aria-label="Выбрать язык" hidden>
-          <button type="button" role="option" data-language="ru" lang="ru" aria-selected="true" tabindex="0"><span>Русский</span><span class="icon icon-check" aria-hidden="true"></span></button>
-          <button type="button" role="option" data-language="en" lang="en" aria-selected="false" tabindex="-1"><span>English</span><span class="icon icon-check" aria-hidden="true"></span></button>
+          <button type="button" role="option" data-language="ru" lang="ru" aria-selected="true" tabindex="0"><span class="language-option-label"><img class="language-flag" src="assets/flags/ru.svg" width="16" height="16" alt=""><span>Русский</span></span><span class="icon icon-check" aria-hidden="true"></span></button>
+          <button type="button" role="option" data-language="en" lang="en" aria-selected="false" tabindex="-1"><span class="language-option-label"><img class="language-flag" src="assets/flags/gb.svg" width="16" height="16" alt=""><span>English</span></span><span class="icon icon-check" aria-hidden="true"></span></button>
         </div>
       </div>
       <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="navigation" data-label="openMenu" aria-label="Открыть меню" hidden><span class="icon icon-menu" aria-hidden="true"></span></button>
@@ -136,6 +136,7 @@
                 </div>
               </div>
               <img class="hero-mascot" src="assets/assistant.png" width="1080" height="1080" alt="" decoding="async">
+              <img class="hero-stars" src="assets/stars.png" width="1080" height="1080" alt="" decoding="async">
             </div>
           </figure>
         </div>

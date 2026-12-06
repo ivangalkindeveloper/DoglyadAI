@@ -1,15 +1,15 @@
-import { content } from "./content.js";
+import { content } from "./data/content.js";
 import { storeLinks } from "./config.js";
-import { resolveLanguage, getPageTarget, createWheelGesture } from "./navigation.js";
-import { createPhoneDemo } from "./phone.js";
-import { createPhoneMotion } from "./phone-motion.js";
-import { createLegalDialog } from "./legal.js";
-import { initializeCarousels } from "./carousel.js";
-import { createLanguagePicker } from "./language.js";
-import { initializeFeatureTabs, initializeIntegrationTabs, initializeModelTabs } from "./features.js";
-import { createPricing } from "./pricing.js";
-import { createBenefits } from "./benefits.js";
-import { animateElement, reveal, initializeSectionMotion } from "./motion.js";
+import { resolveLanguage, getPageTarget, createWheelGesture } from "./shared/navigation.js";
+import { createPhoneDemo } from "./components/phone.js";
+import { createPhoneMotion } from "./shared/phone-motion.js";
+import { createLegalDialog } from "./components/legal.js";
+import { initializeCarousels } from "./components/carousel.js";
+import { createLanguagePicker } from "./components/language.js";
+import { initializeFeatureTabs, initializeIntegrationTabs, initializeModelTabs } from "./components/features.js";
+import { createPricing } from "./components/pricing.js";
+import { createBenefits } from "./components/benefits.js";
+import { animateElement, reveal, initializeSectionMotion } from "./shared/motion.js";
 
 const pages = [...document.querySelectorAll("[data-page]")];
 const navigation = document.querySelector("#navigation");

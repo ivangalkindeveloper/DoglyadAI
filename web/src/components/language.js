@@ -1,10 +1,11 @@
-import { animateElement, reveal } from "./motion.js";
+import { animateElement, reveal } from "../shared/motion.js";
 
 export function createLanguagePicker(onSelect) {
   const picker = document.querySelector("#language-picker");
   const button = document.querySelector("#language-button");
   const list = document.querySelector("#language-options");
   const label = document.querySelector("#language-value");
+  const flag = document.querySelector("#language-flag");
   const options = [...list.querySelectorAll("[data-language]")];
 
   function setOpen(isOpen, isFocusReturned = false) {
@@ -74,6 +75,7 @@ export function createLanguagePicker(onSelect) {
         const isSelected = option.dataset.language === language;
         option.setAttribute("aria-selected", String(isSelected));
         option.tabIndex = isSelected ? 0 : -1;
+        if (isSelected) flag.setAttribute("src", option.querySelector(".language-flag").getAttribute("src"));
       });
     },
   };

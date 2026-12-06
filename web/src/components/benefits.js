@@ -1,4 +1,4 @@
-import { animateElement } from "./motion.js";
+import { animateElement } from "../shared/motion.js";
 
 export function createBenefits(onTouchStep) {
   const section = document.querySelector("#advantages");

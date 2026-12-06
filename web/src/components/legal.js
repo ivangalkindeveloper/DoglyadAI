@@ -1,6 +1,6 @@
-import { legalDocuments } from "./config.js";
-import { legalContent } from "./legal-content.js";
-import { animateElement, reveal } from "./motion.js";
+import { legalDocuments } from "../config.js";
+import { legalContent } from "../data/legal-content.js";
+import { animateElement, reveal } from "../shared/motion.js";
 
 export function createLegalDialog() {
   const dialog = document.querySelector("#legal-dialog");
@@ -32,9 +32,10 @@ export function createLegalDialog() {
     body.replaceChildren(...[...section.childNodes].map((node) => document.importNode(node, true)));
     body.childNodes.forEach(localizeBrand);
     body.querySelectorAll("a[href]").forEach((link) => {
-      const url = new URL(link.getAttribute("href"), new URL(legalDocuments[kind], import.meta.url));
+      const url = new URL(link.getAttribute("href"), new URL(legalDocuments[kind], document.baseURI));
       const nextKind = Object.keys(legalDocuments).find((key) => {
-        return new URL(legalDocuments[key], import.meta.url).pathname === url.pathname.replace(/index\.html$/, "");
+        const target = new URL(legalDocuments[key], document.baseURI);
+        return target.origin === url.origin && target.pathname === url.pathname.replace(/index\.html$/, "");
       });
       link.href = url.href;
       if (nextKind) link.dataset.legalTarget = nextKind;

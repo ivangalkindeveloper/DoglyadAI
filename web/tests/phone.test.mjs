@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createPhoneDemo } from "./phone.js";
-import { content } from "./content.js";
+import { createPhoneDemo } from "../src/components/phone.js";
+import { content } from "../src/data/content.js";
 
 function createHarness(context, isReducedMotion = false) {
   const timers = new Map();
@@ -37,19 +37,27 @@ function createHarness(context, isReducedMotion = false) {
 
   const document = {
     hidden: false,
+    documentElement: element("html"),
     querySelector: element,
     createTextNode: (text) => text,
-    addEventListener: (name, action) => documentEvents.set(name, action),
+    addEventListener(name, action) {
+      if (!documentEvents.has(name)) documentEvents.set(name, []);
+      documentEvents.get(name).push(action);
+    },
   };
   const motionPreference = {
     matches: isReducedMotion,
-    addEventListener: (name, action) => motionEvents.set(name, action),
+    addEventListener(name, action) {
+      if (!motionEvents.has(name)) motionEvents.set(name, []);
+      motionEvents.get(name).push(action);
+    },
   };
   const globals = {
     document,
     performance: { now: () => time },
     window: {
-      matchMedia: () => ({ matches: false }),
+      matchMedia: () => ({ matches: false, addEventListener() {} }),
+      addEventListener() {},
       setTimeout(action, delay) {
         timerId += 1;
         timers.set(timerId, { action, deadline: time + delay });
@@ -78,8 +86,8 @@ function createHarness(context, isReducedMotion = false) {
     element,
     timers,
     setVisible(isVisible) { observe([{ isIntersecting: isVisible, intersectionRatio: isVisible ? 1 : 0 }]); },
-    setHidden(isHidden) { document.hidden = isHidden; documentEvents.get("visibilitychange")(); },
-    setReducedMotion(isReduced) { motionPreference.matches = isReduced; motionEvents.get("change")(); },
+    setHidden(isHidden) { document.hidden = isHidden; documentEvents.get("visibilitychange").forEach((action) => action()); },
+    setReducedMotion(isReduced) { motionPreference.matches = isReduced; motionEvents.get("change").forEach((action) => action()); },
     next() {
       assert.equal(timers.size, 1);
       const [id, timer] = timers.entries().next().value;

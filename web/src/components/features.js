@@ -1,4 +1,4 @@
-import { reveal } from "./motion.js";
+import { reveal } from "../shared/motion.js";
 
 export function initializeFeatureTabs() {
   initializeTabs("feature");

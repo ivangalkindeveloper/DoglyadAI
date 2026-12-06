@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { content } from "./content.js";
-import { pricingPlans } from "./pricing-data.js";
-import { createPricing, formatPlanPrice } from "./pricing.js";
+import { content } from "../src/data/content.js";
+import { pricingPlans } from "../src/data/pricing-data.js";
+import { createPricing, formatPlanPrice } from "../src/components/pricing.js";
 
-const configuration = (name) => JSON.parse(readFileSync(new URL(`../backend/main/config/production/${name}.json`, import.meta.url), "utf8"));
+const configuration = (name) => JSON.parse(readFileSync(new URL(`../../backend/main/config/production/${name}.json`, import.meta.url), "utf8"));
 
 test("published prices, quotas and features match the production subscriptions", () => {
   const billing = configuration("billing");
