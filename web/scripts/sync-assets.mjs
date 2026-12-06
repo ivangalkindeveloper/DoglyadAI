@@ -14,9 +14,19 @@ const configurationRoot = new URL("backend/main/config/production/", repositoryR
 const billing = JSON.parse(await readFile(new URL("billing.json", configurationRoot), "utf8"));
 const application = JSON.parse(await readFile(new URL("application.json", configurationRoot), "utf8"));
 const models = JSON.parse(await readFile(new URL("ultrasound_examination_neural_models.json", configurationRoot), "utf8"));
-const usdAmountsMinor = {
-  base: { weekly: 200, monthly: 500, sixMonth: 2800, annual: 5400 },
-  pro: { weekly: 300, monthly: 1000, sixMonth: 5700, annual: 10800 },
+const usdPrices = {
+  base: {
+    weekly: { amountMinor: 200, oldAmountMinor: 300 },
+    monthly: { amountMinor: 500, oldAmountMinor: 700 },
+    sixMonth: { amountMinor: 2800, oldAmountMinor: 3600 },
+    annual: { amountMinor: 5400, oldAmountMinor: 7000 },
+  },
+  pro: {
+    weekly: { amountMinor: 300, oldAmountMinor: 400 },
+    monthly: { amountMinor: 1000, oldAmountMinor: 1300 },
+    sixMonth: { amountMinor: 5700, oldAmountMinor: 7400 },
+    annual: { amountMinor: 10800, oldAmountMinor: 14000 },
+  },
 };
 const pricingPlans = billing.map((tier) => ({
   id: tier.id,
@@ -24,13 +34,13 @@ const pricingPlans = billing.map((tier) => ({
   features: Object.entries(application.entitlements[tier.id]).filter(([, value]) => value === "Available").map(([key]) => key),
   models: models.filter((model) => model.accessibility === "available" && (model.entitlement === "base" || tier.id === "pro")).map((model) => model.id),
   products: tier.products.map((product) => {
-    const usdAmountMinor = usdAmountsMinor[tier.id]?.[product.period];
-    if (!Number.isSafeInteger(usdAmountMinor) || usdAmountMinor <= 0) throw new Error(`Missing USD price for ${tier.id}/${product.period}`);
+    const usdPrice = usdPrices[tier.id]?.[product.period];
+    if (!Number.isSafeInteger(usdPrice?.amountMinor) || usdPrice.amountMinor <= 0 || !Number.isSafeInteger(usdPrice.oldAmountMinor) || usdPrice.oldAmountMinor <= usdPrice.amountMinor) throw new Error(`Invalid USD prices for ${tier.id}/${product.period}`);
     return {
       period: product.period,
       prices: [
-        { amountMinor: product.price.amountMinor, currency: product.price.currencyIso2Code },
-        { amountMinor: usdAmountMinor, currency: "USD" },
+        { amountMinor: product.price.amountMinor, oldAmountMinor: product.price.oldAmountMinor, currency: product.price.currencyIso2Code },
+        { ...usdPrice, currency: "USD" },
       ],
     };
   }),

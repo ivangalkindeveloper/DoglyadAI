@@ -20,6 +20,8 @@ test("published prices, quotas and features match the production subscriptions",
     for (const product of tier.products) {
       const actual = plan.products.find((item) => item.period === product.period).prices.find((price) => price.currency === "RUB");
       assert.equal(actual.amountMinor, product.price.amountMinor);
+      assert.equal(actual.oldAmountMinor, product.price.oldAmountMinor);
+      assert.ok(actual.oldAmountMinor > actual.amountMinor);
       assert.equal(actual.currency, product.price.currencyIso2Code);
     }
   }
@@ -30,16 +32,18 @@ test("annual prices show the complete payment instead of a monthly equivalent", 
   assert.equal(formatPlanPrice(pricingPlans[1], "monthly", "ru"), "799\u00a0₽");
   assert.equal(formatPlanPrice(pricingPlans[0], "annual", "ru"), "4\u00a0299\u00a0₽");
   assert.equal(formatPlanPrice(pricingPlans[1], "annual", "en"), "$108");
+  assert.equal(formatPlanPrice(pricingPlans[1], "annual", "ru", true), "11\u00a0199\u00a0₽");
 });
 
-test("English prices match the approved USD amounts for every plan and period", () => {
+test("English current and old prices match the approved USD amounts for every plan and period", () => {
   const expected = {
-    base: { weekly: "$2", monthly: "$5", sixMonth: "$28", annual: "$54" },
-    pro: { weekly: "$3", monthly: "$10", sixMonth: "$57", annual: "$108" },
+    base: { weekly: ["$2", "$3"], monthly: ["$5", "$7"], sixMonth: ["$28", "$36"], annual: ["$54", "$70"] },
+    pro: { weekly: ["$3", "$4"], monthly: ["$10", "$13"], sixMonth: ["$57", "$74"], annual: ["$108", "$140"] },
   };
   for (const plan of pricingPlans) {
-    for (const [period, price] of Object.entries(expected[plan.id])) {
+    for (const [period, [price, oldPrice]] of Object.entries(expected[plan.id])) {
       assert.equal(formatPlanPrice(plan, period, "en"), price);
+      assert.equal(formatPlanPrice(plan, period, "en", true), oldPrice);
     }
   }
 });
@@ -61,7 +65,7 @@ test("changing period updates both plans and retains the period when the languag
   const buttons = ["weekly", "monthly", "sixMonth", "annual"].map((pricingPeriod) => element({ pricingPeriod }));
   const cards = pricingPlans.map((plan) => {
     const card = element({ pricingPlan: plan.id });
-    const fields = Object.fromEntries(["[data-price]", "[data-price-amount]", "[data-price-period]", "[data-pricing-limit]"].map((name) => [name, element()]));
+    const fields = Object.fromEntries(["[data-price]", "[data-price-old-amount]", "[data-price-amount]", "[data-price-period]", "[data-pricing-limit]"].map((name) => [name, element()]));
     card.querySelector = (name) => fields[name];
     return card;
   });
@@ -73,6 +77,8 @@ test("changing period updates both plans and retains the period when the languag
   });
   const controller = createPricing();
   controller.setLanguage("ru", content.ru);
+  assert.equal(cards[0].querySelector("[data-price-old-amount]").textContent, "199\u00a0₽");
+  assert.equal(cards[1].querySelector("[data-price-old-amount]").textContent, "299\u00a0₽");
   assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "149\u00a0₽");
   assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "249\u00a0₽");
   assert.equal(cards[0].querySelector("[data-pricing-limit]").textContent, "До 15 генераций в день");
@@ -80,19 +86,26 @@ test("changing period updates both plans and retains the period when the languag
   buttons[3].emit("click");
   assert.equal(buttons[3].getAttribute("aria-checked"), "true");
   assert.equal(buttons[1].tabIndex, -1);
+  assert.equal(cards[0].querySelector("[data-price-old-amount]").textContent, "5\u00a0599\u00a0₽");
+  assert.equal(cards[1].querySelector("[data-price-old-amount]").textContent, "11\u00a0199\u00a0₽");
   assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "4\u00a0299\u00a0₽");
   assert.equal(cards[1].querySelector("[data-price-period]").textContent, "/ год");
   controller.setLanguage("en", content.en);
+  assert.equal(cards[0].querySelector("[data-price-old-amount]").textContent, "$70");
+  assert.equal(cards[1].querySelector("[data-price-old-amount]").textContent, "$140");
   assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "$54");
   assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "$108");
   assert.equal(cards[1].querySelector("[data-price-period]").textContent, "/ year");
   controller.setLanguage("ru", content.ru);
   assert.equal(buttons[3].getAttribute("aria-checked"), "true");
+  assert.equal(cards[1].querySelector("[data-price-old-amount]").textContent, "11\u00a0199\u00a0₽");
   assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "8\u00a0599\u00a0₽");
   assert.equal(cards[1].querySelector("[data-price-period]").textContent, "/ год");
   controller.setLanguage("en", content.en);
   buttons[3].emit("keydown", { key: "Home" });
   assert.equal(document.activeElement, buttons[0]);
+  assert.equal(cards[0].querySelector("[data-price-old-amount]").textContent, "$3");
+  assert.equal(cards[1].querySelector("[data-price-old-amount]").textContent, "$4");
   assert.equal(cards[0].querySelector("[data-price-amount]").textContent, "$2");
   assert.equal(cards[1].querySelector("[data-price-amount]").textContent, "$3");
 });
