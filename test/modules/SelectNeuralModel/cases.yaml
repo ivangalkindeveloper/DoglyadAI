@@ -8,7 +8,7 @@ cases:
   - base
   - pro
   preconditions:
-  - Все три модели Development доступны. Maestro выбирает их через UI. Нативная проверка перебирает available/unavailable/comingSoon
+  - В Development доступны E4B, MedGemma 27B и обе Hulu-Med. Maestro выбирает E4B, Hulu-Med 7B и MedGemma 27B через UI. Нативная проверка перебирает available/unavailable/comingSoon
     × Base/Pro модели × нет подписки/Base/Pro; вызов покупки не подменяется успешным результатом.
   steps:
   - action: Открыть список моделей

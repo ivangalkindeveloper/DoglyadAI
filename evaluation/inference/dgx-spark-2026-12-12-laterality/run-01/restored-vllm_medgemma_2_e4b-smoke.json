@@ -1,0 +1,34 @@
+{
+  "case": "restoration-json-smoke",
+  "model": "google/medgemma-2-E4B-it",
+  "started": 1797088246.2316136,
+  "memoryBefore": {
+    "MemTotal": 127598412,
+    "MemAvailable": 12078640,
+    "Cached": 11644816,
+    "SwapTotal": 16777212,
+    "SwapFree": 13564388,
+    "AnonPages": 19519344,
+    "Slab": 1355088
+  },
+  "content": "{\"ok\": true}",
+  "reasoning": "",
+  "usage": {
+    "prompt_tokens": 20,
+    "total_tokens": 26,
+    "completion_tokens": 6
+  },
+  "ttftSeconds": 2.9155471350532025,
+  "finishReason": "stop",
+  "httpStatus": 200,
+  "seconds": 3.1664545360254124,
+  "memoryAfter": {
+    "MemTotal": 127598412,
+    "MemAvailable": 11815268,
+    "Cached": 11693480,
+    "SwapTotal": 16777212,
+    "SwapFree": 13564388,
+    "AnonPages": 19791232,
+    "Slab": 1355752
+  }
+}

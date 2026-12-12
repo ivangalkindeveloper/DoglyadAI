@@ -1,0 +1,46 @@
+npm notice run check
+npm notice run node --check src/app.js && npm test
+npm notice run test
+npm notice run node --test tests/*.test.mjs
+✔ all feature screenshots follow the language on first load and subsequent switches (6.187334ms)
+✔ benefits change in place before leaving the section, in both directions (1.096834ms)
+✔ benefits retain readable tall content and handle a viewport taller than the section (0.28475ms)
+✔ benefit animations block repeated wheel steps and respect reduced motion (0.378625ms)
+✔ benefit indicators support keyboard selection and interrupted animations (0.488041ms)
+✔ a vertical benefit swipe changes one state while horizontal gestures and zoom stay native (0.334042ms)
+✔ the language list supports selection, keyboard navigation and interruption of its closing animation (0.6945ms)
+✔ feature tabs display one complete panel and support keyboard selection (0.346167ms)
+✔ phones, decorations and gradients follow the cursor across the page and respect input preferences (0.515958ms)
+✔ integration tabs animate platform changes independently of feature selection (0.306041ms)
+✔ model tabs preselect Pro while keeping Base first and support mouse and keyboard (0.173542ms)
+✔ card grids keep native input until they become horizontal carousels (0.281709ms)
+✔ legal dialogs localize the brand, follow document links and retain scroll locking until their closing animation ends (3.503375ms)
+✔ the phone loops through examination, camera capture, recording and a streamed report without input (1.793ms)
+✔ visibility pauses the cycle and language changes discard unfinished text (0.547875ms)
+✔ reduced motion presents a complete static report and cancels pending animation (0.829542ms)
+✔ published prices, quotas and features match the production subscriptions (1.133333ms)
+✔ annual prices show the complete payment instead of a monthly equivalent (27.904084ms)
+✔ English current and old prices match the approved USD amounts for every plan and period (0.580833ms)
+✔ changing period updates both plans and retains the period when the language changes (1.338083ms)
+✔ one page step advances and returns without skipping a section (0.600042ms)
+✔ a tall section remains readable before the next section (0.129ms)
+✔ page steps stay within the first and last viewport (0.06375ms)
+✔ the final section is reachable from a slightly taller penultimate section (0.064458ms)
+✔ a trackpad gesture advances once and does not advance on its inertia tail (0.120708ms)
+✔ repeated mouse-wheel notches cannot leave paging permanently locked (0.06575ms)
+✔ wheel input cannot replace an unfinished page transition (0.048292ms)
+✔ an explicit supported language wins over the saved preference (0.060791ms)
+✔ every visible copy and accessible label has RU and EN translations (0.836ms)
+✔ the landing groups available production models by their subscription entitlement (0.584ms)
+✔ store links are HTTPS and each store appears in both download blocks (0.225792ms)
+✔ local assets and section anchors resolve (0.872959ms)
+✔ the browser entry point resolves all local module imports (1.429417ms)
+✔ dialog documents match the repository legal documents and contain both languages (1.732833ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.8345

@@ -1,0 +1,38 @@
+{
+  "frozenAt": 1796639514.112844,
+  "secondarySuites": [
+    {
+      "id": "images-first",
+      "cases": "cases-images-first.json",
+      "sha256": "7a854c75c8145a9636abf0ec4152263bda09b91fcb754c46db177754460784eb",
+      "models": [
+        "google/medgemma-2-E4B-it",
+        "google/medgemma-2-26B-A4B-it"
+      ]
+    },
+    {
+      "id": "descriptors",
+      "cases": "cases-descriptor-diagnostic.json",
+      "sha256": "b1ccd0ef2b27dd56ec7416016d0009be5d3aa876ab82173de86721bd462c6abf",
+      "models": [
+        "google/medgemma-4b-it",
+        "google/medgemma-27b-it",
+        "google/medgemma-2-E4B-it",
+        "google/medgemma-2-26B-A4B-it"
+      ]
+    }
+  ],
+  "reason": "Model card recommends images before text. Same 264 cases, schema, labels, temperature, token budget, model snapshot and engine as primary. This suite is frozen before either candidate starts; no new-model answers were used to select cases.",
+  "source": "https://huggingface.co/google/medgemma-2-E4B-it#4-modality-order",
+  "verifiedVisualBudget": {
+    "bothSnapshots": 1120,
+    "evidence": "processor_config.json image_processor.max_soft_tokens and config.json vision_config.default_output_length are both 1120"
+  },
+  "primaryCasesSha256": "6e9b05914155a7dba6f9ba96184e11fd80a25051be8d1dcb389b70d610b70752",
+  "descriptorDiagnostic": {
+    "frozenAt": 1796640181.083186,
+    "caseCount": 4,
+    "reason": "After the completed 4B primary suite returned not_applicable for every margin and posterior-feature field, explicitly enumerate schema vocabulary in the prompt. Four image identities are taken from the two already-frozen mixed-class pairs. This is post hoc protocol diagnosis, not a primary accuracy comparison. Primary classification choices were already explicit.",
+    "fourBExecution": "Run separately on the restored working 4B engine; its primary worker had already exited."
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "checkedCases": 52,
+  "checkedPairs": 26,
+  "isPassed": true,
+  "caseChecks": [
+    {
+      "case": "order-119-ru-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-en-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-en-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-134-ru-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-134-ru-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-134-en-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-134-en-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-123-ru-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-123-ru-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-123-en-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-123-en-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-ru-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-ru-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-en-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-en-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-075-ru-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-075-ru-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-075-en-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-075-en-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-245-ru-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-245-ru-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-245-en-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-245-en-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-213-ru-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-213-ru-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-213-en-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-213-en-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-209-ru-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-209-ru-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-209-en-1-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-209-en-1-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-1-left--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-1-left--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-1-right--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-1-right--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-en-1-left--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-en-1-left--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-en-1-right--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-en-1-right--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-ru-1-left--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-ru-1-left--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-ru-1-right--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-ru-1-right--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-en-1-left--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-en-1-left--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-en-1-right--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-053-en-1-right--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-2-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-2-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-6-unknown--image-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    },
+    {
+      "case": "order-119-ru-6-unknown--text-first",
+      "isSystemPromptIdentical": true,
+      "isUserTextIdentical": true,
+      "isSchemaIdentical": true,
+      "isGenerationSettingsIdentical": true
+    }
+  ],
+  "pairChecks": [
+    {
+      "sourceCase": "order-119-ru-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-119-en-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-134-ru-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-134-en-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-123-ru-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-123-en-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-053-ru-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-053-en-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-075-ru-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-075-en-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-245-ru-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-245-en-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-213-ru-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-213-en-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-209-ru-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-209-en-1-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-119-ru-1-left",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-119-ru-1-right",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-119-en-1-left",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-119-en-1-right",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-053-ru-1-left",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-053-ru-1-right",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-053-en-1-left",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-053-en-1-right",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-119-ru-2-unknown",
+      "isOnlyOrderDifferent": true
+    },
+    {
+      "sourceCase": "order-119-ru-6-unknown",
+      "isOnlyOrderDifferent": true
+    }
+  ],
+  "currentSourceHashes": {
+    "backend/main/app/prompt/__init__.py": "dcde16e8be5ccc7caac3577cd1158b0760e76981486270149bc14e613cfa4b49",
+    "backend/main/app/prompt/prompt_factory.py": "8c622b69a0958fbc1ce005f0763d592e2b0f805aee68157924522405145d4a30",
+    "backend/main/app/schema/ultrasound_examination_report_structured_output.py": "06d89a406e13818988f07e1beef643e2b73504c2a8254e2db83b3644ddc1c68c",
+    "backend/main/app/service/report/report_generation_service.py": "b4ddcee3e65b705bea5fe8395a6ffe4fd888d0b3e8ebca3b89ad6f1d63b0d593",
+    "backend/main/config/development/en/l10n.json": "b91e6b7e5ede254af88e82b36f4cb7ff158af3db27291100fb4009d41c643718",
+    "backend/main/config/development/ru/l10n.json": "572500f6d88c4abd5065066f53eb4ff534f6617cada249e098d45f5acf0b4565"
+  },
+  "scope": "Current main builder reproduces every frozen system prompt, text, schema and generation setting; catalog hashes are taken at verification time. No inference requests are made."
+}

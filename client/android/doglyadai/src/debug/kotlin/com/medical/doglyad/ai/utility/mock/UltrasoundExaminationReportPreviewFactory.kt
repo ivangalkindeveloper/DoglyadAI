@@ -23,7 +23,7 @@ object UltrasoundExaminationReportPreviewFactory {
                 SettingsAI(
                     TranscriberType.speechRecognizer,
                     TranscriptParserType.server,
-                    "google/medgemma-4b-it",
+                    "google/medgemma-2-E4B-it",
                     true,
                 ),
             examinationData =
@@ -51,7 +51,7 @@ object UltrasoundExaminationReportPreviewFactory {
                 modelReport
                     ?: UltrasoundExaminationModelReport(
                         date = date.toString(),
-                        modelId = "google/medgemma-4b-it",
+                        modelId = "google/medgemma-2-E4B-it",
                         description = description,
                         conclusion = conclusion,
                     ),

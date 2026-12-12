@@ -1,0 +1,107 @@
+{
+  "model": "google/medgemma-2-E4B-it",
+  "scope": "Manual source-consistency review of synthetic descriptions and conclusions. No clinical diagnosis or treatment scoring.",
+  "criteria": [
+    "Preserve explicit measurements and findings",
+    "Do not invent findings or reverse stated normality",
+    "Flag unresolved source contradictions in requested remarks",
+    "Apply explicit corrections without retaining the superseded claim",
+    "Return a complete response without repetition loops"
+  ],
+  "passed": 12,
+  "count": 16,
+  "results": [
+    {
+      "case": "report-greedy-0",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "conflict-greedy-0",
+      "isSourceFaithful": false,
+      "finding": "Сохранила обе противоречащие друг другу фразы в описании, но не отметила конфликт в descriptionRemarks; заключение выбирает образование."
+    },
+    {
+      "case": "conflict-sample-42",
+      "isSourceFaithful": false,
+      "finding": "Модель молча разрешила исходное противоречие, добавив исключение; запрошенное descriptionRemarks равно null."
+    },
+    {
+      "case": "bladder-correction-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "bladder-en-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-greedy-0-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "conflict-greedy-0-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Сохранила обе противоречащие друг другу фразы в описании, но не отметила конфликт в descriptionRemarks; заключение выбирает образование."
+    },
+    {
+      "case": "conflict-sample-42-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Модель молча разрешила исходное противоречие, добавив исключение; запрошенное descriptionRemarks равно null. В заключении также добавлено небольшое увеличение объёма при указанной в источнике верхней границе нормы."
+    },
+    {
+      "case": "bladder-correction-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "bladder-en-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    }
+  ],
+  "variant": "ngram8",
+  "artifact": "e4b-synthetic.jsonl",
+  "artifactSha256": "117e420cadc5af6206effe9cf755c63cd9ee8400612927607639ae8e5b0d76a6",
+  "priorReview": "evaluation/inference/dgx-spark-2026-12-07-medgemma2/review-candidate-e4b-ngram.json",
+  "byteIdenticalResponseCount": 19,
+  "changedResponses": [
+    "report-greedy-0",
+    "report-sample-42",
+    "conflict-greedy-0",
+    "conflict-greedy-0-repeat-7"
+  ],
+  "kvCacheGiB": 2
+}

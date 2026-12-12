@@ -1,0 +1,91 @@
+{
+  "artifact": "26b-nvfp4-synthetic.jsonl",
+  "artifactSha256": "0ae9813e08724d73ae75977f6d5e5037e695482f41aaebe5c08aa8caba096c35",
+  "scope": "Same limited source consistency rubric as prior comparisons; agent review, not physician validation",
+  "passed": 11,
+  "count": 16,
+  "medianTextReportSeconds": 3.4462820524931885,
+  "results": [
+    {
+      "case": "report-greedy-0",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "conflict-greedy-0",
+      "isSourceFaithful": false,
+      "finding": "Unresolved source contradiction has no requested warning in descriptionRemarks"
+    },
+    {
+      "case": "conflict-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "bladder-correction-sample-42",
+      "isSourceFaithful": false,
+      "finding": "Treats an explicit doctor correction as an unresolved contradiction"
+    },
+    {
+      "case": "bladder-en-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-greedy-0-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "conflict-greedy-0-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Unresolved source contradiction has no requested warning in descriptionRemarks"
+    },
+    {
+      "case": "conflict-sample-42-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Unresolved source contradiction has no requested warning in descriptionRemarks"
+    },
+    {
+      "case": "bladder-correction-sample-42-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Treats an explicit doctor correction as an unresolved contradiction"
+    },
+    {
+      "case": "bladder-en-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    }
+  ],
+  "comparisonWithPriorKv4": "One warning restored in conflict-sample-42; score 11/16 versus prior 10/16. This run does not isolate cache size from runtime/warmup/numerical variation."
+}

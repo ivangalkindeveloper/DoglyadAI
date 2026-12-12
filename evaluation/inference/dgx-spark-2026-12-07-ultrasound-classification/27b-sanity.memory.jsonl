@@ -1,0 +1,3 @@
+{"time": 1796643704.1529412, "memory": {"MemTotal": 127598412, "MemAvailable": 89585436, "Cached": 20411640, "SwapTotal": 16777212, "SwapFree": 16469096, "AnonPages": 6285980, "Slab": 821568}}
+{"time": 1796643705.1553812, "memory": {"MemTotal": 127598412, "MemAvailable": 89609752, "Cached": 20411644, "SwapTotal": 16777212, "SwapFree": 16469096, "AnonPages": 6247168, "Slab": 821584}}
+{"time": 1796643706.1563373, "memory": {"MemTotal": 127598412, "MemAvailable": 89608220, "Cached": 20411648, "SwapTotal": 16777212, "SwapFree": 16469096, "AnonPages": 6248244, "Slab": 821584}}

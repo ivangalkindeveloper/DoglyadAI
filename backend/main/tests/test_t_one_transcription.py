@@ -29,7 +29,7 @@ from app.service.speech.t_one_worker import TOneWorker
 
 _ROUTE = (
     "/v1/ultrasound/parse_audio?ultrasoundExaminationTypeId=echocardiography"
-    "&selectedNeuralModelId=google%2Fmedgemma-4b-it"
+    "&selectedNeuralModelId=google%2Fmedgemma-2-E4B-it"
 )
 
 
@@ -529,7 +529,7 @@ def test_audio_failure_stops_the_pipeline_without_extra_model_calls(
         ) as client:
             route = (
                 _ROUTE.replace(
-                    "google%2Fmedgemma-4b-it",
+                    "google%2Fmedgemma-2-E4B-it",
                     "missing",
                 )
                 if failure == "unknown_model"

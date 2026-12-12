@@ -65,7 +65,7 @@ def test_route_sends_selected_vocabulary_and_retains_corrected_value_with_verbat
     response = asyncio.run(
         handler(
             body=UltrasoundVoiceFormParseRequest(
-                selectedNeuralModelId="google/medgemma-4b-it",
+                selectedNeuralModelId="google/medgemma-2-E4B-it",
                 ultrasoundExaminationTypeId="bladder",
                 transcript=raw,
             ),

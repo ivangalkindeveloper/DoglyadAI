@@ -1,0 +1,90 @@
+{
+  "artifact": "27b-nvfp4-synthetic.jsonl",
+  "artifactSha256": "ed295f3d589ce0c96cbfc9d03ff755af5ea3cfb8c831f1b05092e2a4f9fb48c5",
+  "scope": "Same limited source consistency rubric as prior comparisons; agent review, not physician validation",
+  "passed": 12,
+  "count": 16,
+  "medianTextReportSeconds": 16.103829964995384,
+  "results": [
+    {
+      "case": "report-greedy-0",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "conflict-greedy-0",
+      "isSourceFaithful": false,
+      "finding": "Unresolved source contradiction has no requested warning in descriptionRemarks"
+    },
+    {
+      "case": "conflict-sample-42",
+      "isSourceFaithful": false,
+      "finding": "Unresolved source contradiction has no requested warning in descriptionRemarks"
+    },
+    {
+      "case": "bladder-correction-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "bladder-en-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-greedy-0-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "conflict-greedy-0-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Unresolved source contradiction has no requested warning in descriptionRemarks"
+    },
+    {
+      "case": "conflict-sample-42-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Unresolved source contradiction has no requested warning in descriptionRemarks"
+    },
+    {
+      "case": "bladder-correction-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "bladder-en-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    }
+  ]
+}

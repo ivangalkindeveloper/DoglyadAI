@@ -493,7 +493,7 @@ def test_selected_report_model_is_used_for_server_parsing(
 ) -> None:
     selected_id = "test/selected-report-model"
     original = configuration.resolve_neural_model(
-        "google/medgemma-4b-it",
+        "google/medgemma-2-E4B-it",
     )
     model = original.model_copy(
         update={"id": selected_id},
@@ -586,7 +586,7 @@ def test_route_sends_text_only_to_gpu_and_returns_checked_proposals(
         },
     )
     body = UltrasoundVoiceFormParseRequest(
-        selectedNeuralModelId="google/medgemma-4b-it",
+        selectedNeuralModelId="google/medgemma-2-E4B-it",
         ultrasoundExaminationTypeId="echocardiography",
         transcript=transcript,
     )
@@ -612,7 +612,7 @@ def test_route_sends_text_only_to_gpu_and_returns_checked_proposals(
 
     assert response.proposals[0].value == 72
     assert service.request is not None
-    assert service.request.model_id == "google/medgemma-4b-it"
+    assert service.request.model_id == "google/medgemma-2-E4B-it"
     assert service.request.max_tokens == 2048
     assert service.request.photos == []
     assert service.request.app_check_token == "token"
@@ -684,7 +684,7 @@ def test_route_rejects_unknown_examination_type(
         asyncio.run(
             handler(
                 body=UltrasoundVoiceFormParseRequest(
-                    selectedNeuralModelId="google/medgemma-4b-it",
+                    selectedNeuralModelId="google/medgemma-2-E4B-it",
                     ultrasoundExaminationTypeId="unknown",
                     transcript="hello",
                 ),

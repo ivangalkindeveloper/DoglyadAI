@@ -1,0 +1,6 @@
+{"model": "google/medgemma-2-E4B-it", "event": "candidate_started", "time": 1796596569.7260668}
+{"model": "google/medgemma-2-E4B-it", "event": "working_stack_restored"}
+{"model": "google/medgemma-2-E4B-it", "event": "candidate_completed", "time": 1796597683.2337768}
+{"model": "google/medgemma-2-26B-A4B-it", "event": "candidate_started", "time": 1796601646.404504}
+{"model": "google/medgemma-2-26B-A4B-it", "event": "working_stack_restored"}
+{"model": "google/medgemma-2-26B-A4B-it", "event": "candidate_completed", "time": 1796603108.067326}

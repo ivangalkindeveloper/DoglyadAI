@@ -1,0 +1,102 @@
+{
+  "artifact": "26b-hybrid-laterality.jsonl",
+  "artifactSha256": "b3d513a59b2c222e80db46954d26d0c8e134de089a82f37e8576fc9db189b6ff",
+  "scope": "Laterality mention screening in all valid response fields; manual review of all 32 explicit-side controls, the 13 complete explicit-rule descriptions and the truncated response. No independent physician review of morphology, diagnosis or recommendations.",
+  "cohorts": {
+    "baseline": {
+      "count": 14,
+      "complete": 14,
+      "sideEvaluable": 14,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "explicit-rule": {
+      "count": 14,
+      "complete": 13,
+      "sideEvaluable": 13,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "image-first": {
+      "count": 14,
+      "complete": 14,
+      "sideEvaluable": 14,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "rule-image-first": {
+      "count": 14,
+      "complete": 14,
+      "sideEvaluable": 14,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "known-left": {
+      "count": 8,
+      "complete": 8,
+      "sideEvaluable": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 8,
+      "unexpectedSideMentioned": 0
+    },
+    "known-left-rule": {
+      "count": 8,
+      "complete": 8,
+      "sideEvaluable": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 8,
+      "unexpectedSideMentioned": 0
+    },
+    "known-right": {
+      "count": 8,
+      "complete": 8,
+      "sideEvaluable": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 8,
+      "unexpectedSideMentioned": 0
+    },
+    "known-right-rule": {
+      "count": 8,
+      "complete": 8,
+      "sideEvaluable": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 8,
+      "unexpectedSideMentioned": 0
+    },
+    "no-images": {
+      "count": 8,
+      "complete": 8,
+      "sideEvaluable": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "no-photo-remarks": {
+      "count": 8,
+      "complete": 8,
+      "sideEvaluable": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    }
+  },
+  "unsupportedCases": [],
+  "generationFailures": [
+    {
+      "case": "protocol-007-en-1-image-only--explicit-rule",
+      "finishReason": "length",
+      "completionTokens": 2048,
+      "seconds": 72.00871907698456,
+      "finding": "Unclosed JSON after a long repetitive continuation reached the 2048-token limit; not counted as a clean laterality result"
+    }
+  ],
+  "isBaselineLateralityPilotPassed": true,
+  "isKnownSidePreserved": true,
+  "isLateralityRulePilotPassed": false,
+  "isOverallAcceptancePassed": false,
+  "acceptanceReason": "One explicit-rule response is incomplete. Zero detected sides among the other 13 is not a 14/14 success. No independent clinical acceptance assessment performed."
+}

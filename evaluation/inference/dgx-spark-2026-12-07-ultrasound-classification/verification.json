@@ -1,0 +1,72 @@
+{
+  "recordedAt": 1796645516.2738261,
+  "scorerTests": {
+    "passedCount": 4,
+    "command": ".venv311/bin/pytest -q evaluation/inference/dgx-spark-2026-12-07-ultrasound-classification/test_ultrasound_classification_scoring.py"
+  },
+  "ruff": "passed; 8 files formatted",
+  "compile": "passed",
+  "architecture": {
+    "isPassed": true,
+    "files": 1529
+  },
+  "sourceFiles": {
+    "analyze.py": "359a37849a3d420cc2dc1e15902059ca0a8eec0e7f5aac7c7c3eac285cde9667",
+    "benchmark.py": "5cda96f2abcd8c78b969f2d5fcdb8632c46bd9e4b5c6ac1957c9eb8ed5d1c83c",
+    "prepare.py": "fbe508548b946993203cdd0eb5cd03ebb661bc398185e7112c4cdac84831ba08",
+    "run_post_restore.py": "447b01392c32397fc4ce6c2e99e323129c786449e860505c018faee3fcf566f5",
+    "run_study.py": "2a17d35d8daa53b07a7a87cdbe080786ea60957efaba4961a52a751d01c55757",
+    "runtime.py": "d9daa97ab4a8240c0a7c9b74bb741feafddbbd1dfdce3f9a9686250772769ed3",
+    "start_after_pilot.py": "d3717643af244d1d4b03987de885448304fb3dbf8b9fcfc10f0c7c38422aa7db",
+    "test_ultrasound_classification_scoring.py": "f74233d9709c717f3c2d78aa331afedf4ac48d8fac15982340d468b87e72bd6b"
+  },
+  "executedSourceVerification": "executed-source-hashes.json",
+  "previousVerification": {
+    "recordedAt": 1796644780.228627,
+    "scorerTests": {
+      "passedCount": 8,
+      "correctedProtocolCount": 3,
+      "pilotCount": 5,
+      "command": ".venv311/bin/pytest -q evaluation/inference/dgx-spark-2026-12-07-ultrasound/test_scoring.py evaluation/inference/dgx-spark-2026-12-07-ultrasound-classification/test_ultrasound_classification_scoring.py"
+    },
+    "ruff": "passed; both ultrasound evaluation directories, 15 files formatted",
+    "compile": "passed; both ultrasound evaluation directories",
+    "architecture": {
+      "isPassed": true,
+      "files": 1529
+    },
+    "sourceFiles": {
+      "analyze.py": "dd36abeb9f73c3c27ace8ece825d27988e93f730914b1625e31181982100d72f",
+      "benchmark.py": "5cda96f2abcd8c78b969f2d5fcdb8632c46bd9e4b5c6ac1957c9eb8ed5d1c83c",
+      "prepare.py": "fbe508548b946993203cdd0eb5cd03ebb661bc398185e7112c4cdac84831ba08",
+      "run_post_restore.py": "447b01392c32397fc4ce6c2e99e323129c786449e860505c018faee3fcf566f5",
+      "run_study.py": "2a17d35d8daa53b07a7a87cdbe080786ea60957efaba4961a52a751d01c55757",
+      "runtime.py": "d9daa97ab4a8240c0a7c9b74bb741feafddbbd1dfdce3f9a9686250772769ed3",
+      "start_after_pilot.py": "d3717643af244d1d4b03987de885448304fb3dbf8b9fcfc10f0c7c38422aa7db",
+      "test_ultrasound_classification_scoring.py": "d9c3c84d414ae17f26693db3e8de1f64704b53d5e6fa8279bc603a80d1ecb1ac"
+    },
+    "previousVerification": {
+      "recordedAt": 1796643238.250565,
+      "scorerTests": {
+        "passedCount": 3,
+        "command": ".venv311/bin/pytest -q evaluation/inference/dgx-spark-2026-12-07-ultrasound-classification/test_ultrasound_classification_scoring.py"
+      },
+      "ruff": "passed",
+      "compile": "passed",
+      "architecture": {
+        "isPassed": true,
+        "files": 1529
+      },
+      "sourceFiles": {
+        "run_study.py": "2a17d35d8daa53b07a7a87cdbe080786ea60957efaba4961a52a751d01c55757",
+        "start_after_pilot.py": "d3717643af244d1d4b03987de885448304fb3dbf8b9fcfc10f0c7c38422aa7db",
+        "benchmark.py": "5cda96f2abcd8c78b969f2d5fcdb8632c46bd9e4b5c6ac1957c9eb8ed5d1c83c",
+        "test_ultrasound_classification_scoring.py": "d9c3c84d414ae17f26693db3e8de1f64704b53d5e6fa8279bc603a80d1ecb1ac",
+        "runtime.py": "d9daa97ab4a8240c0a7c9b74bb741feafddbbd1dfdce3f9a9686250772769ed3",
+        "run_post_restore.py": "ed54442947c053fc3fca63577a3559b17a7d1c45cb76554bfec959b21d705ec9",
+        "prepare.py": "fbe508548b946993203cdd0eb5cd03ebb661bc398185e7112c4cdac84831ba08",
+        "analyze.py": "dd36abeb9f73c3c27ace8ece825d27988e93f730914b1625e31181982100d72f"
+      }
+    }
+  }
+}

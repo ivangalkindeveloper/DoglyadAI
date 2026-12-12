@@ -33,7 +33,7 @@ from app.model.api_error_response import ApiErrorResponse
 
 _PATH = "/v1/ultrasound/parse_transcript"
 _BODY = {
-    "selectedNeuralModelId": "google/medgemma-4b-it",
+    "selectedNeuralModelId": "google/medgemma-2-E4B-it",
     "ultrasoundExaminationTypeId": "bladder",
     "transcript": "Synthetic findings",
 }

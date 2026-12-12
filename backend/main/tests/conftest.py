@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from dataclasses import replace
 
 os.environ.setdefault(
     "ENVIRONMENT",
@@ -15,6 +16,8 @@ from app.core.application.main_container import MainContainer
 from app.core.configuration.configuration import Configuration
 from app.core.configuration.configuration_loader import ConfigurationLoader
 from app.core.configuration.variables import Variables
+from app.model.subscription_mode import SubscriptionMode
+from app.model.subscription_mode_type import SubscriptionModeType
 from app.service.configuration.configuration_response_service import ConfigurationResponseService
 from app.service.dictation.transcript_parsing_service import TranscriptParsingService
 from app.service.email.report_email_service import ReportEmailService
@@ -34,9 +37,23 @@ def variables() -> Variables:
 def configuration(
     variables: Variables,
 ) -> Configuration:
-    return ConfigurationLoader(
+    configuration = ConfigurationLoader(
         variables.configuration_directory,
     ).load()
+    subscription_mode = SubscriptionMode(
+        type=SubscriptionModeType.STANDARD,
+    )
+    return replace(
+        configuration,
+        application={
+            **configuration.application,
+            "subscriptionMode": subscription_mode.model_dump(
+                mode="json",
+                exclude_none=True,
+            ),
+        },
+        subscription_mode=subscription_mode,
+    )
 
 
 @pytest.fixture
@@ -97,7 +114,7 @@ def report_jobs(
         spec=ReportGenerationStore,
     )
     store.create.return_value = UltrasoundReportGenerationResponse(
-        modelId="google/medgemma-4b-it",
+        modelId="google/medgemma-2-E4B-it",
         generationId=uuid4(),
         status=UltrasoundReportGenerationStatus.QUEUED,
         sequence=0,

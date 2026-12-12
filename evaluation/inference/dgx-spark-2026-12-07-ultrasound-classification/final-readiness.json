@@ -1,0 +1,59 @@
+{
+  "verifiedAt": 1796646351.336412,
+  "unit": "active",
+  "unitEnabled": "enabled",
+  "containers": [
+    {
+      "name": "doglyad-dgx-vllm_medgemma_27b-1",
+      "status": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0
+    },
+    {
+      "name": "doglyad-dgx-vllm_hulu_med_32b-1",
+      "status": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0
+    },
+    {
+      "name": "doglyad-dgx-vllm_hulu_med_7b-1",
+      "status": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0
+    },
+    {
+      "name": "doglyad-dgx-vllm_medgemma_4b-1",
+      "status": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0
+    },
+    {
+      "name": "doglyad-dgx-backend_inference-1",
+      "status": "running",
+      "health": null,
+      "isOomKilled": false,
+      "restarts": 0
+    }
+  ],
+  "temporaryContainers": [],
+  "unauthenticatedApiStatus": 401,
+  "isProfileUnchanged": true,
+  "oomCount": 0,
+  "oomBefore": 0,
+  "memoryAvailableGiB": 18.470809936523438,
+  "swapUsedGiB": 0.31229400634765625,
+  "observer": {
+    "pid": 2923489,
+    "output": "/opt/doglyad/inference/diagnostics/memory-20261207-after-ultrasound-classification-verified-24h.jsonl",
+    "started": 1796646284.8927307,
+    "duration": 86400,
+    "isAlive": true,
+    "samples": 2,
+    "firstSample": 1796646284.9245827,
+    "lastSample": 1796646344.9439712
+  }
+}

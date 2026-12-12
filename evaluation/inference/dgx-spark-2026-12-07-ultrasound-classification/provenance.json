@@ -1,0 +1,50 @@
+{
+  "name": "BrEaST / Breast-Lesions-USG",
+  "version": "Dec-15-2023",
+  "license": "CC BY 4.0",
+  "doi": "https://doi.org/10.7937/9WKK-Q141",
+  "paper": "https://doi.org/10.1038/s41597-024-02984-z",
+  "authors": "Pawlowska, Cwierz-Pienkowska, Domalik, Jagus, Kasprzak, Matkowski, Fura, Nowicki, Zolek (2024)",
+  "primary": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
+  "mirror": "https://www.kaggle.com/datasets/rabeasaleh2/breast-lesions-usg/versions/1",
+  "download": "https://www.kaggle.com/api/v1/datasets/download/rabeasaleh2/breast-lesions-usg",
+  "archiveSha256": "5ae656af4b77b2e5f2220525f513a24b206181a23d2e41970782bb1e063772fb",
+  "clinicalTableSha256": "89a8874496a6f1f93960390b963f7369b90f7e72ee08a738f2d17e37f5eff8bf",
+  "authorViewer": "https://best.ippt.pan.pl/datasets/breast/",
+  "authorScript": "https://best.ippt.pan.pl/datasets/breast/js/app.ef09a84b.js",
+  "authorScriptSha256": "6cd36db345ec2cc1e3d8dd39f40713122ad1718fdf951aca2a63b0af7c0d73a8",
+  "authorComparison": {
+    "caseCount": 256,
+    "fields": [
+      "Image_filename",
+      "Classification",
+      "Shape",
+      "Margin",
+      "Echogenicity",
+      "Posterior_features",
+      "BIRADS"
+    ],
+    "differences": [],
+    "literalDifferenceCounts": {
+      "Margin": 67,
+      "Image_filename": 45
+    },
+    "normalization": "Compare filename stems because viewer uses JPEG for some cases; normalize spaces around ampersands in margin labels. Classification and other evaluated descriptors compared verbatim. This is a label comparison, not a byte identity claim for author images."
+  },
+  "classCounts": {
+    "benign": 154,
+    "malignant": 98,
+    "normal": 4
+  },
+  "preprocessing": "Original PNG bytes, no crop, resize, mask overlay or augmentation. Engine-specific image processors remain unchanged.",
+  "sampling": "All 256 cases, one image per patient. Multi-image subsets selected by SHA256 of a fixed prefix and original CaseID, stratified 1:1, before inference.",
+  "labelSeparation": "Only payload is sent to engines. Ground truth, source IDs, BI-RADS and masks remain outside payload. Image bytes use data URLs with no original filenames.",
+  "casesSha256": "6fb09ac50135356f24a475973272a18737ff464869a6d34675579cbfa9e650c2",
+  "datasetSha256": "fafd174fc3a4a8c637ee132b4855b181fbe482d6c41ab1a286299d1da2624613",
+  "caseCount": 264,
+  "frozenAt": 1796642098.023273,
+  "protocol": "Image-first, classification only, all four permitted labels explicitly defined. All 256 cases retained. Same fixed eight multi-image requests. No descriptor or localization task, no prohibition on pathology inference. Same prompt and settings for all four models.",
+  "pilot": "../dgx-spark-2026-12-07-ultrasound/protocol-review.json",
+  "pilotUse": "The earlier multi-field protocol was interrupted after a potentially conflicting instruction was identified. Its scores are exploratory and are not pooled with this classification comparison.",
+  "visualBudget": "Both MedGemma 2 snapshots already configure max_soft_tokens and default_output_length as 1120. Existing MedGemma engines keep their deployed processors."
+}

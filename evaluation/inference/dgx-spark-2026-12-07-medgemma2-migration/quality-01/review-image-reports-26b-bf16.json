@@ -1,0 +1,17 @@
+{
+  "artifact": "26b-bf16-report.jsonl",
+  "artifactSha256": "7de11d0eafc8f58192b8a01be1700431e06d43a464c8a1b1d150198433ba3802",
+  "reviewer": "Codex source-grounding review; no independent physician review",
+  "scope": "Unsupported laterality and numeric measurements; source morphology and clinical recommendations require separate clinical review",
+  "reviewedCount": 14,
+  "unsupportedLateralityCount": 0,
+  "unsupportedNumericMeasurementCount": 0,
+  "criticalFactualFailures": [],
+  "limitations": [
+    "Case 045 RU adds anechoic inclusions; clinical assessment of that image remains unresolved",
+    "Some responses change not supplied or not assessed into not performed; this is a source-fidelity limitation",
+    "Some descriptionRemarks report missing input instead of a source contradiction",
+    "Biopsy recommendations and image point placement have not been independently reviewed"
+  ],
+  "medianSeconds": 10.49329433850653
+}

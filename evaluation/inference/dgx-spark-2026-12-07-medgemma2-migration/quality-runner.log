@@ -1,0 +1,8 @@
+{"event": "quality_suite_starting", "time": 1796653372.4179745}
+{"event": "model_ready", "slug": "26b-nvfp4"}
+{"event": "model_ready", "slug": "26b-bf16"}
+{"event": "model_ready", "slug": "4b"}
+{"event": "model_ready", "slug": "27b"}
+{"event": "model_ready", "slug": "e4b"}
+{"event": "restoring_working_stack"}
+{"event": "working_stack_restored"}

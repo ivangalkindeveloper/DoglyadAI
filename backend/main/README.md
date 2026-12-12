@@ -46,6 +46,26 @@ To use local fixture generation:
 
 Startup logs contain `Model service type: mock` and `Mock model service configured; GPU inference is not used`.
 
+## Local logs
+
+`app.local_main` writes logs to the console and to
+`backend/main/logs/local/backend.log` by default. This applies to all four Local
+profiles, including Cold, and to direct launcher runs. The file contains application
+and report-worker messages, API errors, and Uvicorn access and lifecycle messages.
+It appends across restarts; a Cold database reset does not clear these logs.
+
+Files rotate daily at midnight UTC as `backend.log.YYYY-MM-DD`. `LOG_DIR` overrides
+the directory; `LOG_RETENTION_DAYS` controls the number of daily archives retained
+(365 by default). The default directory is ignored by Git. Request bodies, tokens
+and payment-provider response bodies are not added to these logs.
+
+Read recent messages or follow new ones from the repository root:
+
+```sh
+tail -n 100 backend/main/logs/local/backend.log
+tail -f backend/main/logs/local/backend.log
+```
+
 ## What is mocked
 
 `NeuralModelServiceFactory.create()` creates one `MockNeuralModelService` at startup. Both generation routes keep their normal prompts, schemas, validation and response models. The internal `NeuralModelServiceRequest` identifies the operation and resolved language; this metadata is not added to the GPU HTTP request or client API.

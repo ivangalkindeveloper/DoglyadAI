@@ -44,7 +44,7 @@ class InferenceProfileTests(unittest.TestCase):
             return render.main()
 
     def test_each_profile_exposes_only_its_own_models_and_private_engines(self) -> None:
-        for name, count in [("dgx-spark", 5), ("medgemma-4b-amd64", 1)]:
+        for name, count in [("dgx-spark", 4), ("medgemma-4b-amd64", 1)]:
             profile = HostProfile.load(DIRECTORY / f"profiles/{name}.json")
             document = compose_document(profile)
             backend = document["services"]["backend_inference"]
@@ -76,7 +76,18 @@ class InferenceProfileTests(unittest.TestCase):
             lambda p: p["models"][0].update(service="bad;cmd"),
             lambda p: p["models"][0].update(modelId="${HF_TOKEN}"),
             lambda p: p["models"][0].update(gpuMemoryUtilization=1.1),
+            lambda p: p["models"][0].update(mmProcessorCacheGb=-1),
+            lambda p: p["models"][0].update(mmProcessorCacheGb=True),
+            lambda p: p["models"][0].update(mmProcessorCacheGb=float("nan")),
+            lambda p: p["models"][0].update(mmProcessorCacheGb=float("inf")),
+            lambda p: p.update(maxRestartAttempts=0),
+            lambda p: p.update(maxRestartAttempts=True),
+            lambda p: p.update(maxRestartAttempts=1.5),
+            lambda p: p.update(isPageCacheReclaimEnabled="true"),
             lambda p: p["models"][0].update(maxModelLen=True),
+            lambda p: p["models"][0].update(maxAudio=-1),
+            lambda p: p["models"][0].update(maxVideos=True),
+            lambda p: p["models"][0].update(maxAudio=0.5),
             lambda p: p["models"][0].update(tensorParallelSize=2),
             lambda p: p["models"][0].update(gpuDeviceIds=["0", "0"]),
             lambda p: p["models"][0].update(isEager="true"),
@@ -102,8 +113,62 @@ class InferenceProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             HostProfile.load(path)
 
+    def test_dgx_bounds_cache_concurrency_and_failure_restarts(self) -> None:
+        document = compose_document(self.profile)
+        self.assertEqual(
+            self.profile.server_config["generation"]["max_concurrent_requests"], 2
+        )
+        for service in [*self.profile.models.values(), "backend_inference"]:
+            self.assertEqual(document["services"][service]["restart"], "on-failure:3")
+        for service in self.profile.models.values():
+            command = document["services"][service]["command"]
+            self.assertEqual(
+                command[command.index("--mm-processor-cache-gb") + 1], "0.5"
+            )
+            self.assertEqual(command[command.index("--max-num-seqs") + 1], "2")
+        other = HostProfile.load(DIRECTORY / "profiles/medgemma-4b-amd64.json")
+        previous = compose_document(other)
+        for service in [*other.models.values(), "backend_inference"]:
+            self.assertEqual(previous["services"][service]["restart"], "unless-stopped")
+        for service in other.models.values():
+            self.assertNotIn(
+                "--mm-processor-cache-gb", previous["services"][service]["command"]
+            )
+
+    def test_e4b_disables_unused_modalities_and_thinking(self) -> None:
+        model = next(
+            item
+            for item in self.profile.data["models"]
+            if item["modelId"] == "google/medgemma-2-E4B-it"
+        )
+        command = compose_document(self.profile)["services"][model["service"]][
+            "command"
+        ]
+        self.assertEqual(
+            json.loads(command[command.index("--limit-mm-per-prompt") + 1]),
+            {"image": 6, "video": 0, "audio": 0},
+        )
+        self.assertEqual(
+            json.loads(command[command.index("--default-chat-template-kwargs") + 1]),
+            {"enable_thinking": False},
+        )
+        self.assertEqual(
+            command[command.index("--kv-cache-memory-bytes") + 1], str(2 * 1024**3)
+        )
+        self.assertEqual(self.profile.data["models"][0]["modelId"], model["modelId"])
+        self.assertEqual(
+            self.profile.data["models"][-1]["modelId"], "google/medgemma-27b-it"
+        )
+
+    def test_processor_cache_can_be_disabled_explicitly(self) -> None:
+        data = copy.deepcopy(self.profile.data)
+        data["models"][0]["mmProcessorCacheGb"] = 0
+        document = compose_document(HostProfile(data, self.profile.server_config))
+        command = document["services"][data["models"][0]["service"]]["command"]
+        self.assertEqual(command[command.index("--mm-processor-cache-gb") + 1], "0")
+
     def test_local_checkpoint_is_read_only_and_preserves_served_model_id(self) -> None:
-        model = self.profile.data["models"][0]
+        model = self.profile.data["models"][-1]
         engine = compose_document(self.profile)["services"][model["service"]]
         self.assertEqual(
             engine["command"][:3], ["/model", "--served-model-name", model["modelId"]]
@@ -120,11 +185,11 @@ class InferenceProfileTests(unittest.TestCase):
             engine["volumes"],
         )
         remote = copy.deepcopy(self.profile.data)
-        del remote["models"][0]["weightsDirectory"]
-        remote["models"][0]["revision"] = "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+        del remote["models"][-1]["weightsDirectory"]
+        remote["models"][-1]["revision"] = "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
         previous = compose_document(HostProfile(remote, self.profile.server_config))
         current = compose_document(self.profile)
-        for service in ("vllm_medgemma_4b", "vllm_medgemma_15_4b", "backend_inference"):
+        for service in ("vllm_medgemma_2_e4b", "backend_inference"):
             self.assertEqual(
                 current["services"][service], previous["services"][service]
             )
@@ -141,11 +206,11 @@ class InferenceProfileTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 data = copy.deepcopy(self.profile.data)
-                data["models"][0]["weightsDirectory"] = path
+                data["models"][-1]["weightsDirectory"] = path
                 with self.assertRaises(ValueError):
                     HostProfile(data, self.profile.server_config)
         data = copy.deepcopy(self.profile.data)
-        data["models"][0]["revision"] = "a" * 40
+        data["models"][-1]["revision"] = "a" * 40
         with self.assertRaises(ValueError):
             HostProfile(data, self.profile.server_config)
 
@@ -194,10 +259,11 @@ class InferenceProfileTests(unittest.TestCase):
                     "--trust-remote-code",
                     document["services"][settings["service"]]["command"],
                 )
-                self.assertNotIn(
-                    "--default-chat-template-kwargs",
-                    document["services"][settings["service"]]["command"],
-                )
+                if "chatTemplateKwargs" not in settings:
+                    self.assertNotIn(
+                        "--default-chat-template-kwargs",
+                        document["services"][settings["service"]]["command"],
+                    )
         data = copy.deepcopy(self.profile.data)
         next(
             model for model in data["models"] if model["service"] == "vllm_hulu_med_32b"
@@ -427,6 +493,7 @@ class InferenceProfileTests(unittest.TestCase):
                 sys, "argv", ["start", *(["--restart"] if is_restart else [])]
             ),
             patch.object(start.platform, "machine", return_value="aarch64"),
+            patch.object(start.os, "geteuid", return_value=0),
             patch.object(start.subprocess, "run", side_effect=execute),
         ):
             if failed_engine:
@@ -444,6 +511,12 @@ class InferenceProfileTests(unittest.TestCase):
             [*self.profile.models.values(), "backend_inference"],
         )
         self.assertTrue(all("--wait" in call for call in starts[:-1]))
+        for call in starts[:-1]:
+            position = calls.index(call)
+            self.assertEqual(
+                calls[position - 2 : position],
+                [["sync"], ["sysctl", "-w", "vm.drop_caches=3"]],
+            )
         stop = next(call for call in calls if "stop" in call)
         self.assertEqual(
             stop[-(len(self.profile.models) + 1) :],
@@ -451,15 +524,23 @@ class InferenceProfileTests(unittest.TestCase):
         )
 
     def test_failed_engine_stops_sequence_before_next_engine_and_api(self) -> None:
-        calls = self.start(failed_engine="vllm_medgemma_4b")
+        calls = self.start(failed_engine="vllm_medgemma_2_e4b")
+        services = list(self.profile.models.values())
         self.assertEqual(
             [call[-1] for call in calls if "up" in call],
-            ["vllm_medgemma_27b", "vllm_medgemma_4b"],
+            services[: services.index("vllm_medgemma_2_e4b") + 1],
         )
 
     def test_startup_guards_fail_before_any_container_mutation(self) -> None:
         self.render()
-        for condition in ["architecture", "binding", "image", "project", "retired"]:
+        for condition in [
+            "architecture",
+            "binding",
+            "image",
+            "project",
+            "retired",
+            "privileges",
+        ]:
             with self.subTest(condition=condition):
                 document = {
                     "name": "another-project"
@@ -495,6 +576,11 @@ class InferenceProfileTests(unittest.TestCase):
 
                 with (
                     patch.object(start, "__file__", str(self.output / "start.py")),
+                    patch.object(
+                        start.os,
+                        "geteuid",
+                        return_value=1000 if condition == "privileges" else 0,
+                    ),
                     patch.object(sys, "argv", ["start", "--restart"]),
                     patch.object(
                         start.platform,

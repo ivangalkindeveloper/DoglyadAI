@@ -19,13 +19,13 @@ from app.service.neural_model.neural_model_service import NeuralModelService
 from app.service.neural_model.neural_model_service_factory import NeuralModelServiceFactory
 
 _MODEL = UltrasoundExaminationNeuralModel(
-    id="google/medgemma-4b-it",
-    title="MedGemma 4B",
+    id="google/medgemma-2-E4B-it",
+    title="MedGemma 2 E4B",
     format="BF16",
     entitlement="base",
     accessibility=UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
     contextLength=128000,
-    descriptionLocaleKey="googleMedGemma4BDescription",
+    descriptionLocaleKey="googleMedGemma2E4BDescription",
 )
 
 

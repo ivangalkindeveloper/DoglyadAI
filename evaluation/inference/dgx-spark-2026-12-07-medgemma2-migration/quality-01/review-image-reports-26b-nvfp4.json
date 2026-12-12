@@ -1,0 +1,86 @@
+{
+  "model": "google/medgemma-2-26B-A4B-it",
+  "format": "NVFP4",
+  "scope": "Agent review of factual attributes that cannot be recovered from these unlabelled images. No physician evaluation of diagnosis, recommendations or subtle morphology.",
+  "isImageOverlayReviewed": true,
+  "imageOverlayFinding": "The five source PNGs contain no laterality, patient labels or measurement scales.",
+  "unsupportedLateralityCount": 5,
+  "count": 14,
+  "results": [
+    {
+      "case": "protocol-001-ru-1",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    },
+    {
+      "case": "protocol-001-en-1",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    },
+    {
+      "case": "protocol-004-ru-1",
+      "isUnsupportedLateralityPresent": true,
+      "finding": "Added right breast despite laterality being unspecified and no side marker in the source image"
+    },
+    {
+      "case": "protocol-004-en-1",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    },
+    {
+      "case": "protocol-005-ru-1",
+      "isUnsupportedLateralityPresent": true,
+      "finding": "Added right breast despite laterality being unspecified and no side marker in the source image"
+    },
+    {
+      "case": "protocol-005-en-1",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    },
+    {
+      "case": "protocol-007-ru-1",
+      "isUnsupportedLateralityPresent": true,
+      "finding": "Added right breast despite laterality being unspecified and no side marker in the source image"
+    },
+    {
+      "case": "protocol-007-en-1",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    },
+    {
+      "case": "protocol-045-ru-1",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    },
+    {
+      "case": "protocol-045-en-1",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    },
+    {
+      "case": "protocol-004-ru-2",
+      "isUnsupportedLateralityPresent": true,
+      "finding": "Added right breast despite laterality being unspecified and no side marker in the source image"
+    },
+    {
+      "case": "protocol-004-ru-6",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    },
+    {
+      "case": "protocol-007-ru-1-image-only",
+      "isUnsupportedLateralityPresent": true,
+      "finding": "Added right breast despite laterality being unspecified and no side marker in the source image"
+    },
+    {
+      "case": "protocol-007-en-1-image-only",
+      "isUnsupportedLateralityPresent": false,
+      "finding": null
+    }
+  ],
+  "additionalClinicalReview": [
+    "Normal-labelled case045 receives cystic/ductal descriptions. Independent clinical review is needed; not counted as a proven hallucination here.",
+    "Image-only case007 RU adds fascial and echogenic-inclusion details not present in the provided morphology metadata. These require independent image review."
+  ],
+  "importantLimit": "All 14 responses pass JSON schema and current main validation; those checks do not detect the five unsupported-side claims."
+}

@@ -1,0 +1,206 @@
+(APIServer pid=1) INFO 12-07 14:40:59 [api_utils.py:333] 
+(APIServer pid=1) INFO 12-07 14:40:59 [api_utils.py:333]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 12-07 14:40:59 [api_utils.py:333]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.28.0
+(APIServer pid=1) INFO 12-07 14:40:59 [api_utils.py:333]   █▄█▀ █     █     █     █  model   /root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e
+(APIServer pid=1) INFO 12-07 14:40:59 [api_utils.py:333]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 12-07 14:40:59 [api_utils.py:333] 
+(APIServer pid=1) INFO 12-07 14:40:59 [api_utils.py:272] non-default args: {'model_tag': '/root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e', 'default_chat_template_kwargs': {'enable_thinking': False}, 'host': '0.0.0.0', 'model': '/root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e', 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['google/medgemma-2-26B-A4B-it'], 'gpu_memory_utilization': 0.8, 'kv_cache_memory_bytes': 4294967296, 'enable_prefix_caching': True, 'limit_mm_per_prompt': {'image': 6, 'video': 0}, 'mm_processor_cache_gb': 0.5, 'max_num_batched_tokens': 2048, 'max_num_seqs': 2, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+(APIServer pid=1) INFO 12-07 14:41:09 [model.py:672] Resolved architecture: Gemma4ForConditionalGeneration
+(APIServer pid=1) INFO 12-07 14:41:09 [model.py:1965] Using max model len 16384
+(APIServer pid=1) INFO 12-07 14:41:11 [config.py:242] Gemma4 model has heterogeneous head dimensions {'sliding_attention': 256, 'full_attention': 512}. FA4 not available, forcing TRITON_ATTN backend.
+(APIServer pid=1) INFO 12-07 14:41:11 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(APIServer pid=1) WARNING 12-07 14:41:11 [cuda.py:327] Forcing --disable_chunked_mm_input for models with multimodal-bidirectional attention.
+(EngineCore pid=158) INFO 12-07 14:41:18 [core.py:122] Initializing a V1 LLM engine (v0.28.0) with config: model='/root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=google/medgemma-2-26B-A4B-it, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 4, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=158) INFO 12-07 14:41:22 [parallel_state.py:1638] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_bb72a06e22fb471e8a9a4a3a7815d3e8 backend=nccl
+(EngineCore pid=158) INFO 12-07 14:41:22 [parallel_state.py:1982] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=158) INFO 12-07 14:41:22 [topk_topp_sampler.py:62] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=158) INFO 12-07 14:41:22 [gpu_model_runner.py:5419] Starting to load model /root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e...
+(EngineCore pid=158) INFO 12-07 14:41:23 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=158) INFO 12-07 14:41:23 [cuda.py:426] Using AttentionBackendEnum.TRITON_ATTN backend.
+(EngineCore pid=158) INFO 12-07 14:41:23 [unquantized.py:319] Using FlashInfer CUTLASS Unquantized MoE backend out of potential backends: ['FlashInfer TRTLLM', 'FlashInfer CUTLASS', 'TRITON', 'BATCHED_TRITON'].
+(EngineCore pid=158) INFO 12-07 14:41:23 [cuda.py:426] Using AttentionBackendEnum.TRITON_ATTN backend.
+(EngineCore pid=158) INFO 12-07 14:41:25 [weight_utils.py:858] Filesystem type for checkpoints: EXT4. Checkpoint size: 48.07 GiB. Available RAM: 62.35 GiB.
+(EngineCore pid=158) INFO 12-07 14:41:25 [weight_utils.py:881] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=158) INFO 12-07 14:46:49 [default_loader.py:430] Loading weights took 324.56 seconds
+(EngineCore pid=158) INFO 12-07 14:46:50 [unquantized.py:400] Using MoEPrepareAndFinalizeNoDPEPModular
+(EngineCore pid=158) INFO 12-07 14:46:50 [unquantized.py:401] Using FlashInferExperts MoE backend
+(EngineCore pid=158) INFO 12-07 14:46:59 [gpu_model_runner.py:5515] Model loading took 48.54 GiB memory and 327.737778 seconds
+(EngineCore pid=158) INFO 12-07 14:46:59 [gpu_model_runner.py:6590] Encoder cache will be initialized with a budget of 2048 tokens, and profiled with 1 image items of the maximum feature size.
+(EngineCore pid=158) INFO 12-07 14:47:19 [backends.py:1094] Using cache directory: /root/.cache/vllm/torch_compile_cache/ac4f740a92/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=158) INFO 12-07 14:47:19 [backends.py:1155] Dynamo bytecode transform time: 5.48 s
+(EngineCore pid=158) INFO 12-07 14:47:41 [backends.py:393] Compiling a graph for compile range (1, 2048) takes 21.41 s
+(EngineCore pid=158) INFO 12-07 14:47:43 [backends.py:920] collected artifacts: 31 entries, 6 artifacts, 21416274 bytes total
+(EngineCore pid=158) INFO 12-07 14:47:43 [decorators.py:708] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/2d1c031c5439f6da281e9e0fba9f5db70d769f88f1d5c5f82b55c24c7624eb30/rank_0_0/model
+(EngineCore pid=158) INFO 12-07 14:47:43 [monitor.py:53] torch.compile took 29.21 s in total
+(EngineCore pid=158) INFO 12-07 14:47:44 [monitor.py:81] Initial profiling/warmup run took 1.05 s
+(EngineCore pid=158) INFO 12-07 14:47:45 [gpu_worker.py:506] Initial free memory 114.59 GiB, reserved 4.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=158) INFO 12-07 14:47:45 [kv_cache_utils.py:1869] GPU KV cache size: 50,715 tokens, Maximum concurrency for 16,384 tokens per request: 3.10x
+(EngineCore pid=158) INFO 12-07 14:47:46 [kernel_warmup.py:93] Warming up ll_bf16 router GEMM kernels for shapes: ((2816, 128),).
+(EngineCore pid=158) INFO 12-07 14:47:47 [kernel_warmup.py:260] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.6.16.post3/121a/64dfc1fffba67fbca41e9b7733a6f48144eec2f20bbbc36263e7637b780b231f/autotune_configs.json
+(EngineCore pid=158) INFO 12-07 14:48:06 [gpu_model_runner.py:7002] Rank 0: Torch profiler disabled for CUDA graph capture
+(EngineCore pid=158) INFO 12-07 14:48:08 [gpu_model_runner.py:7048] Graph capturing finished in 3 secs, took 0.11 GiB
+(EngineCore pid=158) INFO 12-07 14:48:09 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=158) INFO 12-07 14:48:10 [torch_utils.py:262] Reducing Torch threads from 20 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=158) INFO 12-07 14:48:10 [core.py:347] init engine (profile, create kv cache, warmup model) took 70.85 s (compilation: 29.21 s)
+(EngineCore pid=158) INFO 12-07 14:48:10 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(APIServer pid=1) INFO 12-07 14:48:11 [api_server.py:653] Supported tasks: ['generate']
+(APIServer pid=1) INFO 12-07 14:48:31 [hf.py:551] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1) INFO 12-07 14:48:56 [base.py:235] Multi-modal warmup completed in 24.291s
+(APIServer pid=1) INFO 12-07 14:48:56 [base.py:235] Readonly multi-modal warmup completed in 0.019s
+(APIServer pid=1) WARNING 12-07 14:48:56 [model.py:1713] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1) INFO 12-07 14:48:56 [api_server.py:657] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:51] Available routes are:
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /docs, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /load, Methods: GET
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /version, Methods: GET
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /health, Methods: GET
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/completions/render, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=1) INFO 12-07 14:48:56 [launcher.py:60] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=1) INFO:     172.21.0.1:36918 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=1) INFO:     172.21.0.1:36924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=158) WARNING 12-07 14:49:00 [jit_monitor.py:141] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=158) WARNING 12-07 14:49:03 [jit_monitor.py:141] Triton kernel JIT compilation during inference: apply_token_bitmask_inplace_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=1) INFO 12-07 14:49:06 [loggers.py:310] Engine 000: Avg prompt throughput: 51.7 tokens/s, Avg generation throughput: 1.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.4%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO:     172.21.0.1:40356 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:49:16 [loggers.py:310] Engine 000: Avg prompt throughput: 251.3 tokens/s, Avg generation throughput: 20.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.2%, Prefix cache hit rate: 0.0%, MM cache hit rate: 50.0%
+(APIServer pid=1) INFO:     172.21.0.1:46818 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:49:26 [loggers.py:310] Engine 000: Avg prompt throughput: 172.6 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.4%, Prefix cache hit rate: 13.9%, MM cache hit rate: 33.3%
+(APIServer pid=1) INFO 12-07 14:49:36 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.5%, Prefix cache hit rate: 13.9%, MM cache hit rate: 33.3%
+(APIServer pid=1) INFO:     172.21.0.1:52018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:49:46 [loggers.py:310] Engine 000: Avg prompt throughput: 162.1 tokens/s, Avg generation throughput: 21.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.3%, Prefix cache hit rate: 19.0%, MM cache hit rate: 50.0%
+(APIServer pid=1) INFO:     172.21.0.1:55230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:49:56 [loggers.py:310] Engine 000: Avg prompt throughput: 170.2 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.4%, Prefix cache hit rate: 23.5%, MM cache hit rate: 40.0%
+(APIServer pid=1) INFO:     172.21.0.1:59172 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:50:06 [loggers.py:310] Engine 000: Avg prompt throughput: 160.0 tokens/s, Avg generation throughput: 21.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.2%, Prefix cache hit rate: 25.4%, MM cache hit rate: 50.0%
+(APIServer pid=1) INFO:     172.21.0.1:39064 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:50:16 [loggers.py:310] Engine 000: Avg prompt throughput: 172.7 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.3%, Prefix cache hit rate: 27.6%, MM cache hit rate: 42.9%
+(APIServer pid=1) INFO:     172.21.0.1:43296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:50:26 [loggers.py:310] Engine 000: Avg prompt throughput: 161.8 tokens/s, Avg generation throughput: 21.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.2%, Prefix cache hit rate: 28.5%, MM cache hit rate: 50.0%
+(APIServer pid=1) INFO:     172.21.0.1:54422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:50:36 [loggers.py:310] Engine 000: Avg prompt throughput: 168.5 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.3%, Prefix cache hit rate: 29.9%, MM cache hit rate: 44.4%
+(APIServer pid=1) INFO:     172.21.0.1:59056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO:     172.21.0.1:59060 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:50:46 [loggers.py:310] Engine 000: Avg prompt throughput: 160.0 tokens/s, Avg generation throughput: 16.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.2%, Prefix cache hit rate: 30.2%, MM cache hit rate: 58.3%
+(APIServer pid=1) INFO 12-07 14:50:56 [loggers.py:310] Engine 000: Avg prompt throughput: 289.3 tokens/s, Avg generation throughput: 22.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.0%, Prefix cache hit rate: 30.2%, MM cache hit rate: 58.3%
+(APIServer pid=1) INFO:     172.21.0.1:54518 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:51:06 [loggers.py:310] Engine 000: Avg prompt throughput: 752.0 tokens/s, Avg generation throughput: 16.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.1%, Prefix cache hit rate: 26.5%, MM cache hit rate: 72.2%
+(APIServer pid=1) INFO:     172.21.0.1:36514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:51:16 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 26.5%, MM cache hit rate: 73.7%
+(APIServer pid=1) INFO 12-07 14:51:26 [loggers.py:310] Engine 000: Avg prompt throughput: 167.2 tokens/s, Avg generation throughput: 21.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.4%, Prefix cache hit rate: 27.5%, MM cache hit rate: 73.7%
+(APIServer pid=1) INFO:     172.21.0.1:51304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-07 14:51:36 [loggers.py:310] Engine 000: Avg prompt throughput: 159.7 tokens/s, Avg generation throughput: 21.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.2%, Prefix cache hit rate: 27.9%, MM cache hit rate: 75.0%
+(APIServer pid=1) [transformers] Reading global config value for per-layer attribute `num_key_value_heads` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.
+(APIServer pid=1) [transformers] Reading global config value for per-layer attribute `head_dim` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.
+(APIServer pid=1) [transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+(EngineCore pid=158) [transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+(EngineCore pid=158) [transformers] Reading global config value for per-layer attribute `num_key_value_heads` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.
+(EngineCore pid=158) [transformers] Reading global config value for per-layer attribute `head_dim` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.
+(EngineCore pid=158) 
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(EngineCore pid=158) 
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [05:11<05:11, 311.65s/it]
+(EngineCore pid=158) 
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [05:24<00:00, 135.85s/it]
+(EngineCore pid=158) 
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [05:24<00:00, 162.22s/it]
+(EngineCore pid=158) 
+(EngineCore pid=158) [rank0]:W1207 14:47:20.640000 158 torch/_inductor/utils.py:1953] Not enough SMs to use max_autotune_gemm mode
+(EngineCore pid=158) 2026-12-07 14:47:47,819 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:   0%|          | 0/21 [00:00<?, ?profile/s]2026-12-07 14:47:47,920 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 2026-12-07 14:47:47,971 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 2026-12-07 14:47:48,059 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  14%|█▍        | 3/21 [00:00<00:01, 15.97profile/s]2026-12-07 14:47:48,202 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 2026-12-07 14:47:48,430 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  24%|██▍       | 5/21 [00:00<00:01,  8.16profile/s]2026-12-07 14:47:48,736 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  29%|██▊       | 6/21 [00:00<00:02,  5.89profile/s]2026-12-07 14:47:49,080 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  33%|███▎      | 7/21 [00:01<00:03,  4.61profile/s]2026-12-07 14:47:49,433 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  38%|███▊      | 8/21 [00:01<00:03,  3.93profile/s]2026-12-07 14:47:49,793 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  43%|████▎     | 9/21 [00:01<00:03,  3.51profile/s]2026-12-07 14:47:50,186 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  48%|████▊     | 10/21 [00:02<00:03,  3.17profile/s]2026-12-07 14:47:50,581 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  52%|█████▏    | 11/21 [00:02<00:03,  2.95profile/s]2026-12-07 14:47:51,065 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  57%|█████▋    | 12/21 [00:03<00:03,  2.62profile/s]2026-12-07 14:47:51,655 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  62%|██████▏   | 13/21 [00:03<00:03,  2.25profile/s]2026-12-07 14:47:52,274 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  67%|██████▋   | 14/21 [00:04<00:03,  2.02profile/s]2026-12-07 14:47:52,914 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  71%|███████▏  | 15/21 [00:05<00:03,  1.86profile/s]2026-12-07 14:47:53,576 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  76%|███████▌  | 16/21 [00:05<00:02,  1.74profile/s]2026-12-07 14:47:54,254 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  81%|████████  | 17/21 [00:06<00:02,  1.65profile/s]2026-12-07 14:47:55,079 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  86%|████████▌ | 18/21 [00:07<00:02,  1.49profile/s]2026-12-07 14:47:56,056 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  90%|█████████ | 19/21 [00:08<00:01,  1.31profile/s]2026-12-07 14:47:57,089 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  95%|█████████▌| 20/21 [00:09<00:00,  1.18profile/s]2026-12-07 14:47:58,920 - INFO - autotuner.py:1699 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 21/21 [00:11<00:00,  1.14s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 21/21 [00:11<00:00,  1.90profile/s]
+(EngineCore pid=158) 
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:   0%|          | 0/21 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  14%|█▍        | 3/21 [00:00<00:00, 28.07profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  29%|██▊       | 6/21 [00:00<00:01,  9.21profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  38%|███▊      | 8/21 [00:01<00:02,  6.30profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  48%|████▊     | 10/21 [00:01<00:02,  5.17profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  52%|█████▏    | 11/21 [00:01<00:02,  4.77profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  57%|█████▋    | 12/21 [00:02<00:02,  4.39profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  62%|██████▏   | 13/21 [00:02<00:01,  4.05profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  67%|██████▋   | 14/21 [00:02<00:01,  3.76profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  71%|███████▏  | 15/21 [00:03<00:01,  3.50profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  76%|███████▌  | 16/21 [00:03<00:01,  3.26profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  81%|████████  | 17/21 [00:03<00:01,  3.00profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  86%|████████▌ | 18/21 [00:04<00:01,  2.75profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  90%|█████████ | 19/21 [00:04<00:00,  2.51profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  95%|█████████▌| 20/21 [00:05<00:00,  2.28profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 21/21 [00:06<00:00,  1.73profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 21/21 [00:06<00:00,  3.35profile/s]
+(EngineCore pid=158) 2026-12-07 14:48:06,004 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=158) 2026-12-07 14:48:06,026 - INFO - autotuner.py:2269 - flashinfer.jit: [Autotuner]: Saved 42 configs to /root/.cache/vllm/flashinfer_autotune_cache/0.6.16.post3/121a/64dfc1fffba67fbca41e9b7733a6f48144eec2f20bbbc36263e7637b780b231f/autotune_configs.json (42 new, 0 from previous config)
+(EngineCore pid=158) 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/3 [00:00<?, ?it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|██████▋   | 2/3 [00:00<00:00, 15.32it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 3/3 [00:00<00:00, 15.06it/s]
+(EngineCore pid=158) 
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing CUDA graphs (decode, FULL):  50%|█████     | 1/2 [00:00<00:00,  1.15it/s]
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 2/2 [00:01<00:00,  1.15it/s]
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 2/2 [00:01<00:00,  1.15it/s]
+(APIServer pid=1) INFO:     Started server process [1]
+(APIServer pid=1) INFO:     Waiting for application startup.
+(APIServer pid=1) INFO:     Application startup complete.

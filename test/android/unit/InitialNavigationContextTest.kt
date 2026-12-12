@@ -42,7 +42,9 @@ class InitialNavigationContextTest constructor() {
         acceptedDate: String?,
         count: Int,
         subscriptionMode: SubscriptionMode =
-            config.subscriptionMode,
+            SubscriptionMode(
+                SubscriptionMode.Mode.standard,
+            ),
     ): ScreenType =
         Coordinator.initialRoute(
                 InitialNavigationContext(

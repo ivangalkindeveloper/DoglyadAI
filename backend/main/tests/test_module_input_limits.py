@@ -234,7 +234,7 @@ def test_dictation_limit_comes_from_its_module_before_model_execution(
         asyncio.run(
             service.parse(
                 UltrasoundVoiceFormParseRequest(
-                    selectedNeuralModelId="google/medgemma-4b-it",
+                    selectedNeuralModelId="google/medgemma-2-E4B-it",
                     ultrasoundExaminationTypeId="bladder",
                     transcript="Text",
                 ),

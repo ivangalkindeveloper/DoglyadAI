@@ -48,7 +48,7 @@ tags:
     direction: DOWN
     centerElement: true
 - tapOn: ^Осталось запросов:$
-- tapOn: ^Google MedGemma 4B$
+- tapOn: ^Google MedGemma 2 E4B$
 - runFlow:
     file: ../../../maestro/support/controlled-generation.yaml
     env:
@@ -103,11 +103,11 @@ tags:
     index: 0
 - scrollUntilVisible:
     element:
-      id: reportDetail.copy.google/medgemma-4b-it
+      id: reportDetail.copy.google/medgemma-2-E4B-it
     direction: DOWN
     centerElement: true
 - tapOn:
-    id: reportDetail.copy.google/medgemma-4b-it
+    id: reportDetail.copy.google/medgemma-2-E4B-it
     waitToSettleTimeoutMs: 100
 - assertVisible:
     id: message.success
@@ -117,11 +117,11 @@ tags:
 - assertVisible: ^Протокол$
 - scrollUntilVisible:
     element:
-      id: reportDetail.copy.google/medgemma-4b-it
+      id: reportDetail.copy.google/medgemma-2-E4B-it
     direction: DOWN
     centerElement: true
 - tapOn:
-    id: reportDetail.copy.google/medgemma-4b-it
+    id: reportDetail.copy.google/medgemma-2-E4B-it
     waitToSettleTimeoutMs: 100
 - assertVisible:
     id: message.success

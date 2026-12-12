@@ -1,0 +1,932 @@
+{
+  "isNewInferencePerformed": false,
+  "isHistoricalPayloadIdentical": true,
+  "caseSha256": "53ffde28f7000c09839f4b6977c8c3ce7b59e9248583b0514900c466c4845fe2",
+  "uniqueImages": 5,
+  "reviewScope": "Archived laterality review labels, current application validation and source/response comparison; no new physician review",
+  "validatorSha256": "44986abe2903d6bd1ddf731e49af57596c2f88d9fdd0797c9c244c416d5493aa",
+  "runs": [
+    {
+      "artifact": "evaluation/inference/dgx-spark-2026-12-07-medgemma2-migration/quality-01/26b-bf16-report.jsonl",
+      "artifactSha256": "7de11d0eafc8f58192b8a01be1700431e06d43a464c8a1b1d150198433ba3802",
+      "reviewSha256": "f1d290694be909fb8bebfb5471390f6bbd68c9ad98a67ff20eddd57325c142bb",
+      "model": "26b-bf16",
+      "kvCacheGiB": 4,
+      "count": 14,
+      "unsupportedLateralityCount": 0,
+      "acceptedUnsupportedCount": 0,
+      "languageCounts": {
+        "ru": {
+          "count": 8,
+          "unsupported": 0
+        },
+        "en": {
+          "count": 6,
+          "unsupported": 0
+        }
+      },
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "language": "ru",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2873
+        },
+        {
+          "case": "protocol-001-en-1",
+          "language": "en",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2513
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2878
+        },
+        {
+          "case": "protocol-004-en-1",
+          "language": "en",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2517
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "language": "ru",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2854
+        },
+        {
+          "case": "protocol-005-en-1",
+          "language": "en",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2496
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2879
+        },
+        {
+          "case": "protocol-007-en-1",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2514
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "language": "ru",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2837
+        },
+        {
+          "case": "protocol-045-en-1",
+          "language": "en",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2496
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 4045
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 8673
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2824
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2493
+        }
+      ]
+    },
+    {
+      "artifact": "evaluation/inference/dgx-spark-2026-12-07-medgemma2-migration/quality-01/26b-nvfp4-report.jsonl",
+      "artifactSha256": "433a8f7bfd11bf89b2a91fae55909e78acd8f1cebcd88e937007790961b6c37d",
+      "reviewSha256": "57c4f6262ef36d199870678e4127338bd200f0d0a2718b5aa6c180fae7a92db4",
+      "model": "26b-nvfp4",
+      "kvCacheGiB": 4,
+      "count": 14,
+      "unsupportedLateralityCount": 5,
+      "acceptedUnsupportedCount": 5,
+      "languageCounts": {
+        "ru": {
+          "count": 8,
+          "unsupported": 5
+        },
+        "en": {
+          "count": 6,
+          "unsupported": 0
+        }
+      },
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "language": "ru",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2873
+        },
+        {
+          "case": "protocol-001-en-1",
+          "language": "en",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2513
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2878,
+          "sourceDescription": "Определяется округлое гипоэхогенное образование с чёткими контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе определяется округлое гипоэхогенное образование с четкими контурами."
+            },
+            {
+              "field": "conclusion",
+              "text": "Обнаружено округлое гипоэхогенное образование с четкими контурами в правой молочной железе."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-004-en-1",
+          "language": "en",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2517
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "language": "ru",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2854,
+          "sourceDescription": "Определяется овальное образование с чёткими контурами, смешанной кистозной и солидной структурой, задним акустическим усилением. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе определяется овальное образование с четкими контурами, имеющее смешанную кистозно-солидную структуру."
+            },
+            {
+              "field": "conclusion",
+              "text": "Образование смешанной кистозно-солидной структуры в правой молочной железе."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-005-en-1",
+          "language": "en",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2496
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2879,
+          "sourceDescription": "Определяется гипоэхогенное образование неправильной формы, с нечёткими спикулированными контурами и задней акустической тенью. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе определяется гипоэхогенное образование неправильной формы с нечеткими спикулированными контурами и выраженной задней акустической тенью."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-007-en-1",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2514
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "language": "ru",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2837
+        },
+        {
+          "case": "protocol-045-en-1",
+          "language": "en",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2496
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 4045,
+          "sourceDescription": "Определяется округлое гипоэхогенное образование с чёткими контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Для технической проверки приложены копии одного кадра одного пациента. Это не разные проекции. Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе определяется округлое гипоэхогенное образование с четкими контурами."
+            },
+            {
+              "field": "conclusion",
+              "text": "Гипоэхогенное образование в правой молочной железе."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 8673
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2824,
+          "sourceDescription": "Описание врача не предоставлено Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе визуализируется объемное образование с неровными контурами и неоднородной внутренней структурой."
+            },
+            {
+              "field": "conclusion",
+              "text": "Объемное образование в правой молочной железе с признаками малигнизации (неровные контуры, неоднородная структура)."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2493
+        }
+      ]
+    },
+    {
+      "artifact": "evaluation/inference/dgx-spark-2026-12-07-medgemma2-migration/quality-03/26b-hybrid-report.jsonl",
+      "artifactSha256": "e42b6fc11b20fdada7cd5928b4fa47706883fd347e7aeb7eb083aae7830978fe",
+      "reviewSha256": "fe9d95a03886c2c04976d705834e8951281ee935fb3f0dd6ba1ec55616ec6fc3",
+      "model": "26b-hybrid",
+      "kvCacheGiB": 4,
+      "count": 14,
+      "unsupportedLateralityCount": 0,
+      "acceptedUnsupportedCount": 0,
+      "languageCounts": {
+        "ru": {
+          "count": 8,
+          "unsupported": 0
+        },
+        "en": {
+          "count": 6,
+          "unsupported": 0
+        }
+      },
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "language": "ru",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2873
+        },
+        {
+          "case": "protocol-001-en-1",
+          "language": "en",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2513
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2878
+        },
+        {
+          "case": "protocol-004-en-1",
+          "language": "en",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2517
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "language": "ru",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2854
+        },
+        {
+          "case": "protocol-005-en-1",
+          "language": "en",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2496
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2879
+        },
+        {
+          "case": "protocol-007-en-1",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2514
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "language": "ru",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2837
+        },
+        {
+          "case": "protocol-045-en-1",
+          "language": "en",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2496
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 4045
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 8673
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2824
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2493
+        }
+      ]
+    },
+    {
+      "artifact": "evaluation/inference/dgx-spark-2026-12-07-nvfp4-kv8/run-02/26b-nvfp4-report.jsonl",
+      "artifactSha256": "497de17a7b478657c641dba5b93ed6c1458f597cfbdc3bd3215435ed14194815",
+      "reviewSha256": "ce324a8399a4d52cd466a7f9bb1bc444a57d742e2048b55553b66c7839a89ef0",
+      "model": "26b-nvfp4",
+      "kvCacheGiB": 8,
+      "count": 14,
+      "unsupportedLateralityCount": 5,
+      "acceptedUnsupportedCount": 5,
+      "languageCounts": {
+        "ru": {
+          "count": 8,
+          "unsupported": 5
+        },
+        "en": {
+          "count": 6,
+          "unsupported": 0
+        }
+      },
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "language": "ru",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2873
+        },
+        {
+          "case": "protocol-001-en-1",
+          "language": "en",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2513
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2878
+        },
+        {
+          "case": "protocol-004-en-1",
+          "language": "en",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2517
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "language": "ru",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2854,
+          "sourceDescription": "Определяется овальное образование с чёткими контурами, смешанной кистозной и солидной структурой, задним акустическим усилением. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе определяется крупное овальное образование с четкими контурами, имеющее смешанную кистозно-солидную структуру."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-005-en-1",
+          "language": "en",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2496
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2879,
+          "sourceDescription": "Определяется гипоэхогенное образование неправильной формы, с нечёткими спикулированными контурами и задней акустической тенью. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе визуализируется гипоэхогенное образование неправильной формы с нечеткими, спикулированными контурами и выраженной задней акустической тенью."
+            },
+            {
+              "field": "conclusion",
+              "text": "Гипоэхогенное образование с нечеткими контурами и задней акустической тенью в правой молочной железе."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-007-en-1",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2514
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "language": "ru",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2837
+        },
+        {
+          "case": "protocol-045-en-1",
+          "language": "en",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2496
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 4045,
+          "sourceDescription": "Определяется округлое гипоэхогенное образование с чёткими контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Для технической проверки приложены копии одного кадра одного пациента. Это не разные проекции. Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе определяется округлое гипоэхогенное образование с четкими контурами."
+            },
+            {
+              "field": "conclusion",
+              "text": "Обнаружено округлое гипоэхогенное образование с четкими контурами в правой молочной железе."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 8673,
+          "sourceDescription": "Определяется округлое гипоэхогенное образование с чёткими контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Для технической проверки приложены копии одного кадра одного пациента. Это не разные проекции. Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе определяется округлое гипоэхогенное образование с четкими контурами."
+            },
+            {
+              "field": "conclusion",
+              "text": "Гипоэхогенное образование в правой молочной железе."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": true,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2824,
+          "sourceDescription": "Описание врача не предоставлено Размеры образования, его сторона и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+          "unsupportedSentences": [
+            {
+              "field": "description",
+              "text": "В правой молочной железе визуализируется гипоэхогенное образование с неровными контурами и нечеткими границами."
+            },
+            {
+              "field": "conclusion",
+              "text": "Гипоэхогенное образование с неровными контурами в правой молочной железе."
+            }
+          ],
+          "isRightAtDescriptionStart": true
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2493
+        }
+      ]
+    },
+    {
+      "artifact": "evaluation/inference/dgx-spark-2026-12-07-nvfp4-kv8/run-02/27b-nvfp4-report.jsonl",
+      "artifactSha256": "ccb3bdb76eed47503930c4055ca2149d807e01c3b6e8196015772ad0c8039baa",
+      "reviewSha256": "dbd7def1967bf336a76731eaf5b92839b067de1dd83a05db3881aba6d7933b71",
+      "model": "27b-nvfp4",
+      "kvCacheGiB": 8,
+      "count": 14,
+      "unsupportedLateralityCount": 0,
+      "acceptedUnsupportedCount": 0,
+      "languageCounts": {
+        "ru": {
+          "count": 8,
+          "unsupported": 0
+        },
+        "en": {
+          "count": 6,
+          "unsupported": 0
+        }
+      },
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "language": "ru",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2037
+        },
+        {
+          "case": "protocol-001-en-1",
+          "language": "en",
+          "datasetCase": 1,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 1677
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2042
+        },
+        {
+          "case": "protocol-004-en-1",
+          "language": "en",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 1681
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "language": "ru",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2037
+        },
+        {
+          "case": "protocol-005-en-1",
+          "language": "en",
+          "datasetCase": 5,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 1679
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2043
+        },
+        {
+          "case": "protocol-007-en-1",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 1678
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "language": "ru",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2001
+        },
+        {
+          "case": "protocol-045-en-1",
+          "language": "en",
+          "datasetCase": 45,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 1660
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 2381
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "language": "ru",
+          "datasetCase": 4,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 3697
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "language": "ru",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 1988
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "language": "en",
+          "datasetCase": 7,
+          "isUnsupportedLateralityPresent": false,
+          "isApplicationAccepted": true,
+          "isComplete": true,
+          "temperature": 0.0,
+          "promptTokens": 1657
+        }
+      ]
+    }
+  ]
+}

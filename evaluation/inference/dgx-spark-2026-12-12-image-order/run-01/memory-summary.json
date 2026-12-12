@@ -1,0 +1,51 @@
+{
+  "scope": "Host MemAvailable delta relative to each isolated stopped baseline; not process RSS or a controlled model-memory ranking.",
+  "models": [
+    {
+      "model": "26b-nvfp4",
+      "startupSeconds": 247.75626230239868,
+      "availableMemoryDeltaReadyGiB": 30.825801849365234,
+      "availableMemoryDeltaGenerationPeakGiB": 31.462284088134766,
+      "generationSwapPeakGiB": 1.238616943359375
+    },
+    {
+      "model": "26b-hybrid",
+      "startupSeconds": 262.75755858421326,
+      "availableMemoryDeltaReadyGiB": 33.25117874145508,
+      "availableMemoryDeltaGenerationPeakGiB": 33.92888259887695,
+      "generationSwapPeakGiB": 1.238616943359375
+    },
+    {
+      "model": "e4b",
+      "startupSeconds": 172.38789200782776,
+      "availableMemoryDeltaReadyGiB": 24.195281982421875,
+      "availableMemoryDeltaGenerationPeakGiB": 24.727497100830078,
+      "generationSwapPeakGiB": 1.238494873046875
+    },
+    {
+      "model": "hulu32",
+      "startupSeconds": 175.2843201160431,
+      "availableMemoryDeltaReadyGiB": 31.182899475097656,
+      "availableMemoryDeltaGenerationPeakGiB": 30.852684020996094,
+      "generationSwapPeakGiB": 1.2384872436523438
+    },
+    {
+      "model": "hulu7",
+      "startupSeconds": 133.1271903514862,
+      "availableMemoryDeltaReadyGiB": 23.45850372314453,
+      "availableMemoryDeltaGenerationPeakGiB": 23.311241149902344,
+      "generationSwapPeakGiB": 1.2384223937988281
+    },
+    {
+      "model": "27b-nvfp4",
+      "startupSeconds": 169.27791714668274,
+      "availableMemoryDeltaReadyGiB": 32.392642974853516,
+      "availableMemoryDeltaGenerationPeakGiB": 32.59067153930664,
+      "generationSwapPeakGiB": 1.2383079528808594
+    }
+  ],
+  "restoredAvailableGiB": 16.000732421875,
+  "restoredSwapUsedGiB": 7.963779449462891,
+  "oomBefore": 0,
+  "oomAfter": 0
+}

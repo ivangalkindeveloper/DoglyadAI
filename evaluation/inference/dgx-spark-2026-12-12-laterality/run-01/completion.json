@@ -1,0 +1,23 @@
+{
+  "isExecutionComplete": true,
+  "scoredRequestCount": 208,
+  "completeResponseCount": 207,
+  "failedResponseCount": 1,
+  "isInfrastructureRestored": true,
+  "isWorkingConfigurationUnchanged": true,
+  "isCandidateDeployed": false,
+  "isPromptDeployed": false,
+  "isOomObserved": false,
+  "warmupRequestCount": 2,
+  "restorationSmokeRequestCount": 4,
+  "uniqueImages": 5,
+  "isIndependentClinicalValidationPerformed": false,
+  "isUnseenHoldoutPerformed": false,
+  "sourceFiles": {
+    "analyze.py": "a9e17cb16d863175c1e3d0f2326cf71c197adcc1406499f166ffb06d51ef0230",
+    "run_study.py": "3fd5ec8d40455fc4b5e391d4e53ad5214752f94fdc9f9fc29870281c00c90d56",
+    "verify_restoration.py": "940e620cbfb131d7d465af381dfabc7852141d10fee41e7777bfcf1b18702a49",
+    "plan.json": "c4216252a9298d242c6917c8d81ba030066222544ea1e6ac3e5a43a13f5ca820",
+    "laterality-cases.json": "c24a8916e97959f59f3cf809942d14c6c691bda70345516fcf522adf1e5874a9"
+  }
+}

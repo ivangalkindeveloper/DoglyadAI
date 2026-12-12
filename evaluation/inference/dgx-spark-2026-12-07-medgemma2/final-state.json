@@ -1,0 +1,65 @@
+{
+  "verifiedAt": "2026-12-07T00:25:19.232378+00:00",
+  "unit": "active",
+  "unitEnablement": "enabled",
+  "apiStatusWithoutAppCheck": 401,
+  "containers": [
+    {
+      "name": "doglyad-dgx-vllm_medgemma_27b-1",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "isRunning": true,
+      "isOOMKilled": false,
+      "health": "healthy",
+      "restarts": 0
+    },
+    {
+      "name": "doglyad-dgx-vllm_hulu_med_32b-1",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "isRunning": true,
+      "isOOMKilled": false,
+      "health": "healthy",
+      "restarts": 0
+    },
+    {
+      "name": "doglyad-dgx-vllm_hulu_med_7b-1",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "isRunning": true,
+      "isOOMKilled": false,
+      "health": "healthy",
+      "restarts": 0
+    },
+    {
+      "name": "doglyad-dgx-vllm_medgemma_4b-1",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "isRunning": true,
+      "isOOMKilled": false,
+      "health": "healthy",
+      "restarts": 0
+    },
+    {
+      "name": "doglyad-dgx-backend_inference-1",
+      "image": "sha256:8336b2ecc28a2e16735439d632397a702989a0f4c3c278d30308e675332f4d4a",
+      "isRunning": true,
+      "isOOMKilled": false,
+      "health": null,
+      "restarts": 0
+    }
+  ],
+  "removedTemporaryContainers": [
+    "doglyad-bench-medgemma2-e4b",
+    "doglyad-bench-medgemma2-e4b-ngram",
+    "doglyad-bench-medgemma2-26b",
+    "doglyad-medgemma2-download"
+  ],
+  "memoryKiB": {
+    "MemTotal": 127598412,
+    "MemAvailable": 19710552,
+    "Cached": 11121888,
+    "SwapTotal": 16777212,
+    "SwapFree": 16462912,
+    "AnonPages": 16426228
+  },
+  "kernelOOMCount": 0,
+  "profileCanonicalSha256": "921969d3a2bd8ea94279594190514e06f593f495580b187217c84f0b1a19de5e",
+  "serverCanonicalSha256": "b48216e16919c0b4b3d1b5847aee47f011ad24b561bc64448563af7bde4fd0a0"
+}

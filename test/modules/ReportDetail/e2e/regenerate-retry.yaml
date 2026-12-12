@@ -81,7 +81,7 @@ tags:
     direction: DOWN
     centerElement: true
 - tapOn: ^Осталось запросов:$
-- tapOn: ^Google MedGemma 1\.5 4B$
+- tapOn: ^Hulu-Med 7B$
 - scrollUntilVisible:
     element:
       text: ^Повторить генерацию$
@@ -105,11 +105,11 @@ tags:
 - assertNotVisible: {id: reportDetail.share}
 - scrollUntilVisible:
     element:
-      id: reportDetail.copy.google/medgemma-4b-it
+      id: reportDetail.copy.google/medgemma-2-E4B-it
     direction: DOWN
     centerElement: true
 - tapOn:
-    id: reportDetail.copy.google/medgemma-4b-it
+    id: reportDetail.copy.google/medgemma-2-E4B-it
     waitToSettleTimeoutMs: 100
 - assertVisible:
     id: message.success

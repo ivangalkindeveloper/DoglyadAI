@@ -4,7 +4,7 @@ export const pricingPlans = [
     "requestCountPerDay": 15,
     "features": [],
     "models": [
-      "google/medgemma-4b-it",
+      "google/medgemma-2-E4B-it",
       "ZJU-AI4H/Hulu-Med-7B"
     ],
     "products": [
@@ -79,8 +79,7 @@ export const pricingPlans = [
       "settingsAI"
     ],
     "models": [
-      "google/medgemma-4b-it",
-      "google/medgemma-1.5-4b-it",
+      "google/medgemma-2-E4B-it",
       "google/medgemma-27b-it",
       "ZJU-AI4H/Hulu-Med-7B",
       "ZJU-AI4H/Hulu-Med-32B"

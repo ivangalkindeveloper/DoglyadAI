@@ -1,0 +1,27 @@
+{"event": "shard_written", "file": "model-00001-of-00005.safetensors"}
+{"event": "shard_written", "file": "model-00002-of-00005.safetensors"}
+{"event": "shard_written", "file": "model-00003-of-00005.safetensors"}
+{"event": "shard_written", "file": "model-00004-of-00005.safetensors"}
+{"event": "shard_written", "file": "model-00005-of-00005.safetensors"}
+{"event": "complete", "restoredModules": 205, "tensorBytes": 20258755740}
+{
+  "source": "/root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e",
+  "export": "/study/nvfp4-experts-bf16-dense",
+  "originalTensorCount": 1013,
+  "exportedTensorCount": 47034,
+  "quantizedModuleCount": 11520,
+  "missing": [],
+  "changed": [],
+  "isUnquantizedPreserved": true,
+  "quantizationScope": "experts",
+  "expectedLanguageLinearModules": 11520,
+  "isQuantizationInventoryExpected": true,
+  "parentComparison": {
+    "compared": 46080,
+    "changed": [],
+    "isExact": true,
+    "parentTensorDigest": "b96fe583f350117ca7592648709f363e77588adf065372ec958915c2bb7c7a10",
+    "exportTensorDigest": "b96fe583f350117ca7592648709f363e77588adf065372ec958915c2bb7c7a10"
+  },
+  "isProcessorPreserved": true
+}

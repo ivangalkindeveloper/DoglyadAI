@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 import hashlib
-import io
-import sys
 import importlib.util
+import io
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path

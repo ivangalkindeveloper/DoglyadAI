@@ -30,10 +30,10 @@ tags: [e2e, Scan, SelectTemplate, SettingsAI, SelectNeuralModel]
     direction: DOWN
     centerElement: true
 - tapOn: '^Осталось запросов:$'
-- tapOn: ^Google MedGemma 4B$
+- tapOn: ^Google MedGemma 2 E4B$
 - tapOn: '^Осталось запросов:$'
-- tapOn: '^Google MedGemma 1\.5 4B$'
-- assertVisible: '^Google MedGemma 1\.5 4B$'
+- tapOn: '^Hulu-Med 7B$'
+- assertVisible: '^Hulu-Med 7B$'
 - scrollUntilVisible:
     element: {text: '^Температура:$'}
     direction: DOWN

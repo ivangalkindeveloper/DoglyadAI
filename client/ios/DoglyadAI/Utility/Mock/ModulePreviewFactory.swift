@@ -11,7 +11,7 @@
             $0.id == "thyroidGland"
         }!
         static let neuralModel = development.neuralModels.first {
-            $0.id == "google/medgemma-4b-it"
+            $0.id == "google/medgemma-2-E4B-it"
         }!
         static let readyMadeTemplates = development.readyMadeTemplates
         static let readyMadeTemplate = readyMadeTemplates.first {

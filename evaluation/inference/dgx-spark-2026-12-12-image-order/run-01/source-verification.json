@@ -1,0 +1,45 @@
+{
+  "isPromptRegenerationVerified": true,
+  "isFrozenInputUnchanged": true,
+  "isApplicationSourceUnchanged": true,
+  "isExecutedSourceVerified": true,
+  "inputChecks": {
+    "analyze.py": true,
+    "application-source-hashes.json": true,
+    "benchmark.py": true,
+    "dataset.json": true,
+    "export-audit-hybrid-vllm.json": true,
+    "export-audit.json": true,
+    "images/case053.png": true,
+    "images/case075.png": true,
+    "images/case119.png": true,
+    "images/case123.png": true,
+    "images/case134.png": true,
+    "images/case209.png": true,
+    "images/case213.png": true,
+    "images/case245.png": true,
+    "order-cases.json": true,
+    "plan.json": true,
+    "prepare_cases.py": true,
+    "run_study.py": true,
+    "runtime.py": true,
+    "verify_restoration.py": true
+  },
+  "applicationSourceChecks": {
+    "backend/inference/app/service/vllm_service.py": true,
+    "backend/main/app/prompt/__init__.py": true,
+    "backend/main/app/prompt/prompt_factory.py": true,
+    "backend/main/app/service/report/report_generation_service.py": true,
+    "backend/main/app/service/report/report_validator.py": true,
+    "backend/main/config/development/en/l10n_ultrasound_examination_contextual_strings.json": true,
+    "backend/main/config/development/ru/l10n_ultrasound_examination_contextual_strings.json": true
+  },
+  "executedSourceChecks": {
+    "runtime.py": true,
+    "run_study.py": true,
+    "benchmark.py": true,
+    "verify_restoration.py": true,
+    "analyze.py": true,
+    "prepare_cases.py": true
+  }
+}

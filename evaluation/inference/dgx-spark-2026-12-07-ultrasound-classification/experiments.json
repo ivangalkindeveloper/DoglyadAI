@@ -1,0 +1,44 @@
+{
+  "frozenAt": 1796643150.348702,
+  "secondarySuites": [
+    {
+      "id": "sanity",
+      "cases": "cases-sanity.json",
+      "sha256": "35f592ac91646b754ebe23f0bbe33f3248594a8cd27c0e4a59cc9ffd884b67aa",
+      "models": [
+        "google/medgemma-4b-it",
+        "google/medgemma-27b-it",
+        "google/medgemma-2-E4B-it",
+        "google/medgemma-2-26B-A4B-it"
+      ]
+    },
+    {
+      "id": "counterfactual",
+      "cases": "cases-counterfactual.json",
+      "sha256": "2166c2bd20737682ce084a80b5042df2bc90517f9da32a0f8c9b6655c8e0aa73",
+      "models": [
+        "google/medgemma-2-E4B-it",
+        "google/medgemma-2-26B-A4B-it"
+      ]
+    },
+    {
+      "id": "unconstrained",
+      "cases": "cases-unconstrained.json",
+      "sha256": "73f227362c14d6d3920594ad0cbdc8d3dbf15789198458bc8db276b5649e24c6",
+      "models": [
+        "google/medgemma-2-26B-A4B-it"
+      ]
+    }
+  ],
+  "purpose": "Post hoc image-input sanity controls after the completed 4B classification suite predicted normal for most lesion images. Two fixed real images and an existing red synthetic fixture. These do not modify or select classification cases and are not diagnostic-accuracy evidence. 4B controls run after restoration because its primary worker has exited.",
+  "redImageSha256": "c7de464a287f4ab7bf8f88825844ff2bac5a0c30d1530966429813c1239977ed",
+  "negativeControls": {
+    "frozenAt": 1796643862.127348,
+    "purpose": "Preserve original positive sanity controls and add blue with red-first enum and nonmedical red image with ultrasound-first enum to detect first-choice/default-answer behavior. Both older models run these after restoration.",
+    "blueImageSha256": "08e617ea6c4d2adfce5afda5afb79aef897edcaa19e64408f5199fac36331ddb"
+  },
+  "unconstrainedControls": {
+    "frozenAt": 1796644982.584291,
+    "purpose": "Post hoc paired engine diagnostic using the two preselected ultrasound sanity images. Same primary image, prompt and sampling, with only response_format removed. Only 26B-A4B is still scheduled to run; these two probes are not part of model ranking or clinical accuracy. No primary cases or parameters change."
+  }
+}

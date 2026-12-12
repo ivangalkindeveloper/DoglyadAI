@@ -1,0 +1,20 @@
+{
+  "checked": 1796653253.462922,
+  "development": {
+    "publicSsh": "connect_timeout",
+    "tailscaleOnline": false
+  },
+  "production": {
+    "publicSsh": "connect_timeout",
+    "tailscaleOnline": false
+  },
+  "localMainListener8000": false,
+  "localEndpointModelKeys": [
+    "google/medgemma-4b-it",
+    "google/medgemma-27b-it",
+    "ZJU-AI4H/Hulu-Med-7B",
+    "ZJU-AI4H/Hulu-Med-32B"
+  ],
+  "localTailscale": "Not enabled; user previously requested disabled",
+  "scope": "Read-only topology check. No main deployment or endpoint change."
+}

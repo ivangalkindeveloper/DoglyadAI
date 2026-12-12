@@ -1,0 +1,19 @@
+[Unit]
+Description=Doglyad sequential inference startup
+Requires=docker.service tailscaled.service
+After=network-online.target docker.service tailscaled.service
+Wants=network-online.target
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/doglyad/inference
+ExecStartPre=/usr/bin/timeout 180 /bin/bash -c 'until /usr/sbin/ip -4 -o addr show dev tailscale0 2>/dev/null | /usr/bin/grep -q " inet "; do /bin/sleep 2; done'
+ExecStart=/bin/bash /opt/doglyad/inference/start.sh
+ExecStop=/usr/bin/docker compose --env-file /opt/doglyad/inference/.env -f /opt/doglyad/inference/docker-compose.yml stop --timeout 60
+TimeoutStartSec=3h
+TimeoutStopSec=180
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+{"event": "model_ready", "slug": "26b-nvfp4"}
+{"event": "suite_complete", "slug": "26b-nvfp4", "suite": "order"}
+{"event": "model_ready", "slug": "26b-hybrid"}
+{"event": "suite_complete", "slug": "26b-hybrid", "suite": "order"}
+{"event": "model_ready", "slug": "e4b"}
+{"event": "suite_complete", "slug": "e4b", "suite": "order"}
+{"event": "model_ready", "slug": "hulu32"}
+{"event": "suite_complete", "slug": "hulu32", "suite": "order"}
+{"event": "model_ready", "slug": "hulu7"}
+{"event": "suite_complete", "slug": "hulu7", "suite": "order"}
+{"event": "model_ready", "slug": "27b-nvfp4"}
+{"event": "suite_complete", "slug": "27b-nvfp4", "suite": "order"}
+{"event": "restoring_working_stack"}
+{"event": "working_stack_restored"}

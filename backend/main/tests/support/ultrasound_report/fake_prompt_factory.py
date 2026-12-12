@@ -21,7 +21,7 @@ class FakePromptFactory:
         is_description_remarks: bool,
         structured_output: str,
     ) -> str:
-        assert settings.selectedNeuralModelId == "google/medgemma-4b-it"
+        assert settings.selectedNeuralModelId == "google/medgemma-2-E4B-it"
         assert is_recommendations_included is True
         assert is_photo_remarks is False
         assert is_description_remarks is True

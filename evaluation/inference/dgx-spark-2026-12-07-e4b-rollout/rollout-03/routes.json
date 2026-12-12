@@ -1,0 +1,6 @@
+{
+  "google/medgemma-2-E4B-it": "http://172.21.0.2:8000",
+  "ZJU-AI4H/Hulu-Med-32B": "http://172.21.0.3:8000",
+  "ZJU-AI4H/Hulu-Med-7B": "http://172.21.0.4:8000",
+  "google/medgemma-27b-it": "http://172.21.0.5:8000"
+}

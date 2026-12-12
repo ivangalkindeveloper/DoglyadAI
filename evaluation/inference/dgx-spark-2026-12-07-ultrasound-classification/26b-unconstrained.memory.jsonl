@@ -1,0 +1,7 @@
+{"time": 1796645646.4782958, "memory": {"MemTotal": 127598412, "MemAvailable": 60488976, "Cached": 19766756, "SwapTotal": 16777212, "SwapFree": 16445676, "AnonPages": 6570128, "Slab": 911960}}
+{"time": 1796645647.4788961, "memory": {"MemTotal": 127598412, "MemAvailable": 60486940, "Cached": 19766760, "SwapTotal": 16777212, "SwapFree": 16445676, "AnonPages": 6572188, "Slab": 911960}}
+{"time": 1796645648.479477, "memory": {"MemTotal": 127598412, "MemAvailable": 60482380, "Cached": 19766824, "SwapTotal": 16777212, "SwapFree": 16445676, "AnonPages": 6572200, "Slab": 911992}}
+{"time": 1796645649.4806004, "memory": {"MemTotal": 127598412, "MemAvailable": 60482368, "Cached": 19766824, "SwapTotal": 16777212, "SwapFree": 16445676, "AnonPages": 6572304, "Slab": 912008}}
+{"time": 1796645650.4815278, "memory": {"MemTotal": 127598412, "MemAvailable": 60481224, "Cached": 19766832, "SwapTotal": 16777212, "SwapFree": 16445676, "AnonPages": 6572676, "Slab": 912008}}
+{"time": 1796645651.4824636, "memory": {"MemTotal": 127598412, "MemAvailable": 60481224, "Cached": 19766832, "SwapTotal": 16777212, "SwapFree": 16445676, "AnonPages": 6572660, "Slab": 912008}}
+{"time": 1796645652.483966, "memory": {"MemTotal": 127598412, "MemAvailable": 60481224, "Cached": 19766832, "SwapTotal": 16777212, "SwapFree": 16445676, "AnonPages": 6572696, "Slab": 912008}}

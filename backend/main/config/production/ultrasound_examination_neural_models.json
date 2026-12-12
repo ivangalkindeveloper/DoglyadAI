@@ -1,21 +1,12 @@
 [
     {
-        "id": "google/medgemma-4b-it",
-        "title": "Google MedGemma 4B",
+        "id": "google/medgemma-2-E4B-it",
+        "title": "Google MedGemma 2 E4B",
         "format": "BF16",
         "entitlement": "base",
         "accessibility": "available",
-        "contextLength": 128000,
-        "descriptionLocaleKey": "googleMedGemma4BDescription"
-    },
-    {
-        "id": "google/medgemma-1.5-4b-it",
-        "title": "Google MedGemma 1.5 4B",
-        "format": "BF16",
-        "entitlement": "pro",
-        "accessibility": "available",
-        "contextLength": 128000,
-        "descriptionLocaleKey": "googleMedGemma_1.5_4BDescription"
+        "contextLength": 16384,
+        "descriptionLocaleKey": "googleMedGemma2E4BDescription"
     },
     {
         "id": "google/medgemma-27b-it",
@@ -23,7 +14,7 @@
         "format": "NVFP4",
         "entitlement": "pro",
         "accessibility": "available",
-        "contextLength": 128000,
+        "contextLength": 16384,
         "descriptionLocaleKey": "googleMedGemma27BDescription"
     },
     {
@@ -32,7 +23,7 @@
         "format": "BF16",
         "entitlement": "base",
         "accessibility": "available",
-        "contextLength": 32768,
+        "contextLength": 16384,
         "descriptionLocaleKey": "huluMed7BDescription"
     },
     {
@@ -41,7 +32,7 @@
         "format": "NVFP4",
         "entitlement": "pro",
         "accessibility": "available",
-        "contextLength": 32768,
+        "contextLength": 16384,
         "descriptionLocaleKey": "huluMed32BDescription"
     }
 ]

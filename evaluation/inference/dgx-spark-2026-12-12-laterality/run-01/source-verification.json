@@ -1,0 +1,11 @@
+{
+  "isInputHashesConsistent": true,
+  "isInputFilesUnchanged": true,
+  "isExecutedSourceVerified": true,
+  "isImagesVerified": true,
+  "isWeightsVerified": true,
+  "isKv8Both": true,
+  "isKvReservationLogged": true,
+  "analysisScriptSha256": "a9e17cb16d863175c1e3d0f2326cf71c197adcc1406499f166ffb06d51ef0230",
+  "restorationVerificationScriptSha256": "940e620cbfb131d7d465af381dfabc7852141d10fee41e7777bfcf1b18702a49"
+}

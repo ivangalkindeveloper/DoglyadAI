@@ -1,0 +1,9 @@
+{
+  "candidate": "google/medgemma-1.5-4b-it",
+  "minimumObservedAvailableGiB": 4.424411773681641,
+  "stopThresholdGiB": 8,
+  "consecutiveSamples": 3,
+  "isStoppedBeforeHealthy": true,
+  "isRemovedFromProfile": true,
+  "isWeightsPreserved": true
+}

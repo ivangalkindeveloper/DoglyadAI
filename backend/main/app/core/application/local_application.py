@@ -64,7 +64,17 @@ class LocalApplication:
         )
         os.environ["REPORT_GENERATION_ENCRYPTION_KEY"] = key
         return self._variables.model_copy(
-            update={"report_generation_encryption_key": key},
+            update={
+                "report_generation_encryption_key": key,
+                "log_dir": self._variables.log_dir
+                or Path(
+                    __file__,
+                )
+                .resolve()
+                .parents[3]
+                / "logs"
+                / "local",
+            },
         )
 
     async def run(
@@ -74,12 +84,15 @@ class LocalApplication:
         LoggingConfigurator.configure(
             variables,
         )
-        application = ApplicationFactory.create_main()
+        application = ApplicationFactory.create_main(
+            variables,
+        )
         server = uvicorn.Server(
             uvicorn.Config(
                 application,
                 host="0.0.0.0",
                 port=8000,
+                log_config=None,
             ),
         )
         api = asyncio.create_task(

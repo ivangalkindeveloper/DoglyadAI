@@ -82,7 +82,7 @@ constructor(
         )
     val examinationType =
         examinationTypeGroups.flatMap { it.examinationTypes }.first { it.id == "thyroidGland" }
-    val neuralModel = neuralModels.first { it.id == "google/medgemma-4b-it" }
+    val neuralModel = neuralModels.first { it.id == "google/medgemma-2-E4B-it" }
     val readyMadeTemplates =
         json.decodeFromJsonElement<
             List<UltrasoundExaminationReadyMadeTemplate>

@@ -21,7 +21,7 @@
             UltrasoundExaminationReport(
                 date: date,
                 settingsAI: SettingsAI(
-                    selectedNeuralModelId: "google/medgemma-4b-it",
+                    selectedNeuralModelId: "google/medgemma-2-E4B-it",
                     isMarkdown: true,
                     temperature: nil,
                     maxTokens: nil,
@@ -50,7 +50,7 @@
                 ),
                 actualModelReport: modelReport ?? UltrasoundExaminationModelReport(
                     date: date,
-                    modelId: "google/medgemma-4b-it",
+                    modelId: "google/medgemma-2-E4B-it",
                     description: description,
                     conclusion: conclusion,
                     recommendations: nil,

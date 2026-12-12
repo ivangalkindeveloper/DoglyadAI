@@ -77,8 +77,8 @@
 | [e2e-settingsai-base-restrictions](modules/SettingsAI/e2e/base-restrictions.yaml) | Base блокирует настройки генерации | 1 |
 | [e2e-scan-base-voice-gate](modules/Scan/e2e/base-voice-gate.yaml) | Голосовой ввод требует Pro | 1 |
 | [e2e-selecttranscriptparser-parser-selector](modules/SelectTranscriptParser/e2e/parser-selector.yaml) | Открыть выбор парсера транскрипта | 1 |
-| [e2e-selectneuralmodel-model-1](modules/SelectNeuralModel/e2e/model-1.yaml) | Выбрать Google MedGemma 4B и проверить после перезапуска | 1 |
-| [e2e-selectneuralmodel-model-2](modules/SelectNeuralModel/e2e/model-2.yaml) | Выбрать Google MedGemma 1.5 4B и проверить после перезапуска | 1 |
+| [e2e-selectneuralmodel-model-1](modules/SelectNeuralModel/e2e/model-1.yaml) | Выбрать Google MedGemma 2 E4B и проверить после перезапуска | 1 |
+| [e2e-selectneuralmodel-model-2](modules/SelectNeuralModel/e2e/model-2.yaml) | Выбрать Hulu-Med 7B и проверить после перезапуска | 1 |
 | [e2e-selectneuralmodel-model-3](modules/SelectNeuralModel/e2e/model-3.yaml) | Выбрать Google MedGemma 27B и проверить после перезапуска | 1 |
 | [e2e-managesubscription-subscription](modules/SubscriptionManage/e2e/subscription.yaml) | Проверить подготовленную тестовую подписку | 1 |
 | [e2e-managesubscription-profile-base](modules/SubscriptionManage/e2e/profile-base.yaml) | Активная подписка base | 1 |

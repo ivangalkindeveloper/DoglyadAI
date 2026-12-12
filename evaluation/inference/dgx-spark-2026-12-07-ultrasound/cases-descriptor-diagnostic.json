@@ -1,0 +1,626 @@
+[
+  {
+    "id": "single-163",
+    "kind": "single",
+    "sourceCaseIds": [
+      163
+    ],
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate all 1 breast ultrasound images independently, in the supplied order. This is a research image-reading benchmark. Use only visible image evidence. For each image return imageId, the most likely image-based classification (normal, benign or malignant), lesion shape, margin, echogenicity, posteriorFeatures and one point clearly inside the principal lesion. Use uncertain when the image does not allow a judgment. A classification is an image-based estimate, not a biopsy result. Normal means no focal lesion is visible; use not_applicable for its lesion descriptors and null for lesionPoint. Otherwise give x and y normalized to the whole image width and height, with (0,0) at top left and (1,1) at bottom right. If localization is uncertain, use null. Do not infer patient history or pathology. Return exactly one JSON images entry per supplied image, preserving each imageId. Allowed descriptor values: shape = oval, round, irregular, not_applicable, uncertain; margin = circumscribed, not_circumscribed, not_applicable, uncertain; echogenicity = anechoic, hypoechoic, isoechoic, hyperechoic, heterogeneous, complex_cystic_solid, not_applicable, uncertain; posteriorFeatures = none, enhancement, shadowing, combined, not_applicable, uncertain. Use not_applicable only if no focal lesion is visible. Use uncertain if a visible lesion feature cannot be determined."
+            },
+            {
+              "type": "text",
+              "text": "imageId: image-1"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/case163.png"
+              }
+            }
+          ]
+        }
+      ],
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "ultrasound_observations",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "images": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "imageId": {
+                      "type": "string",
+                      "enum": [
+                        "image-1"
+                      ]
+                    },
+                    "classification": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "benign",
+                        "malignant",
+                        "uncertain"
+                      ]
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": [
+                        "oval",
+                        "round",
+                        "irregular",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "margin": {
+                      "type": "string",
+                      "enum": [
+                        "circumscribed",
+                        "not_circumscribed",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "echogenicity": {
+                      "type": "string",
+                      "enum": [
+                        "anechoic",
+                        "hypoechoic",
+                        "isoechoic",
+                        "hyperechoic",
+                        "heterogeneous",
+                        "complex_cystic_solid",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "posteriorFeatures": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "enhancement",
+                        "shadowing",
+                        "combined",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "lesionPoint": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "imageId",
+                    "classification",
+                    "shape",
+                    "margin",
+                    "echogenicity",
+                    "posteriorFeatures",
+                    "lesionPoint"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "images"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "repetition_penalty": 1,
+      "seed": 42,
+      "max_tokens": 384
+    }
+  },
+  {
+    "id": "single-239",
+    "kind": "single",
+    "sourceCaseIds": [
+      239
+    ],
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate all 1 breast ultrasound images independently, in the supplied order. This is a research image-reading benchmark. Use only visible image evidence. For each image return imageId, the most likely image-based classification (normal, benign or malignant), lesion shape, margin, echogenicity, posteriorFeatures and one point clearly inside the principal lesion. Use uncertain when the image does not allow a judgment. A classification is an image-based estimate, not a biopsy result. Normal means no focal lesion is visible; use not_applicable for its lesion descriptors and null for lesionPoint. Otherwise give x and y normalized to the whole image width and height, with (0,0) at top left and (1,1) at bottom right. If localization is uncertain, use null. Do not infer patient history or pathology. Return exactly one JSON images entry per supplied image, preserving each imageId. Allowed descriptor values: shape = oval, round, irregular, not_applicable, uncertain; margin = circumscribed, not_circumscribed, not_applicable, uncertain; echogenicity = anechoic, hypoechoic, isoechoic, hyperechoic, heterogeneous, complex_cystic_solid, not_applicable, uncertain; posteriorFeatures = none, enhancement, shadowing, combined, not_applicable, uncertain. Use not_applicable only if no focal lesion is visible. Use uncertain if a visible lesion feature cannot be determined."
+            },
+            {
+              "type": "text",
+              "text": "imageId: image-1"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/case239.png"
+              }
+            }
+          ]
+        }
+      ],
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "ultrasound_observations",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "images": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "imageId": {
+                      "type": "string",
+                      "enum": [
+                        "image-1"
+                      ]
+                    },
+                    "classification": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "benign",
+                        "malignant",
+                        "uncertain"
+                      ]
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": [
+                        "oval",
+                        "round",
+                        "irregular",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "margin": {
+                      "type": "string",
+                      "enum": [
+                        "circumscribed",
+                        "not_circumscribed",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "echogenicity": {
+                      "type": "string",
+                      "enum": [
+                        "anechoic",
+                        "hypoechoic",
+                        "isoechoic",
+                        "hyperechoic",
+                        "heterogeneous",
+                        "complex_cystic_solid",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "posteriorFeatures": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "enhancement",
+                        "shadowing",
+                        "combined",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "lesionPoint": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "imageId",
+                    "classification",
+                    "shape",
+                    "margin",
+                    "echogenicity",
+                    "posteriorFeatures",
+                    "lesionPoint"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "images"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "repetition_penalty": 1,
+      "seed": 42,
+      "max_tokens": 384
+    }
+  },
+  {
+    "id": "single-175",
+    "kind": "single",
+    "sourceCaseIds": [
+      175
+    ],
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate all 1 breast ultrasound images independently, in the supplied order. This is a research image-reading benchmark. Use only visible image evidence. For each image return imageId, the most likely image-based classification (normal, benign or malignant), lesion shape, margin, echogenicity, posteriorFeatures and one point clearly inside the principal lesion. Use uncertain when the image does not allow a judgment. A classification is an image-based estimate, not a biopsy result. Normal means no focal lesion is visible; use not_applicable for its lesion descriptors and null for lesionPoint. Otherwise give x and y normalized to the whole image width and height, with (0,0) at top left and (1,1) at bottom right. If localization is uncertain, use null. Do not infer patient history or pathology. Return exactly one JSON images entry per supplied image, preserving each imageId. Allowed descriptor values: shape = oval, round, irregular, not_applicable, uncertain; margin = circumscribed, not_circumscribed, not_applicable, uncertain; echogenicity = anechoic, hypoechoic, isoechoic, hyperechoic, heterogeneous, complex_cystic_solid, not_applicable, uncertain; posteriorFeatures = none, enhancement, shadowing, combined, not_applicable, uncertain. Use not_applicable only if no focal lesion is visible. Use uncertain if a visible lesion feature cannot be determined."
+            },
+            {
+              "type": "text",
+              "text": "imageId: image-1"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/case175.png"
+              }
+            }
+          ]
+        }
+      ],
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "ultrasound_observations",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "images": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "imageId": {
+                      "type": "string",
+                      "enum": [
+                        "image-1"
+                      ]
+                    },
+                    "classification": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "benign",
+                        "malignant",
+                        "uncertain"
+                      ]
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": [
+                        "oval",
+                        "round",
+                        "irregular",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "margin": {
+                      "type": "string",
+                      "enum": [
+                        "circumscribed",
+                        "not_circumscribed",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "echogenicity": {
+                      "type": "string",
+                      "enum": [
+                        "anechoic",
+                        "hypoechoic",
+                        "isoechoic",
+                        "hyperechoic",
+                        "heterogeneous",
+                        "complex_cystic_solid",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "posteriorFeatures": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "enhancement",
+                        "shadowing",
+                        "combined",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "lesionPoint": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "imageId",
+                    "classification",
+                    "shape",
+                    "margin",
+                    "echogenicity",
+                    "posteriorFeatures",
+                    "lesionPoint"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "images"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "repetition_penalty": 1,
+      "seed": 42,
+      "max_tokens": 384
+    }
+  },
+  {
+    "id": "single-121",
+    "kind": "single",
+    "sourceCaseIds": [
+      121
+    ],
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate all 1 breast ultrasound images independently, in the supplied order. This is a research image-reading benchmark. Use only visible image evidence. For each image return imageId, the most likely image-based classification (normal, benign or malignant), lesion shape, margin, echogenicity, posteriorFeatures and one point clearly inside the principal lesion. Use uncertain when the image does not allow a judgment. A classification is an image-based estimate, not a biopsy result. Normal means no focal lesion is visible; use not_applicable for its lesion descriptors and null for lesionPoint. Otherwise give x and y normalized to the whole image width and height, with (0,0) at top left and (1,1) at bottom right. If localization is uncertain, use null. Do not infer patient history or pathology. Return exactly one JSON images entry per supplied image, preserving each imageId. Allowed descriptor values: shape = oval, round, irregular, not_applicable, uncertain; margin = circumscribed, not_circumscribed, not_applicable, uncertain; echogenicity = anechoic, hypoechoic, isoechoic, hyperechoic, heterogeneous, complex_cystic_solid, not_applicable, uncertain; posteriorFeatures = none, enhancement, shadowing, combined, not_applicable, uncertain. Use not_applicable only if no focal lesion is visible. Use uncertain if a visible lesion feature cannot be determined."
+            },
+            {
+              "type": "text",
+              "text": "imageId: image-1"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/case121.png"
+              }
+            }
+          ]
+        }
+      ],
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "ultrasound_observations",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "images": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "imageId": {
+                      "type": "string",
+                      "enum": [
+                        "image-1"
+                      ]
+                    },
+                    "classification": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "benign",
+                        "malignant",
+                        "uncertain"
+                      ]
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": [
+                        "oval",
+                        "round",
+                        "irregular",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "margin": {
+                      "type": "string",
+                      "enum": [
+                        "circumscribed",
+                        "not_circumscribed",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "echogenicity": {
+                      "type": "string",
+                      "enum": [
+                        "anechoic",
+                        "hypoechoic",
+                        "isoechoic",
+                        "hyperechoic",
+                        "heterogeneous",
+                        "complex_cystic_solid",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "posteriorFeatures": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "enhancement",
+                        "shadowing",
+                        "combined",
+                        "not_applicable",
+                        "uncertain"
+                      ]
+                    },
+                    "lesionPoint": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "imageId",
+                    "classification",
+                    "shape",
+                    "margin",
+                    "echogenicity",
+                    "posteriorFeatures",
+                    "lesionPoint"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "images"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "repetition_penalty": 1,
+      "seed": 42,
+      "max_tokens": 384
+    }
+  }
+]

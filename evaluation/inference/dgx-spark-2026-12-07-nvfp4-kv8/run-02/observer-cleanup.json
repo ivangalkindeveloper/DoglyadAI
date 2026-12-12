@@ -1,0 +1,7 @@
+{
+  "time": 1796678735.1599326,
+  "retiredPid": 3575121,
+  "isSigtermInheritedIgnored": true,
+  "action": "Stopped only the verified superseded observer with SIGKILL after its earlier SIGTERM was ignored; flushed observations preserved",
+  "activeObserverPid": 3778794
+}

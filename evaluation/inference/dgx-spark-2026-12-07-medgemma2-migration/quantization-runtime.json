@@ -1,0 +1,880 @@
+{
+  "started": 1796652269.9825428,
+  "memoryBefore": {
+    "MemTotal": 127598412,
+    "MemAvailable": 19249832,
+    "Cached": 11926556,
+    "SwapTotal": 16777212,
+    "SwapFree": 16451592,
+    "AnonPages": 16996772,
+    "Slab": 1394092
+  },
+  "oomBefore": 0,
+  "profileHashesBefore": {
+    "/opt/doglyad/inference/profile.json": "5109e83e026ea3f46889e3a416dfa9cf1afd1d99dda133161255b9ee06b2c23c",
+    "/opt/doglyad/inference/config/server.json": "f72c3e768b52cf813321213418e2d9d2bf8bf95f3725b164ec5a6ebbd82da64e"
+  },
+  "sourceHashes": {
+    "quantize.py": "dd18880165b933de04376ba994024f57b1e69f4d035616567e2ee6153dc4f6ed",
+    "runtime.py": "4f953e6c35f99c5dcbf719893ddeb1edcca58ac56ea937f0605ddc6cda078129",
+    "run_quantization.py": "3435817726ac1dc4fdbe5f8eb7c454ac116ae05b3436a34bd77ded7c28c62d32"
+  },
+  "enginesBefore": [
+    {
+      "name": "doglyad-dgx-vllm_medgemma_27b-1",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2916074,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T12:14:16.28589624Z",
+        "FinishedAt": "2026-12-07T11:41:48.240539249Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T17:03:25.627331945+03:00",
+              "End": "2026-12-07T17:03:25.726561714+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:03:40.72761762+03:00",
+              "End": "2026-12-07T17:03:40.798452791+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:03:55.79961109+03:00",
+              "End": "2026-12-07T17:03:55.876496606+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:04:10.877861215+03:00",
+              "End": "2026-12-07T17:04:10.970896756+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:04:25.971954163+03:00",
+              "End": "2026-12-07T17:04:26.067059708+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "google/medgemma-27b-it",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.55",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "8589934592",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--speculative-config",
+        "{\"method\":\"ngram\",\"num_speculative_tokens\":8,\"prompt_lookup_min\":2,\"prompt_lookup_max\":5}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    {
+      "name": "doglyad-dgx-vllm_hulu_med_32b-1",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2917796,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T12:17:05.332681345Z",
+        "FinishedAt": "2026-12-07T11:23:30.257785618Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T17:03:29.403473181+03:00",
+              "End": "2026-12-07T17:03:29.482765387+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:03:44.483039603+03:00",
+              "End": "2026-12-07T17:03:44.580417307+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:03:59.581000891+03:00",
+              "End": "2026-12-07T17:03:59.683857612+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:04:14.685168097+03:00",
+              "End": "2026-12-07T17:04:14.783142125+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:04:29.784230336+03:00",
+              "End": "2026-12-07T17:04:29.866710375+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "ZJU-AI4H/Hulu-Med-32B",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.3",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "4294967296",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--enforce-eager",
+        "--trust-remote-code",
+        "--default-chat-template-kwargs",
+        "{\"image_token\":\"<image>\"}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    {
+      "name": "doglyad-dgx-vllm_hulu_med_7b-1",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2919957,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T12:20:09.763187066Z",
+        "FinishedAt": "2026-12-07T11:23:30.070716071Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T17:03:16.756433186+03:00",
+              "End": "2026-12-07T17:03:16.848832481+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:03:31.849363348+03:00",
+              "End": "2026-12-07T17:03:31.919919286+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:03:46.920555713+03:00",
+              "End": "2026-12-07T17:03:47.005568472+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:04:02.006138938+03:00",
+              "End": "2026-12-07T17:04:02.074823771+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:04:17.075831377+03:00",
+              "End": "2026-12-07T17:04:17.171727546+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "ZJU-AI4H/Hulu-Med-7B",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.15",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "2147483648",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--enforce-eager",
+        "--trust-remote-code",
+        "--default-chat-template-kwargs",
+        "{\"image_token\":\"<image>\"}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    {
+      "name": "doglyad-dgx-vllm_medgemma_4b-1",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2921625,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T12:22:28.178542831Z",
+        "FinishedAt": "2026-12-07T11:29:56.573990104Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T17:03:18.890684701+03:00",
+              "End": "2026-12-07T17:03:18.994410828+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:03:33.995356671+03:00",
+              "End": "2026-12-07T17:03:34.070292695+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:03:49.071066736+03:00",
+              "End": "2026-12-07T17:03:49.142510357+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:04:04.143225829+03:00",
+              "End": "2026-12-07T17:04:04.216229229+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:04:19.216512767+03:00",
+              "End": "2026-12-07T17:04:19.288036854+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "google/medgemma-4b-it",
+        "--served-model-name",
+        "google/medgemma-4b-it",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.15",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "4294967296",
+        "--revision",
+        "290cda5eeccbee130f987c4ad74a59ae6f196408",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--speculative-config",
+        "{\"method\":\"ngram\",\"num_speculative_tokens\":8,\"prompt_lookup_min\":2,\"prompt_lookup_max\":5}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    }
+  ],
+  "quantizerImage": "sha256:686299ea9e5d26204dc7b0f34f056cf3ee1a2245a892cfb4b9e8ef500e6b1308",
+  "calibration": {
+    "dataset": "neuralmagic/calibration",
+    "revision": "fb6bc2f8c66543876fb31613f5872b9030220e15",
+    "file": "llm.parquet",
+    "parquetSha256": "26122fd822e64d2fc704b0fe84af7a2df8a24a4455d347e16a6b5a7484f5cbef",
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "calibrationSha256": "310f76c6e0f04aef5f3ddcd63b8f464d5732704599ad35e79ff5090891124b3e",
+    "selection": "First 20 rows; no project evaluation cases used"
+  },
+  "interruptedObserver": {
+    "pid": 2923489,
+    "time": 1796652270.0359142,
+    "output": "/opt/doglyad/inference/diagnostics/memory-20261207-after-ultrasound-classification-verified-24h.jsonl"
+  },
+  "memoryStopped": {
+    "MemTotal": 127598412,
+    "MemAvailable": 124127188,
+    "Cached": 439568,
+    "SwapTotal": 16777212,
+    "SwapFree": 16451628,
+    "AnonPages": 561152,
+    "Slab": 542396
+  },
+  "dockerCommand": [
+    "docker",
+    "run",
+    "--detach",
+    "--name",
+    "doglyad-medgemma2-26b-quantization",
+    "--restart",
+    "no",
+    "--network",
+    "none",
+    "--gpus",
+    "device=0",
+    "--shm-size",
+    "2g",
+    "--memory",
+    "104g",
+    "--memory-swap",
+    "104g",
+    "--cpus",
+    "8",
+    "--mount",
+    "type=volume,source=doglyad-dgx-huggingface,target=/root/.cache/huggingface,readonly",
+    "--mount",
+    "type=bind,source=/opt/doglyad/evaluation/medgemma2-migration-20261207,target=/study",
+    "-e",
+    "HF_HUB_OFFLINE=1",
+    "-e",
+    "TRANSFORMERS_OFFLINE=1",
+    "-e",
+    "PYTHONUNBUFFERED=1",
+    "--entrypoint",
+    "python3",
+    "sha256:686299ea9e5d26204dc7b0f34f056cf3ee1a2245a892cfb4b9e8ef500e6b1308",
+    "/study/quantize.py",
+    "--model",
+    "/root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e",
+    "--calibration",
+    "/study/calibration.json",
+    "--output",
+    "/study/nvfp4-raw",
+    "--offload",
+    "/study/offload"
+  ],
+  "quantizerFinal": {
+    "name": "doglyad-medgemma2-26b-quantization",
+    "image": "sha256:686299ea9e5d26204dc7b0f34f056cf3ee1a2245a892cfb4b9e8ef500e6b1308",
+    "state": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-07T14:04:32.620810981Z",
+      "FinishedAt": "2026-12-07T14:12:50.590519284Z"
+    },
+    "restarts": 0,
+    "command": [
+      "/study/quantize.py",
+      "--model",
+      "/root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e",
+      "--calibration",
+      "/study/calibration.json",
+      "--output",
+      "/study/nvfp4-raw",
+      "--offload",
+      "/study/offload"
+    ]
+  },
+  "quantized": 1796652773.2270067,
+  "oomAfter": 0,
+  "restored": 1796653371.7732995,
+  "memoryRestored": {
+    "MemTotal": 127598412,
+    "MemAvailable": 19159108,
+    "Cached": 11201140,
+    "SwapTotal": 16777212,
+    "SwapFree": 16452036,
+    "AnonPages": 16504456,
+    "Slab": 1343200
+  },
+  "enginesAfter": [
+    {
+      "name": "doglyad-dgx-vllm_medgemma_27b-1",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3066633,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T14:12:57.007488222Z",
+        "FinishedAt": "2026-12-07T14:04:31.775327358Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T17:21:47.474350889+03:00",
+              "End": "2026-12-07T17:21:47.551443355+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:02.552671877+03:00",
+              "End": "2026-12-07T17:22:02.648832417+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:17.650044131+03:00",
+              "End": "2026-12-07T17:22:17.740691148+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:32.741855887+03:00",
+              "End": "2026-12-07T17:22:32.83356002+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:47.834781051+03:00",
+              "End": "2026-12-07T17:22:47.927423179+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "google/medgemma-27b-it",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.55",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "8589934592",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--speculative-config",
+        "{\"method\":\"ngram\",\"num_speculative_tokens\":8,\"prompt_lookup_min\":2,\"prompt_lookup_max\":5}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    {
+      "name": "doglyad-dgx-vllm_hulu_med_32b-1",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3071422,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T14:15:46.05233164Z",
+        "FinishedAt": "2026-12-07T14:04:31.43819783Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T17:21:50.295547884+03:00",
+              "End": "2026-12-07T17:21:50.395788157+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:05.396487648+03:00",
+              "End": "2026-12-07T17:22:05.499465259+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:20.500678618+03:00",
+              "End": "2026-12-07T17:22:20.58418342+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:35.585195159+03:00",
+              "End": "2026-12-07T17:22:35.660543857+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:50.661797457+03:00",
+              "End": "2026-12-07T17:22:50.737734502+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "ZJU-AI4H/Hulu-Med-32B",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.3",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "4294967296",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--enforce-eager",
+        "--trust-remote-code",
+        "--default-chat-template-kwargs",
+        "{\"image_token\":\"<image>\"}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    {
+      "name": "doglyad-dgx-vllm_hulu_med_7b-1",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3075475,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T14:18:34.984998447Z",
+        "FinishedAt": "2026-12-07T14:04:31.333894544Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T17:21:37.81927506+03:00",
+              "End": "2026-12-07T17:21:37.913796666+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:21:52.914626924+03:00",
+              "End": "2026-12-07T17:21:52.983504778+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:07.984075415+03:00",
+              "End": "2026-12-07T17:22:08.072646485+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:23.073044181+03:00",
+              "End": "2026-12-07T17:22:23.173948872+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T17:22:38.174928134+03:00",
+              "End": "2026-12-07T17:22:38.245830661+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "ZJU-AI4H/Hulu-Med-7B",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.15",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "2147483648",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--enforce-eager",
+        "--trust-remote-code",
+        "--default-chat-template-kwargs",
+        "{\"image_token\":\"<image>\"}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    {
+      "name": "doglyad-dgx-vllm_medgemma_4b-1",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3078097,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T14:20:38.381727303Z",
+        "FinishedAt": "2026-12-07T14:04:31.365963054Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T17:22:30.630275755+03:00",
+              "End": "2026-12-07T17:22:30.705731274+03:00",
+              "ExitCode": 1,
+              "Output": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1344, in do_open\n    h.request(req.get_method(), req.selector, req.data, headers,\n  File \"/usr/lib/python3.12/http/client.py\", line 1365, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1411, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1360, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1120, in _send_output\n    self.send(msg)\n  File \"/usr/lib/python3.12/http/client.py\", line 1064, in send\n    self.connect()\n  File \"/usr/lib/python3.12/http/client.py\", line 1030, in connect\n    self.sock = self._create_connection(\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 515, in open\n    response = self._open(req, data)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 532, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1373, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1347, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [Errno 111] Connection refused>\n"
+            },
+            {
+              "Start": "2026-12-07T17:22:35.706729197+03:00",
+              "End": "2026-12-07T17:22:35.777504605+03:00",
+              "ExitCode": 1,
+              "Output": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1344, in do_open\n    h.request(req.get_method(), req.selector, req.data, headers,\n  File \"/usr/lib/python3.12/http/client.py\", line 1365, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1411, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1360, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1120, in _send_output\n    self.send(msg)\n  File \"/usr/lib/python3.12/http/client.py\", line 1064, in send\n    self.connect()\n  File \"/usr/lib/python3.12/http/client.py\", line 1030, in connect\n    self.sock = self._create_connection(\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 515, in open\n    response = self._open(req, data)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 532, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1373, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1347, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [Errno 111] Connection refused>\n"
+            },
+            {
+              "Start": "2026-12-07T17:22:40.778496657+03:00",
+              "End": "2026-12-07T17:22:40.854350668+03:00",
+              "ExitCode": 1,
+              "Output": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1344, in do_open\n    h.request(req.get_method(), req.selector, req.data, headers,\n  File \"/usr/lib/python3.12/http/client.py\", line 1365, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1411, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1360, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1120, in _send_output\n    self.send(msg)\n  File \"/usr/lib/python3.12/http/client.py\", line 1064, in send\n    self.connect()\n  File \"/usr/lib/python3.12/http/client.py\", line 1030, in connect\n    self.sock = self._create_connection(\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 515, in open\n    response = self._open(req, data)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 532, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1373, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1347, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [Errno 111] Connection refused>\n"
+            },
+            {
+              "Start": "2026-12-07T17:22:45.855579411+03:00",
+              "End": "2026-12-07T17:22:45.939861368+03:00",
+              "ExitCode": 1,
+              "Output": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1344, in do_open\n    h.request(req.get_method(), req.selector, req.data, headers,\n  File \"/usr/lib/python3.12/http/client.py\", line 1365, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1411, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1360, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1120, in _send_output\n    self.send(msg)\n  File \"/usr/lib/python3.12/http/client.py\", line 1064, in send\n    self.connect()\n  File \"/usr/lib/python3.12/http/client.py\", line 1030, in connect\n    self.sock = self._create_connection(\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 515, in open\n    response = self._open(req, data)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 532, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1373, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1347, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [Errno 111] Connection refused>\n"
+            },
+            {
+              "Start": "2026-12-07T17:22:50.940474462+03:00",
+              "End": "2026-12-07T17:22:51.03915949+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "google/medgemma-4b-it",
+        "--served-model-name",
+        "google/medgemma-4b-it",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.15",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "4294967296",
+        "--revision",
+        "290cda5eeccbee130f987c4ad74a59ae6f196408",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--speculative-config",
+        "{\"method\":\"ngram\",\"num_speculative_tokens\":8,\"prompt_lookup_min\":2,\"prompt_lookup_max\":5}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    }
+  ],
+  "profileHashesAfter": {
+    "/opt/doglyad/inference/profile.json": "5109e83e026ea3f46889e3a416dfa9cf1afd1d99dda133161255b9ee06b2c23c",
+    "/opt/doglyad/inference/config/server.json": "f72c3e768b52cf813321213418e2d9d2bf8bf95f3725b164ec5a6ebbd82da64e"
+  },
+  "newIdleObservation": {
+    "pid": 3081086,
+    "output": "/opt/doglyad/inference/diagnostics/memory-20261207-after-medgemma2-quantization-24h.jsonl",
+    "started": 1796653371.8106782
+  }
+}

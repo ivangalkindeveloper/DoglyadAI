@@ -1,0 +1,337 @@
+{
+  "checkedAt": 1796658366.363446,
+  "baselineFileCount": 98,
+  "changedBaselineFiles": [],
+  "executedSourceChecks": [
+    {
+      "attempt": 1,
+      "sources": [
+        {
+          "file": "wait_for_quantization.py",
+          "artifact": "wait_for_quantization.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "quantize.py",
+          "artifact": "quantize.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "runtime.py",
+          "artifact": "quality-01/executed-source/runtime.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "run_quantization.py",
+          "artifact": "quality-01/executed-source/run_quantization.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "prepare_reports.py",
+          "artifact": "prepare_reports.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "benchmark.py",
+          "artifact": "quality-01/executed-source/benchmark.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "run_quality.py",
+          "artifact": "quality-01/executed-source/run_quality.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "preserve_processor.py",
+          "artifact": "preserve_processor.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "audit_export.py",
+          "artifact": "audit_export.py",
+          "isMatch": false,
+          "isQualityExecutionDependency": false
+        }
+      ],
+      "cases": [
+        {
+          "file": "classification-cases.json",
+          "isMatch": true
+        },
+        {
+          "file": "synthetic-cases.json",
+          "isMatch": true
+        },
+        {
+          "file": "report-cases.json",
+          "isMatch": true
+        }
+      ],
+      "isQualityExecutionSourcesMatch": true,
+      "isCasesMatch": true,
+      "isAllRecordedDirectorySourcesMatch": false
+    },
+    {
+      "attempt": 2,
+      "sources": [
+        {
+          "file": "wait_for_hybrid.py",
+          "artifact": "wait_for_hybrid.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "wait_for_quantization.py",
+          "artifact": "wait_for_quantization.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "run_joint.py",
+          "artifact": "run_joint.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "derive_expert_export.py",
+          "artifact": "derive_expert_export.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "quantize.py",
+          "artifact": "quantize.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "runtime.py",
+          "artifact": "quality-02/executed-source/runtime.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "run_quantization.py",
+          "artifact": "quality-02/executed-source/run_quantization.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "prepare_reports.py",
+          "artifact": "prepare_reports.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "stress.py",
+          "artifact": "stress.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "prepare_hybrid_when_idle.py",
+          "artifact": "prepare_hybrid_when_idle.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "benchmark.py",
+          "artifact": "quality-02/executed-source/benchmark.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "verify_restoration.py",
+          "artifact": "verify_restoration.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "run_quality.py",
+          "artifact": "quality-02/executed-source/run_quality.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "preserve_processor.py",
+          "artifact": "preserve_processor.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "analyze_quality.py",
+          "artifact": "analyze_quality.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "audit_export.py",
+          "artifact": "audit_export.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        }
+      ],
+      "cases": [
+        {
+          "file": "classification-cases.json",
+          "isMatch": true
+        },
+        {
+          "file": "synthetic-cases.json",
+          "isMatch": true
+        },
+        {
+          "file": "report-cases.json",
+          "isMatch": true
+        }
+      ],
+      "isQualityExecutionSourcesMatch": true,
+      "isCasesMatch": true,
+      "isAllRecordedDirectorySourcesMatch": true
+    },
+    {
+      "attempt": 3,
+      "sources": [
+        {
+          "file": "wait_for_hybrid.py",
+          "artifact": "quality-03/executed-source/wait_for_hybrid.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "wait_for_hybrid_retry.py",
+          "artifact": "quality-03/executed-source/wait_for_hybrid_retry.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "wait_for_quantization.py",
+          "artifact": "quality-03/executed-source/wait_for_quantization.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "run_joint.py",
+          "artifact": "quality-03/executed-source/run_joint.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "derive_expert_export.py",
+          "artifact": "quality-03/executed-source/derive_expert_export.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "quantize.py",
+          "artifact": "quality-03/executed-source/quantize.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "runtime.py",
+          "artifact": "quality-03/executed-source/runtime.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "run_quantization.py",
+          "artifact": "quality-03/executed-source/run_quantization.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "prepare_reports.py",
+          "artifact": "quality-03/executed-source/prepare_reports.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "stress.py",
+          "artifact": "quality-03/executed-source/stress.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "prepare_hybrid_when_idle.py",
+          "artifact": "quality-03/executed-source/prepare_hybrid_when_idle.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "benchmark.py",
+          "artifact": "quality-03/executed-source/benchmark.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "verify_restoration.py",
+          "artifact": "quality-03/executed-source/verify_restoration.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "run_quality.py",
+          "artifact": "quality-03/executed-source/run_quality.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": true
+        },
+        {
+          "file": "preserve_processor.py",
+          "artifact": "quality-03/executed-source/preserve_processor.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "analyze_quality.py",
+          "artifact": "quality-03/executed-source/analyze_quality.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "audit_export.py",
+          "artifact": "quality-03/executed-source/audit_export.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        },
+        {
+          "file": "prepare_hybrid_vllm.py",
+          "artifact": "quality-03/executed-source/prepare_hybrid_vllm.py",
+          "isMatch": true,
+          "isQualityExecutionDependency": false
+        }
+      ],
+      "cases": [
+        {
+          "file": "classification-cases.json",
+          "isMatch": true
+        },
+        {
+          "file": "synthetic-cases.json",
+          "isMatch": true
+        },
+        {
+          "file": "report-cases.json",
+          "isMatch": true
+        }
+      ],
+      "isQualityExecutionSourcesMatch": true,
+      "isCasesMatch": true,
+      "isAllRecordedDirectorySourcesMatch": true
+    }
+  ],
+  "isBaselineUnchanged": true,
+  "isQualityExecutionAndInputsVerified": true,
+  "isAllRecordedDirectorySourcesMatch": false,
+  "limitations": [
+    "The first runner hashed all Python files in the study directory, including audit_export.py that it neither imported nor executed. That older audit version was subsequently extended and was not archived. The four executed quality dependencies and all frozen cases match their recorded hashes. The third attempt preserves all 18 recorded files exactly."
+  ]
+}

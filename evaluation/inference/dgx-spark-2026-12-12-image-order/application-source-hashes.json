@@ -1,0 +1,9 @@
+{
+  "backend/inference/app/service/vllm_service.py": "ed115b541cca3d7f00c4822a968250ffdd764c463b73f59f959c757edfab1aa1",
+  "backend/main/app/prompt/__init__.py": "dcde16e8be5ccc7caac3577cd1158b0760e76981486270149bc14e613cfa4b49",
+  "backend/main/app/prompt/prompt_factory.py": "8c622b69a0958fbc1ce005f0763d592e2b0f805aee68157924522405145d4a30",
+  "backend/main/app/service/report/report_generation_service.py": "b4ddcee3e65b705bea5fe8395a6ffe4fd888d0b3e8ebca3b89ad6f1d63b0d593",
+  "backend/main/app/service/report/report_validator.py": "44986abe2903d6bd1ddf731e49af57596c2f88d9fdd0797c9c244c416d5493aa",
+  "backend/main/config/development/en/l10n_ultrasound_examination_contextual_strings.json": "29fb67b2d91fd32b718e403c0adb2acfe746a9b369381f8965bb0bec62eb11c2",
+  "backend/main/config/development/ru/l10n_ultrasound_examination_contextual_strings.json": "21f06f7c989ac71320ec25b212758018549b5aca3de3a4279e6c58f75f635a31"
+}

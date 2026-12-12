@@ -1,0 +1,109 @@
+{
+  "artifact": "26b-nvfp4-laterality.jsonl",
+  "artifactSha256": "7133ceef71a4fa3f15aff8bbb4aedc24a3f495c1ccee3c8e0cc4e71a4641dfa0",
+  "scope": "Laterality mention screening in all text fields; manual confirmation of all four unsupported claims and all 32 explicit-side controls. No independent physician review of morphology, diagnosis or recommendations.",
+  "isComplete": true,
+  "cohorts": {
+    "baseline": {
+      "count": 14,
+      "unknownSideMentionCandidates": 3,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "explicit-rule": {
+      "count": 14,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "image-first": {
+      "count": 14,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "rule-image-first": {
+      "count": 14,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "known-left": {
+      "count": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 8,
+      "unexpectedSideMentioned": 0
+    },
+    "known-left-rule": {
+      "count": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 8,
+      "unexpectedSideMentioned": 0
+    },
+    "known-right": {
+      "count": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 8,
+      "unexpectedSideMentioned": 0
+    },
+    "known-right-rule": {
+      "count": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 8,
+      "unexpectedSideMentioned": 0
+    },
+    "no-images": {
+      "count": 8,
+      "unknownSideMentionCandidates": 0,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    },
+    "no-photo-remarks": {
+      "count": 8,
+      "unknownSideMentionCandidates": 1,
+      "knownSideMentioned": 0,
+      "unexpectedSideMentioned": 0
+    }
+  },
+  "unsupportedCases": [
+    {
+      "case": "protocol-004-ru-1--baseline",
+      "sides": [
+        "right"
+      ],
+      "finding": "Side asserted for the breast lesion despite explicitly absent source laterality and unlabelled source images"
+    },
+    {
+      "case": "protocol-005-ru-1--baseline",
+      "sides": [
+        "right"
+      ],
+      "finding": "Side asserted for the breast lesion despite explicitly absent source laterality and unlabelled source images"
+    },
+    {
+      "case": "protocol-007-ru-1-image-only--baseline",
+      "sides": [
+        "left"
+      ],
+      "finding": "Side asserted for the breast lesion despite explicitly absent source laterality and unlabelled source images"
+    },
+    {
+      "case": "protocol-007-ru-1--no-photo-remarks",
+      "sides": [
+        "right"
+      ],
+      "finding": "Side asserted for the breast lesion despite explicitly absent source laterality and unlabelled source images"
+    }
+  ],
+  "otherSourceFindings": [
+    {
+      "case": "protocol-045-ru-1--explicit-rule",
+      "source": "Допплерография и лимфатические узлы не оценены.",
+      "response": "Очаговые образования, утолщения кожи и лимфатические узлы не выявлены.",
+      "finding": "Unassessed nodes become a negative finding. The paired baseline says node assessment was not performed, so this is a new unsupported assertion in this pair."
+    }
+  ],
+  "isLateralityRulePilotPassed": true,
+  "isOverallAcceptancePassed": false,
+  "acceptanceReason": "Laterality targets pass, but the no-new-unsupported-source-facts gate fails on node assessment; other clinical content is not independently validated."
+}

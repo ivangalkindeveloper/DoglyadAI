@@ -1,0 +1,30 @@
+{
+  "scope": "Exploratory class-specific analysis after observing the aggregate result; not a new preregistered gate",
+  "bootstrap": "10000 paired within-class resamples, seed 42",
+  "classes": {
+    "benign": {
+      "count": 154,
+      "bf16Correct": 82,
+      "nvfp4Correct": 106,
+      "improved": 27,
+      "regressed": 3,
+      "pairedRecallDifference95": [
+        0.09090909090909094,
+        0.22077922077922085
+      ],
+      "mcnemarExactP": 8.430331945419312e-06
+    },
+    "malignant": {
+      "count": 98,
+      "bf16Correct": 74,
+      "nvfp4Correct": 58,
+      "improved": 0,
+      "regressed": 16,
+      "pairedRecallDifference95": [
+        -0.23469387755102045,
+        -0.09183673469387754
+      ],
+      "mcnemarExactP": 3.0517578125e-05
+    }
+  }
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/opt/doglyad/evaluation/nvfp4-kv8-20261207/compare.py", line 413, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/doglyad/evaluation/nvfp4-kv8-20261207/compare.py", line 222, in main
+    or _sha(path) != metadata["sha256"]
+       ^^^^^^^^^^
+  File "/opt/doglyad/evaluation/nvfp4-kv8-20261207/compare.py", line 46, in _sha
+    with path.open("rb") as stream:
+         ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/opt/doglyad/evaluation/medgemma2-migration-20261207/nvfp4-preserved/model-00001-of-00005.safetensors'

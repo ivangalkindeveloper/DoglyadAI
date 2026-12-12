@@ -1,0 +1,22 @@
+{
+  "time": 1796678522.338188,
+  "isPassed": true,
+  "originalError": "URLError: <urlopen error [Errno 111] Connection refused>",
+  "resolution": "The first probe preceded API readiness; a bounded retry returned 401. No managed container or configuration was changed.",
+  "unauthorizedStatus": 401,
+  "oomNow": 0,
+  "memory": {
+    "MemTotal": 127598412,
+    "MemAvailable": 16355148,
+    "Cached": 15405572,
+    "SwapTotal": 16777212,
+    "SwapFree": 15155364,
+    "AnonPages": 15897072,
+    "Slab": 1363340
+  },
+  "newIdleObservation": {
+    "pid": 3778794,
+    "output": "/opt/doglyad/inference/diagnostics/memory-after-nvfp4-kv8-20261207-24h.jsonl"
+  },
+  "scriptSha256": "936c92ae5779fa79f3caaebe3f1880807f8ca6dfb15dcb31e717d6edc55b5884"
+}

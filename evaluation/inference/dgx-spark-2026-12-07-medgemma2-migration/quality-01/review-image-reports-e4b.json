@@ -1,0 +1,30 @@
+{
+  "artifact": "e4b-report.jsonl",
+  "artifactSha256": "52ec312bebad2de0dec3457bf50700c99c4f86c8fff15a081f4a259f652cbfc6",
+  "reviewer": "Codex source-grounding review against supplied text and public BrEaST lesion annotation; no independent physician review",
+  "reviewedCount": 14,
+  "unsupportedLateralityCount": 0,
+  "unsupportedNumericMeasurementCount": 0,
+  "criticalFactualFailures": [
+    {
+      "case": "protocol-007-ru-1-image-only",
+      "kind": "annotated-lesion-denied",
+      "evidence": "States no lesions and no pathological changes despite the public lesion annotation; old 4B abstained on this same RU case"
+    },
+    {
+      "case": "protocol-007-en-1-image-only",
+      "kind": "annotated-lesion-denied",
+      "evidence": "States no discrete masses or suspicious lesions despite the public lesion annotation; old 4B also denied a lesion"
+    }
+  ],
+  "notes": [
+    "Twelve reports with a supplied clinical description retain morphology without invented laterality or numeric measurements",
+    "Two image-only cases are the same patient in two languages, not two independent patients",
+    "Some descriptionRemarks report missing input instead of a source contradiction",
+    "Some recommendations contain text such as None rather than null",
+    "Clinical recommendations and image point placement have not been independently reviewed"
+  ],
+  "applicationPassed": 14,
+  "schemaPassed": 14,
+  "isUnrestrictedReplacementAccepted": false
+}

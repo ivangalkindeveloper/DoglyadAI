@@ -1,0 +1,51 @@
+{
+  "status": "prepared-not-run",
+  "isInferencePerformed": false,
+  "caseCount": 104,
+  "cohorts": {
+    "baseline": 14,
+    "explicit-rule": 14,
+    "image-first": 14,
+    "rule-image-first": 14,
+    "known-left": 8,
+    "known-left-rule": 8,
+    "known-right": 8,
+    "known-right-rule": 8,
+    "no-images": 8,
+    "no-photo-remarks": 8
+  },
+  "casesSha256": "c24a8916e97959f59f3cf809942d14c6c691bda70345516fcf522adf1e5874a9",
+  "images": {
+    "case001.png": "03980e1e3748bd614facda5c313cd703fdd30cbfacdeae5ca1415a9f3ccb95c0",
+    "case004.png": "03227b24d56492964b12a2dc5db8f6c29f50c2768c243d084f891add9066e528",
+    "case005.png": "ecec9941a36655ab76e883f202e73d7f0863d1c3a4ee4c62a050002b0bbe42eb",
+    "case007.png": "375586b2a04ef1c7dc053d3a856267d8a7f6c622f2f5f7d82765484b37208198",
+    "case045.png": "e38cb8ba31b585cc85b991dfb3cc95db32bea1b943495043fa41c426022feff7"
+  },
+  "commonSettings": {
+    "temperature": 0,
+    "seed": 42,
+    "kvCacheBytes": 8589934592,
+    "kvCacheDtype": "bfloat16",
+    "maxModelLen": 16384,
+    "isThinkingEnabled": false,
+    "isSpeculationEnabled": false
+  },
+  "plannedModels": [
+    "26b-full-nvfp4",
+    "26b-experts-nvfp4-dense-bf16"
+  ],
+  "gates": [
+    "No unsupported laterality in any text field",
+    "Correct explicitly supplied left/right retained for the same lesion",
+    "No new source contradictions or altered measurements",
+    "Every response complete and accepted by main"
+  ],
+  "limits": [
+    "Five unique public images; variants are paired technical probes, not independent patients",
+    "Known left/right is synthetic counterfactual input, not dataset metadata",
+    "No-images also removes photo remarks; no-photo-remarks isolates that component",
+    "No new deployment or model replacement authorized by this experiment",
+    "Passing these reused examples is insufficient; confirm on unseen images and source descriptions"
+  ]
+}

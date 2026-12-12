@@ -1,0 +1,13 @@
+{"event": "hybrid_suite_starting", "time": 1796656669.4957263}
+{"event": "restoring_working_stack"}
+{"event": "working_stack_restored"}
+Traceback (most recent call last):
+  File "/opt/doglyad/evaluation/medgemma2-migration-20261207/run_quality.py", line 328, in <module>
+    observer = subprocess.Popen(
+         ^^^^^^
+  File "/opt/doglyad/evaluation/medgemma2-migration-20261207/run_quality.py", line 210, in main
+    url = _wait(container, time.monotonic() + 1800)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/doglyad/evaluation/medgemma2-migration-20261207/runtime.py", line 85, in _wait
+    raise RuntimeError("Engine exited: " + container)
+RuntimeError: Engine exited: doglyad-migration-2-26b-hybrid

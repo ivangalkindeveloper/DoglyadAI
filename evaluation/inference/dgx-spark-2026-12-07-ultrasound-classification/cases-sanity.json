@@ -1,0 +1,165 @@
+[
+  {
+    "id": "sanity-ultrasound-001",
+    "expected": "ultrasound",
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/case001.png"
+              }
+            },
+            {
+              "type": "text",
+              "text": "Which medical imaging modality is shown? Choose exactly one of: ultrasound, radiograph, CT, MRI, other. Return JSON with an answer field."
+            }
+          ]
+        }
+      ],
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "image_sanity",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string",
+                "enum": [
+                  "ultrasound",
+                  "radiograph",
+                  "CT",
+                  "MRI",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "seed": 42,
+      "repetition_penalty": 1,
+      "max_tokens": 64
+    }
+  },
+  {
+    "id": "sanity-ultrasound-200",
+    "expected": "ultrasound",
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/case200.png"
+              }
+            },
+            {
+              "type": "text",
+              "text": "Which medical imaging modality is shown? Choose exactly one of: ultrasound, radiograph, CT, MRI, other. Return JSON with an answer field."
+            }
+          ]
+        }
+      ],
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "image_sanity",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string",
+                "enum": [
+                  "ultrasound",
+                  "radiograph",
+                  "CT",
+                  "MRI",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "seed": 42,
+      "repetition_penalty": 1,
+      "max_tokens": 64
+    }
+  },
+  {
+    "id": "sanity-red",
+    "expected": "red",
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/technical-red.png"
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is the dominant color of this image? Choose exactly one of: red, blue, green, yellow, black, white. Return JSON with an answer field."
+            }
+          ]
+        }
+      ],
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "image_sanity",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string",
+                "enum": [
+                  "red",
+                  "blue",
+                  "green",
+                  "yellow",
+                  "black",
+                  "white"
+                ]
+              }
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "seed": 42,
+      "repetition_penalty": 1,
+      "max_tokens": 64
+    }
+  }
+]

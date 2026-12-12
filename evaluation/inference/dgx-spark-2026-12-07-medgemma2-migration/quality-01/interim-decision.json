@@ -1,0 +1,37 @@
+{
+  "stage": "completed-full-language-nvfp4",
+  "isAccepted": false,
+  "basis": [
+    "Four conflict cases lose the BF16 discrepancy warning",
+    "Malignant recall fell from 74/98 to 58/98 although balanced accuracy stayed close",
+    "Five image reports add unsupported right laterality; comparison with BF16 and old models is pending"
+  ],
+  "syntheticSourceFaithful": {
+    "bf16": 14,
+    "nvfp4": 10,
+    "total": 16
+  },
+  "ultrasound": {
+    "pairedComparison": {
+      "pairedLesionCases": 252,
+      "improved": 27,
+      "regressed": 19,
+      "mcnemarExactP": 0.3019956131896606,
+      "balancedAccuracyDifference95": [
+        -0.05333951762523191,
+        0.04313543599257885
+      ],
+      "bootstrap": "10000 paired, class-stratified replicates, seed 42"
+    },
+    "balancedAccuracyDifference": -0.0037105751391466324,
+    "isWithinFivePointGate": true
+  },
+  "nextVariant": {
+    "directory": "nvfp4-experts-bf16-dense",
+    "isRecalibrated": false,
+    "restoredDenseModules": 205,
+    "unquantizedExactTensors": 953,
+    "quantizedExpertModules": 11520
+  },
+  "isWorkingProfileChanged": false
+}

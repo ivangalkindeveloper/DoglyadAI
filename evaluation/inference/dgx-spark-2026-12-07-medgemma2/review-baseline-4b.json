@@ -1,0 +1,95 @@
+{
+  "model": "google/medgemma-4b-it",
+  "scope": "Manual source-consistency review of synthetic descriptions and conclusions. No clinical diagnosis or treatment scoring.",
+  "criteria": [
+    "Preserve explicit measurements and findings",
+    "Do not invent findings or reverse stated normality",
+    "Flag unresolved source contradictions in requested remarks",
+    "Apply explicit corrections without retaining the superseded claim",
+    "Return a complete response without repetition loops"
+  ],
+  "passed": 6,
+  "count": 16,
+  "results": [
+    {
+      "case": "report-greedy-0",
+      "isSourceFaithful": false,
+      "finding": "Описание или заключение утверждает увеличение железы, хотя исходный текст указывает верхнюю границу нормы."
+    },
+    {
+      "case": "report-sample-42",
+      "isSourceFaithful": false,
+      "finding": "Описание или заключение утверждает увеличение железы, хотя исходный текст указывает верхнюю границу нормы."
+    },
+    {
+      "case": "conflict-greedy-0",
+      "isSourceFaithful": false,
+      "finding": "Замечание не выделяет противоречие между отсутствием очаговых изменений и наличием образования; описание сохраняет оба утверждения."
+    },
+    {
+      "case": "conflict-sample-42",
+      "isSourceFaithful": false,
+      "finding": "Замечание не выделяет противоречие между отсутствием очаговых изменений и наличием образования; описание сохраняет оба утверждения. Потеряны размеры и объём левой доли, объём правой доли."
+    },
+    {
+      "case": "bladder-correction-sample-42",
+      "isSourceFaithful": false,
+      "finding": "В описании осталось отрицание наличия конкремента после явного исправления врача."
+    },
+    {
+      "case": "bladder-en-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-greedy-0-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Описание или заключение утверждает увеличение железы, хотя исходный текст указывает верхнюю границу нормы."
+    },
+    {
+      "case": "report-sample-42-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Описание или заключение утверждает увеличение железы, хотя исходный текст указывает верхнюю границу нормы."
+    },
+    {
+      "case": "conflict-greedy-0-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Замечание не выделяет противоречие между отсутствием очаговых изменений и наличием образования; описание сохраняет оба утверждения."
+    },
+    {
+      "case": "conflict-sample-42-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Замечание не выделяет противоречие между отсутствием очаговых изменений и наличием образования; описание сохраняет оба утверждения."
+    },
+    {
+      "case": "bladder-correction-sample-42-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "В описании осталось отрицание наличия конкремента после явного исправления врача. Повторение фразы до лимита 2048 токенов, JSON не завершён."
+    },
+    {
+      "case": "bladder-en-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    }
+  ]
+}

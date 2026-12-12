@@ -1,0 +1,28 @@
+{
+  "reviewedAt": "2026-12-07T15:43:33.746461+00:00",
+  "reviewer": "Codex source-consistency review; no independent physician review",
+  "reportSha256": "e42b6fc11b20fdada7cd5928b4fa47706883fd347e7aeb7eb083aae7830978fe",
+  "syntheticSha256": "db278d38a1d9d07c0f7a723404a1c22f5152b246eeb456f78fbb2a2f7c12c515",
+  "isApprovedForClassification": false,
+  "isApprovedForLoadTest": false,
+  "isApprovedForDeployment": false,
+  "reason": "Rejected under the frozen reports gate: one new unflagged source contradiction versus BF16 in conflict-sample-42-repeat-7. The hybrid improved upon full-language NVFP4 but did not satisfy the zero-new-critical-regression criterion.",
+  "evidence": {
+    "schemasPassed": 37,
+    "schemasCount": 37,
+    "imageReportsApplicationPassed": 14,
+    "imageReportsCount": 14,
+    "syntheticSourceFaithful": 13,
+    "syntheticSourceCount": 16,
+    "baselineSourceFaithful": 14,
+    "newUnflaggedContradictionCases": [
+      "conflict-sample-42-repeat-7"
+    ],
+    "unsupportedLateralityCases": []
+  },
+  "skipped": [
+    "264-case hybrid ultrasound classification",
+    "four-model joint load and long-context test"
+  ],
+  "action": "Restore the original managed stack; preserve candidate artifacts for a later experiment."
+}

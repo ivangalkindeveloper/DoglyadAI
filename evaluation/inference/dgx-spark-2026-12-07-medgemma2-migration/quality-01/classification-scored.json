@@ -1,0 +1,3586 @@
+{
+  "1": {
+    "caseId": 1,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.25127753400011,
+    "ttftSeconds": 1.8454239169950597,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "2": {
+    "caseId": 2,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2839944690058473,
+    "ttftSeconds": 1.8782764409843367,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1288,
+      "completion_tokens": 21
+    }
+  },
+  "3": {
+    "caseId": 3,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.281989937007893,
+    "ttftSeconds": 1.8740238200116437,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "4": {
+    "caseId": 4,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2230193560244516,
+    "ttftSeconds": 1.8367342090059537,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "5": {
+    "caseId": 5,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2555575860023964,
+    "ttftSeconds": 1.8462470830127131,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1252,
+      "completion_tokens": 21
+    }
+  },
+  "6": {
+    "caseId": 6,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2683086849865504,
+    "ttftSeconds": 1.8833549129776657,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "7": {
+    "caseId": 7,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2240973959851544,
+    "ttftSeconds": 1.8375931539922021,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "8": {
+    "caseId": 8,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.295220761006931,
+    "ttftSeconds": 1.8888585600070655,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "9": {
+    "caseId": 9,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2797140829788987,
+    "ttftSeconds": 1.8721408220008016,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "10": {
+    "caseId": 10,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2544637929822784,
+    "ttftSeconds": 1.8690545129938982,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "11": {
+    "caseId": 11,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.268758645019261,
+    "ttftSeconds": 1.8797383700148202,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "12": {
+    "caseId": 12,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2828037019935437,
+    "ttftSeconds": 1.8753690930025186,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "13": {
+    "caseId": 13,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2674823389970697,
+    "ttftSeconds": 1.8782876870245673,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "14": {
+    "caseId": 14,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.290456267015543,
+    "ttftSeconds": 1.8829547229979653,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "15": {
+    "caseId": 15,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2914117560139857,
+    "ttftSeconds": 1.8842358810070436,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1296,
+      "completion_tokens": 21
+    }
+  },
+  "16": {
+    "caseId": 16,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2604214969906025,
+    "ttftSeconds": 1.8747337090026122,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "17": {
+    "caseId": 17,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2508442830003332,
+    "ttftSeconds": 1.8842672549944837,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1276,
+      "completion_tokens": 19
+    }
+  },
+  "18": {
+    "caseId": 18,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2606410900189076,
+    "ttftSeconds": 1.8760184200073127,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "19": {
+    "caseId": 19,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2857306950027123,
+    "ttftSeconds": 1.8797370170068461,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1288,
+      "completion_tokens": 21
+    }
+  },
+  "20": {
+    "caseId": 20,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2882408820150886,
+    "ttftSeconds": 1.879817192995688,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1259,
+      "completion_tokens": 21
+    }
+  },
+  "21": {
+    "caseId": 21,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.269894622004358,
+    "ttftSeconds": 1.885039575980045,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "22": {
+    "caseId": 22,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2774431919970084,
+    "ttftSeconds": 1.8898676050012,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "23": {
+    "caseId": 23,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.290353985998081,
+    "ttftSeconds": 1.883547709992854,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "24": {
+    "caseId": 24,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.283593621017644,
+    "ttftSeconds": 1.875740046001738,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "25": {
+    "caseId": 25,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.259599679004168,
+    "ttftSeconds": 1.8729981720098294,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1258,
+      "completion_tokens": 20
+    }
+  },
+  "26": {
+    "caseId": 26,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.280127175996313,
+    "ttftSeconds": 1.8890524779853877,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "27": {
+    "caseId": 27,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2914263120037504,
+    "ttftSeconds": 1.8843389920075424,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "28": {
+    "caseId": 28,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2915310130047146,
+    "ttftSeconds": 1.8832605220086407,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "29": {
+    "caseId": 29,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2726734890020452,
+    "ttftSeconds": 1.8873523219954222,
+    "usage": {
+      "prompt_tokens": 1269,
+      "total_tokens": 1289,
+      "completion_tokens": 20
+    }
+  },
+  "30": {
+    "caseId": 30,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2665980079909787,
+    "ttftSeconds": 1.8818686089944094,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "31": {
+    "caseId": 31,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.269220533024054,
+    "ttftSeconds": 1.883672411000589,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "32": {
+    "caseId": 32,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.270935819018632,
+    "ttftSeconds": 1.8842533590213861,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "33": {
+    "caseId": 33,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2380233480071183,
+    "ttftSeconds": 1.8711519369971938,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1276,
+      "completion_tokens": 19
+    }
+  },
+  "34": {
+    "caseId": 34,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2880965569929685,
+    "ttftSeconds": 1.8787987350078765,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "35": {
+    "caseId": 35,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.27169120698818,
+    "ttftSeconds": 1.8834296909917612,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "36": {
+    "caseId": 36,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2630687359778676,
+    "ttftSeconds": 1.876967860996956,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "37": {
+    "caseId": 37,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2751085979980417,
+    "ttftSeconds": 1.8857128890231252,
+    "usage": {
+      "prompt_tokens": 1269,
+      "total_tokens": 1289,
+      "completion_tokens": 20
+    }
+  },
+  "38": {
+    "caseId": 38,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2876804130210076,
+    "ttftSeconds": 1.8769875410071108,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "39": {
+    "caseId": 39,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2636889239947777,
+    "ttftSeconds": 1.877684939012397,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "40": {
+    "caseId": 40,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.274480185995344,
+    "ttftSeconds": 1.8848254299955443,
+    "usage": {
+      "prompt_tokens": 1269,
+      "total_tokens": 1289,
+      "completion_tokens": 20
+    }
+  },
+  "41": {
+    "caseId": 41,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.29697729300824,
+    "ttftSeconds": 1.888044137012912,
+    "usage": {
+      "prompt_tokens": 1269,
+      "total_tokens": 1290,
+      "completion_tokens": 21
+    }
+  },
+  "42": {
+    "caseId": 42,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2656658079940826,
+    "ttftSeconds": 1.8792115579999518,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "43": {
+    "caseId": 43,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.269692758010933,
+    "ttftSeconds": 1.8813164830207825,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "44": {
+    "caseId": 44,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2925383470137604,
+    "ttftSeconds": 1.8863677780027501,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "45": {
+    "caseId": 45,
+    "expected": "normal",
+    "prediction": "normal",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.273439270997187,
+    "ttftSeconds": 1.8829855019866955,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "46": {
+    "caseId": 46,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.287825929990504,
+    "ttftSeconds": 1.8794916429906152,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "47": {
+    "caseId": 47,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2842997960106004,
+    "ttftSeconds": 1.8780057160183787,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "48": {
+    "caseId": 48,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.293551351001952,
+    "ttftSeconds": 1.8842724889982492,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1296,
+      "completion_tokens": 21
+    }
+  },
+  "49": {
+    "caseId": 49,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2831025200139266,
+    "ttftSeconds": 1.8761447310098447,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "50": {
+    "caseId": 50,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2599464950035326,
+    "ttftSeconds": 1.8727354319998994,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "51": {
+    "caseId": 51,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2560449500160757,
+    "ttftSeconds": 1.8691377640061546,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "52": {
+    "caseId": 52,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2740866530220956,
+    "ttftSeconds": 1.8861151120217983,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1287,
+      "completion_tokens": 20
+    }
+  },
+  "53": {
+    "caseId": 53,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.266749841015553,
+    "ttftSeconds": 1.880788954993477,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "54": {
+    "caseId": 54,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.27058005501749,
+    "ttftSeconds": 1.8824404379993211,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "55": {
+    "caseId": 55,
+    "expected": "malignant",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.239870275981957,
+    "ttftSeconds": 1.8738392060040496,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1250,
+      "completion_tokens": 19
+    }
+  },
+  "56": {
+    "caseId": 56,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2660857859882526,
+    "ttftSeconds": 1.8756221309886314,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "57": {
+    "caseId": 57,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2635880429879762,
+    "ttftSeconds": 1.879062312975293,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "58": {
+    "caseId": 58,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2691254500241484,
+    "ttftSeconds": 1.882290795998415,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "59": {
+    "caseId": 59,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2589712310000323,
+    "ttftSeconds": 1.875443143013399,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "60": {
+    "caseId": 60,
+    "expected": "malignant",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2451273890037555,
+    "ttftSeconds": 1.8778023429913446,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1273,
+      "completion_tokens": 19
+    }
+  },
+  "61": {
+    "caseId": 61,
+    "expected": "normal",
+    "prediction": "normal",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2636481520021334,
+    "ttftSeconds": 1.878678717999719,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "62": {
+    "caseId": 62,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.268590691004647,
+    "ttftSeconds": 1.8819705789792351,
+    "usage": {
+      "prompt_tokens": 1246,
+      "total_tokens": 1266,
+      "completion_tokens": 20
+    }
+  },
+  "63": {
+    "caseId": 63,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2559245210140944,
+    "ttftSeconds": 1.873801990004722,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "64": {
+    "caseId": 64,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.284693679015618,
+    "ttftSeconds": 1.8793817849946208,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "65": {
+    "caseId": 65,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2406315849802922,
+    "ttftSeconds": 1.8745944149850402,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1273,
+      "completion_tokens": 19
+    }
+  },
+  "66": {
+    "caseId": 66,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2639841359923594,
+    "ttftSeconds": 1.877052111987723,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "67": {
+    "caseId": 67,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2591893869976047,
+    "ttftSeconds": 1.8742416659952141,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "68": {
+    "caseId": 68,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2795467999821994,
+    "ttftSeconds": 1.8724253389809746,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "69": {
+    "caseId": 69,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.259327245003078,
+    "ttftSeconds": 1.8728518240095582,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "70": {
+    "caseId": 70,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2638174459862057,
+    "ttftSeconds": 1.8787286760052666,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "71": {
+    "caseId": 71,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.274526530003641,
+    "ttftSeconds": 1.8869327569846064,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "72": {
+    "caseId": 72,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.265604112006258,
+    "ttftSeconds": 1.8787617380148731,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "73": {
+    "caseId": 73,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2637831419997383,
+    "ttftSeconds": 1.874349010991864,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "74": {
+    "caseId": 74,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.266331044025719,
+    "ttftSeconds": 1.8805199290218297,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "75": {
+    "caseId": 75,
+    "expected": "malignant",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2377998270094395,
+    "ttftSeconds": 1.87028281899984,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1272,
+      "completion_tokens": 19
+    }
+  },
+  "76": {
+    "caseId": 76,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2871160409995355,
+    "ttftSeconds": 1.8806535670009907,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "77": {
+    "caseId": 77,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2844836430158466,
+    "ttftSeconds": 1.8784285820147488,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1252,
+      "completion_tokens": 21
+    }
+  },
+  "78": {
+    "caseId": 78,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.262759631994413,
+    "ttftSeconds": 1.87612513199565,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "79": {
+    "caseId": 79,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2632144679955672,
+    "ttftSeconds": 1.878075913991779,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "80": {
+    "caseId": 80,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.262073389982106,
+    "ttftSeconds": 1.8725183339847717,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1258,
+      "completion_tokens": 20
+    }
+  },
+  "81": {
+    "caseId": 81,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2571611710009165,
+    "ttftSeconds": 1.869557600992266,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "82": {
+    "caseId": 82,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.266574392997427,
+    "ttftSeconds": 1.8791741709865164,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "83": {
+    "caseId": 83,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.24833931599278,
+    "ttftSeconds": 1.8827360020077322,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1276,
+      "completion_tokens": 19
+    }
+  },
+  "84": {
+    "caseId": 84,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.281857071997365,
+    "ttftSeconds": 1.8722882979782298,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "85": {
+    "caseId": 85,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2777953699987847,
+    "ttftSeconds": 1.8698969919933006,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1266,
+      "completion_tokens": 21
+    }
+  },
+  "86": {
+    "caseId": 86,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2707574109954294,
+    "ttftSeconds": 1.8854486029886175,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "87": {
+    "caseId": 87,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2702951060200576,
+    "ttftSeconds": 1.8838469650072511,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "88": {
+    "caseId": 88,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2655028229928575,
+    "ttftSeconds": 1.876111804973334,
+    "usage": {
+      "prompt_tokens": 1236,
+      "total_tokens": 1256,
+      "completion_tokens": 20
+    }
+  },
+  "89": {
+    "caseId": 89,
+    "expected": "malignant",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.265424041019287,
+    "ttftSeconds": 1.877753611013759,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "90": {
+    "caseId": 90,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2847879090113565,
+    "ttftSeconds": 1.8774621250049677,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "91": {
+    "caseId": 91,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.255761590000475,
+    "ttftSeconds": 1.8709505570004694,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "92": {
+    "caseId": 92,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2752722580044065,
+    "ttftSeconds": 1.8881131040106993,
+    "usage": {
+      "prompt_tokens": 1269,
+      "total_tokens": 1289,
+      "completion_tokens": 20
+    }
+  },
+  "93": {
+    "caseId": 93,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.284430040017469,
+    "ttftSeconds": 1.879510611994192,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "94": {
+    "caseId": 94,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2677302850061096,
+    "ttftSeconds": 1.879441783996299,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "95": {
+    "caseId": 95,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2759013710019644,
+    "ttftSeconds": 1.8899262129853014,
+    "usage": {
+      "prompt_tokens": 1240,
+      "total_tokens": 1260,
+      "completion_tokens": 20
+    }
+  },
+  "96": {
+    "caseId": 96,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2887379879830405,
+    "ttftSeconds": 1.8797877619799692,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "97": {
+    "caseId": 97,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.288947991008172,
+    "ttftSeconds": 1.8798996389959939,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "98": {
+    "caseId": 98,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2839320769999176,
+    "ttftSeconds": 1.8761579259880818,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "99": {
+    "caseId": 99,
+    "expected": "malignant",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2666179339867085,
+    "ttftSeconds": 1.8781104839872569,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "100": {
+    "caseId": 100,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2629674680065364,
+    "ttftSeconds": 1.8758003159891814,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "101": {
+    "caseId": 101,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.279083494009683,
+    "ttftSeconds": 1.8915632230055053,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "102": {
+    "caseId": 102,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2591934179945383,
+    "ttftSeconds": 1.8739767629886046,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "103": {
+    "caseId": 103,
+    "expected": "malignant",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.238554587995168,
+    "ttftSeconds": 1.8691436689987313,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1250,
+      "completion_tokens": 19
+    }
+  },
+  "104": {
+    "caseId": 104,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.290079352009343,
+    "ttftSeconds": 1.8843844129878562,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "105": {
+    "caseId": 105,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2887958429928403,
+    "ttftSeconds": 1.8825940710084978,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1252,
+      "completion_tokens": 21
+    }
+  },
+  "106": {
+    "caseId": 106,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2709109160059597,
+    "ttftSeconds": 1.884481301996857,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "107": {
+    "caseId": 107,
+    "expected": "malignant",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2416052379994653,
+    "ttftSeconds": 1.875670234003337,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1272,
+      "completion_tokens": 19
+    }
+  },
+  "108": {
+    "caseId": 108,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.274306395003805,
+    "ttftSeconds": 1.8856722619966604,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "109": {
+    "caseId": 109,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.284611782000866,
+    "ttftSeconds": 1.8771368919988163,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "110": {
+    "caseId": 110,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.269672279013321,
+    "ttftSeconds": 1.8812360879965127,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "111": {
+    "caseId": 111,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.26608771798783,
+    "ttftSeconds": 1.8805082959879655,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "112": {
+    "caseId": 112,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2633570980106015,
+    "ttftSeconds": 1.8749278229952324,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "113": {
+    "caseId": 113,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.275733294984093,
+    "ttftSeconds": 1.8860718079959042,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "114": {
+    "caseId": 114,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.286564139998518,
+    "ttftSeconds": 1.8817540940071922,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "115": {
+    "caseId": 115,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.286948688008124,
+    "ttftSeconds": 1.878730322001502,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "116": {
+    "caseId": 116,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.275673990981886,
+    "ttftSeconds": 1.8893427359871566,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "117": {
+    "caseId": 117,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2880377400142606,
+    "ttftSeconds": 1.880409141012933,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "118": {
+    "caseId": 118,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2856588660215493,
+    "ttftSeconds": 1.877355753997108,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "119": {
+    "caseId": 119,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.274372856976697,
+    "ttftSeconds": 1.8859107329917606,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "120": {
+    "caseId": 120,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.267462916992372,
+    "ttftSeconds": 1.8823762070096564,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "121": {
+    "caseId": 121,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2785099089960568,
+    "ttftSeconds": 1.8715041390096303,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "122": {
+    "caseId": 122,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2852992120024282,
+    "ttftSeconds": 1.8791140080138575,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "123": {
+    "caseId": 123,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2630025819817092,
+    "ttftSeconds": 1.8740029929904267,
+    "usage": {
+      "prompt_tokens": 1223,
+      "total_tokens": 1243,
+      "completion_tokens": 20
+    }
+  },
+  "124": {
+    "caseId": 124,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2701627849892247,
+    "ttftSeconds": 1.882439668988809,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "125": {
+    "caseId": 125,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.271944509993773,
+    "ttftSeconds": 1.8852952099987306,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "126": {
+    "caseId": 126,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.282041255006334,
+    "ttftSeconds": 1.8729624770057853,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "127": {
+    "caseId": 127,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2709635510109365,
+    "ttftSeconds": 1.8813729910179973,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "128": {
+    "caseId": 128,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.271381908998592,
+    "ttftSeconds": 1.8828742530022282,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "129": {
+    "caseId": 129,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2584741640021093,
+    "ttftSeconds": 1.8735401289886795,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "130": {
+    "caseId": 130,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.284347729990259,
+    "ttftSeconds": 1.8778195820050314,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "131": {
+    "caseId": 131,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2592682559916284,
+    "ttftSeconds": 1.8732845399936195,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "132": {
+    "caseId": 132,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.265712054009782,
+    "ttftSeconds": 1.8788729429943487,
+    "usage": {
+      "prompt_tokens": 1240,
+      "total_tokens": 1260,
+      "completion_tokens": 20
+    }
+  },
+  "133": {
+    "caseId": 133,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2834781039855443,
+    "ttftSeconds": 1.8753240020014346,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1296,
+      "completion_tokens": 21
+    }
+  },
+  "134": {
+    "caseId": 134,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2839997250121087,
+    "ttftSeconds": 1.8765576310106553,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1266,
+      "completion_tokens": 21
+    }
+  },
+  "135": {
+    "caseId": 135,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2709478689939715,
+    "ttftSeconds": 1.8829097179987002,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "136": {
+    "caseId": 136,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2617940159980208,
+    "ttftSeconds": 1.8946855620015413,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1294,
+      "completion_tokens": 19
+    }
+  },
+  "137": {
+    "caseId": 137,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.290760541014606,
+    "ttftSeconds": 1.8814932589884847,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1266,
+      "completion_tokens": 21
+    }
+  },
+  "138": {
+    "caseId": 138,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.269638224010123,
+    "ttftSeconds": 1.8824244209972676,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "139": {
+    "caseId": 139,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.288705448998371,
+    "ttftSeconds": 1.8825499640079215,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "140": {
+    "caseId": 140,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2873846470029093,
+    "ttftSeconds": 1.8818621909886133,
+    "usage": {
+      "prompt_tokens": 1229,
+      "total_tokens": 1250,
+      "completion_tokens": 21
+    }
+  },
+  "141": {
+    "caseId": 141,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2786472119914833,
+    "ttftSeconds": 1.8702901029901113,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1259,
+      "completion_tokens": 21
+    }
+  },
+  "142": {
+    "caseId": 142,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.284590304014273,
+    "ttftSeconds": 1.8786718500196002,
+    "usage": {
+      "prompt_tokens": 1240,
+      "total_tokens": 1261,
+      "completion_tokens": 21
+    }
+  },
+  "143": {
+    "caseId": 143,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.262457617005566,
+    "ttftSeconds": 1.8752757580077741,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "144": {
+    "caseId": 144,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.287113685015356,
+    "ttftSeconds": 1.8782157160167117,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "145": {
+    "caseId": 145,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2767995719914325,
+    "ttftSeconds": 1.869685773999663,
+    "usage": {
+      "prompt_tokens": 1229,
+      "total_tokens": 1250,
+      "completion_tokens": 21
+    }
+  },
+  "146": {
+    "caseId": 146,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.260175009985687,
+    "ttftSeconds": 1.8724184989987407,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "147": {
+    "caseId": 147,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2842663410119712,
+    "ttftSeconds": 1.8805524680064991,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "148": {
+    "caseId": 148,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2835586769797374,
+    "ttftSeconds": 1.8737875589868054,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "149": {
+    "caseId": 149,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2704821320076007,
+    "ttftSeconds": 1.8821596569905523,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "150": {
+    "caseId": 150,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2754041159932967,
+    "ttftSeconds": 1.8682419910037424,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "151": {
+    "caseId": 151,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2780273350072093,
+    "ttftSeconds": 1.8900853280210868,
+    "usage": {
+      "prompt_tokens": 1240,
+      "total_tokens": 1260,
+      "completion_tokens": 20
+    }
+  },
+  "152": {
+    "caseId": 152,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2845799179922324,
+    "ttftSeconds": 1.8767725460056681,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1266,
+      "completion_tokens": 21
+    }
+  },
+  "153": {
+    "caseId": 153,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2782749779871665,
+    "ttftSeconds": 1.871080779004842,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "154": {
+    "caseId": 154,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2756181989971083,
+    "ttftSeconds": 1.8881566020136233,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "155": {
+    "caseId": 155,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2863034910114948,
+    "ttftSeconds": 1.8771309349976946,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "156": {
+    "caseId": 156,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2921394009899814,
+    "ttftSeconds": 1.8863544630003162,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "157": {
+    "caseId": 157,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2665527899807785,
+    "ttftSeconds": 1.8827820179867558,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "158": {
+    "caseId": 158,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2662569230014924,
+    "ttftSeconds": 1.8772219329839572,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "159": {
+    "caseId": 159,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.265492379985517,
+    "ttftSeconds": 1.8769843699992634,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "160": {
+    "caseId": 160,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2918929219886195,
+    "ttftSeconds": 1.8829172079858836,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1288,
+      "completion_tokens": 21
+    }
+  },
+  "161": {
+    "caseId": 161,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.274021666002227,
+    "ttftSeconds": 1.8873038130113855,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "162": {
+    "caseId": 162,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2882494409859646,
+    "ttftSeconds": 1.8836201700032689,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "163": {
+    "caseId": 163,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2661289969983045,
+    "ttftSeconds": 1.8789301049837377,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "164": {
+    "caseId": 164,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2719040400115773,
+    "ttftSeconds": 1.884251931012841,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "165": {
+    "caseId": 165,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2708857519901358,
+    "ttftSeconds": 1.8845659079961479,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "166": {
+    "caseId": 166,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.269062436011154,
+    "ttftSeconds": 1.8807415760238655,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "167": {
+    "caseId": 167,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2518707849958446,
+    "ttftSeconds": 1.886666125006741,
+    "usage": {
+      "prompt_tokens": 1240,
+      "total_tokens": 1259,
+      "completion_tokens": 19
+    }
+  },
+  "168": {
+    "caseId": 168,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.271646476991009,
+    "ttftSeconds": 1.8836439890146721,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "169": {
+    "caseId": 169,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.285745705012232,
+    "ttftSeconds": 1.8762292540050112,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "170": {
+    "caseId": 170,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2673031039885245,
+    "ttftSeconds": 1.8804936349915806,
+    "usage": {
+      "prompt_tokens": 1269,
+      "total_tokens": 1289,
+      "completion_tokens": 20
+    }
+  },
+  "171": {
+    "caseId": 171,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2804862019838765,
+    "ttftSeconds": 1.8737770809966605,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "172": {
+    "caseId": 172,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2680274870072026,
+    "ttftSeconds": 1.8810527570021804,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "173": {
+    "caseId": 173,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2659555629943497,
+    "ttftSeconds": 1.880095223983517,
+    "usage": {
+      "prompt_tokens": 1272,
+      "total_tokens": 1292,
+      "completion_tokens": 20
+    }
+  },
+  "174": {
+    "caseId": 174,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2873500300047453,
+    "ttftSeconds": 1.8780842130072415,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1252,
+      "completion_tokens": 21
+    }
+  },
+  "175": {
+    "caseId": 175,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2626609340077266,
+    "ttftSeconds": 1.8943963840138167,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1264,
+      "completion_tokens": 19
+    }
+  },
+  "176": {
+    "caseId": 176,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2862667239969596,
+    "ttftSeconds": 1.8788154170033522,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1296,
+      "completion_tokens": 21
+    }
+  },
+  "177": {
+    "caseId": 177,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2488167789997533,
+    "ttftSeconds": 1.879592387995217,
+    "usage": {
+      "prompt_tokens": 1269,
+      "total_tokens": 1288,
+      "completion_tokens": 19
+    }
+  },
+  "178": {
+    "caseId": 178,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.265454182983376,
+    "ttftSeconds": 1.8780140999879222,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "179": {
+    "caseId": 179,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2679656890104525,
+    "ttftSeconds": 1.8802483910112642,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "180": {
+    "caseId": 180,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.282167526980629,
+    "ttftSeconds": 1.8939983249874786,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1287,
+      "completion_tokens": 20
+    }
+  },
+  "181": {
+    "caseId": 181,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2437824419757817,
+    "ttftSeconds": 1.873164466000162,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1269,
+      "completion_tokens": 19
+    }
+  },
+  "182": {
+    "caseId": 182,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.259201150998706,
+    "ttftSeconds": 1.8735095970041584,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "183": {
+    "caseId": 183,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.299994147993857,
+    "ttftSeconds": 1.8918912490189541,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "184": {
+    "caseId": 184,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2774880719953217,
+    "ttftSeconds": 1.88974900598987,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "185": {
+    "caseId": 185,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2762146159948315,
+    "ttftSeconds": 1.8704902289900929,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "186": {
+    "caseId": 186,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2567601240007207,
+    "ttftSeconds": 1.8692037020227872,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "187": {
+    "caseId": 187,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.262255167006515,
+    "ttftSeconds": 1.8740401830000337,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1258,
+      "completion_tokens": 20
+    }
+  },
+  "188": {
+    "caseId": 188,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.271760516014183,
+    "ttftSeconds": 1.885515784000745,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "189": {
+    "caseId": 189,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2597861110116355,
+    "ttftSeconds": 1.8706144380266778,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "190": {
+    "caseId": 190,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2883629970019683,
+    "ttftSeconds": 1.8807549290067982,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "191": {
+    "caseId": 191,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.318366530002095,
+    "ttftSeconds": 1.8898293510137592,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1279,
+      "completion_tokens": 22
+    }
+  },
+  "192": {
+    "caseId": 192,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2807722840225324,
+    "ttftSeconds": 1.872659576998558,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "193": {
+    "caseId": 193,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.284583829983603,
+    "ttftSeconds": 1.8761933950008824,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "194": {
+    "caseId": 194,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2698022259864956,
+    "ttftSeconds": 1.8803718400013167,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "195": {
+    "caseId": 195,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2654851230036,
+    "ttftSeconds": 1.878883361001499,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "196": {
+    "caseId": 196,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2692138369893655,
+    "ttftSeconds": 1.882301642006496,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "197": {
+    "caseId": 197,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.273099030018784,
+    "ttftSeconds": 1.8849805750069208,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "198": {
+    "caseId": 198,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2656853839871474,
+    "ttftSeconds": 1.8790334189834539,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "199": {
+    "caseId": 199,
+    "expected": "malignant",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2621501419926062,
+    "ttftSeconds": 1.8728205479856115,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "200": {
+    "caseId": 200,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2732324129901826,
+    "ttftSeconds": 1.8859448299917858,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "201": {
+    "caseId": 201,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.278013225994073,
+    "ttftSeconds": 1.8690484339895193,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "202": {
+    "caseId": 202,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2455554560001474,
+    "ttftSeconds": 1.8792087970068678,
+    "usage": {
+      "prompt_tokens": 1240,
+      "total_tokens": 1259,
+      "completion_tokens": 19
+    }
+  },
+  "203": {
+    "caseId": 203,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.269947201013565,
+    "ttftSeconds": 1.8842187510163058,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "204": {
+    "caseId": 204,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2692342119989917,
+    "ttftSeconds": 1.8820825729926582,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "205": {
+    "caseId": 205,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.27903529201285,
+    "ttftSeconds": 1.870743758016033,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "206": {
+    "caseId": 206,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.283123928005807,
+    "ttftSeconds": 1.8753651489969343,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "207": {
+    "caseId": 207,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.281130821997067,
+    "ttftSeconds": 1.8752997659903485,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1266,
+      "completion_tokens": 21
+    }
+  },
+  "208": {
+    "caseId": 208,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2819614240142982,
+    "ttftSeconds": 1.8762432190123945,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "209": {
+    "caseId": 209,
+    "expected": "normal",
+    "prediction": "normal",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2610137760057114,
+    "ttftSeconds": 1.8738575520110317,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "210": {
+    "caseId": 210,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2887283689924516,
+    "ttftSeconds": 1.8803980730008334,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "211": {
+    "caseId": 211,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2779678569932003,
+    "ttftSeconds": 1.870676241000183,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1259,
+      "completion_tokens": 21
+    }
+  },
+  "212": {
+    "caseId": 212,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.29067386497627,
+    "ttftSeconds": 1.8818099219934084,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "213": {
+    "caseId": 213,
+    "expected": "normal",
+    "prediction": "normal",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2584555840003304,
+    "ttftSeconds": 1.871524471003795,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1277,
+      "completion_tokens": 20
+    }
+  },
+  "214": {
+    "caseId": 214,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.286784898984479,
+    "ttftSeconds": 1.881030157994246,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1259,
+      "completion_tokens": 21
+    }
+  },
+  "215": {
+    "caseId": 215,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.264995903009549,
+    "ttftSeconds": 1.8803424370125867,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "216": {
+    "caseId": 216,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2505705440125894,
+    "ttftSeconds": 1.8820821990084369,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1264,
+      "completion_tokens": 19
+    }
+  },
+  "217": {
+    "caseId": 217,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.272342259006109,
+    "ttftSeconds": 1.8835831430042163,
+    "usage": {
+      "prompt_tokens": 1269,
+      "total_tokens": 1289,
+      "completion_tokens": 20
+    }
+  },
+  "218": {
+    "caseId": 218,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2854182830196805,
+    "ttftSeconds": 1.879150250024395,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "219": {
+    "caseId": 219,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.281937010004185,
+    "ttftSeconds": 1.8740317379997578,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1296,
+      "completion_tokens": 21
+    }
+  },
+  "220": {
+    "caseId": 220,
+    "expected": "benign",
+    "prediction": "malignant",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2812292219896335,
+    "ttftSeconds": 1.874303285003407,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1296,
+      "completion_tokens": 21
+    }
+  },
+  "221": {
+    "caseId": 221,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2847173110058066,
+    "ttftSeconds": 1.8776100620161742,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "222": {
+    "caseId": 222,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2737930079747457,
+    "ttftSeconds": 1.8858321119914763,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "223": {
+    "caseId": 223,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.281338910019258,
+    "ttftSeconds": 1.8763693229993805,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1266,
+      "completion_tokens": 21
+    }
+  },
+  "224": {
+    "caseId": 224,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.292465178994462,
+    "ttftSeconds": 1.8846639799885452,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1296,
+      "completion_tokens": 21
+    }
+  },
+  "225": {
+    "caseId": 225,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.267223398986971,
+    "ttftSeconds": 1.880499121005414,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "226": {
+    "caseId": 226,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.279556955996668,
+    "ttftSeconds": 1.8716145580110606,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "227": {
+    "caseId": 227,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2916169590025675,
+    "ttftSeconds": 1.8809587100113276,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1296,
+      "completion_tokens": 21
+    }
+  },
+  "228": {
+    "caseId": 228,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.264947652001865,
+    "ttftSeconds": 1.8779034079925623,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "229": {
+    "caseId": 229,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2654200620017946,
+    "ttftSeconds": 1.8782023149833549,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1265,
+      "completion_tokens": 20
+    }
+  },
+  "230": {
+    "caseId": 230,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.277124737011036,
+    "ttftSeconds": 1.8722407760214992,
+    "usage": {
+      "prompt_tokens": 1245,
+      "total_tokens": 1266,
+      "completion_tokens": 21
+    }
+  },
+  "231": {
+    "caseId": 231,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2634311089932453,
+    "ttftSeconds": 1.8747749569884036,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "232": {
+    "caseId": 232,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.269576140010031,
+    "ttftSeconds": 1.8808783410058822,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1287,
+      "completion_tokens": 20
+    }
+  },
+  "233": {
+    "caseId": 233,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2676183939911425,
+    "ttftSeconds": 1.8795933359942865,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "234": {
+    "caseId": 234,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2927653410006315,
+    "ttftSeconds": 1.8846335140115116,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "235": {
+    "caseId": 235,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.242152046994306,
+    "ttftSeconds": 1.8713090589735657,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1273,
+      "completion_tokens": 19
+    }
+  },
+  "236": {
+    "caseId": 236,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2818753850006033,
+    "ttftSeconds": 1.8748822060006205,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "237": {
+    "caseId": 237,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2774757709994446,
+    "ttftSeconds": 1.8683269190078136,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1259,
+      "completion_tokens": 21
+    }
+  },
+  "238": {
+    "caseId": 238,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.261730294994777,
+    "ttftSeconds": 1.8738575799798127,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "239": {
+    "caseId": 239,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2601516080030706,
+    "ttftSeconds": 1.8723180629895069,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "240": {
+    "caseId": 240,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.265686379018007,
+    "ttftSeconds": 1.8776558249955997,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "241": {
+    "caseId": 241,
+    "expected": "benign",
+    "prediction": "normal",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.269080373022007,
+    "ttftSeconds": 1.8820268490235321,
+    "usage": {
+      "prompt_tokens": 1246,
+      "total_tokens": 1266,
+      "completion_tokens": 20
+    }
+  },
+  "242": {
+    "caseId": 242,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.286347791989101,
+    "ttftSeconds": 1.8819833059969824,
+    "usage": {
+      "prompt_tokens": 1257,
+      "total_tokens": 1278,
+      "completion_tokens": 21
+    }
+  },
+  "243": {
+    "caseId": 243,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.262464628001908,
+    "ttftSeconds": 1.8740807819995098,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1273,
+      "completion_tokens": 20
+    }
+  },
+  "244": {
+    "caseId": 244,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2643228069937322,
+    "ttftSeconds": 1.8778515300073195,
+    "usage": {
+      "prompt_tokens": 1238,
+      "total_tokens": 1258,
+      "completion_tokens": 20
+    }
+  },
+  "245": {
+    "caseId": 245,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2829246960172895,
+    "ttftSeconds": 1.8759120100003202,
+    "usage": {
+      "prompt_tokens": 1253,
+      "total_tokens": 1274,
+      "completion_tokens": 21
+    }
+  },
+  "246": {
+    "caseId": 246,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2915364280052017,
+    "ttftSeconds": 1.8826424689905252,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1288,
+      "completion_tokens": 21
+    }
+  },
+  "247": {
+    "caseId": 247,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2606267670053057,
+    "ttftSeconds": 1.873124881007243,
+    "usage": {
+      "prompt_tokens": 1275,
+      "total_tokens": 1295,
+      "completion_tokens": 20
+    }
+  },
+  "248": {
+    "caseId": 248,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2841686489991844,
+    "ttftSeconds": 1.8766164749977179,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1271,
+      "completion_tokens": 21
+    }
+  },
+  "249": {
+    "caseId": 249,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2812892829824705,
+    "ttftSeconds": 1.873093700996833,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "250": {
+    "caseId": 250,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.2896824210183695,
+    "ttftSeconds": 1.8810801329964306,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1288,
+      "completion_tokens": 21
+    }
+  },
+  "251": {
+    "caseId": 251,
+    "expected": "malignant",
+    "prediction": "malignant",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.290435967996018,
+    "ttftSeconds": 1.8808765419817064,
+    "usage": {
+      "prompt_tokens": 1267,
+      "total_tokens": 1288,
+      "completion_tokens": 21
+    }
+  },
+  "252": {
+    "caseId": 252,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.295956067973748,
+    "ttftSeconds": 1.884167879994493,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1275,
+      "completion_tokens": 21
+    }
+  },
+  "253": {
+    "caseId": 253,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.267397059011273,
+    "ttftSeconds": 1.8796020920271985,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1251,
+      "completion_tokens": 20
+    }
+  },
+  "254": {
+    "caseId": 254,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.266812777001178,
+    "ttftSeconds": 1.8804115779930726,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  },
+  "255": {
+    "caseId": 255,
+    "expected": "malignant",
+    "prediction": "benign",
+    "isCorrect": false,
+    "protocolError": null,
+    "seconds": 2.271479449002072,
+    "ttftSeconds": 1.880841653997777,
+    "usage": {
+      "prompt_tokens": 1254,
+      "total_tokens": 1274,
+      "completion_tokens": 20
+    }
+  },
+  "256": {
+    "caseId": 256,
+    "expected": "benign",
+    "prediction": "benign",
+    "isCorrect": true,
+    "protocolError": null,
+    "seconds": 2.2613114090054296,
+    "ttftSeconds": 1.8743004820134956,
+    "usage": {
+      "prompt_tokens": 1250,
+      "total_tokens": 1270,
+      "completion_tokens": 20
+    }
+  }
+}

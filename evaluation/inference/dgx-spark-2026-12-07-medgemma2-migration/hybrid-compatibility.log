@@ -1,0 +1,18 @@
+INFO 12-07 15:20:50 [importing.py:53] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-07 15:20:50 [importing.py:88] Triton not installed or not compatible; certain GPU-related functions will not be available.
+W1207 15:20:50.944000 1 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+WARNING 12-07 15:20:51 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+WARNING 12-07 15:20:51 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+WARNING 12-07 15:20:51 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+[transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+{
+  "virtualIgnoredModules": [
+    "model.language_model.layers.11.self_attn.v_proj",
+    "model.language_model.layers.17.self_attn.v_proj",
+    "model.language_model.layers.23.self_attn.v_proj",
+    "model.language_model.layers.29.self_attn.v_proj",
+    "model.language_model.layers.5.self_attn.v_proj"
+  ],
+  "isPassed": true,
+  "isAllWeightFilesHardlinked": true
+}

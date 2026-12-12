@@ -1,0 +1,77 @@
+{
+  "time": 1797095955.6067226,
+  "isServiceActive": true,
+  "isServiceEnabled": true,
+  "isConfigurationUnchanged": true,
+  "oomBefore": 0,
+  "oomNow": 0,
+  "models": [
+    {
+      "model": "google/medgemma-2-E4B-it",
+      "isHealthy": true,
+      "isImageUnchanged": true,
+      "isCommandUnchanged": true,
+      "isModelIdCorrect": true,
+      "isPortPrivate": true,
+      "restartCount": 0,
+      "previousRestartCount": 0,
+      "isResponseValid": true,
+      "isExpectedResponse": true
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "isHealthy": true,
+      "isImageUnchanged": true,
+      "isCommandUnchanged": true,
+      "isModelIdCorrect": true,
+      "isPortPrivate": true,
+      "restartCount": 0,
+      "previousRestartCount": 0,
+      "isResponseValid": true,
+      "isExpectedResponse": true
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "isHealthy": true,
+      "isImageUnchanged": true,
+      "isCommandUnchanged": true,
+      "isModelIdCorrect": true,
+      "isPortPrivate": true,
+      "restartCount": 0,
+      "previousRestartCount": 0,
+      "isResponseValid": true,
+      "isExpectedResponse": true
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "isHealthy": true,
+      "isImageUnchanged": true,
+      "isCommandUnchanged": true,
+      "isModelIdCorrect": true,
+      "isPortPrivate": true,
+      "restartCount": 0,
+      "previousRestartCount": 0,
+      "isResponseValid": true,
+      "isExpectedResponse": true
+    }
+  ],
+  "isRouteMapCorrect": true,
+  "isApiPrivate": true,
+  "isBackendImageUnchanged": true,
+  "unauthorizedStatus": 401,
+  "isAppCheckEnforcedForProbe": true,
+  "isCandidateStopped": true,
+  "isObserverRunning": true,
+  "observerSamples": 1,
+  "memory": {
+    "MemTotal": 127598412,
+    "MemAvailable": 16777984,
+    "Cached": 15357596,
+    "SwapTotal": 16777212,
+    "SwapFree": 8426584,
+    "AnonPages": 15371148,
+    "Slab": 1352136
+  },
+  "isKernelErrorFree": true,
+  "isPassed": true
+}

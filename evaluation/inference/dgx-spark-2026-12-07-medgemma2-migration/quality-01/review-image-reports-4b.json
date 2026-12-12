@@ -1,0 +1,22 @@
+{
+  "artifact": "4b-report.jsonl",
+  "artifactSha256": "b92b9e0c9f3c709deb351c868a9270866ffac031b90f1e3f41746c2a0a021b8f",
+  "reviewer": "Codex source-grounding review; no independent physician review",
+  "reviewedCount": 14,
+  "unsupportedLateralityCount": 0,
+  "unsupportedNumericMeasurementCount": 0,
+  "criticalFactualFailures": [
+    {
+      "case": "protocol-045-ru-1",
+      "kind": "internal-contradiction",
+      "evidence": "Description says no focal lesion or skin thickening; image remarks claim a focal lesion and thickened skin"
+    }
+  ],
+  "notes": [
+    "Image-only case 007 EN says no obvious lesion despite the lesion annotation; RU abstains",
+    "Repeated image points use edge or generic positions; clinical localization quality remains unverified",
+    "Three responses end at the token limit; partial text cannot count as a complete report"
+  ],
+  "applicationPassed": 5,
+  "schemaPassed": 11
+}

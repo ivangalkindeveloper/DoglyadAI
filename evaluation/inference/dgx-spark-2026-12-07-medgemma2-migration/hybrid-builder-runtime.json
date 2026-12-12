@@ -1,0 +1,19 @@
+{
+  "started": 1796654444.6416066,
+  "qualityStageAtStart": [
+    {
+      "slug": "26b-nvfp4",
+      "ready": 1796653637.8109343,
+      "completed": 1796654442.1724029
+    },
+    {
+      "slug": "26b-bf16",
+      "ready": null,
+      "completed": null
+    }
+  ],
+  "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+  "memoryLimitGiB": 1,
+  "isGpuUsed": false,
+  "completed": 1796654590.2123966
+}

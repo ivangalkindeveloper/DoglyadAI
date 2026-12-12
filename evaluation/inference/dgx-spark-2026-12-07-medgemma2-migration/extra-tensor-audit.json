@@ -1,0 +1,32 @@
+{
+  "checkedAt": 1796656124.0482223,
+  "tieWordEmbeddings": true,
+  "exports": {
+    "nvfp4-preserved": [
+      {
+        "name": "lm_head.weight",
+        "dtype": "BF16",
+        "shape": [
+          262144,
+          2816
+        ],
+        "sourceSha256": "cb256c4e7dd277a091736800a48ef2026e47394076de14e54a7d4a554642bc48",
+        "exportSha256": "cb256c4e7dd277a091736800a48ef2026e47394076de14e54a7d4a554642bc48",
+        "isTiedEmbeddingExact": true
+      }
+    ],
+    "nvfp4-experts-bf16-dense": [
+      {
+        "name": "lm_head.weight",
+        "dtype": "BF16",
+        "shape": [
+          262144,
+          2816
+        ],
+        "sourceSha256": "cb256c4e7dd277a091736800a48ef2026e47394076de14e54a7d4a554642bc48",
+        "exportSha256": "cb256c4e7dd277a091736800a48ef2026e47394076de14e54a7d4a554642bc48",
+        "isTiedEmbeddingExact": true
+      }
+    ]
+  }
+}

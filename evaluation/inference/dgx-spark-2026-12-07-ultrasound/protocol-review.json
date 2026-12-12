@@ -1,0 +1,6 @@
+{
+  "time": 1796642005.3181663,
+  "status": "aborted_protocol_pilot",
+  "reason": "The instruction to estimate benign/malignant class is potentially contradicted by Do not infer patient history or pathology. Descriptor vocabulary is not fully included in prompt. Preserve outputs, do not rank models from these results. Run a fresh image-first classification-only suite with explicit labels on all 256 images.",
+  "terminatedOwnedBenchmarkPid": 2841575
+}

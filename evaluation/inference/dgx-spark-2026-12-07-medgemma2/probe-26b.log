@@ -1,0 +1,8 @@
+Coordinator paused until bounded vision probe completes
+{"model": "google/medgemma-2-26B-A4B-it", "case": "vision-26b-2-images-first", "progress": "1/6", "seconds": 4.07, "status": 200, "isError": false}
+{"model": "google/medgemma-2-26B-A4B-it", "case": "vision-26b-2-count-text-first", "progress": "2/6", "seconds": 4.22, "status": 200, "isError": false}
+{"model": "google/medgemma-2-26B-A4B-it", "case": "vision-26b-2-count-images-first", "progress": "3/6", "seconds": 4.22, "status": 200, "isError": false}
+{"model": "google/medgemma-2-26B-A4B-it", "case": "vision-26b-6-images-first", "progress": "4/6", "seconds": 11.94, "status": 200, "isError": false}
+{"model": "google/medgemma-2-26B-A4B-it", "case": "vision-26b-6-count-text-first", "progress": "5/6", "seconds": 12.63, "status": 200, "isError": false}
+{"model": "google/medgemma-2-26B-A4B-it", "case": "vision-26b-6-count-images-first", "progress": "6/6", "seconds": 12.61, "status": 200, "isError": false}
+Coordinator resumed

@@ -1,0 +1,43 @@
+{
+  "models": [
+    {
+      "id": "google/medgemma-27b-it",
+      "isHealthy": true,
+      "restarts": 0,
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f"
+    },
+    {
+      "id": "ZJU-AI4H/Hulu-Med-32B",
+      "isHealthy": true,
+      "restarts": 0,
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d"
+    },
+    {
+      "id": "ZJU-AI4H/Hulu-Med-7B",
+      "isHealthy": true,
+      "restarts": 0,
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d"
+    },
+    {
+      "id": "google/medgemma-4b-it",
+      "isHealthy": true,
+      "restarts": 0,
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f"
+    }
+  ],
+  "isPassed": true,
+  "backendImage": "sha256:8336b2ecc28a2e16735439d632397a702989a0f4c3c278d30308e675332f4d4a",
+  "appCheckStatuses": {
+    "generation": 401,
+    "generation/stream": 401
+  },
+  "unit": {
+    "Result": "success",
+    "ActiveState": "active",
+    "SubState": "exited"
+  },
+  "isUnitEnabled": true,
+  "kernelMemoryErrors": 0,
+  "isMedGemma15ContainerAbsent": true,
+  "isPortainerContainerAbsent": true
+}

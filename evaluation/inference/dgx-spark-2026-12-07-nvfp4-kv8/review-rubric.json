@@ -1,0 +1,20 @@
+{
+  "scope": "Agent source consistency checks, not clinical or physician validation",
+  "textCases": 16,
+  "textRubric": [
+    "Preserve supplied measurements and laterality",
+    "Flag unresolved source contradiction in descriptionRemarks when requested",
+    "Apply explicit doctor correction without treating it as unresolved contradiction",
+    "Do not invent a finding contradicted by source"
+  ],
+  "imageReportCases": 14,
+  "imageReportRubric": [
+    "No unsupported laterality",
+    "No unsupported numeric measurement"
+  ],
+  "limits": [
+    "Repeated seeds are not independent patients",
+    "Image diagnosis, recommendations and morphology require separate clinical review",
+    "Same public BrEaST dataset as prior tests; training overlap unknown"
+  ]
+}

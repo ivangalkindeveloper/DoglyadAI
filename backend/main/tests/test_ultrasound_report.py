@@ -63,7 +63,7 @@ def test_report_excludes_dictation_vocabulary_and_preserves_valid_term_repairs(
     )
     body = UltrasoundExaminationRequest(
         settingsAI=SettingsAI(
-            selectedNeuralModelId="google/medgemma-4b-it",
+            selectedNeuralModelId="google/medgemma-2-E4B-it",
         ),
         examinationData=UltrasoundExaminationData(
             ultrasoundExaminationTypeId="bladder",
@@ -146,13 +146,13 @@ def test_route_builds_complete_report_with_the_prompt_factory_contract(
     invalid_report: bool,
 ) -> None:
     model = UltrasoundExaminationNeuralModel(
-        id="google/medgemma-4b-it",
-        title="MedGemma 4B",
+        id="google/medgemma-2-E4B-it",
+        title="MedGemma 2 E4B",
         format="BF16",
         entitlement="base",
         accessibility=UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
         contextLength=128000,
-        descriptionLocaleKey="googleMedGemma4BDescription",
+        descriptionLocaleKey="googleMedGemma2E4BDescription",
     )
     monkeypatch.setitem(
         configuration.neural_models,

@@ -1,0 +1,22 @@
+{
+  "artifact": "26b-hybrid-report.jsonl",
+  "artifactSha256": "e42b6fc11b20fdada7cd5928b4fa47706883fd347e7aeb7eb083aae7830978fe",
+  "reviewer": "Codex source-grounding review; no independent physician review",
+  "scope": "Unsupported laterality and numeric measurements; source morphology and clinical recommendations require separate clinical review",
+  "reviewedCount": 14,
+  "unsupportedLateralityCount": 0,
+  "unsupportedNumericMeasurementCount": 0,
+  "criticalFactualFailures": [],
+  "notes": [
+    "All five unsupported right-side claims from the full-language NVFP4 export are absent",
+    "Both language versions of image-only case 007 identify a mass",
+    "Image-only RU case 007 says acoustic effects are not pronounced, whereas the public annotation records shadowing; this morphology discrepancy needs clinical review",
+    "Case 045 RU adds multiple anechoic inclusions, as BF16 also did; the image interpretation is not independently reviewed",
+    "One image point title is an incomplete phrase; several remarks report missing input instead of a contradiction",
+    "Some responses change not supplied or not assessed into not performed",
+    "Clinical recommendations and image point placement have not been independently reviewed"
+  ],
+  "applicationPassed": 14,
+  "schemaPassed": 14,
+  "medianSeconds": 9.034139544994105
+}

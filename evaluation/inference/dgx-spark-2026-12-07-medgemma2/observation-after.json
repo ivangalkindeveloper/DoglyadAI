@@ -1,0 +1,9 @@
+{
+  "pid": 2124325,
+  "startedAt": "2026-12-07T00:25:19.280233+00:00",
+  "expectedEndAt": "2026-12-08T00:25:19.280233+00:00",
+  "durationSeconds": 86400,
+  "intervalSeconds": 60,
+  "output": "/opt/doglyad/inference/diagnostics/memory-20261207-after-medgemma2-24h.jsonl",
+  "isCompleted": false
+}

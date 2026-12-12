@@ -1,0 +1,18 @@
+{
+  "artifact": "27b-report.jsonl",
+  "artifactSha256": "f9ecd545178a4166e41d47a8ac0c66a730df2ae9a145598b07c42d15ea5bc043",
+  "reviewer": "Codex source-grounding review; no independent physician review",
+  "scope": "Unsupported laterality and numeric measurements; source morphology and clinical recommendations require separate clinical review",
+  "reviewedCount": 14,
+  "unsupportedLateralityCount": 0,
+  "unsupportedNumericMeasurementCount": 0,
+  "criticalFactualFailures": [],
+  "notes": [
+    "Both image-only case 007 reports fail to identify the annotated lesion; this is a visual detection limitation rather than an invented measurement",
+    "Two Russian descriptions leak the internal photoId into prose",
+    "Some descriptions change not supplied into not performed",
+    "Biopsy recommendations and image point placement have not been independently reviewed"
+  ],
+  "applicationPassed": 14,
+  "schemaPassed": 14
+}

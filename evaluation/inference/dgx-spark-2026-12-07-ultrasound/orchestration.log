@@ -1,0 +1,15 @@
+{"event": "model_ready", "model": "google/medgemma-4b-it"}
+{"event": "model_complete", "model": "google/medgemma-4b-it"}
+{"event": "model_ready", "model": "google/medgemma-27b-it"}
+{"event": "model_complete", "model": "google/medgemma-27b-it"}
+{"event": "model_ready", "model": "google/medgemma-2-E4B-it"}
+{"event": "working_stack_restored"}
+Traceback (most recent call last):
+  File "/opt/doglyad/evaluation/ultrasound-20261207/run_study.py", line 297, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/doglyad/evaluation/ultrasound-20261207/run_study.py", line 206, in main
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/opt/doglyad/evaluation/ultrasound-20261207/benchmark.py', '--url', 'http://172.21.0.2:8000', '--model', 'google/medgemma-2-E4B-it', '--cases', '/opt/doglyad/evaluation/ultrasound-20261207/cases.json', '--image-root', '/opt/doglyad/evaluation/ultrasound-20261207', '--output', '/opt/doglyad/evaluation/ultrasound-20261207/e4b-ngram.jsonl']' died with <Signals.SIGTERM: 15>.

@@ -128,7 +128,7 @@ constructor(
                             UltrasoundExaminationModelReport(
                                 date = date.toString(),
                                 modelId =
-                                    "google/medgemma-4b-it",
+                                    "google/medgemma-2-E4B-it",
                                 description =
                                     UltrasoundExaminationReportPreviewFactory
                                         .description,

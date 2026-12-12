@@ -28,7 +28,8 @@
         "timeoutIntervalForResource": 300
     },
     "subscriptionMode": {
-        "type": "standard"
+        "type": "fullAccess",
+        "tier": "pro"
     },
     "entitlements": {
         "base": {

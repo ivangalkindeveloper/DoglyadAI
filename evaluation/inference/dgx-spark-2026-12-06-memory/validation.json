@@ -1,0 +1,29 @@
+{
+  "deploymentTests": {
+    "run": 97,
+    "skipped": 1,
+    "isPassed": true
+  },
+  "architecture": {
+    "files": 1529,
+    "isPassed": true
+  },
+  "unitSyntax": {
+    "isPassed": true
+  },
+  "startedUtc": "2026-12-06T20:42:05Z",
+  "configurationTests": {
+    "run": 33,
+    "isPassed": true
+  },
+  "endpointMap": {
+    "isMedGemma15Removed": true,
+    "remainingEntries": 4,
+    "isExplicitlyAuthorized": true
+  },
+  "profileTestsAfterRemoval": {
+    "run": 97,
+    "skipped": 1,
+    "isPassed": true
+  }
+}

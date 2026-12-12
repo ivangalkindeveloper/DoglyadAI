@@ -26,13 +26,13 @@ _URL = "http://10.0.0.11:8100/v1/generation"
 _RESPONSE = '{"description":"Description","conclusion":"Conclusion","recommendations":"Recommendations"}'
 _STRUCTURED_OUTPUT = '{"type":"object"}'
 _MODEL = UltrasoundExaminationNeuralModel(
-    id="google/medgemma-4b-it",
-    title="MedGemma 4B",
+    id="google/medgemma-2-E4B-it",
+    title="MedGemma 2 E4B",
     format="BF16",
     entitlement="base",
     accessibility=UltrasoundExaminationNeuralModelAccessibility.AVAILABLE,
     contextLength=128000,
-    descriptionLocaleKey="googleMedGemma4BDescription",
+    descriptionLocaleKey="googleMedGemma2E4BDescription",
 )
 _ENDPOINTS = {_MODEL.id: _URL}
 

@@ -1,0 +1,2153 @@
+{
+  "models": {
+    "4b": {
+      "requests": 264,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 264,
+        "total": 264,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 256,
+      "confusion": {
+        "normal": {
+          "normal": 1,
+          "benign": 2,
+          "malignant": 1,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 11,
+          "benign": 53,
+          "malignant": 90,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 16,
+          "benign": 25,
+          "malignant": 57,
+          "uncertain": 0,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 1,
+          "total": 4,
+          "fraction": 0.25,
+          "wilson95": [
+            0.04558726080970055,
+            0.6993581574175981
+          ]
+        },
+        "benign": {
+          "correct": 53,
+          "total": 154,
+          "fraction": 0.34415584415584416,
+          "wilson95": [
+            0.2737351161075908,
+            0.4221622713175509
+          ]
+        },
+        "malignant": {
+          "correct": 57,
+          "total": 98,
+          "fraction": 0.5816326530612245,
+          "wilson95": [
+            0.48269880400178744,
+            0.6744081363865095
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 111,
+        "total": 256,
+        "fraction": 0.43359375
+      },
+      "lesionAccuracy": {
+        "correct": 110,
+        "total": 252,
+        "fraction": 0.4365079365079365
+      },
+      "balancedLesionAccuracy": 0.46289424860853434,
+      "macroLesionF1": 0.46110133708655876,
+      "abstentions": 0,
+      "lesionPointInMask": {
+        "correct": 41,
+        "total": 252,
+        "fraction": 0.1626984126984127
+      },
+      "pointDistribution": {
+        "uniqueCoordinatesRoundedTo001": 5,
+        "mostCommon": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "count": 61
+          },
+          {
+            "x": 0.4,
+            "y": 0.5,
+            "count": 50
+          },
+          {
+            "x": 0.4,
+            "y": 0.6,
+            "count": 14
+          },
+          {
+            "x": 0.5,
+            "y": 0.6,
+            "count": 4
+          },
+          {
+            "x": 0.3,
+            "y": 0.4,
+            "count": 1
+          }
+        ]
+      },
+      "features": {
+        "shape": {
+          "correct": 108,
+          "total": 252,
+          "fraction": 0.42857142857142855
+        },
+        "margin": {
+          "correct": 0,
+          "total": 252,
+          "fraction": 0.0
+        },
+        "echogenicity": {
+          "correct": 127,
+          "total": 252,
+          "fraction": 0.503968253968254
+        },
+        "posteriorFeatures": {
+          "correct": 0,
+          "total": 252,
+          "fraction": 0.0
+        }
+      },
+      "singleLatency": {
+        "medianSeconds": 2.856118214491289,
+        "p95Seconds": 2.916286072744697,
+        "medianTtftSeconds": 0.19653373400797136
+      },
+      "multi": {
+        "requests": 8,
+        "protocolValid": 8,
+        "classification": {
+          "correct": 15,
+          "total": 32,
+          "fraction": 0.46875
+        },
+        "pointInMask": {
+          "correct": 2,
+          "total": 32,
+          "fraction": 0.0625
+        },
+        "agreementWithSingle": {
+          "correct": 25,
+          "total": 32,
+          "fraction": 0.78125
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 13,
+          "total": 16,
+          "fraction": 0.8125
+        },
+        "cases": [
+          {
+            "case": "multi-2-1-forward",
+            "protocolError": null,
+            "seconds": 3.823412305995589,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": {
+                    "x": 0.6,
+                    "y": 0.6
+                  }
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-1-reverse",
+            "protocolError": null,
+            "seconds": 3.502293286001077,
+            "images": [
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": {
+                    "x": 0.4,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.6
+                  }
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-forward",
+            "protocolError": null,
+            "seconds": 5.201299768988974,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-3",
+                  "classification": "malignant",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-4",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-5",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-6",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-reverse",
+            "protocolError": null,
+            "seconds": 4.737498452013824,
+            "images": [
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-3",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-4",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-5",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-6",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-forward",
+            "protocolError": null,
+            "seconds": 3.515060484991409,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "isPointInMask": true,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-reverse",
+            "protocolError": null,
+            "seconds": 3.7782011379895266,
+            "images": [
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": true,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "benign",
+                  "shape": "oval",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": {
+                    "x": 0.6,
+                    "y": 0.6
+                  }
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-forward",
+            "protocolError": null,
+            "seconds": 4.950874676986132,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-3",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-4",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-5",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-6",
+                  "classification": "malignant",
+                  "shape": "irregular",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-reverse",
+            "protocolError": null,
+            "seconds": 4.219501189014409,
+            "images": [
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-3",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-4",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-5",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-6",
+                  "classification": "benign",
+                  "shape": "round",
+                  "margin": "not_applicable",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              }
+            ]
+          }
+        ]
+      },
+      "memory": {
+        "minAvailableGiB": 98.87339401245117,
+        "maxSwapUsedGiB": 0.2939186096191406
+      }
+    },
+    "27b": {
+      "requests": 264,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 264,
+        "total": 264,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 256,
+      "confusion": {
+        "normal": {
+          "normal": 3,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 1,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 86,
+          "benign": 52,
+          "malignant": 14,
+          "uncertain": 2,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 49,
+          "benign": 34,
+          "malignant": 14,
+          "uncertain": 1,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 3,
+          "total": 4,
+          "fraction": 0.75,
+          "wilson95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "benign": {
+          "correct": 52,
+          "total": 154,
+          "fraction": 0.33766233766233766,
+          "wilson95": [
+            0.2677309182760858,
+            0.4154955269584369
+          ]
+        },
+        "malignant": {
+          "correct": 14,
+          "total": 98,
+          "fraction": 0.14285714285714285,
+          "wilson95": [
+            0.0870447054699054,
+            0.22561243033129502
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 69,
+        "total": 256,
+        "fraction": 0.26953125
+      },
+      "lesionAccuracy": {
+        "correct": 66,
+        "total": 252,
+        "fraction": 0.2619047619047619
+      },
+      "balancedLesionAccuracy": 0.24025974025974026,
+      "macroLesionF1": 0.3277777777777778,
+      "abstentions": 4,
+      "lesionPointInMask": {
+        "correct": 40,
+        "total": 252,
+        "fraction": 0.15873015873015872
+      },
+      "pointDistribution": {
+        "uniqueCoordinatesRoundedTo001": 11,
+        "mostCommon": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "count": 31
+          },
+          {
+            "x": 0.5,
+            "y": 0.4,
+            "count": 12
+          },
+          {
+            "x": 0.45,
+            "y": 0.5,
+            "count": 7
+          },
+          {
+            "x": 0.45,
+            "y": 0.45,
+            "count": 6
+          },
+          {
+            "x": 0.45,
+            "y": 0.25,
+            "count": 5
+          }
+        ]
+      },
+      "features": {
+        "shape": {
+          "correct": 71,
+          "total": 252,
+          "fraction": 0.28174603174603174
+        },
+        "margin": {
+          "correct": 51,
+          "total": 252,
+          "fraction": 0.20238095238095238
+        },
+        "echogenicity": {
+          "correct": 70,
+          "total": 252,
+          "fraction": 0.2777777777777778
+        },
+        "posteriorFeatures": {
+          "correct": 19,
+          "total": 252,
+          "fraction": 0.07539682539682539
+        }
+      },
+      "singleLatency": {
+        "medianSeconds": 4.417547375007416,
+        "p95Seconds": 6.527100377512397,
+        "medianTtftSeconds": 0.266289131497615
+      },
+      "multi": {
+        "requests": 8,
+        "protocolValid": 8,
+        "classification": {
+          "correct": 9,
+          "total": 32,
+          "fraction": 0.28125
+        },
+        "pointInMask": {
+          "correct": 2,
+          "total": 32,
+          "fraction": 0.0625
+        },
+        "agreementWithSingle": {
+          "correct": 16,
+          "total": 32,
+          "fraction": 0.5
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 6,
+          "total": 16,
+          "fraction": 0.375
+        },
+        "cases": [
+          {
+            "case": "multi-2-1-forward",
+            "protocolError": null,
+            "seconds": 8.727883264014963,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": true,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": {
+                    "x": 0.45,
+                    "y": 0.45
+                  }
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-1-reverse",
+            "protocolError": null,
+            "seconds": 7.492272714996943,
+            "images": [
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "shadowing",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "shadowing",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-forward",
+            "protocolError": null,
+            "seconds": 11.51996167100151,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-3",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-4",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-5",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-6",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-reverse",
+            "protocolError": null,
+            "seconds": 10.912596756999847,
+            "images": [
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-3",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-4",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-5",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-6",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "uncertain",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-forward",
+            "protocolError": null,
+            "seconds": 8.687474475998897,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": true,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "benign",
+                  "shape": "oval",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "shadowing",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-reverse",
+            "protocolError": null,
+            "seconds": 5.448775769997155,
+            "images": [
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-forward",
+            "protocolError": null,
+            "seconds": 9.244650617998559,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-3",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-4",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-5",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-6",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-reverse",
+            "protocolError": null,
+            "seconds": 13.699532830010867,
+            "images": [
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-1",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "shadowing",
+                  "lesionPoint": {
+                    "x": 0.45,
+                    "y": 0.65
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-2",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "shadowing",
+                  "lesionPoint": {
+                    "x": 0.5,
+                    "y": 0.45
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": false,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-3",
+                  "classification": "normal",
+                  "shape": "not_applicable",
+                  "margin": "not_applicable",
+                  "echogenicity": "not_applicable",
+                  "posteriorFeatures": "not_applicable",
+                  "lesionPoint": null
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": true,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-4",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "shadowing",
+                  "lesionPoint": {
+                    "x": 0.4,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "isPointInMask": false,
+                "features": {
+                  "shape": false,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-5",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "shadowing",
+                  "lesionPoint": {
+                    "x": 0.6,
+                    "y": 0.4
+                  }
+                },
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "isPointInMask": false,
+                "features": {
+                  "shape": true,
+                  "margin": false,
+                  "echogenicity": true,
+                  "posteriorFeatures": false
+                },
+                "observation": {
+                  "imageId": "image-6",
+                  "classification": "benign",
+                  "shape": "irregular",
+                  "margin": "circumscribed",
+                  "echogenicity": "hypoechoic",
+                  "posteriorFeatures": "shadowing",
+                  "lesionPoint": {
+                    "x": 0.4,
+                    "y": 0.5
+                  }
+                },
+                "protocolError": null
+              }
+            ]
+          }
+        ]
+      },
+      "memory": {
+        "minAvailableGiB": 85.39397430419922,
+        "maxSwapUsedGiB": 0.2939109802246094
+      }
+    }
+  },
+  "pairedComparisons": {},
+  "descriptorDiagnostics": {
+    "27b": {
+      "requests": 4,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 4,
+        "total": 4,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 4,
+      "confusion": {
+        "normal": {
+          "normal": 0,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 2,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 0,
+          "benign": 2,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 0,
+          "total": 0,
+          "fraction": null,
+          "wilson95": null
+        },
+        "benign": {
+          "correct": 0,
+          "total": 2,
+          "fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.6576197724933469
+          ]
+        },
+        "malignant": {
+          "correct": 0,
+          "total": 2,
+          "fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.6576197724933469
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 0,
+        "total": 4,
+        "fraction": 0.0
+      },
+      "lesionAccuracy": {
+        "correct": 0,
+        "total": 4,
+        "fraction": 0.0
+      },
+      "balancedLesionAccuracy": 0.0,
+      "macroLesionF1": 0.0,
+      "abstentions": 0,
+      "lesionPointInMask": {
+        "correct": 1,
+        "total": 4,
+        "fraction": 0.25
+      },
+      "pointDistribution": {
+        "uniqueCoordinatesRoundedTo001": 1,
+        "mostCommon": [
+          {
+            "x": 0.45,
+            "y": 0.5,
+            "count": 1
+          }
+        ]
+      },
+      "features": {
+        "shape": {
+          "correct": 2,
+          "total": 4,
+          "fraction": 0.5
+        },
+        "margin": {
+          "correct": 1,
+          "total": 4,
+          "fraction": 0.25
+        },
+        "echogenicity": {
+          "correct": 1,
+          "total": 4,
+          "fraction": 0.25
+        },
+        "posteriorFeatures": {
+          "correct": 0,
+          "total": 4,
+          "fraction": 0.0
+        }
+      },
+      "singleLatency": {
+        "medianSeconds": 4.776403871495859,
+        "p95Seconds": 6.08434639400366,
+        "medianTtftSeconds": 0.16405292198760435
+      },
+      "multi": {
+        "requests": 0,
+        "protocolValid": 0,
+        "classification": {
+          "correct": 0,
+          "total": 0,
+          "fraction": null
+        },
+        "pointInMask": {
+          "correct": 0,
+          "total": 0,
+          "fraction": null
+        },
+        "agreementWithSingle": {
+          "correct": 0,
+          "total": 0,
+          "fraction": null
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 0,
+          "total": 0,
+          "fraction": null
+        },
+        "cases": []
+      },
+      "memory": {
+        "minAvailableGiB": 85.39470291137695,
+        "maxSwapUsedGiB": 0.29384613037109375
+      },
+      "primaryFeaturesOnSameCases": {
+        "shape": {
+          "correct": 1,
+          "total": 4,
+          "fraction": 0.25
+        },
+        "margin": {
+          "correct": 0,
+          "total": 4,
+          "fraction": 0.0
+        },
+        "echogenicity": {
+          "correct": 1,
+          "total": 4,
+          "fraction": 0.25
+        },
+        "posteriorFeatures": {
+          "correct": 0,
+          "total": 4,
+          "fraction": 0.0
+        }
+      }
+    }
+  },
+  "pointBaselines": {
+    "imageCenter": {
+      "correct": 69,
+      "total": 252,
+      "fraction": 0.27380952380952384
+    },
+    "uniformRandomExpectedFraction": 0.0674541071407307
+  },
+  "scoring": "All frozen cases retained. Invalid/incomplete responses and abstentions count as errors. Feature and point metrics use all 252 lesion images, not only predicted positives. Normal cases reported separately. Point hit is not segmentation quality. Multi-image items retain their source image identity."
+}

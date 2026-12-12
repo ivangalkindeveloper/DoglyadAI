@@ -10,6 +10,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from app.core.configuration.configuration import Configuration
 from app.core.configuration.configuration_loader import ConfigurationLoader
 from app.core.configuration.variables import Variables
 from app.core.localization.language_resolver import LanguageResolver
@@ -186,6 +187,7 @@ def client(
 )
 def test_config_document_resolves_locale_keys(
     client: TestClient,
+    configuration: Configuration,
     path: str,
     source_file: str,
     language: str,
@@ -223,7 +225,7 @@ def test_config_document_resolves_locale_keys(
         "application_config",
     ):
         expected = deepcopy(
-            source,
+            configuration.application,
         )
         expected["serviceAvailability"] = "available"
         assert "no-store" in response.headers["cache-control"]

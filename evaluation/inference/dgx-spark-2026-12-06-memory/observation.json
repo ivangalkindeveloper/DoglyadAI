@@ -1,0 +1,84 @@
+{
+  "pid": 1860222,
+  "startedUtc": "2026-12-06T21:16:07.606380+00:00",
+  "expectedFinishUtc": "2026-12-07T21:16:07.606380+00:00",
+  "output": "/opt/doglyad/inference/diagnostics/memory-20261206-idle-24h.jsonl",
+  "intervalSeconds": 60,
+  "durationSeconds": 86400,
+  "rssMiB": 12.12890625,
+  "isRunning": true,
+  "is24HourObservationComplete": false,
+  "firstSample": {
+    "time": 1796591767.5808346,
+    "memory": {
+      "MemAvailable": 16195768,
+      "Cached": 11377624,
+      "SwapTotal": 16777212,
+      "SwapFree": 16482612,
+      "AnonPages": 18299884,
+      "Slab": 1367112
+    },
+    "processes": [
+      {
+        "pid": 1849102,
+        "name": "VLLM::EngineCor",
+        "rssKiB": 3536836,
+        "swapKiB": 0
+      },
+      {
+        "pid": 1856101,
+        "name": "VLLM::EngineCor",
+        "rssKiB": 3418428,
+        "swapKiB": 0
+      },
+      {
+        "pid": 1848756,
+        "name": "vllm",
+        "rssKiB": 3388372,
+        "swapKiB": 0
+      },
+      {
+        "pid": 1855494,
+        "name": "vllm",
+        "rssKiB": 3089508,
+        "swapKiB": 0
+      },
+      {
+        "pid": 1851416,
+        "name": "VLLM::EngineCor",
+        "rssKiB": 2690548,
+        "swapKiB": 0
+      },
+      {
+        "pid": 1854173,
+        "name": "VLLM::EngineCor",
+        "rssKiB": 2625576,
+        "swapKiB": 0
+      },
+      {
+        "pid": 1851122,
+        "name": "vllm",
+        "rssKiB": 2013452,
+        "swapKiB": 0
+      },
+      {
+        "pid": 1853932,
+        "name": "vllm",
+        "rssKiB": 1754308,
+        "swapKiB": 0
+      },
+      {
+        "pid": 1474697,
+        "name": "gnome-shell",
+        "rssKiB": 141320,
+        "swapKiB": 143232
+      },
+      {
+        "pid": 2676,
+        "name": "dockerd",
+        "rssKiB": 78352,
+        "swapKiB": 3160
+      }
+    ]
+  }
+}

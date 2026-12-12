@@ -1,0 +1,30 @@
+{"phase": "eight-image-reports", "model": "google/medgemma-27b-it", "case": "protocol-004-ru-1-parallel-0", "status": 200, "seconds": 27.03077597398078, "isError": false}
+{"phase": "eight-image-reports", "model": "google/medgemma-2-E4B-it", "case": "protocol-004-ru-1-parallel-0", "status": 200, "seconds": 28.961479382007383, "isError": false}
+{"phase": "eight-image-reports", "model": "google/medgemma-2-E4B-it", "case": "protocol-004-ru-1-parallel-1", "status": 200, "seconds": 28.961905014992226, "isError": false}
+{"phase": "eight-image-reports", "model": "google/medgemma-27b-it", "case": "protocol-004-ru-1-parallel-1", "status": 200, "seconds": 43.93721477498184, "isError": false}
+{"phase": "eight-image-reports", "model": "ZJU-AI4H/Hulu-Med-7B", "case": "protocol-004-ru-1-parallel-1", "status": 200, "seconds": 75.99031084598391, "isError": false}
+{"phase": "eight-image-reports", "model": "ZJU-AI4H/Hulu-Med-7B", "case": "protocol-004-ru-1-parallel-0", "status": 200, "seconds": 76.11912396599655, "isError": false}
+{"phase": "eight-image-reports", "model": "ZJU-AI4H/Hulu-Med-32B", "case": "protocol-004-ru-1-parallel-1", "status": 200, "seconds": 93.36309619701933, "isError": false}
+{"phase": "eight-image-reports", "model": "ZJU-AI4H/Hulu-Med-32B", "case": "protocol-004-ru-1-parallel-0", "status": 200, "seconds": 100.05904135102173, "isError": false}
+{"event": "phase_complete", "phase": "eight-image-reports", "seconds": 100.07025960701867}
+{"phase": "two-near-limit-contexts", "model": "google/medgemma-2-E4B-it", "case": "long-context-0", "status": 200, "seconds": 4.670012678980129, "isError": false}
+{"phase": "two-near-limit-contexts", "model": "google/medgemma-2-E4B-it", "case": "long-context-1", "status": 200, "seconds": 6.955953030003002, "isError": false}
+{"event": "phase_complete", "phase": "two-near-limit-contexts", "seconds": 6.956858824996743}
+{"phase": "two-near-limit-contexts", "model": "ZJU-AI4H/Hulu-Med-32B", "case": "long-context-0", "status": 200, "seconds": 8.274393647006946, "isError": false}
+{"phase": "two-near-limit-contexts", "model": "ZJU-AI4H/Hulu-Med-32B", "case": "long-context-1", "status": 200, "seconds": 16.574719030002598, "isError": false}
+{"event": "phase_complete", "phase": "two-near-limit-contexts", "seconds": 16.57639460300561}
+{"phase": "two-near-limit-contexts", "model": "ZJU-AI4H/Hulu-Med-7B", "case": "long-context-0", "status": 200, "seconds": 6.1956369309918955, "isError": false}
+{"phase": "two-near-limit-contexts", "model": "ZJU-AI4H/Hulu-Med-7B", "case": "long-context-1", "status": 200, "seconds": 8.14571928899386, "isError": false}
+{"event": "phase_complete", "phase": "two-near-limit-contexts", "seconds": 8.148453984002117}
+{"phase": "two-near-limit-contexts", "model": "google/medgemma-27b-it", "case": "long-context-0", "status": 200, "seconds": 9.277553058986086, "isError": false}
+{"phase": "two-near-limit-contexts", "model": "google/medgemma-27b-it", "case": "long-context-1", "status": 200, "seconds": 12.513081170007354, "isError": false}
+{"event": "phase_complete", "phase": "two-near-limit-contexts", "seconds": 12.51528180000605}
+{"phase": "eight-six-image-requests", "model": "google/medgemma-27b-it", "case": "multi-6-2-forward", "status": 200, "seconds": 30.291172148979967, "isError": false}
+{"phase": "eight-six-image-requests", "model": "google/medgemma-27b-it", "case": "multi-6-1-forward", "status": 200, "seconds": 30.30158336198656, "isError": false}
+{"phase": "eight-six-image-requests", "model": "ZJU-AI4H/Hulu-Med-7B", "case": "multi-6-2-forward", "status": 200, "seconds": 34.6350858270016, "isError": false}
+{"phase": "eight-six-image-requests", "model": "ZJU-AI4H/Hulu-Med-7B", "case": "multi-6-1-forward", "status": 200, "seconds": 35.43939609901281, "isError": false}
+{"phase": "eight-six-image-requests", "model": "google/medgemma-2-E4B-it", "case": "multi-6-1-forward", "status": 200, "seconds": 40.24591309201787, "isError": false}
+{"phase": "eight-six-image-requests", "model": "google/medgemma-2-E4B-it", "case": "multi-6-2-forward", "status": 200, "seconds": 40.82002350498806, "isError": false}
+{"phase": "eight-six-image-requests", "model": "ZJU-AI4H/Hulu-Med-32B", "case": "multi-6-2-forward", "status": 200, "seconds": 41.33501624100609, "isError": false}
+{"phase": "eight-six-image-requests", "model": "ZJU-AI4H/Hulu-Med-32B", "case": "multi-6-1-forward", "status": 200, "seconds": 41.41550024499884, "isError": false}
+{"event": "phase_complete", "phase": "eight-six-image-requests", "seconds": 41.451922085980186}

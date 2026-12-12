@@ -1,0 +1,6 @@
+{
+  "decodedPixelUniqueCount": 256,
+  "decodedPixelDuplicates": [],
+  "imageCount": 256,
+  "method": "SHA256(width,height plus decoded RGB bytes); no perceptual threshold or post-result exclusions"
+}

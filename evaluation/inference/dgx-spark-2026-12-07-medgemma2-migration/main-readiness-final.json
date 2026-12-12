@@ -1,0 +1,20 @@
+{
+  "checkedAt": 1796658472.273571,
+  "targets": [
+    {
+      "role": "development",
+      "sshAlias": "doglyad-development",
+      "result": "connect-timeout",
+      "timeoutSeconds": 8
+    },
+    {
+      "role": "production",
+      "sshAlias": "doglyad-production",
+      "result": "connect-timeout",
+      "timeoutSeconds": 8
+    }
+  ],
+  "isAuthenticatedEndToEndVerified": false,
+  "isMacTailscaleEnabledByThisTask": false,
+  "isAppCheckBypassed": false
+}

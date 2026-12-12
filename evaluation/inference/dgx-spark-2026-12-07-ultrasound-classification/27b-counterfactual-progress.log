@@ -1,0 +1,2 @@
+{"model": "google/medgemma-27b-it", "case": "sanity-blue", "progress": "1/2", "seconds": 2.18, "status": 200, "isError": false}
+{"model": "google/medgemma-27b-it", "case": "sanity-nonmedical", "progress": "2/2", "seconds": 0.88, "status": 200, "isError": false}

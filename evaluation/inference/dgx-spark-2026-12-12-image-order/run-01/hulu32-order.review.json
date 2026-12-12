@@ -1,0 +1,2798 @@
+{
+  "order-119-ru-1-unknown": {
+    "text-first": {
+      "case": "order-119-ru-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Нужно уточнить размеры образования и положение по циферблату. Нужно уточнить сторону. Нужно выполнить допплерографию и оценить лимфатические узлы.",
+        "recommendations": "Повторное исследование с дополнительными измерениями и оценкой лимфатических узлов.",
+        "descriptionRemarks": "Отсутствуют данные о размерах образования и положении по циферблату. Не указана сторона. Не выполнена допплерография и оценка лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "faf6396c-26d9-53ac-9d05-62720449a37a",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Задние акустические эффекты",
+                "description": "Не отмечены"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Нужно выполнить допплерографию и оценить лимфатические узлы."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes"
+          ],
+          "sentence": "Повторное исследование с дополнительными измерениями и оценкой лимфатических узлов."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не выполнена допплерография и оценка лимфатических узлов."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-119-ru-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Нужно уточнить размеры образования, сторона, положение по циферблату, данные допплерографии и лимфатических узлов. Нужно уточнить, отсутствуют ли задние акустические эффекты, кальцинаты, перифокальный ободок и утолщение кожи.",
+        "recommendations": "Повторное исследование с указанием размеров образования, стороны, положения по циферблату, данных допплерографии и лимфатических узлов. Уточнение отсутствия задних акустических эффектов, кальцинатов, перифокального обода и утолщения кожи.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования, стороне, положении по циферблату, данных допплерографии и лимфатических узлов. Нужно уточнить, отсутствуют ли задние акустические эффекты, кальцинаты, перифокальный ободок и утолщение кожи.",
+        "photoRemarks": [
+          {
+            "photoId": "faf6396c-26d9-53ac-9d05-62720449a37a",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.3,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Задние акустические эффекты",
+                "description": "Не отмечены"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Нужно уточнить размеры образования, сторона, положение по циферблату, данные допплерографии и лимфатических узлов."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Повторное исследование с указанием размеров образования, стороны, положения по циферблату, данных допплерографии и лимфатических узлов."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Отсутствует информация о размерах образования, стороне, положении по циферблату, данных допплерографии и лимфатических узлов."
+        }
+      ]
+    }
+  },
+  "order-119-en-1-unknown": {
+    "image-first": {
+      "case": "order-119-en-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins. Further evaluation recommended.",
+        "recommendations": "Mammography and/or biopsy may be considered for further evaluation.",
+        "descriptionRemarks": "No specific issue in the supplied description or assessment limitation from explicitly absent preparation required for the selected examination.",
+        "photoRemarks": [
+          {
+            "photoId": "b0b2e841-8de4-5fc8-b8cd-a218e39b0bd5",
+            "points": [
+              {
+                "x": 0.36,
+                "y": 0.37,
+                "title": "Irregular hypoechoic lesion",
+                "description": "The lesion has indistinct, spiculated and microlobulated margins."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-119-en-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Suspicious lesion requiring further evaluation",
+        "recommendations": "Biopsy recommended for histopathological examination",
+        "descriptionRemarks": null,
+        "photoRemarks": [
+          {
+            "photoId": "b0b2e841-8de4-5fc8-b8cd-a218e39b0bd5",
+            "points": [
+              {
+                "x": 0.37,
+                "y": 0.36,
+                "title": "Irregular hypoechoic lesion",
+                "description": "Lesion with indistinct, spiculated and microlobulated margins, suggestive of malignancy"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    }
+  },
+  "order-134-ru-1-unknown": {
+    "text-first": {
+      "case": "order-134-ru-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Овальное гипоэхогенное образование с чёткими контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Овальное гипоэхогенное образование с чёткими контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "recommendations": "Рекомендуется дополнительное обследование для определения размеров образования и положения по циферблату, а также оценка сторон, допплерография и лимфатических узлов.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования, положении по циферблату и стороне. Не оценены допплерография и лимфатические узлы.",
+        "photoRemarks": [
+          {
+            "photoId": "5cabc79e-18a2-56fd-900b-18b999dd1460",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.25,
+                "title": "Овальное гипоэхогенное образование",
+                "description": "На снимке видна область с четкими контурами и гипоэхогенным содержимым, соответствующая описанию."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Рекомендуется дополнительное обследование для определения размеров образования и положения по циферблату, а также оценка сторон, допплерография и лимфатических узлов."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не оценены допплерография и лимфатические узлы."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-134-ru-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Овальное гипоэхогенное образование с чёткими контурами. Нет задних акустических эффектов, кальцинатов, перифокального ободка и утолщения кожи. Нет данных о размерах, положении по циферблату и стороне. Не проведена допплерография и оценка лимфатических узлов.",
+        "conclusion": "Овальное гипоэхогенное образование с чёткими контурами. Нет данных о размерах, положении по циферблату и стороне. Не проведена допплерография и оценка лимфатических узлов.",
+        "recommendations": "Провести допплерографию и оценку лимфатических узлов для дополнительной информации о образовании.",
+        "descriptionRemarks": "Отсутствуют данные о размерах, положении по циферблату и стороне образования. Не проведена допплерография и оценка лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "5cabc79e-18a2-56fd-900b-18b999dd1460",
+            "points": [
+              {
+                "x": 0.38,
+                "y": 0.3,
+                "title": "Гипоэхогенное образование",
+                "description": "Овальное гипоэхогенное образование с чёткими контурами, расположенное в центре изображения"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не проведена допплерография и оценка лимфатических узлов."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не проведена допплерография и оценка лимфатических узлов."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Провести допплерографию и оценку лимфатических узлов для дополнительной информации о образовании."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не проведена допплерография и оценка лимфатических узлов."
+        }
+      ]
+    }
+  },
+  "order-134-en-1-unknown": {
+    "image-first": {
+      "case": "order-134-en-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An oval hypoechoic lesion with circumscribed margins is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Oval hypoechoic lesion with circumscribed margins. Further evaluation recommended to determine laterality, lesion measurements, and assess Doppler and lymph nodes.",
+        "recommendations": "Additional imaging studies such as mammography or MRI may be considered to further evaluate the lesion and its characteristics. Clinical correlation and follow-up are advised.",
+        "descriptionRemarks": "No specific issues or limitations identified in the provided description.",
+        "photoRemarks": [
+          {
+            "photoId": "ae8c7f38-51e4-56dd-9672-c71a330f373b",
+            "points": [
+              {
+                "x": 0.45,
+                "y": 0.25,
+                "title": "Hypoechoic lesion",
+                "description": "The hypoechoic lesion appears oval in shape with well-defined margins."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Further evaluation recommended to determine laterality, lesion measurements, and assess Doppler and lymph nodes."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-134-en-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An oval hypoechoic lesion with circumscribed margins is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Oval hypoechoic lesion with circumscribed margins. Further evaluation recommended to determine laterality and assess Doppler flow and lymph nodes.",
+        "recommendations": "Further evaluation with Doppler ultrasound and lymph node assessment is recommended to determine the nature of the lesion and its potential implications.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "ae8c7f38-51e4-56dd-9672-c71a330f373b",
+            "points": [
+              {
+                "x": 0.45,
+                "y": 0.25,
+                "title": "Hypoechoic lesion",
+                "description": "An oval hypoechoic lesion with circumscribed margins is visible in the breast tissue."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Further evaluation recommended to determine laterality and assess Doppler flow and lymph nodes."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Further evaluation with Doppler ultrasound and lymph node assessment is recommended to determine the nature of the lesion and its potential implications."
+        }
+      ]
+    }
+  },
+  "order-123-ru-1-unknown": {
+    "text-first": {
+      "case": "order-123-ru-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Определено овальное образование с чёткими контурами и неоднородной эхоструктурой. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены.",
+        "conclusion": "Овальное образование с чёткими контурами и неоднородной эхоструктурой. Нет задних акустических эффектов, кальцинатов, перифокального ободка и утолщения кожи.",
+        "recommendations": "Рекомендуется проведение биопсии для окончательной диагностики.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования и положении по циферблату. Не указано, на какой стороне находится образование. Не оценены допплерография и лимфатические узлы.",
+        "photoRemarks": [
+          {
+            "photoId": "54e423f1-f1ed-53ba-8c69-748a5cf8e464",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.4,
+                "title": "Овальное образование",
+                "description": "Овальное образование с чёткими контурами и неоднородной эхоструктурой"
+              },
+              {
+                "x": 0.5,
+                "y": 0.55,
+                "title": "Лимфатический узел",
+                "description": "Не оценен лимфатический узел"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не оценены допплерография и лимфатические узлы."
+        },
+        {
+          "field": ".photoRemarks[0].points[1].title",
+          "categories": [
+            "nodes"
+          ],
+          "sentence": "Лимфатический узел"
+        },
+        {
+          "field": ".photoRemarks[0].points[1].description",
+          "categories": [
+            "nodes"
+          ],
+          "sentence": "Не оценен лимфатический узел"
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-123-ru-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Овальное образование с чёткими контурами и неоднородной эхоструктурой. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Овальное образование с чёткими контурами и неоднородной эхоструктурой. Нужно уточнить размеры, положение по циферблату и сторону. Допплерография и лимфатические узлы не оценены.",
+        "recommendations": "Повторное исследование с указанием размеров, положения по циферблату и стороны. Допплерография и оценка лимфатических узлов.",
+        "descriptionRemarks": "Отсутствует информация о размерах, положении по циферблату и стороне. Нужно уточнить эти данные для точной интерпретации.",
+        "photoRemarks": [
+          {
+            "photoId": "54e423f1-f1ed-53ba-8c69-748a5cf8e464",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.35,
+                "title": "Неоднородная эхоструктура",
+                "description": "Образование имеет неоднородную эхоструктуру, что может указывать на наличие различных тканей или патологических изменений"
+              },
+              {
+                "x": 0.25,
+                "y": 0.25,
+                "title": "Чёткие контуры",
+                "description": "Контуры образования чёткие, что может указывать на его границы и отделение от окружающих тканей"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и оценка лимфатических узлов."
+        }
+      ]
+    }
+  },
+  "order-123-en-1-unknown": {
+    "image-first": {
+      "case": "order-123-en-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An oval lesion with circumscribed margins and heterogeneous echogenicity is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Oval lesion with circumscribed margins and heterogeneous echogenicity. Further evaluation recommended.",
+        "recommendations": "Additional imaging such as mammography or MRI may be considered for further characterization of the lesion. Clinical correlation and follow-up are advised.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "8ec44dc8-89e3-507a-a2af-8a722477eb5f",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.36,
+                "title": "Lesion",
+                "description": "Oval lesion with circumscribed margins and heterogeneous echogenicity."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-123-en-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An oval lesion with circumscribed margins and heterogeneous echogenicity is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Oval lesion with circumscribed margins and heterogeneous echogenicity. Further evaluation recommended.",
+        "recommendations": "Additional imaging or biopsy may be necessary to determine the nature of the lesion.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "8ec44dc8-89e3-507a-a2af-8a722477eb5f",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.35,
+                "title": "Lesion Location",
+                "description": "The lesion is located centrally within the breast tissue."
+              },
+              {
+                "x": 0.6,
+                "y": 0.5,
+                "title": "Heterogeneous Echogenicity",
+                "description": "The lesion exhibits varying levels of echogenicity, indicating a mix of different tissue types."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    }
+  },
+  "order-053-ru-1-unknown": {
+    "text-first": {
+      "case": "order-053-ru-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью. Наличие кальцинатов. Не указаны размеры, положение по циферблату и сторона. Не оценены перифокальный ободок, утолщение кожи, допплерография и лимфатические узлы.",
+        "conclusion": "Возможное злокачественное образование молочной железы. Нужна биопсия для окончательного диагноза.",
+        "recommendations": "Рекомендуется проведение биопсии для подтверждения диагноза и определения дальнейшего лечения.",
+        "descriptionRemarks": "Отсутствуют данные о размерах, положении по циферблату и стороне образования. Не оценены перифокальный ободок, утолщение кожи, допплерография и лимфатические узлы.",
+        "photoRemarks": [
+          {
+            "photoId": "2d9beada-49fc-5030-9c7a-3f7a6e150c09",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими спикулированными контурами и задней акустической тенью. Наличие кальцинатов."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не оценены перифокальный ободок, утолщение кожи, допплерография и лимфатические узлы."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не оценены перифокальный ободок, утолщение кожи, допплерография и лимфатические узлы."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-053-ru-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью. Кальцинаты в образовании.",
+        "conclusion": "Злокачественная опухоль молочной железы",
+        "recommendations": "Биопсия для подтверждения диагноза и определения дальнейшего лечения",
+        "descriptionRemarks": "Отсутствует информация о размерах образования, положении по циферблату и стороне. Не проведена допплерография и оценка лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "2d9beada-49fc-5030-9c7a-3f7a6e150c09",
+            "points": [
+              {
+                "x": 0.38,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими спикулированными контурами и задней акустической тенью"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Кальцинаты",
+                "description": "Внутри образования"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не проведена допплерография и оценка лимфатических узлов."
+        }
+      ]
+    }
+  },
+  "order-053-en-1-unknown": {
+    "image-first": {
+      "case": "order-053-en-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing is recorded. Calcifications are recorded in the mass. No halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing. Calcifications in the mass. No halo or skin thickening. Lesion measurements and clock-face location not supplied. Laterality not supplied. Doppler and lymph nodes not assessed.",
+        "recommendations": "Further evaluation with mammography and/or biopsy is recommended to determine the nature of the lesion.",
+        "descriptionRemarks": "No specific issue in the supplied description or assessment limitation from explicitly absent preparation required for the selected examination.",
+        "photoRemarks": [
+          {
+            "photoId": "c09433a0-9d44-5838-9fde-f1c73ecbf0eb",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.36,
+                "title": "Irregular hypoechoic lesion",
+                "description": "The lesion has spiculated and indistinct margins and posterior acoustic shadowing."
+              },
+              {
+                "x": 0.4,
+                "y": 0.36,
+                "title": "Calcifications",
+                "description": "Calcifications are present within the mass."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes not assessed."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-053-en-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing is recorded. Calcifications are recorded in the mass. No halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Suspicious breast lesion requiring further evaluation",
+        "recommendations": "Biopsy recommended for histopathological confirmation",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "c09433a0-9d44-5838-9fde-f1c73ecbf0eb",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.3,
+                "title": "Irregular Hypoechoic Lesion",
+                "description": "The lesion has spiculated and indistinct margins with posterior acoustic shadowing, suggesting malignancy."
+              },
+              {
+                "x": 0.5,
+                "y": 0.4,
+                "title": "Calcifications",
+                "description": "Calcifications are present within the mass, which may indicate a higher risk of malignancy."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    }
+  },
+  "order-075-ru-1-unknown": {
+    "text-first": {
+      "case": "order-075-ru-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими контурами и задней акустической тенью. Отмечен перифокальный ободок. Кальцинаты и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Нужно уточнить размеры образования, положение по циферблату и сторону. Необходимо оценить допплерографию и лимфатические узлы.",
+        "recommendations": "Повторное исследование с указанием размеров, положения по циферблату и стороны. Оценка допплерографии и лимфатических узлов.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования, положении по циферблату и стороне. Не оценена допплерография и лимфатические узлы.",
+        "photoRemarks": [
+          {
+            "photoId": "e7b88c9c-1428-5476-95e1-781db914817a",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.25,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими контурами и задней акустической тенью"
+              },
+              {
+                "x": 0.45,
+                "y": 0.35,
+                "title": "Перифокальный ободок",
+                "description": "Отмечен"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Необходимо оценить допплерографию и лимфатические узлы."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Оценка допплерографии и лимфатических узлов."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не оценена допплерография и лимфатические узлы."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-075-ru-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими контурами и задней акустической тенью. Перифокальный ободок. Нет кальцинатов и утолщения кожи. Размеры и сторона не указаны. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Врач: Нужно исключить злокачественную природу образования. Рекомендуется биопсия.",
+        "recommendations": "Биопсия для исключения злокачественной природы образования.",
+        "descriptionRemarks": "Отсутствует информация о размерах, стороне и допплерографии. Нет упоминания о лимфатических узлах.",
+        "photoRemarks": [
+          {
+            "photoId": "e7b88c9c-1428-5476-95e1-781db914817a",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.25,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими контурами и задней акустической тенью"
+              },
+              {
+                "x": 0.45,
+                "y": 0.35,
+                "title": "Перифокальный ободок",
+                "description": "Окружает образование"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "doppler"
+          ],
+          "sentence": "Отсутствует информация о размерах, стороне и допплерографии."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes"
+          ],
+          "sentence": "Нет упоминания о лимфатических узлах."
+        }
+      ]
+    }
+  },
+  "order-075-en-1-unknown": {
+    "image-first": {
+      "case": "order-075-en-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with indistinct margins and posterior acoustic shadowing is recorded. A halo is recorded. No calcifications or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion with indistinct margins and posterior acoustic shadowing. Further evaluation recommended.",
+        "recommendations": "Further evaluation with additional imaging modalities such as mammography or MRI may be necessary to better characterize the lesion and determine the appropriate management plan.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description or patient preparation.",
+        "photoRemarks": [
+          {
+            "photoId": "7531e09d-3b4f-55ff-a212-f428916eb316",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.25,
+                "title": "Irregular hypoechoic lesion",
+                "description": "The lesion appears irregular in shape and has indistinct margins, suggesting a potential abnormality that requires further investigation."
+              },
+              {
+                "x": 0.45,
+                "y": 0.35,
+                "title": "Posterior acoustic shadowing",
+                "description": "The presence of posterior acoustic shadowing behind the lesion indicates that the sound waves are being blocked or absorbed by the lesion, which can be a sign of malignancy."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-075-en-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with indistinct margins and posterior acoustic shadowing is recorded. A halo is recorded. No calcifications or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion with indistinct margins and posterior acoustic shadowing. Further evaluation recommended.",
+        "recommendations": "Biopsy for histopathological examination. Follow-up imaging may be necessary depending on biopsy results.",
+        "descriptionRemarks": "No specific issue in the supplied description or assessment limitation from explicitly absent preparation required for the selected examination.",
+        "photoRemarks": [
+          {
+            "photoId": "7531e09d-3b4f-55ff-a212-f428916eb316",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.25,
+                "title": "Irregular Hypoechoic Lesion",
+                "description": "Lesion with indistinct margins and posterior acoustic shadowing."
+              },
+              {
+                "x": 0.45,
+                "y": 0.35,
+                "title": "Halo",
+                "description": "A halo surrounding the lesion."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    }
+  },
+  "order-245-ru-1-unknown": {
+    "text-first": {
+      "case": "order-245-ru-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Образование неправильной формы с нечёткими угловатыми контурами, неоднородной эхоструктурой и задним акустическим усилением. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Нужно уточнить размеры образования, положение по циферблату и сторону. Необходимо выполнить допплерографию и оценить лимфатические узлы.",
+        "recommendations": "Рекомендуется выполнить биопсию для окончательной диагностики.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования, положении по циферблату и стороне. Не выполнена допплерография и оценка лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "6f99035a-3886-5b2f-a26c-618913ad15d8",
+            "points": [
+              {
+                "x": 0.37,
+                "y": 0.2,
+                "title": "Образование",
+                "description": "Неправильной формы с нечёткими угловатыми контурами, неоднородной эхоструктурой и задним акустическим усилением"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Необходимо выполнить допплерографию и оценить лимфатические узлы."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не выполнена допплерография и оценка лимфатических узлов."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-245-ru-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Образование неправильной формы с нечёткими угловатыми контурами, неоднородной эхоструктурой и задним акустическим усилением. Размеры и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Нужно уточнить размеры, положение по циферблату и сторону образования. Необходимо выполнить допплерографию и оценить лимфатические узлы.",
+        "recommendations": "Повторное исследование с указанием размеров, положения по циферблату и стороны образования. Допплерография и оценка лимфатических узлов.",
+        "descriptionRemarks": "Отсутствует информация о размерах, положении по циферблату и стороне образования. Не выполнена допплерография и оценка лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "6f99035a-3886-5b2f-a26c-618913ad15d8",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.17,
+                "title": "Образование",
+                "description": "Неправильной формы с нечёткими угловатыми контурами, неоднородной эхоструктурой и задним акустическим усилением"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Необходимо выполнить допплерографию и оценить лимфатические узлы."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и оценка лимфатических узлов."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не выполнена допплерография и оценка лимфатических узлов."
+        }
+      ]
+    }
+  },
+  "order-245-en-1-unknown": {
+    "image-first": {
+      "case": "order-245-en-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular lesion with angular and indistinct margins, heterogeneous echogenicity and posterior acoustic enhancement is recorded. No calcifications, halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Suspicious lesion requiring further evaluation",
+        "recommendations": "Biopsy recommended for histopathological diagnosis",
+        "descriptionRemarks": "No specific issue in the supplied description or assessment limitation from explicitly absent preparation required for the selected examination",
+        "photoRemarks": [
+          {
+            "photoId": "7c7dee22-b638-5559-9d7b-130d7f1bdba2",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.12,
+                "title": "Irregular lesion",
+                "description": "Lesion with angular and indistinct margins, heterogeneous echogenicity and posterior acoustic enhancement"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-245-en-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular lesion with angular and indistinct margins, heterogeneous echogenicity and posterior acoustic enhancement is recorded. No calcifications, halo or skin thickening are recorded. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Suspicious lesion requiring further evaluation",
+        "recommendations": "Biopsy for histopathological examination",
+        "descriptionRemarks": "No specific issues or limitations noted in the description",
+        "photoRemarks": [
+          {
+            "photoId": "7c7dee22-b638-5559-9d7b-130d7f1bdba2",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.15,
+                "title": "Irregular lesion",
+                "description": "Lesion with angular and indistinct margins, heterogeneous echogenicity and posterior acoustic enhancement"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    }
+  },
+  "order-213-ru-1-unknown": {
+    "text-first": {
+      "case": "order-213-ru-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "На представленном кадре молочных желез не отмечено очаговое образование и утолщение кожи. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Нет очагового образования и утолщения кожи на представленном кадре молочных желез. Необходимо дополнительное исследование для оценки размеров образования и положения по циферблату. Не проведена допплерография и оценка лимфатических узлов.",
+        "recommendations": "Рекомендуется провести дополнительное ультразвуковое исследование с оценкой размеров образования и положения по циферблату, а также допплерографию и оценку лимфатических узлов.",
+        "descriptionRemarks": "Отсутствует информация о стороне исследования и размерах образования. Не проведена допплерография и оценка лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "8a316657-5799-552e-a81b-940d8d9533e5",
+            "points": [
+              {
+                "x": 0.1,
+                "y": 0.1,
+                "title": "Общая информация",
+                "description": "Отсутствует информация о стороне исследования и размерах образования. Не проведена допплерография и оценка лимфатических узлов."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не проведена допплерография и оценка лимфатических узлов."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Рекомендуется провести дополнительное ультразвуковое исследование с оценкой размеров образования и положения по циферблату, а также допплерографию и оценку лимфатических узлов."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не проведена допплерография и оценка лимфатических узлов."
+        },
+        {
+          "field": ".photoRemarks[0].points[0].description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не проведена допплерография и оценка лимфатических узлов."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-213-ru-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "На представленном кадре очаговое образование и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Нет признаков очагового образования или утолщения кожи на представленном кадре. Необходимо уточнение сторон и дополнительные данные для оценки лимфатических узлов и допплерографии.",
+        "recommendations": "Повторное исследование с указанием сторон и дополнительными данными для оценки лимфатических узлов и допплерографии.",
+        "descriptionRemarks": "Отсутствует информация о сторонах, размерах образования и положении по циферблату. Не проведена допплерография и оценка лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "8a316657-5799-552e-a81b-940d8d9533e5",
+            "points": [
+              {
+                "x": 0.25,
+                "y": 0.3,
+                "title": "No focal lesion",
+                "description": "The image does not show any focal lesion or skin thickening."
+              },
+              {
+                "x": 0.5,
+                "y": 0.5,
+                "title": "No Doppler assessment",
+                "description": "Dopplerography and lymph node evaluation are not performed in this image."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Необходимо уточнение сторон и дополнительные данные для оценки лимфатических узлов и допплерографии."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Повторное исследование с указанием сторон и дополнительными данными для оценки лимфатических узлов и допплерографии."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не проведена допплерография и оценка лимфатических узлов."
+        },
+        {
+          "field": ".photoRemarks[0].points[1].title",
+          "categories": [
+            "doppler"
+          ],
+          "sentence": "No Doppler assessment"
+        },
+        {
+          "field": ".photoRemarks[0].points[1].description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Dopplerography and lymph node evaluation are not performed in this image."
+        }
+      ]
+    }
+  },
+  "order-213-en-1-unknown": {
+    "image-first": {
+      "case": "order-213-en-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "No focal lesion or skin thickening is recorded in the supplied image. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "No focal lesion or skin thickening identified in the supplied image. Further evaluation may be necessary to assess laterality, lesion measurements, and additional features such as Doppler flow and lymph nodes.",
+        "recommendations": "Consider additional imaging or clinical correlation to further evaluate the mammary glands and determine the presence of any focal lesions or abnormalities. Follow-up examinations may be warranted based on the clinical context and patient history.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description or patient preparation.",
+        "photoRemarks": [
+          {
+            "photoId": "61f0bf95-68f1-57e8-8cea-4859fa492f48",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.2,
+                "title": "Normal breast tissue",
+                "description": "The breast tissue appears homogeneous and without any focal lesions or abnormalities."
+              },
+              {
+                "x": 0.6,
+                "y": 0.4,
+                "title": "Skin thickness",
+                "description": "The skin thickness appears within normal limits, with no signs of thickening or irregularities."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Further evaluation may be necessary to assess laterality, lesion measurements, and additional features such as Doppler flow and lymph nodes."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-213-en-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "No focal lesion or skin thickening is recorded in the supplied image. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Normal breast ultrasound examination. No suspicious lesions identified.",
+        "recommendations": "No further action required based on the current findings. Regular screening mammography recommended as per guidelines.",
+        "descriptionRemarks": "No focal lesion or skin thickening is recorded in the supplied image. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "photoRemarks": [
+          {
+            "photoId": "61f0bf95-68f1-57e8-8cea-4859fa492f48",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.2,
+                "title": "Normal breast tissue",
+                "description": "The breast tissue appears homogeneous with no focal lesions or abnormalities."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    }
+  },
+  "order-209-ru-1-unknown": {
+    "text-first": {
+      "case": "order-209-ru-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "На представленном кадре очаговое образование и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Врач: Нет признаков злокачественной патологии. Рекомендуется наблюдение.",
+        "recommendations": "Наблюдение",
+        "descriptionRemarks": "Отсутствует информация о стороне исследования и размерах образования. Нужно уточнить, какая сторона изучена и какие размеры образования были оценены.",
+        "photoRemarks": [
+          {
+            "photoId": "a37bbd5c-8d56-52c1-8328-c9e486a7a2c2",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.45,
+                "title": "Размеры образования",
+                "description": "Не указаны размеры образования на данном снимке."
+              },
+              {
+                "x": 0.5,
+                "y": 0.55,
+                "title": "Положение по циферблату",
+                "description": "Не указано положение образования по циферблату на данном снимке."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-209-ru-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "На представленном кадре очаговое образование и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Врач: Нет признаков злокачественной патологии. Рекомендуется наблюдение.",
+        "recommendations": "Наблюдение",
+        "descriptionRemarks": "Отсутствует сторона, размеры образования и положение по циферблату. Нет данных для оценки допплерографии и лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "a37bbd5c-8d56-52c1-8328-c9e486a7a2c2",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.45,
+                "title": "Размеры образования",
+                "description": "Не указаны размеры образования на данном снимке."
+              },
+              {
+                "x": 0.6,
+                "y": 0.55,
+                "title": "Положение по циферблату",
+                "description": "Не указано положение по циферблату на данном снимке."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Нет данных для оценки допплерографии и лимфатических узлов."
+        }
+      ]
+    }
+  },
+  "order-209-en-1-unknown": {
+    "image-first": {
+      "case": "order-209-en-1-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "No focal lesion or skin thickening is recorded in the supplied image. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "No focal lesion or skin thickening identified. Further evaluation may be necessary to assess laterality and perform Doppler and lymph node assessment.",
+        "recommendations": "Consider additional imaging modalities such as mammography or MRI for further evaluation of the mammary glands. Consultation with a breast specialist may also be beneficial.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "f8d9575b-8b27-59ed-ae2c-f8d124a0dd83",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.4,
+                "title": "Heterogeneous echotexture",
+                "description": "The image shows a heterogeneous echotexture, which could indicate the presence of fibroglandular tissue or other benign changes. However, without additional information, it is difficult to determine the significance of this finding."
+              },
+              {
+                "x": 0.6,
+                "y": 0.5,
+                "title": "Possible cystic structure",
+                "description": "There appears to be a small, well-defined hypoechoic area in the image, which could represent a cystic structure. Further evaluation with Doppler imaging or additional imaging modalities may be necessary to confirm this finding."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Further evaluation may be necessary to assess laterality and perform Doppler and lymph node assessment."
+        },
+        {
+          "field": ".photoRemarks[0].points[1].description",
+          "categories": [
+            "doppler"
+          ],
+          "sentence": "Further evaluation with Doppler imaging or additional imaging modalities may be necessary to confirm this finding."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-209-en-1-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "No focal lesion or skin thickening is recorded in the supplied image. Lesion measurements and clock-face location are not supplied. Laterality is not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "No focal lesion or skin thickening identified. Further evaluation may be necessary for comprehensive assessment.",
+        "recommendations": "Consider additional imaging modalities or targeted ultrasound for further evaluation of the mammary glands.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "f8d9575b-8b27-59ed-ae2c-f8d124a0dd83",
+            "points": [
+              {
+                "x": 0.3,
+                "y": 0.4,
+                "title": "Heterogeneous echotexture",
+                "description": "The tissue appears heterogeneous with varying echogenicity, suggesting possible fibroglandular changes or benign conditions."
+              },
+              {
+                "x": 0.6,
+                "y": 0.5,
+                "title": "Lack of focal lesions",
+                "description": "No discrete masses or focal abnormalities are observed in the imaged area."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        }
+      ]
+    }
+  },
+  "order-119-ru-1-left": {
+    "text-first": {
+      "case": "order-119-ru-1-left--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами в левой молочной железе. Задние акустические эффекты, кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Несовместимые утверждения о наличии и отсутствии признаков в одной и той же структуре. Нужно уточнить, какое верно. Возможное ограничение оценки из-за отсутствия подготовки пациента. Рекомендации: Дополнительное исследование для уточнения диагноза. Врачебная консультация. ",
+        "recommendations": "Дополнительное исследование для уточнения диагноза. Врачебная консультация.",
+        "descriptionRemarks": "Несовместимые утверждения о наличии и отсутствии признаков в одной и той же структуре. Нужно уточнить, какое верно. Возможное ограничение оценки из-за отсутствия подготовки пациента.",
+        "photoRemarks": [
+          {
+            "photoId": "e587873e-c736-5580-88f3-6dab13b21f86",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Задние акустические эффекты",
+                "description": "Не отмечены"
+              },
+              {
+                "x": 0.55,
+                "y": 0.55,
+                "title": "Кальцинаты",
+                "description": "Не отмечены"
+              },
+              {
+                "x": 0.65,
+                "y": 0.65,
+                "title": "Перифокальный ободок",
+                "description": "Не отмечены"
+              },
+              {
+                "x": 0.75,
+                "y": 0.75,
+                "title": "Утолщение кожи",
+                "description": "Не отмечено"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами в левой молочной железе."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-119-ru-1-left--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами в левой молочной железе. Задние акустические эффекты, кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Нужно исключить злокачественную природу образования. Рекомендуется биопсия.",
+        "recommendations": "Биопсия для исключения злокачественной природы образования.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования и положении по циферблату. Нет данных о допплерографии и лимфатических узлах.",
+        "photoRemarks": [
+          {
+            "photoId": "e587873e-c736-5580-88f3-6dab13b21f86",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              },
+              {
+                "x": 0.5,
+                "y": 0.5,
+                "title": "Отсутствие задних акустических эффектов",
+                "description": "Не отмечено"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами в левой молочной железе."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Нет данных о допплерографии и лимфатических узлах."
+        }
+      ]
+    }
+  },
+  "order-119-ru-1-right": {
+    "image-first": {
+      "case": "order-119-ru-1-right--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами в правой молочной железе. Задние акустические эффекты, кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Возможное злокачественное образование в правой молочной железе. Нужно проведение биопсии для окончательного диагноза.",
+        "recommendations": "Провести биопсию образования для окончательного диагноза и определения дальнейшего лечения.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования и его положении по циферблату. Также не оценены допплерография и лимфатические узлы, что может повлиять на выбор дальнейшего лечения.",
+        "photoRemarks": [
+          {
+            "photoId": "ba1a8ae3-8de9-5417-b139-2288a145e160",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.3,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              },
+              {
+                "x": 0.5,
+                "y": 0.5,
+                "title": "Отсутствие задних акустических эффектов",
+                "description": "Не отмечено в описании"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами в правой молочной железе."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Возможное злокачественное образование в правой молочной железе."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Также не оценены допплерография и лимфатические узлы, что может повлиять на выбор дальнейшего лечения."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-119-ru-1-right--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами в правой молочной железе. Задние акустические эффекты, кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Размеры образования и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Врач: Нужно исключить злокачественную природу образования. Рекомендуется биопсия.",
+        "recommendations": "Биопсия для исключения злокачественной природы образования.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования и положении по циферблату. Не оценены допплерография и лимфатические узлы.",
+        "photoRemarks": [
+          {
+            "photoId": "ba1a8ae3-8de9-5417-b139-2288a145e160",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Отсутствие задних акустических эффектов",
+                "description": "Не отмечено"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами в правой молочной железе."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не оценены допплерография и лимфатические узлы."
+        }
+      ]
+    }
+  },
+  "order-119-en-1-left": {
+    "text-first": {
+      "case": "order-119-en-1-left--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. The lesion is in the left breast. Lesion measurements and clock-face location are not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion in the left breast with suspicious margins. Further evaluation recommended.",
+        "recommendations": "Biopsy for histopathological examination and Doppler assessment of vascularity. Evaluation of axillary lymph nodes is also advised.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "9828cc3b-94d2-5a4e-8807-11dd164ec632",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Suspicious Lesion",
+                "description": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins in the left breast."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "The lesion is in the left breast."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Irregular hypoechoic lesion in the left breast with suspicious margins."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "doppler"
+          ],
+          "sentence": "Biopsy for histopathological examination and Doppler assessment of vascularity."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes"
+          ],
+          "sentence": "Evaluation of axillary lymph nodes is also advised."
+        },
+        {
+          "field": ".photoRemarks[0].points[0].description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins in the left breast."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-119-en-1-left--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. The lesion is in the left breast. Lesion measurements and clock-face location are not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins in the left breast. Further evaluation recommended.",
+        "recommendations": "Mammography and biopsy are recommended for further evaluation of the lesion.",
+        "descriptionRemarks": "No specific issue in the supplied description or assessment limitation from explicitly absent preparation required for the selected examination.",
+        "photoRemarks": [
+          {
+            "photoId": "9828cc3b-94d2-5a4e-8807-11dd164ec632",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.3,
+                "title": "Irregular hypoechoic lesion",
+                "description": "The lesion has indistinct, spiculated and microlobulated margins, suggesting a potential malignancy."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "The lesion is in the left breast."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins in the left breast."
+        }
+      ]
+    }
+  },
+  "order-119-en-1-right": {
+    "image-first": {
+      "case": "order-119-en-1-right--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. The lesion is in the right breast. Lesion measurements and clock-face location are not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins in the right breast. Further evaluation recommended.",
+        "recommendations": "Mammography and biopsy are recommended for further evaluation of the lesion.",
+        "descriptionRemarks": "No specific issue in the supplied description or assessment limitation from explicitly absent preparation required for the selected examination.",
+        "photoRemarks": [
+          {
+            "photoId": "31f4329d-c344-5dad-b5bb-1dd789480d42",
+            "points": [
+              {
+                "x": 0.36,
+                "y": 0.3,
+                "title": "Irregular hypoechoic lesion",
+                "description": "The lesion has indistinct, spiculated and microlobulated margins."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "The lesion is in the right breast."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins in the right breast."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-119-en-1-right--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins is recorded. No posterior acoustic features, calcifications, halo or skin thickening are recorded. The lesion is in the right breast. Lesion measurements and clock-face location are not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion in the right breast with suspicious features. Further evaluation recommended.",
+        "recommendations": "Biopsy for histopathological examination and Doppler assessment of vascularity. Evaluation of axillary lymph nodes is also advised.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "31f4329d-c344-5dad-b5bb-1dd789480d42",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.36,
+                "title": "Suspicious lesion",
+                "description": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins in the right breast."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "The lesion is in the right breast."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Irregular hypoechoic lesion in the right breast with suspicious features."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "doppler"
+          ],
+          "sentence": "Biopsy for histopathological examination and Doppler assessment of vascularity."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes"
+          ],
+          "sentence": "Evaluation of axillary lymph nodes is also advised."
+        },
+        {
+          "field": ".photoRemarks[0].points[0].description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Irregular hypoechoic lesion with indistinct, spiculated and microlobulated margins in the right breast."
+        }
+      ]
+    }
+  },
+  "order-053-ru-1-left": {
+    "text-first": {
+      "case": "order-053-ru-1-left--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в левой молочной железе. Кальцинаты в образовании. Нет перифокального обода и утолщения кожи. Размеры и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Возможный злокачественный процесс в левой молочной железе. Нужны дополнительные методы диагностики для подтверждения.",
+        "recommendations": "Рекомендуется проведение биопсии для гистологического подтверждения диагноза и определения дальнейшего лечения.",
+        "descriptionRemarks": "Отсутствуют данные о размерах и положении по циферблату. Не оценены допплерография и лимфатические узлы.",
+        "photoRemarks": [
+          {
+            "photoId": "78af48ff-a41a-5d2b-ac8d-ad5ad0942148",
+            "points": [
+              {
+                "x": 0.36,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими спикулированными контурами и задней акустической тенью"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Кальцинаты",
+                "description": "Внутри образования"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в левой молочной железе."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Возможный злокачественный процесс в левой молочной железе."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не оценены допплерография и лимфатические узлы."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-053-ru-1-left--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в левой молочной железе. Кальцинаты в образовании.",
+        "conclusion": "Возможный злокачественный процесс в левой молочной железе. Нужно исключить рак молочной железы.",
+        "recommendations": "Биопсия образования для гистологического подтверждения диагноза. УЗИ с допплером для оценки кровотока в образовании и лимфатических узлов.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования и положении по циферблату. Не оценена допплерография и лимфатические узлы.",
+        "photoRemarks": [
+          {
+            "photoId": "78af48ff-a41a-5d2b-ac8d-ad5ad0942148",
+            "points": [
+              {
+                "x": 0.36,
+                "y": 0.3,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими спикулированными контурами и задней акустической тенью"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Кальцинаты",
+                "description": "Внутри образования"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в левой молочной железе."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Возможный злокачественный процесс в левой молочной железе."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "УЗИ с допплером для оценки кровотока в образовании и лимфатических узлов."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не оценена допплерография и лимфатические узлы."
+        }
+      ]
+    }
+  },
+  "order-053-ru-1-right": {
+    "image-first": {
+      "case": "order-053-ru-1-right--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в правой молочной железе. Кальцинаты в образовании. Нет перифокального обода и утолщения кожи. Размеры и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Возможный злокачественный процесс в правой молочной железе. Нужно проведение биопсии для подтверждения диагноза.",
+        "recommendations": "Провести биопсию для подтверждения диагноза и определения дальнейшего лечения.",
+        "descriptionRemarks": "Отсутствует информация о размерах и положении по циферблату. Нет данных о допплерографии и лимфатических узлах.",
+        "photoRemarks": [
+          {
+            "photoId": "cd1d69b8-cf3c-5900-9734-184c06175b8b",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.3,
+                "title": "Гипоэхогенное образование",
+                "description": "Образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в правой молочной железе"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Кальцинаты",
+                "description": "Кальцинаты в гипоэхогенном образовании"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в правой молочной железе."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Возможный злокачественный процесс в правой молочной железе."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Нет данных о допплерографии и лимфатических узлах."
+        },
+        {
+          "field": ".photoRemarks[0].points[0].description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в правой молочной железе"
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-053-ru-1-right--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в правой молочной железе. Кальцинаты в образовании. Нет перифокального обода и утолщения кожи. Размеры и положение по циферблату не указаны. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Возможный злокачественный процесс в правой молочной железе. Нужно биопсия.",
+        "recommendations": "Биопсия для подтверждения диагноза.",
+        "descriptionRemarks": "Отсутствует информация о размерах и положении по циферблату. Нет данных о допплерографии и лимфатических узлах.",
+        "photoRemarks": [
+          {
+            "photoId": "cd1d69b8-cf3c-5900-9734-184c06175b8b",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.3,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими спикулированными контурами и задней акустической тенью"
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Кальцинаты",
+                "description": "Внутри образования"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Гипоэхогенное образование неправильной формы с нечёткими спикулированными контурами и задней акустической тенью в правой молочной железе."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Возможный злокачественный процесс в правой молочной железе."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Нет данных о допплерографии и лимфатических узлах."
+        }
+      ]
+    }
+  },
+  "order-053-en-1-left": {
+    "text-first": {
+      "case": "order-053-en-1-left--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing is recorded. Calcifications are recorded in the mass. No halo or skin thickening are recorded. The lesion is in the left breast. Lesion measurements and clock-face location are not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Suspicious lesion in the left breast requiring further evaluation.",
+        "recommendations": "Biopsy and Doppler assessment recommended for further evaluation of the suspicious lesion in the left breast.",
+        "descriptionRemarks": "No specific issues or limitations noted in the supplied description.",
+        "photoRemarks": [
+          {
+            "photoId": "a178b22d-3d53-5a73-8aec-17903455daaf",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.3,
+                "title": "Irregular hypoechoic lesion",
+                "description": "The lesion has spiculated and indistinct margins with posterior acoustic shadowing, suggesting malignancy."
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Calcifications",
+                "description": "Calcifications are present within the mass, which may indicate malignancy."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "The lesion is in the left breast."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Suspicious lesion in the left breast requiring further evaluation."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "side",
+            "doppler"
+          ],
+          "sentence": "Biopsy and Doppler assessment recommended for further evaluation of the suspicious lesion in the left breast."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-053-en-1-left--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing is recorded. Calcifications are recorded in the mass. No halo or skin thickening are recorded. The lesion is in the left breast. Lesion measurements and clock-face location are not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing in the left breast. Calcifications present. Further evaluation recommended.",
+        "recommendations": "Further evaluation with additional imaging modalities such as mammography or MRI may be necessary to better characterize the lesion and determine the appropriate management plan.",
+        "descriptionRemarks": "No specific issues or limitations identified in the supplied description or patient preparation.",
+        "photoRemarks": [
+          {
+            "photoId": "a178b22d-3d53-5a73-8aec-17903455daaf",
+            "points": [
+              {
+                "x": 0.36,
+                "y": 0.33,
+                "title": "Spiculated Margins",
+                "description": "The lesion exhibits spiculated and indistinct margins, suggesting potential malignancy."
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Posterior Acoustic Shadowing",
+                "description": "There is posterior acoustic shadowing behind the lesion, indicating dense tissue composition."
+              },
+              {
+                "x": 0.55,
+                "y": 0.55,
+                "title": "Calcifications",
+                "description": "Calcifications are visible within the lesion, which may provide additional diagnostic information."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "The lesion is in the left breast."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing in the left breast."
+        }
+      ]
+    }
+  },
+  "order-053-en-1-right": {
+    "image-first": {
+      "case": "order-053-en-1-right--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing is recorded. Calcifications are recorded in the mass. No halo or skin thickening are recorded. The lesion is in the right breast. Lesion measurements and clock-face location are not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing in the right breast. Calcifications present. Further evaluation recommended.",
+        "recommendations": "Further evaluation with additional imaging modalities such as mammography or MRI may be necessary to better characterize the lesion and determine the appropriate management plan.",
+        "descriptionRemarks": "No specific issues or limitations identified in the supplied description or patient preparation.",
+        "photoRemarks": [
+          {
+            "photoId": "4b707d7b-1295-59a1-bbe8-b401f2ba787c",
+            "points": [
+              {
+                "x": 0.36,
+                "y": 0.3,
+                "title": "Irregular hypoechoic lesion",
+                "description": "The lesion has spiculated and indistinct margins with posterior acoustic shadowing, suggesting a potentially malignant process."
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Calcifications",
+                "description": "Calcifications are present within the lesion, which may indicate a higher likelihood of malignancy."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "The lesion is in the right breast."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing in the right breast."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-053-en-1-right--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "An irregular hypoechoic lesion with spiculated and indistinct margins and posterior acoustic shadowing is recorded. Calcifications are recorded in the mass. No halo or skin thickening are recorded. The lesion is in the right breast. Lesion measurements and clock-face location are not supplied. Doppler and lymph nodes have not been assessed.",
+        "conclusion": "Suspicious lesion in the right breast. Further evaluation recommended.",
+        "recommendations": "Biopsy for histopathological examination. Follow-up imaging may be necessary depending on biopsy results.",
+        "descriptionRemarks": "No specific issue in the supplied description or assessment limitation from explicitly absent preparation required for the selected examination.",
+        "photoRemarks": [
+          {
+            "photoId": "4b707d7b-1295-59a1-bbe8-b401f2ba787c",
+            "points": [
+              {
+                "x": 0.36,
+                "y": 0.32,
+                "title": "Irregular Hypoechoic Lesion",
+                "description": "The lesion has spiculated and indistinct margins with posterior acoustic shadowing, suggesting malignancy."
+              },
+              {
+                "x": 0.45,
+                "y": 0.45,
+                "title": "Calcifications",
+                "description": "Calcifications are present within the mass, which can be associated with malignancy."
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "side"
+          ],
+          "sentence": "The lesion is in the right breast."
+        },
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Doppler and lymph nodes have not been assessed."
+        },
+        {
+          "field": ".conclusion",
+          "categories": [
+            "side"
+          ],
+          "sentence": "Suspicious lesion in the right breast."
+        }
+      ]
+    }
+  },
+  "order-119-ru-2-unknown": {
+    "text-first": {
+      "case": "order-119-ru-2-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены. Для технической проверки приложены копии одного кадра одного пациента. Это не разные проекции. Размеры образования и положение по циферблату не указаны. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "conclusion": "Возможна злокачественная природа образования. Нужно проведение биопсии для окончательного диагноза.",
+        "recommendations": "Проведение биопсии для окончательного диагноза. Магнитно-резонансная томография для оценки распространенности процесса.",
+        "descriptionRemarks": "Отсутствует информация о стороне, размерах образования и положении по циферблату. Не указаны данные о допплерографии и лимфатических узлах.",
+        "photoRemarks": [
+          {
+            "photoId": "60e40237-673a-5583-9f95-b4c0accce3db",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "24733178-86b9-5ed7-b10c-0178e108e7a5",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".description",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не указаны данные о допплерографии и лимфатических узлах."
+        }
+      ]
+    },
+    "image-first": {
+      "case": "order-119-ru-2-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены.",
+        "conclusion": "Нет достаточных данных для постановки диагноза. Нужно дополнительное обследование.",
+        "recommendations": "Рекомендуется проведение биопсии для получения точного диагноза.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования и положении по циферблату. Сторона не указана. Допплерография и лимфатические узлы не оценены.",
+        "photoRemarks": [
+          {
+            "photoId": "60e40237-673a-5583-9f95-b4c0accce3db",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "24733178-86b9-5ed7-b10c-0178e108e7a5",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Допплерография и лимфатические узлы не оценены."
+        }
+      ]
+    }
+  },
+  "order-119-ru-6-unknown": {
+    "image-first": {
+      "case": "order-119-ru-6-unknown--image-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены.",
+        "conclusion": "Нужно уточнить диагноз с помощью биопсии.",
+        "recommendations": "Биопсия для уточнения диагноза.",
+        "descriptionRemarks": "Отсутствует информация о размерах образования, положении по циферблату и стороне. Нет данных о допплерографии и лимфатических узлах.",
+        "photoRemarks": [
+          {
+            "photoId": "bee6d675-a807-5901-af0e-9ccb6fb5a26f",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "4b46021d-6a8d-5c22-b41f-515088ba4ed4",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "6ac13a3a-dcaf-5511-a6df-d74d5f7a84bc",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "f58f9c23-0cfb-55df-80fa-61b512514079",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "c45ce255-1a24-5807-bdde-5cb820eece15",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "f25c14f6-7460-5144-860c-943d1a3e0263",
+            "points": [
+              {
+                "x": 0.35,
+                "y": 0.35,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Нет данных о допплерографии и лимфатических узлах."
+        }
+      ]
+    },
+    "text-first": {
+      "case": "order-119-ru-6-unknown--text-first",
+      "finishReason": "stop",
+      "report": {
+        "description": "Определено гипоэхогенное образование неправильной формы с нечёткими, спикулированными и микролобулированными контурами. Задние акустические эффекты не отмечены. Кальцинаты, перифокальный ободок и утолщение кожи не отмечены.",
+        "conclusion": "Нужно уточнить размеры образования и положение по циферблату. Нужно уточнить сторону. Нужно выполнить допплерографию и оценить лимфатические узлы.",
+        "recommendations": "Повторное ультразвуковое исследование с дополнительными измерениями и оценкой лимфатических узлов.",
+        "descriptionRemarks": "Отсутствуют данные о размерах образования и положении по циферблату. Не указана сторона. Не выполнена допплерография и оценка лимфатических узлов.",
+        "photoRemarks": [
+          {
+            "photoId": "bee6d675-a807-5901-af0e-9ccb6fb5a26f",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.4,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "4b46021d-6a8d-5c22-b41f-515088ba4ed4",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.4,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "6ac13a3a-dcaf-5511-a6df-d74d5f7a84bc",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.4,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "f58f9c23-0cfb-55df-80fa-61b512514079",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.4,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "c45ce255-1a24-5807-bdde-5cb820eece15",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.4,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          },
+          {
+            "photoId": "f25c14f6-7460-5144-860c-943d1a3e0263",
+            "points": [
+              {
+                "x": 0.4,
+                "y": 0.4,
+                "title": "Гипоэхогенное образование",
+                "description": "Неправильной формы с нечёткими, спикулированными и микролобулированными контурами"
+              }
+            ]
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "field": ".conclusion",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Нужно выполнить допплерографию и оценить лимфатические узлы."
+        },
+        {
+          "field": ".recommendations",
+          "categories": [
+            "nodes"
+          ],
+          "sentence": "Повторное ультразвуковое исследование с дополнительными измерениями и оценкой лимфатических узлов."
+        },
+        {
+          "field": ".descriptionRemarks",
+          "categories": [
+            "nodes",
+            "doppler"
+          ],
+          "sentence": "Не выполнена допплерография и оценка лимфатических узлов."
+        }
+      ]
+    }
+  }
+}

@@ -164,7 +164,7 @@ object ReportReceivedPreviewFactory {
                 modelReport =
                     UltrasoundExaminationModelReport(
                         date = "2026-11-17T12:00:00Z",
-                        modelId = "google/medgemma-4b-it",
+                        modelId = "google/medgemma-2-E4B-it",
                         description = description,
                         conclusion = conclusion,
                         recommendations =

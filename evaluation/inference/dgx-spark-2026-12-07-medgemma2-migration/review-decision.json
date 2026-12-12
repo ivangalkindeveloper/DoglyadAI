@@ -1,0 +1,100 @@
+{
+  "createdAt": 1796658464.021678,
+  "status": "completed-quality-gate-failed-working-stack-restored",
+  "isApprovedForLoadTest": false,
+  "isApprovedForDeployment": false,
+  "isLiveMigrationApplied": false,
+  "profileSha256": "3c8ab7928f3924659b463a3727e79a0c4305a20ae6aeac762fd7b936fbd2e92b",
+  "requestCounts": {
+    "quality-01/26b-nvfp4-synthetic.jsonl": 23,
+    "quality-01/26b-bf16-report.jsonl": 14,
+    "quality-01/27b-report.jsonl": 14,
+    "quality-01/26b-nvfp4-report.jsonl": 14,
+    "quality-01/26b-nvfp4-classification.jsonl": 264,
+    "quality-01/4b-report.jsonl": 14,
+    "quality-01/e4b-report.jsonl": 14,
+    "quality-01/e4b-synthetic.jsonl": 23,
+    "quality-03/26b-hybrid-report.jsonl": 14,
+    "quality-03/26b-hybrid-synthetic.jsonl": 23
+  },
+  "completedRequestCount": 417,
+  "candidates": [
+    {
+      "model": "google/medgemma-2-E4B-it",
+      "variant": "BF16 ngram8 KV2GiB",
+      "decision": "not-accepted-as-unrestricted-replacement",
+      "sourceFaithful": 12,
+      "sourceCount": 16,
+      "imageReportsApplicationPassed": 14,
+      "imageReportCount": 14,
+      "reason": "Better report structure than old 4B in this sample, but falsely denies the annotated mass in both languages of image-only case007; old4 RU abstained. Text-supported use remains a candidate for later scoped validation."
+    },
+    {
+      "model": "google/medgemma-2-26B-A4B-it",
+      "variant": "full-language NVFP4",
+      "decision": "rejected-under-frozen-report-gate",
+      "sourceFaithful": 10,
+      "sourceCount": 16,
+      "reason": "Four unflagged source contradictions and five unsupported right-side claims versus BF16; exploratory classification analysis also shows 16 malignant cases lost without improvement in that class."
+    },
+    {
+      "model": "google/medgemma-2-26B-A4B-it",
+      "variant": "NVFP4 experts with original BF16 dense layers",
+      "decision": "rejected-under-frozen-report-gate",
+      "sourceFaithful": 13,
+      "sourceCount": 16,
+      "reason": "One new unflagged contradiction versus BF16 at the same prompt and seed. All five fabricated laterality claims from full-language NVFP4 disappeared. This derivative reused parent expert calibration scales."
+    }
+  ],
+  "baseline26BBf16": {
+    "sourceFaithful": 14,
+    "sourceCount": 16,
+    "readyRamDeltaGiB": 58.733421325683594,
+    "isFourModelCoexistenceVerified": false
+  },
+  "skippedChecks": [
+    {
+      "check": "hybrid-264-case-ultrasound-classification",
+      "reason": "Stopped after the preceding protocol quality gate failed"
+    },
+    {
+      "check": "four-model-concurrent-long-context-and-idle-test",
+      "reason": "No 26B quantized candidate satisfied the required quality gate"
+    },
+    {
+      "check": "authenticated-main-mobile-end-to-end",
+      "reason": "Main nodes unavailable; no App Check bypass was used"
+    },
+    {
+      "check": "24-hour-idle-completion",
+      "reason": "Earlier observers were interrupted for successive tests; a new bounded observer starts after final restoration"
+    }
+  ],
+  "isIndependentPhysicianReviewPerformed": false,
+  "isRestorationVerified": true,
+  "nextExperimentOptionsNotExecuted": [
+    "Separately calibrate the expert-only hybrid",
+    "Evaluate a less aggressive precision format with the same frozen quality gates and subsequent four-model memory test"
+  ],
+  "references": [
+    "acceptance-plan.json",
+    "quality-01/analysis.json",
+    "quality-01/classification-class-changes.json",
+    "quality-03/analysis.json",
+    "quality-03/protocol-review-decision.json",
+    "source-verification-final.json"
+  ],
+  "completedAt": 1796658945.624915,
+  "restoration": {
+    "artifact": "quality-03/restoration-verification.json",
+    "sha256": "839cac75206a0255d00dd834894079b59c5da3f0a7bf15ef8f1ed7d06114e80c",
+    "checkedAt": 1796658880.529558,
+    "availableRamGiB": 19.042030334472656,
+    "swapUsedGiB": 0.34764862060546875,
+    "isNoNewOom": true,
+    "isFourOriginalModelsHealthy": true,
+    "isAppCheckRequired": true,
+    "observerSampleCount": 2,
+    "isTwentyFourHoursComplete": false
+  }
+}

@@ -183,7 +183,7 @@ def test_long_unicode_remarks_are_preserved_in_partial_and_final_report(
     )
     body = UltrasoundExaminationRequest(
         settingsAI=SettingsAI(
-            selectedNeuralModelId="google/medgemma-4b-it",
+            selectedNeuralModelId="google/medgemma-2-E4B-it",
         ),
         examinationData=_examination(
             False,
@@ -402,7 +402,7 @@ def _generate(
     ).load()
     body = UltrasoundExaminationRequest(
         settingsAI=SettingsAI(
-            selectedNeuralModelId="google/medgemma-4b-it",
+            selectedNeuralModelId="google/medgemma-2-E4B-it",
         ),
         examinationData=_examination(
             is_photos_available,

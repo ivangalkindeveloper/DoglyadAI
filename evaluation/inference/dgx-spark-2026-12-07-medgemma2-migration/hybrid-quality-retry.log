@@ -1,0 +1,5 @@
+{"event": "hybrid_retry_starting", "time": 1796657327.1670485}
+{"event": "model_ready", "slug": "26b-hybrid"}
+{"event": "protocol_quality_rejected", "slug": "26b-hybrid"}
+{"event": "restoring_working_stack"}
+{"event": "working_stack_restored"}

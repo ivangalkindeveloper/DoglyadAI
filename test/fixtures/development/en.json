@@ -29,7 +29,8 @@
       "timeoutIntervalForResource": 300
     },
     "subscriptionMode": {
-      "type": "standard"
+      "type": "fullAccess",
+      "tier": "pro"
     },
     "entitlements": {
       "base": {
@@ -2496,11 +2497,20 @@
   ],
   "neuralModels": [
     {
+      "id": "google/medgemma-2-E4B-it",
+      "title": "Google MedGemma 2 E4B",
+      "format": "BF16",
+      "entitlement": "base",
+      "accessibility": "available",
+      "contextLength": 16384,
+      "description": "A Google model based on Gemma 4 for medical text and images. It helps prepare a structured draft report from the clinician’s description and attached images. Include a description of the findings to provide the examination results."
+    },
+    {
       "id": "google/medgemma-4b-it",
       "title": "Google MedGemma 4B",
       "format": "BF16",
       "entitlement": "base",
-      "accessibility": "available",
+      "accessibility": "unavailable",
       "contextLength": 128000,
       "description": "A dependable everyday assistant: it reads your ultrasound frames together with the patient's complaints and your notes and turns them into a structured clinical conclusion. Built by Google (released May 2025) on its Gemma 3 family and specially trained for medicine — on real de-identified medical images (X-ray, dermatology, ophthalmology, pathology, radiology) and a large body of clinical texts, exam-style medical questions and patient records. Compact and fast, a solid default for routine studies."
     },
@@ -2509,7 +2519,7 @@
       "title": "Google MedGemma 1.5 4B",
       "format": "BF16",
       "entitlement": "pro",
-      "accessibility": "available",
+      "accessibility": "unavailable",
       "contextLength": 128000,
       "description": "Choose it for complex cases and long patient histories: the same compact size, but it reasons more carefully over clinical text while still linking the images to context. Google's January 2026 update to the 4B model, trained on a broader range of studies — including volumetric CT and MRI, follow-up chest imaging over time, and turning lab reports and documents into structured records. A richer first draft when the case needs more thought."
     },
@@ -2519,8 +2529,8 @@
       "format": "NVFP4",
       "entitlement": "pro",
       "accessibility": "available",
-      "contextLength": 128000,
-      "description": "The MedGemma flagship for working with medical text and images. In Google's evaluations, 27B outperforms MedGemma 4B and MedGemma 1.5 4B on medical knowledge, reasoning, and understanding clinical records. It combines text and image analysis to help prepare a detailed draft report from the examination materials. Choose 27B for cases with extensive patient histories where understanding the clinical context matters."
+      "contextLength": 16384,
+      "description": "The larger model in the first MedGemma generation for medical text and images. It helps prepare a detailed draft report from the clinician’s description, patient history and attached images."
     },
     {
       "id": "ZJU-AI4H/Hulu-Med-7B",
@@ -2528,7 +2538,7 @@
       "format": "BF16",
       "entitlement": "base",
       "accessibility": "available",
-      "contextLength": 32768,
+      "contextLength": 16384,
       "description": "A medical multimodal model in the Hulu-Med family for working with images and clinical text. Trained on medical data, including ultrasound. The 7B version helps prepare a draft report from examination materials and uses less memory than Hulu-Med 32B."
     },
     {
@@ -2537,7 +2547,7 @@
       "format": "NVFP4",
       "entitlement": "pro",
       "accessibility": "available",
-      "contextLength": 32768,
+      "contextLength": 16384,
       "description": "A medical multimodal model for working with images and clinical text together. The Hulu-Med family was trained on medical data, including ultrasound. The 32B version helps prepare a detailed draft report from examination images and notes. Our server runs this model in NVFP4."
     }
   ],

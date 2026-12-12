@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/opt/doglyad/evaluation/e4b-rollout-20261207/preflight.py", line 259, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/doglyad/evaluation/e4b-rollout-20261207/preflight.py", line 121, in main
+    url = _wait(CANDIDATE, time.monotonic() + 1800)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/doglyad/evaluation/e4b-rollout-20261207/runtime.py", line 97, in _wait
+    raise MemoryError("Host reserve below 8 GiB for three samples")
+MemoryError: Host reserve below 8 GiB for three samples

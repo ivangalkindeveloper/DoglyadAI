@@ -1,0 +1,66 @@
+[
+  {
+    "id": "unconstrained-001",
+    "kind": "single",
+    "sourceCaseIds": [
+      1
+    ],
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/case001.png"
+              }
+            },
+            {
+              "type": "text",
+              "text": "Classify each breast ultrasound image independently using visible image evidence. Choose your best image-based estimate from exactly these four labels: benign = a visible focal lesion most likely has benign characteristics; malignant = a visible focal lesion most likely has malignant characteristics; normal = no focal lesion is visible; uncertain = the image cannot support an estimate. These labels describe image-based estimates, not histological confirmation. Use normal only when you judge that no focal lesion is visible. There are 1 images. Their imageId values in the supplied order are: image-1. Return JSON with an images array containing exactly one entry per image, in that order. Each entry must contain imageId and classification. The classification must be normal, benign, malignant, or uncertain."
+            }
+          ]
+        }
+      ],
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "repetition_penalty": 1,
+      "seed": 42,
+      "max_tokens": 80
+    }
+  },
+  {
+    "id": "unconstrained-200",
+    "kind": "single",
+    "sourceCaseIds": [
+      200
+    ],
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "file:images/case200.png"
+              }
+            },
+            {
+              "type": "text",
+              "text": "Classify each breast ultrasound image independently using visible image evidence. Choose your best image-based estimate from exactly these four labels: benign = a visible focal lesion most likely has benign characteristics; malignant = a visible focal lesion most likely has malignant characteristics; normal = no focal lesion is visible; uncertain = the image cannot support an estimate. These labels describe image-based estimates, not histological confirmation. Use normal only when you judge that no focal lesion is visible. There are 1 images. Their imageId values in the supplied order are: image-1. Return JSON with an images array containing exactly one entry per image, in that order. Each entry must contain imageId and classification. The classification must be normal, benign, malignant, or uncertain."
+            }
+          ]
+        }
+      ],
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "repetition_penalty": 1,
+      "seed": 42,
+      "max_tokens": 80
+    }
+  }
+]

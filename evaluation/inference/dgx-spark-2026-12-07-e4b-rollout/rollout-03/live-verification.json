@@ -1,0 +1,429 @@
+{
+  "time": 1796673800.2107258,
+  "isPassed": true,
+  "models": [
+    "google/medgemma-2-E4B-it",
+    "ZJU-AI4H/Hulu-Med-32B",
+    "ZJU-AI4H/Hulu-Med-7B",
+    "google/medgemma-27b-it"
+  ],
+  "generatedHashes": {
+    "docker-compose.yml": "978e7c9a57ef99f4eb09fb46e78fba42469a8a69235e86add1fc5f3fd4f5de6c",
+    "profile.json": "0b0d5034e0ac5c86d7597b59f53b290ab1116ed8470e65e6a3d8b9fc294f47db",
+    "start.sh": "318137ebc51950299511598a0c609228eba02f30462ef938b485a354f03b54cb",
+    "start.py": "65d8d905a5d2ee21b1f7f1816eb42eefba0dbdd5c0284bcb1e033ff248812809",
+    "host_profile.py": "b6def94539ca1bb0ebd6351f206cd7ebeeb2e30311d0824ae8148be011e171a2",
+    "compose_document.py": "a9698ea8aad1538edc510a21f0a38ea137489335b9ed8589b5d811fac68e4db1",
+    "config/server.json": "f72c3e768b52cf813321213418e2d9d2bf8bf95f3725b164ec5a6ebbd82da64e"
+  },
+  "engines": {
+    "doglyad-dgx-vllm_medgemma_2_e4b-1": {
+      "name": "doglyad-dgx-vllm_medgemma_2_e4b-1",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3640727,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T19:47:03.012238569Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T23:02:16.195914538+03:00",
+              "End": "2026-12-07T23:02:16.270271811+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:31.270944683+03:00",
+              "End": "2026-12-07T23:02:31.345583764+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:46.346663765+03:00",
+              "End": "2026-12-07T23:02:46.444319078+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:03:01.444964067+03:00",
+              "End": "2026-12-07T23:03:01.537298759+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:03:16.537609716+03:00",
+              "End": "2026-12-07T23:03:16.64352548+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "google/medgemma-2-E4B-it",
+        "--served-model-name",
+        "google/medgemma-2-E4B-it",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.15",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "2147483648",
+        "--revision",
+        "394ee9f08c07a240872abc64a7b63e0bb8cbc13b",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6, \"video\": 0, \"audio\": 0}",
+        "--speculative-config",
+        "{\"method\":\"ngram\",\"num_speculative_tokens\":8,\"prompt_lookup_min\":2,\"prompt_lookup_max\":5}",
+        "--default-chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    "doglyad-dgx-vllm_hulu_med_32b-1": {
+      "name": "doglyad-dgx-vllm_hulu_med_32b-1",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3263545,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T15:46:22.606946481Z",
+        "FinishedAt": "2026-12-07T15:28:48.690788286Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T23:02:18.791623506+03:00",
+              "End": "2026-12-07T23:02:18.870775448+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:33.87178955+03:00",
+              "End": "2026-12-07T23:02:33.961039116+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:48.962272283+03:00",
+              "End": "2026-12-07T23:02:49.034324301+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:03:04.034803177+03:00",
+              "End": "2026-12-07T23:03:04.104762502+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:03:19.10573098+03:00",
+              "End": "2026-12-07T23:03:19.18181896+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "ZJU-AI4H/Hulu-Med-32B",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.3",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "4294967296",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--enforce-eager",
+        "--trust-remote-code",
+        "--default-chat-template-kwargs",
+        "{\"image_token\":\"<image>\"}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    "doglyad-dgx-vllm_hulu_med_7b-1": {
+      "name": "doglyad-dgx-vllm_hulu_med_7b-1",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3267256,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T15:49:21.522825115Z",
+        "FinishedAt": "2026-12-07T15:28:48.606631724Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T23:02:15.232946462+03:00",
+              "End": "2026-12-07T23:02:15.304781313+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:30.305476895+03:00",
+              "End": "2026-12-07T23:02:30.401182892+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:45.40178469+03:00",
+              "End": "2026-12-07T23:02:45.478054879+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:03:00.479136788+03:00",
+              "End": "2026-12-07T23:03:00.579579163+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:03:15.580702752+03:00",
+              "End": "2026-12-07T23:03:15.652392144+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "ZJU-AI4H/Hulu-Med-7B",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.15",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "2147483648",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--enforce-eager",
+        "--trust-remote-code",
+        "--default-chat-template-kwargs",
+        "{\"image_token\":\"<image>\"}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    },
+    "doglyad-dgx-vllm_medgemma_27b-1": {
+      "name": "doglyad-dgx-vllm_medgemma_27b-1",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3645858,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-07T19:50:45.255390993Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-07T23:02:12.819052309+03:00",
+              "End": "2026-12-07T23:02:12.91019724+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:27.910560582+03:00",
+              "End": "2026-12-07T23:02:27.99118715+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:42.992311558+03:00",
+              "End": "2026-12-07T23:02:43.072722909+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:02:58.073021616+03:00",
+              "End": "2026-12-07T23:02:58.165802021+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            },
+            {
+              "Start": "2026-12-07T23:03:13.166363958+03:00",
+              "End": "2026-12-07T23:03:13.258373945+03:00",
+              "ExitCode": 0,
+              "Output": ""
+            }
+          ]
+        }
+      },
+      "restarts": 0,
+      "command": [
+        "/model",
+        "--served-model-name",
+        "google/medgemma-27b-it",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "2",
+        "--max-num-batched-tokens",
+        "2048",
+        "--gpu-memory-utilization",
+        "0.3",
+        "--tensor-parallel-size",
+        "1",
+        "--kv-cache-memory-bytes",
+        "8589934592",
+        "--mm-processor-cache-gb",
+        "0.5",
+        "--limit-mm-per-prompt",
+        "{\"image\": 6}",
+        "--speculative-config",
+        "{\"method\":\"ngram\",\"num_speculative_tokens\":8,\"prompt_lookup_min\":2,\"prompt_lookup_max\":5}",
+        "--enable-prefix-caching",
+        "--no-enable-log-requests",
+        "--no-enable-log-outputs",
+        "--structured-outputs-config",
+        "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+      ]
+    }
+  },
+  "api": {
+    "name": "doglyad-dgx-backend_inference-1",
+    "image": "sha256:8336b2ecc28a2e16735439d632397a702989a0f4c3c278d30308e675332f4d4a",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 3652094,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-07T19:54:55.315407489Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "restarts": 0,
+    "command": [
+      "uvicorn",
+      "app.main:app",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000",
+      "--no-proxy-headers"
+    ]
+  },
+  "unauthenticatedStatus": 401,
+  "isPrivateBinding": true,
+  "isSequentialStartupEnabled": true,
+  "isOld4BStopped": true,
+  "memory": {
+    "MemTotal": 127598412,
+    "MemAvailable": 16998896,
+    "Cached": 16865764,
+    "SwapTotal": 16777212,
+    "SwapFree": 10185272,
+    "AnonPages": 13505768,
+    "Slab": 1389504
+  },
+  "availableGiB": 16.211410522460938,
+  "usedGiB": 105.47591781616211,
+  "swapUsedGiB": 6.286563873291016,
+  "observer": {
+    "pid": 3661962,
+    "output": "/opt/doglyad/inference/diagnostics/memory-20261207-after-e4b-rollout-24h.jsonl",
+    "durationSeconds": 86400
+  }
+}

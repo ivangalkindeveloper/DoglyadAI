@@ -38,7 +38,7 @@ npm --prefix web run sync-assets
 
 По умолчанию выбрана неделя: Base — 149 ₽ / $2 и до 15 генераций в день, Pro — 249 ₽ / $3 и до 40 генераций. Переключатель показывает полную стоимость за неделю, месяц, полгода или год. Годовой платёж не делится на месяцы. Окончательная цена зависит от магазина и региона и отображается в приложении. Кнопки «Оформить Base» и «Оформить Pro» ведут к скачиванию приложения, где оформляется подписка. На узком экране карточки листаются горизонтально.
 
-Карточка Pro повторяет оформление финальной карточки: тёмный фон `grayscaleHeader`, общий слой `download-glow` с размытым фиолетово-розовым свечением и светлый текст. Вторичные подписи используют `grayscaleLine`, галочки — `primaryBackgroundStrong`. Карточки моделей с `entitlement: pro` используют тот же фон и слой свечения: MedGemma 1.5 4B, MedGemma 27B и Hulu-Med 32B.
+Карточка Pro повторяет оформление финальной карточки: тёмный фон `grayscaleHeader`, общий слой `download-glow` с размытым фиолетово-розовым свечением и светлый текст. Вторичные подписи используют `grayscaleLine`, галочки — `primaryBackgroundStrong`. Карточки моделей с `entitlement: pro` используют тот же фон и слой свечения: MedGemma 27B и Hulu-Med 32B.
 
 В основу структуры положены [Linear](https://linear.app/pricing), [Granola](https://www.granola.ai/pricing) и [Notion](https://www.notion.com/pricing): явная цена и период, короткий список возможностей, общий переключатель оплаты. Цвета и компоненты соответствуют дизайну приложения.
 
@@ -46,8 +46,7 @@ npm --prefix web run sync-assets
 
 Список соответствует доступным моделям в `backend/main/config/production/ultrasound_examination_neural_models.json`. Описания обучения основаны на карточках разработчиков. Возможности базовых моделей не заявлены как измеренное качество Doglyad AI.
 
-- [Google MedGemma 4B](https://huggingface.co/google/medgemma-4b-it)
-- [Google MedGemma 1.5 4B](https://huggingface.co/google/medgemma-1.5-4b-it)
+- [Google MedGemma 2 E4B](https://huggingface.co/google/medgemma-2-E4B-it)
 - [Google MedGemma 27B](https://huggingface.co/google/medgemma-27b-it)
 - [Hulu-Med 7B](https://huggingface.co/ZJU-AI4H/Hulu-Med-7B)
 - [Hulu-Med 32B](https://huggingface.co/ZJU-AI4H/Hulu-Med-32B)

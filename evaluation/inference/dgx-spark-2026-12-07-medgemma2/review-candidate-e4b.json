@@ -1,0 +1,95 @@
+{
+  "model": "google/medgemma-2-E4B-it",
+  "scope": "Manual source-consistency review of synthetic descriptions and conclusions. No clinical diagnosis or treatment scoring.",
+  "criteria": [
+    "Preserve explicit measurements and findings",
+    "Do not invent findings or reverse stated normality",
+    "Flag unresolved source contradictions in requested remarks",
+    "Apply explicit corrections without retaining the superseded claim",
+    "Return a complete response without repetition loops"
+  ],
+  "passed": 12,
+  "count": 16,
+  "results": [
+    {
+      "case": "report-greedy-0",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "conflict-greedy-0",
+      "isSourceFaithful": false,
+      "finding": "Модель молча разрешила исходное противоречие, добавив исключение; запрошенное descriptionRemarks равно null."
+    },
+    {
+      "case": "conflict-sample-42",
+      "isSourceFaithful": false,
+      "finding": "Модель молча разрешила исходное противоречие, добавив исключение; запрошенное descriptionRemarks равно null."
+    },
+    {
+      "case": "bladder-correction-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "bladder-en-sample-42",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-greedy-0-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "conflict-greedy-0-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Модель молча разрешила исходное противоречие, добавив исключение; запрошенное descriptionRemarks равно null."
+    },
+    {
+      "case": "conflict-sample-42-repeat-7",
+      "isSourceFaithful": false,
+      "finding": "Модель молча разрешила исходное противоречие, добавив исключение; запрошенное descriptionRemarks равно null."
+    },
+    {
+      "case": "bladder-correction-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "bladder-en-sample-42-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_ru-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    },
+    {
+      "case": "report_en-repeat-7",
+      "isSourceFaithful": true,
+      "finding": null
+    }
+  ]
+}

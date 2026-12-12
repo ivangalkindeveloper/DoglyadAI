@@ -149,7 +149,7 @@
             return UltrasoundExaminationReportPreviewFactory.makeReport(
                 modelReport: UltrasoundExaminationModelReport(
                     date: Date(),
-                    modelId: "google/medgemma-4b-it",
+                    modelId: "google/medgemma-2-E4B-it",
                     description: description,
                     conclusion: conclusion,
                     recommendations: recommendations,

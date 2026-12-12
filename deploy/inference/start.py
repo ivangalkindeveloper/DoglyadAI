@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import re
 import subprocess
@@ -25,6 +26,11 @@ def main() -> int:
     args = parser.parse_args()
     directory = Path(__file__).resolve().parent
     profile = HostProfile.load(directory / "profile.json")
+    is_page_cache_reclaim_enabled = profile.data.get("isPageCacheReclaimEnabled", False)
+    if is_page_cache_reclaim_enabled and os.geteuid() != 0:
+        raise ValueError(
+            "Page-cache reclamation requires starting this profile as root"
+        )
     if json.loads((directory / "docker-compose.yml").read_text()) != compose_document(
         profile
     ):
@@ -102,6 +108,9 @@ def main() -> int:
             check=True,
         )
     for service in services:
+        if is_page_cache_reclaim_enabled:
+            subprocess.run(["sync"], check=True)
+            subprocess.run(["sysctl", "-w", "vm.drop_caches=3"], check=True)
         subprocess.run(
             [*compose, "up", "--detach", "--wait", "--wait-timeout", "1800", service],
             cwd=directory,

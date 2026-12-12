@@ -1,0 +1,17 @@
+{
+  "checkedAt": 1796656274.878197,
+  "method": "Source inspection, not mobile E2E",
+  "isEmptyDescriptionBlockedByClients": true,
+  "isClinicalDescriptionMeaningValidated": false,
+  "isBackendMinimumDescriptionLengthRequired": false,
+  "imageOnlyEvaluationInput": "Non-empty statement that clinician findings are not supplied, followed by explicit unavailable measurements/laterality/Doppler/node data",
+  "files": {
+    "backend/main/app/model/ultrasound/ultrasound_examination_data.py": "56235b822cd067e3e049a86c0f4260f9036b64eace0adaca963e1aa5494c4ff6",
+    "backend/main/app/service/report/report_generation_service.py": "b4ddcee3e65b705bea5fe8395a6ffe4fd888d0b3e8ebca3b89ad6f1d63b0d593",
+    "backend/main/app/service/validation/text_length_validator.py": "5b4b741facf3015969d11a92fef6e9c80b9c2bb8b902580a4b40de28758d2b5a",
+    "client/ios/DoglyadAI/Application/Module/Scan/Scan/ViewModel/ScanViewModel.swift": "e7f7824c711b8bb2aecaf4a34d69820d67a66791ba004ffa50ff86509d2d1159",
+    "client/ios/DoglyadAIUI/Component/TextField/DTextFieldController.swift": "d984491f9190455541c99f7aab31f41fa59073ec3fab01c2a1028c299e92f9c6",
+    "client/android/doglyadai/src/main/kotlin/com/medical/doglyad/ai/application/module/scan/scan/viewmodel/ScanViewModel.kt": "d7fa4834a5d1b994abd51c958661b9b656ef14e8cd13a79465c1ca1ce4d34542",
+    "client/android/doglyadaiui/src/main/kotlin/com/medical/doglyad/ai/ui/component/textfield/DTextFieldController.kt": "9a84800f1fa6638c17ec1bcdb478d82e1c5cb1f7106c312c61a97aa64d809a9d"
+  }
+}

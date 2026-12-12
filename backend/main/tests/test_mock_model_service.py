@@ -48,7 +48,7 @@ _PHOTO_IDS = [
         int=456,
     ),
 ]
-_MODEL_ID = "google/medgemma-4b-it"
+_MODEL_ID = "google/medgemma-2-E4B-it"
 
 
 @pytest.fixture

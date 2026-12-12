@@ -20,7 +20,7 @@ tags:
 - tapOn:
     text: ^Нейронная\ модель$
 - tapOn:
-    text: ^Google\ MedGemma\ 4B$
+    text: ^Google\ MedGemma\ 2\ E4B$
 - tapOn:
     id: navigation.back
 - runFlow: ../../../maestro/support/menu.yaml
@@ -32,5 +32,5 @@ tags:
 - tapOn:
     text: ^Настройки\ AI$
 - assertVisible:
-    text: ^Google\ MedGemma\ 4B$
+    text: ^Google\ MedGemma\ 2\ E4B$
 - takeScreenshot: SelectNeuralModel-choice-1

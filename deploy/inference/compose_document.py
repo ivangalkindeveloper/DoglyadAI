@@ -12,6 +12,11 @@ def _logging() -> dict[str, Any]:
     return {"driver": "json-file", "options": {"max-size": "20m", "max-file": "5"}}
 
 
+def _restart(profile: HostProfile) -> str:
+    attempts = profile.data.get("maxRestartAttempts")
+    return f"on-failure:{attempts}" if attempts is not None else "unless-stopped"
+
+
 def _engine(profile: HostProfile, model: dict[str, Any]) -> dict[str, Any]:
     command = [
         "/model" if "weightsDirectory" in model else model["modelId"],
@@ -32,13 +37,21 @@ def _engine(profile: HostProfile, model: dict[str, Any]) -> dict[str, Any]:
         "tensorParallelSize": "--tensor-parallel-size",
         "kvCacheMemoryBytes": "--kv-cache-memory-bytes",
         "revision": "--revision",
+        "mmProcessorCacheGb": "--mm-processor-cache-gb",
     }.items():
         if key in model:
             command.extend([flag, str(model[key])])
-    if "maxImages" in model:
-        command.extend(
-            ["--limit-mm-per-prompt", json.dumps({"image": model["maxImages"]})]
-        )
+    limits = {
+        modality: model[key]
+        for key, modality in {
+            "maxImages": "image",
+            "maxVideos": "video",
+            "maxAudio": "audio",
+        }.items()
+        if key in model
+    }
+    if limits:
+        command.extend(["--limit-mm-per-prompt", json.dumps(limits)])
     if "speculativeConfig" in model:
         config = model["speculativeConfig"]
         command.extend(
@@ -122,7 +135,7 @@ def _engine(profile: HostProfile, model: dict[str, Any]) -> dict[str, Any]:
             "retries": 5,
             "start_period": "1800s",
         },
-        "restart": "unless-stopped",
+        "restart": _restart(profile),
         "logging": _logging(),
     }
 
@@ -151,7 +164,7 @@ def compose_document(profile: HostProfile) -> dict[str, Any]:
             "LOG_DIR": "/app/logs",
             "LOG_RETENTION_DAYS": "365",
         },
-        "restart": "unless-stopped",
+        "restart": _restart(profile),
         "logging": _logging(),
     }
     services["model_download"] = {

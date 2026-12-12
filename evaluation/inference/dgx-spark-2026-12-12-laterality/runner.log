@@ -1,0 +1,6 @@
+{"event": "model_ready", "slug": "26b-nvfp4"}
+{"event": "suite_complete", "slug": "26b-nvfp4", "suite": "laterality"}
+{"event": "model_ready", "slug": "26b-hybrid"}
+{"event": "suite_complete", "slug": "26b-hybrid", "suite": "laterality"}
+{"event": "restoring_working_stack"}
+{"event": "working_stack_restored"}

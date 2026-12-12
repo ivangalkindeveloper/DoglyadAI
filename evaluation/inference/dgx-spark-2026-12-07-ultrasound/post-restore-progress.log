@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/opt/doglyad/evaluation/ultrasound-20261207/run_post_restore.py", line 162, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/doglyad/evaluation/ultrasound-20261207/run_post_restore.py", line 33, in main
+    raise RuntimeError("Primary study failed; do not report completion")
+RuntimeError: Primary study failed; do not report completion

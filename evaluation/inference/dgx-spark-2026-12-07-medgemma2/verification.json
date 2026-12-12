@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-07T00:17:18.817207+00:00",
+  "sourceInputCount": 98,
+  "changedSourceInputs": [],
+  "webChecksPassed": 34,
+  "isPythonRuffPassed": true,
+  "isPythonFormatPassed": true,
+  "isPythonCompilePassed": true,
+  "isDiffWhitespacePassed": true,
+  "architectureFilesChecked": 1529,
+  "isArchitecturePassed": true,
+  "recordedRequests": 165,
+  "isDeployedProfileMatched": true,
+  "isDeployedServerConfigMatched": true,
+  "isAllSeriesRestored": true,
+  "finalCheckedAt": "2026-12-07T00:25:46.627288+00:00"
+}

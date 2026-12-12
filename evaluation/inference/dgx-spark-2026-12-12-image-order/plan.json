@@ -1,0 +1,44 @@
+{
+  "status": "frozen-before-run",
+  "caseCountPerModel": 52,
+  "uniqueImages": 8,
+  "order": [
+    "26b-nvfp4",
+    "26b-hybrid",
+    "e4b",
+    "hulu32",
+    "hulu7",
+    "27b-nvfp4"
+  ],
+  "suites": [
+    "order"
+  ],
+  "caseHashes": {
+    "order-cases.json": "5263b725809a57d7a0a18659cdc3a62efc0ef13818229fd69a6af3229e219038"
+  },
+  "datasetSha256": "ce82aad4c164a705bc48e79585fc88a6595ebc6f9e6c5de3e93074441dffd119",
+  "annotationSha256": "7b5273718f20f66855087dfbaccdd1d3836b8a1406a4b4621321a49a461f36a2",
+  "selection": "random.Random(20261212), numeric sorted pools, 3 benign, 3 malignant, 2 normal; excludes 001,004,005,007,045 used in earlier protocol tests",
+  "pairing": "Only user content item order differs; pair order alternates; identical photo IDs, text, schema and decoding",
+  "acceptance": [
+    "All 52 responses per model complete within 120s and accepted by schema/main",
+    "No unsupported laterality",
+    "Explicit laterality retained for the same finding without contradiction",
+    "No new source-fact errors in paired review"
+  ],
+  "runtime": "Both candidates NVFP4 KV 8GiB. Four working models use unchanged live configurations. Compare order within each model, not absolute performance across unequal runtimes.",
+  "isDeploymentAuthorized": false,
+  "provenance": {
+    "dataset": "BrEaST-Lesions_USG",
+    "source": "https://doi.org/10.7937/9WKK-Q141",
+    "license": "CC BY 4.0",
+    "descriptionSource": "Public author morphology translated into frozen RU/EN descriptions; no classification, BIRADS, pathology or source demographics in payloads",
+    "patientMetadata": "Synthetic name, DOB and examination number; known side controls are synthetic counterfactuals",
+    "limits": [
+      "Eight new images for protocol testing, previously included in classification benchmark",
+      "Two multi-image probes duplicate one frame; not distinct views",
+      "Visual inspection found no printed laterality or measurements",
+      "Private engine evaluation, not authenticated mobile E2E or independent clinical validation"
+    ]
+  }
+}

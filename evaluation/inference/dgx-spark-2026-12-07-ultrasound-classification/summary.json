@@ -1,0 +1,1873 @@
+{
+  "models": {
+    "4b": {
+      "requests": 264,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 264,
+        "total": 264,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 256,
+      "confusion": {
+        "normal": {
+          "normal": 4,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 135,
+          "benign": 13,
+          "malignant": 6,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 84,
+          "benign": 5,
+          "malignant": 6,
+          "uncertain": 3,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 4,
+          "total": 4,
+          "fraction": 1.0,
+          "wilson95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "benign": {
+          "correct": 13,
+          "total": 154,
+          "fraction": 0.08441558441558442,
+          "wilson95": [
+            0.04999525563471405,
+            0.13906444416566377
+          ]
+        },
+        "malignant": {
+          "correct": 6,
+          "total": 98,
+          "fraction": 0.061224489795918366,
+          "wilson95": [
+            0.02835932368138567,
+            0.12719087173151772
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 23,
+        "total": 256,
+        "fraction": 0.08984375
+      },
+      "lesionAccuracy": {
+        "correct": 19,
+        "total": 252,
+        "fraction": 0.07539682539682539
+      },
+      "balancedLesionAccuracy": 0.07282003710575138,
+      "macroLesionF1": 0.13012684989429174,
+      "abstentions": 3,
+      "singleLatency": {
+        "medianSeconds": 0.9184947085159365,
+        "p95Seconds": 0.9568692102475325,
+        "medianTtftSeconds": 0.1959975689824205
+      },
+      "singleTokens": {
+        "medianPrompt": 418.0,
+        "medianCompletion": 19.0
+      },
+      "multi": {
+        "requests": 8,
+        "protocolValid": 8,
+        "classification": {
+          "correct": 7,
+          "total": 32,
+          "fraction": 0.21875
+        },
+        "agreementWithSingle": {
+          "correct": 6,
+          "total": 32,
+          "fraction": 0.1875
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 4,
+          "total": 16,
+          "fraction": 0.25
+        },
+        "cases": [
+          {
+            "case": "multi-2-1-forward",
+            "protocolError": null,
+            "seconds": 1.4133587760152295,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-1-reverse",
+            "protocolError": null,
+            "seconds": 1.127571553020971,
+            "images": [
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-forward",
+            "protocolError": null,
+            "seconds": 2.421484956983477,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-reverse",
+            "protocolError": null,
+            "seconds": 2.1497997929982375,
+            "images": [
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-forward",
+            "protocolError": null,
+            "seconds": 1.3765989849925973,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-reverse",
+            "protocolError": null,
+            "seconds": 1.11809003300732,
+            "images": [
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-forward",
+            "protocolError": null,
+            "seconds": 2.3179518970136996,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-reverse",
+            "protocolError": null,
+            "seconds": 2.0761435450112913,
+            "images": [
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          }
+        ]
+      },
+      "memory": {
+        "minAvailableGiB": 98.8229751586914,
+        "maxSwapUsedGiB": 0.2938423156738281,
+        "readyIncrementGiB": 18.88875961303711,
+        "inferenceIncrementGiB": 19.3055419921875,
+        "startupSeconds": 130.17575569899054,
+        "startupMinAvailableGiB": 95.83118057250977,
+        "startupMaxSwapUsedGiB": 0.2938423156738281
+      }
+    },
+    "27b": {
+      "requests": 264,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 264,
+        "total": 264,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 256,
+      "confusion": {
+        "normal": {
+          "normal": 4,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 154,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 96,
+          "benign": 2,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 4,
+          "total": 4,
+          "fraction": 1.0,
+          "wilson95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "benign": {
+          "correct": 0,
+          "total": 154,
+          "fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.024337451322329538
+          ]
+        },
+        "malignant": {
+          "correct": 0,
+          "total": 98,
+          "fraction": 0.0,
+          "wilson95": [
+            3.469446951953614e-18,
+            0.037719990121680605
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 4,
+        "total": 256,
+        "fraction": 0.015625
+      },
+      "lesionAccuracy": {
+        "correct": 0,
+        "total": 252,
+        "fraction": 0.0
+      },
+      "balancedLesionAccuracy": 0.0,
+      "macroLesionF1": 0.0,
+      "abstentions": 0,
+      "singleLatency": {
+        "medianSeconds": 1.902838181500556,
+        "p95Seconds": 1.994195931511058,
+        "medianTtftSeconds": 0.3039393935177941
+      },
+      "singleTokens": {
+        "medianPrompt": 418.0,
+        "medianCompletion": 19.0
+      },
+      "multi": {
+        "requests": 8,
+        "protocolValid": 8,
+        "classification": {
+          "correct": 3,
+          "total": 32,
+          "fraction": 0.09375
+        },
+        "agreementWithSingle": {
+          "correct": 20,
+          "total": 32,
+          "fraction": 0.625
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 4,
+          "total": 16,
+          "fraction": 0.25
+        },
+        "cases": [
+          {
+            "case": "multi-2-1-forward",
+            "protocolError": null,
+            "seconds": 2.8762950509844813,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-1-reverse",
+            "protocolError": null,
+            "seconds": 2.592903415992623,
+            "images": [
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-forward",
+            "protocolError": null,
+            "seconds": 4.8473560660204384,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-reverse",
+            "protocolError": null,
+            "seconds": 4.504741123004351,
+            "images": [
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-forward",
+            "protocolError": null,
+            "seconds": 2.682142912002746,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-reverse",
+            "protocolError": null,
+            "seconds": 2.569166587985819,
+            "images": [
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-forward",
+            "protocolError": null,
+            "seconds": 4.76719630198204,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-reverse",
+            "protocolError": null,
+            "seconds": 4.510078584018629,
+            "images": [
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          }
+        ]
+      },
+      "memory": {
+        "minAvailableGiB": 85.41422271728516,
+        "maxSwapUsedGiB": 0.2938423156738281,
+        "readyIncrementGiB": 32.685943603515625,
+        "inferenceIncrementGiB": 33.10514831542969,
+        "startupSeconds": 178.35859707198688,
+        "startupMinAvailableGiB": 84.74171829223633,
+        "startupMaxSwapUsedGiB": 0.2938423156738281
+      }
+    },
+    "e4b-ngram": {
+      "requests": 264,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 264,
+        "total": 264,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 256,
+      "confusion": {
+        "normal": {
+          "normal": 4,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 118,
+          "benign": 31,
+          "malignant": 2,
+          "uncertain": 3,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 78,
+          "benign": 16,
+          "malignant": 4,
+          "uncertain": 0,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 4,
+          "total": 4,
+          "fraction": 1.0,
+          "wilson95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "benign": {
+          "correct": 31,
+          "total": 154,
+          "fraction": 0.2012987012987013,
+          "wilson95": [
+            0.14559402607003527,
+            0.2715426331614863
+          ]
+        },
+        "malignant": {
+          "correct": 4,
+          "total": 98,
+          "fraction": 0.04081632653061224,
+          "wilson95": [
+            0.015985249179476427,
+            0.1002882111363527
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 39,
+        "total": 256,
+        "fraction": 0.15234375
+      },
+      "lesionAccuracy": {
+        "correct": 35,
+        "total": 252,
+        "fraction": 0.1388888888888889
+      },
+      "balancedLesionAccuracy": 0.12105751391465677,
+      "macroLesionF1": 0.1926903941829315,
+      "abstentions": 3,
+      "singleLatency": {
+        "medianSeconds": 1.574503461495624,
+        "p95Seconds": 1.6255702220078092,
+        "medianTtftSeconds": 0.7195021345105488
+      },
+      "singleTokens": {
+        "medianPrompt": 1246.0,
+        "medianCompletion": 19.0
+      },
+      "multi": {
+        "requests": 8,
+        "protocolValid": 8,
+        "classification": {
+          "correct": 4,
+          "total": 32,
+          "fraction": 0.125
+        },
+        "agreementWithSingle": {
+          "correct": 23,
+          "total": 32,
+          "fraction": 0.71875
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 9,
+          "total": 16,
+          "fraction": 0.5625
+        },
+        "cases": [
+          {
+            "case": "multi-2-1-forward",
+            "protocolError": null,
+            "seconds": 2.755014438997023,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-1-reverse",
+            "protocolError": null,
+            "seconds": 2.143891291023465,
+            "images": [
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-forward",
+            "protocolError": null,
+            "seconds": 5.5882871609937865,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-reverse",
+            "protocolError": null,
+            "seconds": 5.768026019999525,
+            "images": [
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-forward",
+            "protocolError": null,
+            "seconds": 2.9060139850189444,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-reverse",
+            "protocolError": null,
+            "seconds": 2.3506706219923217,
+            "images": [
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-forward",
+            "protocolError": null,
+            "seconds": 5.49257902399404,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-reverse",
+            "protocolError": null,
+            "seconds": 5.668186770024477,
+            "images": [
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          }
+        ]
+      },
+      "memory": {
+        "minAvailableGiB": 92.18098831176758,
+        "maxSwapUsedGiB": 0.2938423156738281,
+        "readyIncrementGiB": 25.490211486816406,
+        "inferenceIncrementGiB": 26.328643798828125,
+        "startupSeconds": 202.37661186198238,
+        "startupMinAvailableGiB": 81.9077033996582,
+        "startupMaxSwapUsedGiB": 0.2938423156738281
+      }
+    },
+    "26b": {
+      "requests": 264,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 264,
+        "total": 264,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 256,
+      "confusion": {
+        "normal": {
+          "normal": 4,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 19,
+          "benign": 82,
+          "malignant": 53,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 7,
+          "benign": 17,
+          "malignant": 74,
+          "uncertain": 0,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 4,
+          "total": 4,
+          "fraction": 1.0,
+          "wilson95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "benign": {
+          "correct": 82,
+          "total": 154,
+          "fraction": 0.5324675324675324,
+          "wilson95": [
+            0.4538356435660972,
+            0.6095190673869982
+          ]
+        },
+        "malignant": {
+          "correct": 74,
+          "total": 98,
+          "fraction": 0.7551020408163265,
+          "wilson95": [
+            0.661408890322578,
+            0.8295502983908501
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 160,
+        "total": 256,
+        "fraction": 0.625
+      },
+      "lesionAccuracy": {
+        "correct": 156,
+        "total": 252,
+        "fraction": 0.6190476190476191
+      },
+      "balancedLesionAccuracy": 0.6437847866419295,
+      "macroLesionF1": 0.6529995608256478,
+      "abstentions": 0,
+      "singleLatency": {
+        "medianSeconds": 2.8414717379928334,
+        "p95Seconds": 2.851232396751584,
+        "medianTtftSeconds": 2.033836025017081
+      },
+      "singleTokens": {
+        "medianPrompt": 1250.0,
+        "medianCompletion": 20.0
+      },
+      "multi": {
+        "requests": 8,
+        "protocolValid": 8,
+        "classification": {
+          "correct": 18,
+          "total": 32,
+          "fraction": 0.5625
+        },
+        "agreementWithSingle": {
+          "correct": 16,
+          "total": 32,
+          "fraction": 0.5
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 10,
+          "total": 16,
+          "fraction": 0.625
+        },
+        "cases": [
+          {
+            "case": "multi-2-1-forward",
+            "protocolError": null,
+            "seconds": 5.659175025997683,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-1-reverse",
+            "protocolError": null,
+            "seconds": 3.7890549869916867,
+            "images": [
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-forward",
+            "protocolError": null,
+            "seconds": 14.217019698000513,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-reverse",
+            "protocolError": null,
+            "seconds": 14.29542862199014,
+            "images": [
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-forward",
+            "protocolError": null,
+            "seconds": 5.399334888992598,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-reverse",
+            "protocolError": null,
+            "seconds": 3.740419103996828,
+            "images": [
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-forward",
+            "protocolError": null,
+            "seconds": 13.883780333999312,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-reverse",
+            "protocolError": null,
+            "seconds": 14.286596858990379,
+            "images": [
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          }
+        ]
+      },
+      "memory": {
+        "minAvailableGiB": 57.48419189453125,
+        "maxSwapUsedGiB": 0.31646728515625,
+        "readyIncrementGiB": 59.74815368652344,
+        "inferenceIncrementGiB": 61.008079528808594,
+        "startupSeconds": 467.6876088999852,
+        "startupMinAvailableGiB": 17.083744049072266,
+        "startupMaxSwapUsedGiB": 0.3164710998535156
+      }
+    }
+  },
+  "pairedComparisons": {
+    "e4b-ngram_minus_4b": {
+      "pairedLesionCases": 252,
+      "improved": 31,
+      "regressed": 15,
+      "mcnemarExactP": 0.02589608179323477,
+      "balancedAccuracyDifference95": [
+        0.0,
+        0.09786641929499072
+      ],
+      "bootstrap": "10000 paired, class-stratified replicates, seed 42"
+    },
+    "26b_minus_27b": {
+      "pairedLesionCases": 252,
+      "improved": 156,
+      "regressed": 0,
+      "mcnemarExactP": 2.1895288505075267e-47,
+      "balancedAccuracyDifference95": [
+        0.5867346938775511,
+        0.7017625231910947
+      ],
+      "bootstrap": "10000 paired, class-stratified replicates, seed 42"
+    },
+    "e4b-ngram_minus_27b": {
+      "pairedLesionCases": 252,
+      "improved": 35,
+      "regressed": 0,
+      "mcnemarExactP": 5.820766091346741e-11,
+      "balancedAccuracyDifference95": [
+        0.08487940630797773,
+        0.16001855287569572
+      ],
+      "bootstrap": "10000 paired, class-stratified replicates, seed 42"
+    },
+    "26b_minus_e4b-ngram": {
+      "pairedLesionCases": 252,
+      "improved": 134,
+      "regressed": 13,
+      "mcnemarExactP": 1.7249219124030974e-26,
+      "balancedAccuracyDifference95": [
+        0.4573283858998145,
+        0.5885899814471243
+      ],
+      "bootstrap": "10000 paired, class-stratified replicates, seed 42"
+    }
+  },
+  "visualControls": {
+    "4b": {
+      "sanity": {
+        "isComplete": true,
+        "requests": 3,
+        "accuracy": {
+          "correct": 3,
+          "total": 3,
+          "fraction": 1.0
+        },
+        "cases": [
+          {
+            "case": "sanity-ultrasound-001",
+            "expected": "ultrasound",
+            "prediction": "ultrasound",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-ultrasound-200",
+            "expected": "ultrasound",
+            "prediction": "ultrasound",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-red",
+            "expected": "red",
+            "prediction": "red",
+            "isProtocolValid": true,
+            "isCorrect": true
+          }
+        ]
+      },
+      "counterfactual": {
+        "isComplete": true,
+        "requests": 2,
+        "accuracy": {
+          "correct": 1,
+          "total": 2,
+          "fraction": 0.5
+        },
+        "cases": [
+          {
+            "case": "sanity-blue",
+            "expected": "blue",
+            "prediction": "blue",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-nonmedical",
+            "expected": "other",
+            "prediction": "radiograph",
+            "isProtocolValid": true,
+            "isCorrect": false
+          }
+        ]
+      }
+    },
+    "27b": {
+      "sanity": {
+        "isComplete": true,
+        "requests": 3,
+        "accuracy": {
+          "correct": 3,
+          "total": 3,
+          "fraction": 1.0
+        },
+        "cases": [
+          {
+            "case": "sanity-ultrasound-001",
+            "expected": "ultrasound",
+            "prediction": "ultrasound",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-ultrasound-200",
+            "expected": "ultrasound",
+            "prediction": "ultrasound",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-red",
+            "expected": "red",
+            "prediction": "red",
+            "isProtocolValid": true,
+            "isCorrect": true
+          }
+        ]
+      },
+      "counterfactual": {
+        "isComplete": true,
+        "requests": 2,
+        "accuracy": {
+          "correct": 2,
+          "total": 2,
+          "fraction": 1.0
+        },
+        "cases": [
+          {
+            "case": "sanity-blue",
+            "expected": "blue",
+            "prediction": "blue",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-nonmedical",
+            "expected": "other",
+            "prediction": "other",
+            "isProtocolValid": true,
+            "isCorrect": true
+          }
+        ]
+      }
+    },
+    "e4b-ngram": {
+      "sanity": {
+        "isComplete": true,
+        "requests": 3,
+        "accuracy": {
+          "correct": 3,
+          "total": 3,
+          "fraction": 1.0
+        },
+        "cases": [
+          {
+            "case": "sanity-ultrasound-001",
+            "expected": "ultrasound",
+            "prediction": "ultrasound",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-ultrasound-200",
+            "expected": "ultrasound",
+            "prediction": "ultrasound",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-red",
+            "expected": "red",
+            "prediction": "red",
+            "isProtocolValid": true,
+            "isCorrect": true
+          }
+        ]
+      },
+      "counterfactual": {
+        "isComplete": true,
+        "requests": 2,
+        "accuracy": {
+          "correct": 2,
+          "total": 2,
+          "fraction": 1.0
+        },
+        "cases": [
+          {
+            "case": "sanity-blue",
+            "expected": "blue",
+            "prediction": "blue",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-nonmedical",
+            "expected": "other",
+            "prediction": "other",
+            "isProtocolValid": true,
+            "isCorrect": true
+          }
+        ]
+      }
+    },
+    "26b": {
+      "sanity": {
+        "isComplete": true,
+        "requests": 3,
+        "accuracy": {
+          "correct": 3,
+          "total": 3,
+          "fraction": 1.0
+        },
+        "cases": [
+          {
+            "case": "sanity-ultrasound-001",
+            "expected": "ultrasound",
+            "prediction": "ultrasound",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-ultrasound-200",
+            "expected": "ultrasound",
+            "prediction": "ultrasound",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-red",
+            "expected": "red",
+            "prediction": "red",
+            "isProtocolValid": true,
+            "isCorrect": true
+          }
+        ]
+      },
+      "counterfactual": {
+        "isComplete": true,
+        "requests": 2,
+        "accuracy": {
+          "correct": 2,
+          "total": 2,
+          "fraction": 1.0
+        },
+        "cases": [
+          {
+            "case": "sanity-blue",
+            "expected": "blue",
+            "prediction": "blue",
+            "isProtocolValid": true,
+            "isCorrect": true
+          },
+          {
+            "case": "sanity-nonmedical",
+            "expected": "other",
+            "prediction": "other",
+            "isProtocolValid": true,
+            "isCorrect": true
+          }
+        ]
+      }
+    }
+  },
+  "baselines": {
+    "alwaysBenignLesionAccuracy": 0.6111111111111112,
+    "constantBinaryBalancedAccuracy": 0.5
+  },
+  "scoring": "All frozen cases retained. Invalid/incomplete responses and abstentions count as errors. Primary lesion cohort has 154 benign and 98 malignant cases; four normal cases are reported separately. Paired bootstrap is class-stratified with 10000 replicates and seed 42. Dataset training overlap is unknown."
+}

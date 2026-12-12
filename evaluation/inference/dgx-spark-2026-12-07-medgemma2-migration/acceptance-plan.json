@@ -1,0 +1,27 @@
+{
+  "createdBeforeQuantizedQualityEvaluation": true,
+  "candidateE4B": {
+    "model": "google/medgemma-2-E4B-it",
+    "revision": "394ee9f08c07a240872abc64a7b63e0bb8cbc13b",
+    "format": "BF16",
+    "speculation": "ngram8"
+  },
+  "candidate26B": {
+    "model": "google/medgemma-2-26B-A4B-it",
+    "revision": "7b3cfd24a9016d61812993108993b225c840f38e",
+    "format": "NVFP4, calibrated language Linear layers; BF16 vision/projector/embeddings/router/head"
+  },
+  "gates": {
+    "export": "All unquantized tensors preserved exactly; quantization inventory and source hashes recorded",
+    "synthetic": "23/23 schemas, no additional structural failures versus BF16; review all changed protocol contents",
+    "ultrasound": "Repeat all 264 primary cases; report paired balanced accuracy and changes, reject more than 5 percentage points absolute decline versus BF16",
+    "reports": "Use actual main prompts, text-first production transport, report validator; reject new critical source contradictions or fabricated measurements in reviewed cases",
+    "memory": "Both candidates and both Hulu models; two concurrent requests per model, long inputs; no new OOM/restart and at least 8 GiB observed available RAM",
+    "rollback": "Keep original profiles, images and weights; restore on failed gate"
+  },
+  "limits": [
+    "Clinical evaluation by an independent physician is not included",
+    "Finite load and idle tests do not establish absence of future leaks",
+    "No App Check bypass; private engine tests are not mobile end-to-end verification"
+  ]
+}

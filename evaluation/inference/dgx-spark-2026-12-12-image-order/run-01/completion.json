@@ -1,0 +1,14 @@
+{
+  "isStudyComplete": true,
+  "isRestorationVerified": true,
+  "scoredRequests": 312,
+  "warmupRequests": 6,
+  "restorationSmokeRequests": 4,
+  "isEveryResponseComplete": true,
+  "isEveryResponseAccepted": true,
+  "isFrozenInputUnchanged": true,
+  "isApplicationSourceUnchanged": true,
+  "isGlobalOrderChangeAccepted": false,
+  "isApplicationDeployed": false,
+  "elapsedMinutesThroughRestoration": 115.10658677021662
+}

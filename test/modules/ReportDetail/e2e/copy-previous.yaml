@@ -10,11 +10,11 @@ tags:
 - assertVisible: ^Протокол$
 - scrollUntilVisible:
     element:
-      id: reportDetail.copy.google/medgemma-4b-it
+      id: reportDetail.copy.google/medgemma-2-E4B-it
     direction: DOWN
     centerElement: true
 - tapOn:
-    id: reportDetail.copy.google/medgemma-4b-it
+    id: reportDetail.copy.google/medgemma-2-E4B-it
     waitToSettleTimeoutMs: 100
 - assertVisible:
     id: message.success

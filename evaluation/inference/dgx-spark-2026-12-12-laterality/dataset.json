@@ -1,0 +1,22 @@
+[
+  {
+    "image": "images/case001.png",
+    "sha256": "03980e1e3748bd614facda5c313cd703fdd30cbfacdeae5ca1415a9f3ccb95c0"
+  },
+  {
+    "image": "images/case004.png",
+    "sha256": "03227b24d56492964b12a2dc5db8f6c29f50c2768c243d084f891add9066e528"
+  },
+  {
+    "image": "images/case005.png",
+    "sha256": "ecec9941a36655ab76e883f202e73d7f0863d1c3a4ee4c62a050002b0bbe42eb"
+  },
+  {
+    "image": "images/case007.png",
+    "sha256": "375586b2a04ef1c7dc053d3a856267d8a7f6c622f2f5f7d82765484b37208198"
+  },
+  {
+    "image": "images/case045.png",
+    "sha256": "e38cb8ba31b585cc85b991dfb3cc95db32bea1b943495043fa41c426022feff7"
+  }
+]

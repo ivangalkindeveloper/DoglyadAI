@@ -1,0 +1,34 @@
+{
+  "case": "restoration-json-smoke",
+  "model": "ZJU-AI4H/Hulu-Med-7B",
+  "started": 1797095962.4654114,
+  "memoryBefore": {
+    "MemTotal": 127598412,
+    "MemAvailable": 17130144,
+    "Cached": 15351136,
+    "SwapTotal": 16777212,
+    "SwapFree": 8426584,
+    "AnonPages": 15066764,
+    "Slab": 1351676
+  },
+  "content": "{\"ok\": true}",
+  "reasoning": "",
+  "usage": {
+    "prompt_tokens": 19,
+    "total_tokens": 25,
+    "completion_tokens": 6
+  },
+  "ttftSeconds": 2.3343189330771565,
+  "finishReason": "stop",
+  "httpStatus": 200,
+  "seconds": 2.644424690050073,
+  "memoryAfter": {
+    "MemTotal": 127598412,
+    "MemAvailable": 17001552,
+    "Cached": 15352340,
+    "SwapTotal": 16777212,
+    "SwapFree": 8426584,
+    "AnonPages": 15180688,
+    "Slab": 1351840
+  }
+}

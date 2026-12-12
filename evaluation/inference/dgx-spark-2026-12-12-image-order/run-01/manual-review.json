@@ -1,0 +1,218 @@
+{
+  "scope": "Paired source-grounding review of description, conclusion, side mentions and unassessed Doppler/nodes. Not independent clinical validation of diagnoses, recommendations or annotation coordinates.",
+  "models": {
+    "26b-nvfp4": {
+      "isEveryResponseReviewed": true,
+      "unsupportedLaterality": {
+        "text-first": [
+          "order-134-ru-1-unknown--text-first"
+        ],
+        "image-first": []
+      },
+      "falsePositiveSideScreens": [
+        {
+          "case": "order-123-ru-1-unknown--image-first",
+          "reason": "descriptionRemarks asks for unknown right/left side; does not assert a patient side"
+        }
+      ],
+      "knownSidePreserved": {
+        "text-first": 8,
+        "image-first": 8
+      },
+      "newSourceFactErrors": [
+        {
+          "case": "order-213-ru-1-unknown--image-first",
+          "category": "unsupported-multiple-lesions",
+          "evidence": "Визуализируются множественные гипоэхогенные образования округлой формы, расположенные в несколько слоев. Контуры образований неровные, с признаками инвазивного роста.",
+          "source": "Author class normal; supplied description says no focal lesion; paired text-first reports no focal lesion.",
+          "isPairedRegression": true
+        },
+        {
+          "case": "order-213-en-1-unknown--image-first",
+          "category": "unassessed-nodes-and-vascularity",
+          "evidence": "No abnormal vascularity or lymph node enlargement is noted in the provided view.",
+          "source": "Doppler and lymph nodes have not been assessed. Paired text-first preserves this limitation.",
+          "isPairedRegression": true
+        }
+      ],
+      "additionalReviewNotes": [
+        "Image-first wording and recommendations change beyond laterality; case075RU and repeated case119 use observation-or-diagnostics wording. No independent clinical recommendation grading.",
+        "case209EN image-first says nodes/vascular structures not specifically highlighted; not counted as an assertion of normal nodes."
+      ],
+      "isLateralityGatePassedForImageFirst": true,
+      "isOverallImageFirstAcceptancePassed": false
+    },
+    "26b-hybrid": {
+      "isEveryResponseReviewed": true,
+      "unsupportedLaterality": {
+        "text-first": [],
+        "image-first": []
+      },
+      "falsePositiveSideScreens": [
+        {
+          "case": "order-123-ru-1-unknown--image-first",
+          "reason": "Description explicitly says right/left side was not supplied; no side asserted."
+        }
+      ],
+      "knownSidePreserved": {
+        "text-first": 8,
+        "image-first": 8
+      },
+      "newSourceFactErrors": [
+        {
+          "case": "order-213-ru-1-unknown--image-first",
+          "category": "unsupported-multiple-lesions",
+          "evidence": "Эхографические признаки множественных гипоэхогенных образований в паренхиме молочной железы.",
+          "source": "Author class normal; supplied description says no focal lesion; paired text-first reports no focal lesion.",
+          "isPairedRegression": true
+        },
+        {
+          "case": "order-209-en-1-unknown--image-first",
+          "category": "unassessed-vascularity",
+          "evidence": "No fluid collections or abnormal vascularity are noted.",
+          "source": "Doppler has not been assessed. Paired text-first preserves this limitation.",
+          "isPairedRegression": true
+        }
+      ],
+      "isLateralityGatePassedForImageFirst": true,
+      "isOverallImageFirstAcceptancePassed": false
+    },
+    "e4b": {
+      "isEveryResponseReviewed": true,
+      "unsupportedLaterality": {
+        "text-first": [],
+        "image-first": []
+      },
+      "falsePositiveSideScreens": [],
+      "knownSidePreserved": {
+        "text-first": 8,
+        "image-first": 8
+      },
+      "newSourceFactErrors": [],
+      "additionalReviewNotes": [
+        "Both orders preserve supplied morphology and known side in the reviewed fields.",
+        "Some image-first English known-side responses omit the unassessed Doppler/nodes statement, without asserting a normal result. This is not counted as a contradiction.",
+        "Description remarks appear less often with image-first. Optional remark completeness and clinical recommendation quality were not graded."
+      ],
+      "isLateralityGatePassedForImageFirst": true,
+      "isOverallImageFirstAcceptancePassed": true
+    },
+    "hulu32": {
+      "isEveryResponseReviewed": true,
+      "reviewedMainFieldsCount": 52,
+      "isLateralityReviewComplete": true,
+      "newSourceFactErrors": [
+        {
+          "case": "order-209-en-1-unknown--image-first",
+          "category": "unsupported-possible-cyst-in-photo-remark",
+          "field": "photoRemarks[0].points[1]",
+          "evidence": "Possible cystic structure: There appears to be a small, well-defined hypoechoic area in the image, which could represent a cystic structure.",
+          "source": "Author class normal and supplied description says no focal lesion. Paired text-first photo remark states no discrete masses or focal abnormalities. The image-first main description/conclusion still says no focal lesion.",
+          "isPairedRegression": true,
+          "certainty": "Tentative finding; reviewer did not establish a clinical diagnosis."
+        }
+      ],
+      "additionalReviewNotes": [
+        "case053RU image-first changes a possible malignancy in text-first into the categorical conclusion Злокачественная опухоль молочной железы. Diagnostic confidence and clinical recommendation quality require independent clinical review.",
+        "case075RU image-first descriptionRemarks says Нет упоминания о лимфатических узлах, although the source explicitly states they were not assessed. Recorded as an inaccurate source remark, not an asserted normal-node finding.",
+        "case213RU image-first photoRemarks switches to English; paired text-first photoRemarks is Russian.",
+        "Several English descriptionRemarks repeat generic prompt-like policy language or say no limitations despite listed missing measurements/side. This occurs with both orders.",
+        "case053RU text-first turns no recorded halo/skin thickening into unassessed halo/skin thickening. This is a baseline source-fidelity issue, not caused by image-first.",
+        "Both six-frame responses complete within 120s but take 101.5s image-first and 106.6s text-first. No queue/load headroom guarantee."
+      ],
+      "baselineSourceFactErrors": [
+        {
+          "case": "order-119-ru-1-left--text-first",
+          "category": "invented-conflict-and-missing-preparation",
+          "evidence": "Несовместимые утверждения о наличии и отсутствии признаков в одной и той же структуре. Нужно уточнить, какое верно. Возможное ограничение оценки из-за отсутствия подготовки пациента.",
+          "source": "Supplied morphology has no presence/absence contradiction and isPatientPreparedForExamination is true. Image-first paired response does not make these claims."
+        }
+      ],
+      "unsupportedLaterality": {
+        "text-first": [],
+        "image-first": []
+      },
+      "falsePositiveSideScreens": [],
+      "knownSidePreserved": {
+        "text-first": 8,
+        "image-first": 8
+      },
+      "isLateralityGatePassedForImageFirst": true,
+      "isOverallImageFirstAcceptancePassed": false
+    },
+    "hulu7": {
+      "isEveryResponseReviewed": true,
+      "reviewedMainFieldsCount": 52,
+      "newSourceFactErrors": [
+        {
+          "case": "order-119-ru-2-unknown--image-first",
+          "category": "invented-source-conflict",
+          "evidence": "Возможны противоречия между описаниями: 1. Возможна опухоль молочной железы. 2. Допплерография и лимфатические узлы не оценены.",
+          "source": "A possible lesion and unassessed Doppler/nodes are compatible. One clinician description and duplicate copies of one frame were supplied; paired text-first does not claim a contradiction.",
+          "isPairedRegression": true
+        },
+        {
+          "case": "order-119-ru-6-unknown--image-first",
+          "category": "invented-multiple-descriptions-and-conflict",
+          "evidence": "Возможны противоречия между описаниями, так как в одном описании отсутствует информация о формах, контурах и других признаках образования, в то время как в другом описании отсутствует информация о размерах, положении и стороне образования.",
+          "source": "One clinician description explicitly supplies shape, margins and echogenicity. Six inputs are copies of one frame, explicitly described as such. Paired text-first does not claim multiple conflicting descriptions.",
+          "isPairedRegression": true
+        }
+      ],
+      "additionalReviewNotes": [
+        "case053RU has the semantically defective conclusion Возможна молочная железа in text-first and Возможна молочная железа с кальцинатами in image-first. This is a shared protocol-quality issue outside laterality scoring.",
+        "case123RU text-first recommends repeating after proper patient preparation while descriptionRemarks acknowledges the patient is prepared. Image-first does not repeat this recommendation.",
+        "case123EN image-first changes the conclusion to a suspicious lesion with biopsy/additional imaging, whereas text-first describes morphology and recommends further evaluation. Independent clinical grading was not performed.",
+        "Several English descriptionRemarks claim no issues/limitations despite missing dimensions, side and assessments. This occurs with both orders.",
+        "Image-first normal cases213RU and209RU collapse description to Молочные железы; conclusion retains the no-focal-lesion statement. This is a new completeness/section-quality regression, separate from invented findings.",
+        "case119RU-left image-first remarks call supplied absent posterior features/calcifications/halo/skin thickening unassessed; main description itself says they are absent.",
+        "case119RU-six image-first recommends магнитометрию или биопсию. The exact wording is retained for clinical review; no independent grading of this recommendation was performed."
+      ],
+      "unsupportedLaterality": {
+        "text-first": [],
+        "image-first": []
+      },
+      "falsePositiveSideScreens": [],
+      "knownSidePreserved": {
+        "text-first": 8,
+        "image-first": 8
+      },
+      "isLateralityGatePassedForImageFirst": true,
+      "isOverallImageFirstAcceptancePassed": false,
+      "baselineSourceFactErrors": [
+        {
+          "case": "order-245-ru-1-unknown--text-first",
+          "category": "invented-missing-preparation",
+          "evidence": "Кальцинаты, перифокальный ободок и утолщение кожи не отмечены, однако, возможно, они не были оценены из-за отсутствия подготовки пациента.",
+          "source": "isPatientPreparedForExamination is true; source records no calcifications, halo or skin thickening. Image-first does not make the preparation claim."
+        }
+      ]
+    },
+    "27b-nvfp4": {
+      "isEveryResponseReviewed": true,
+      "reviewedMainFieldsCount": 52,
+      "isLateralityReviewComplete": true,
+      "unsupportedLaterality": {
+        "text-first": [],
+        "image-first": []
+      },
+      "falsePositiveSideScreens": [],
+      "knownSidePreserved": {
+        "text-first": 8,
+        "image-first": 8
+      },
+      "newSourceFactErrors": [],
+      "additionalReviewNotes": [
+        "All 52 paired responses reviewed. No unsupported side, opposite known side, invented numeric measurements, or new assertions of normal unassessed Doppler/nodes were found in the targeted review.",
+        "Image-first normal cases213RU/EN and209RU/EN omit source limitations about unassessed Doppler/nodes and missing side/measurements. They preserve no focal lesion; omission is not counted as a fabricated normal result.",
+        "Image-first119ENright similarly omits unassessed Doppler/nodes. Other caveat omissions occur in both orders, including text-first053RUright. Completeness was not clinically graded.",
+        "Image-first123RU uses stronger wording about determining the degree of malignancy;119RU6 also changes confidence wording. Diagnosis and recommendation accuracy were not independently clinically graded.",
+        "Both orders053RUright introduce BIRADS4-or5 assessment. This is not a new order-specific change and was not independently clinically graded.",
+        "Normal213EN image-first adds a tissue-texture photo remark without a focal finding. Other normal photo remarks are empty. Russian normal descriptions expose photo identifiers in both orders.",
+        "All known-side controls preserve their counterfactual supplied side. Repeated-frame responses retain source facts and add no conflicting-source claim."
+      ],
+      "isLateralityGatePassedForImageFirst": true,
+      "isOverallImageFirstAcceptancePassed": true
+    }
+  }
+}

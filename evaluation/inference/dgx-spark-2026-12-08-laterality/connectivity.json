@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-12-08T18:00:48.858717+00:00",
+  "target": "doglyad-inference",
+  "exitCode": 255,
+  "diagnostic": "ssh: connect to host 192.168.0.30 port 22: Operation timed out",
+  "isNewInferencePerformed": false
+}

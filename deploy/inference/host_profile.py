@@ -96,7 +96,12 @@ class HostProfile:
                 "serverConfig",
                 "models",
             },
+            {"maxRestartAttempts", "isPageCacheReclaimEnabled"},
         )
+        if "maxRestartAttempts" in self.data:
+            self._integer(self.data["maxRestartAttempts"])
+        if type(self.data.get("isPageCacheReclaimEnabled", False)) is not bool:
+            raise ValueError("isPageCacheReclaimEnabled must be boolean")
         if type(self.data["version"]) is not int or self.data["version"] != 1:
             raise ValueError("Unsupported host profile version")
         if self.architecture not in {"amd64", "arm64"}:
@@ -134,12 +139,15 @@ class HostProfile:
                 {
                     "image",
                     "maxImages",
+                    "maxVideos",
+                    "maxAudio",
                     "kvCacheMemoryBytes",
                     "revision",
                     "weightsDirectory",
                     "speculativeConfig",
                     "isRemoteCodeTrusted",
                     "chatTemplateKwargs",
+                    "mmProcessorCacheGb",
                 },
             )
             model_id = model["modelId"]
@@ -166,10 +174,15 @@ class HostProfile:
                 "tensorParallelSize",
             ):
                 self._integer(model[key])
-            for key in ("maxImages", "kvCacheMemoryBytes"):
+            for key in ("maxImages", "maxVideos", "maxAudio", "kvCacheMemoryBytes"):
                 if key in model:
-                    self._integer(model[key], 0 if key == "maxImages" else 1)
+                    self._integer(model[key], 1 if key == "kvCacheMemoryBytes" else 0)
             fraction = model["gpuMemoryUtilization"]
+            cache = model.get("mmProcessorCacheGb", 4)
+            if type(cache) not in {int, float} or not math.isfinite(cache) or cache < 0:
+                raise ValueError(
+                    "Multimodal processor cache must be finite and nonnegative"
+                )
             if (
                 type(fraction) not in {int, float}
                 or not math.isfinite(fraction)

@@ -1,0 +1,21 @@
+{
+  "recordedAt": 1796641363.0570502,
+  "scorerTests": {
+    "passed": 5,
+    "command": ".venv311/bin/pytest -q evaluation/inference/dgx-spark-2026-12-07-ultrasound/test_scoring.py"
+  },
+  "ruff": "passed",
+  "architecture": {
+    "files": 1529,
+    "isPassed": true
+  },
+  "pairedPayloadChecks": 264,
+  "sourceFiles": {
+    "run_study.py": "bfaf2e1f790f77ac3ca2f6e06cdf7e5abcdd1a437e81ab9ef4c0471997bf373b",
+    "benchmark.py": "5cda96f2abcd8c78b969f2d5fcdb8632c46bd9e4b5c6ac1957c9eb8ed5d1c83c",
+    "test_scoring.py": "81f084bcde8f8693b8d5184bcb8db36d98598ba6bb213cdb39a9c97242638977",
+    "runtime.py": "d9daa97ab4a8240c0a7c9b74bb741feafddbbd1dfdce3f9a9686250772769ed3",
+    "prepare.py": "9c413decf5d9a1f4fd38d615c3688e3b36e1c8a5273c6758d42c0a2a973cf7b0",
+    "analyze.py": "7cd86c83fe5a601d5e4dac3d89a4482f358bf8912a02dc3b2e1cceeaec08a693"
+  }
+}

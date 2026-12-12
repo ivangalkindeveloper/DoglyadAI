@@ -96,7 +96,7 @@ def test_complete_rejects_repetition_even_without_intermediate_previews(
         service.complete(
             text,
             request_body.examination,
-            model_id="google/medgemma-4b-it",
+            model_id="google/medgemma-2-E4B-it",
             language_code=LanguageCode.EN,
         )
 
@@ -253,7 +253,7 @@ def request_body() -> UltrasoundReportGenerationRequest:
                 uuid4(),
             ),
             "examination": {
-                "settingsAI": {"selectedNeuralModelId": "google/medgemma-4b-it"},
+                "settingsAI": {"selectedNeuralModelId": "google/medgemma-2-E4B-it"},
                 "examinationData": {
                     "ultrasoundExaminationTypeId": "bladder",
                     "photos": [],
@@ -321,13 +321,13 @@ def test_idempotency_owner_isolation_encryption_and_snapshot_recovery(
                 owner,
                 request_body,
                 {"patient": "Synthetic Patient", "appCheckToken": "private-test-token"},
-                "google/medgemma-4b-it",
+                "google/medgemma-2-E4B-it",
             )
             duplicate = await store.create(
                 owner,
                 request_body,
                 {},
-                "google/medgemma-4b-it",
+                "google/medgemma-2-E4B-it",
             )
             assert first == duplicate
             statements = []
@@ -401,7 +401,7 @@ def test_idempotency_owner_isolation_encryption_and_snapshot_recovery(
                     owner,
                     altered,
                     {},
-                    "google/medgemma-4b-it",
+                    "google/medgemma-2-E4B-it",
                 )
             job = await store.claim(
                 130,
@@ -546,7 +546,7 @@ def test_cancel_and_deadline_release_usage_and_keep_partial(
                 owner,
                 request_body,
                 {},
-                "google/medgemma-4b-it",
+                "google/medgemma-2-E4B-it",
             )
             job = await store.claim(
                 130,
@@ -590,7 +590,7 @@ def test_cancel_and_deadline_release_usage_and_keep_partial(
                 owner,
                 request_body,
                 {},
-                "google/medgemma-4b-it",
+                "google/medgemma-2-E4B-it",
             )
             cancelled = await store.cancel(
                 owner,
@@ -1002,7 +1002,7 @@ def test_postgres_serializes_duplicate_starts_and_claims(
                         owner,
                         request_body,
                         {},
-                        "google/medgemma-4b-it",
+                        "google/medgemma-2-E4B-it",
                     )
                     for _ in range(
                         12,
@@ -1043,7 +1043,7 @@ def test_postgres_serializes_duplicate_starts_and_claims(
                         owner,
                         request,
                         {},
-                        "google/medgemma-4b-it",
+                        "google/medgemma-2-E4B-it",
                     )
                     for request in requests
                 ),

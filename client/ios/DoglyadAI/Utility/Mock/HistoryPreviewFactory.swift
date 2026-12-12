@@ -111,7 +111,7 @@
                     ),
                     modelReport: UltrasoundExaminationModelReport(
                         date: date,
-                        modelId: "google/medgemma-4b-it",
+                        modelId: "google/medgemma-2-E4B-it",
                         description: UltrasoundExaminationReportPreviewFactory.description,
                         conclusion: "",
                         recommendations: nil,

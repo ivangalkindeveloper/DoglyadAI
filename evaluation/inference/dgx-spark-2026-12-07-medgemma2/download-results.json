@@ -1,0 +1,33 @@
+[
+  {
+    "model": "google/medgemma-2-E4B-it",
+    "revision": "394ee9f08c07a240872abc64a7b63e0bb8cbc13b",
+    "snapshot": "/root/.cache/huggingface/hub/models--google--medgemma-2-E4B-it/snapshots/394ee9f08c07a240872abc64a7b63e0bb8cbc13b",
+    "weights": [
+      {
+        "file": "model.safetensors",
+        "sha256": "f6e91c28d320047ccdb62d5a066671ef66bf7674736671aa61d80899a900d291",
+        "bytes": 15992595884
+      }
+    ],
+    "isVerified": true
+  },
+  {
+    "model": "google/medgemma-2-26B-A4B-it",
+    "revision": "7b3cfd24a9016d61812993108993b225c840f38e",
+    "snapshot": "/root/.cache/huggingface/hub/models--google--medgemma-2-26B-A4B-it/snapshots/7b3cfd24a9016d61812993108993b225c840f38e",
+    "weights": [
+      {
+        "file": "model-00001-of-00002.safetensors",
+        "sha256": "8f584873ccc417950d8bb52d500d6164ceffbf987ccebb0de133f267ba5b7bb2",
+        "bytes": 49832356572
+      },
+      {
+        "file": "model-00002-of-00002.safetensors",
+        "sha256": "5a2b57639c1d71f64f7baa31a99b76dd3564d7c76547928e2b631431b3254e2b",
+        "bytes": 1779652776
+      }
+    ],
+    "isVerified": true
+  }
+]

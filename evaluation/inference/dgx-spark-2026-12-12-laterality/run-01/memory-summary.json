@@ -1,0 +1,14 @@
+[
+  {
+    "model": "26b-nvfp4",
+    "startupSeconds": 259.81907892227173,
+    "readyRamDeltaGiB": 30.967357635498047,
+    "peakGenerationRamDeltaGiB": 31.775794982910156
+  },
+  {
+    "model": "26b-hybrid",
+    "startupSeconds": 259.7115993499756,
+    "readyRamDeltaGiB": 33.252052307128906,
+    "peakGenerationRamDeltaGiB": 33.88736343383789
+  }
+]

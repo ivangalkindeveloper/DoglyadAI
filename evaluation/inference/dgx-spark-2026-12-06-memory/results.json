@@ -1,0 +1,700 @@
+{
+  "started": 1796590812.599547,
+  "before": {
+    "MemTotal": 127598412,
+    "MemAvailable": 23492808,
+    "Cached": 1359096,
+    "SwapTotal": 16777212,
+    "SwapFree": 11587176,
+    "AnonPages": 12746696,
+    "Slab": 1273164,
+    "time": 1796590812.5996406,
+    "pswpin": 2264403,
+    "pswpout": 6669436,
+    "oom_kill": 0
+  },
+  "containersBefore": [
+    {
+      "service": "backend_inference",
+      "id": "3bb8966f3364bca86dd81144865bec9300f137c3d434b532d44aee678c4c1164",
+      "image": "sha256:8336b2ecc28a2e16735439d632397a702989a0f4c3c278d30308e675332f4d4a",
+      "state": "running",
+      "health": null,
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.6"
+    },
+    {
+      "service": "vllm_medgemma_4b",
+      "id": "f3e5027933c20e74ace45c8674e7be178b973f9074a6b188e1eb4cbc21727841",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.5"
+    },
+    {
+      "service": "vllm_hulu_med_7b",
+      "id": "6aecfbe403a7d3252c81800b1cdf08e630eb58f9f316ad4997881c6cb52f31f3",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.4"
+    },
+    {
+      "service": "vllm_hulu_med_32b",
+      "id": "b174ff5d26108d5b1d627c868ba3206f2f25a40f935ba8efd9973849d7b13045",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.3"
+    },
+    {
+      "service": "vllm_medgemma_27b",
+      "id": "babe279f6b669bf8b08b0e94858441a7b569947fd9e38d33b08a38c1974e20ec",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.2"
+    }
+  ],
+  "results": [
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 26,
+        "total_tokens": 34,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 13.24
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 27,
+        "total_tokens": 34,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 2.0
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 27,
+        "total_tokens": 34,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 1.6
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 27,
+        "total_tokens": 34,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 3.09
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "images",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1583,
+        "total_tokens": 1590,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 5.33
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "images",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1924,
+        "total_tokens": 1931,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 32.12
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "images",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1924,
+        "total_tokens": 1931,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 33.97
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "images",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1583,
+        "total_tokens": 1590,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 3.59
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "parallel_images_1",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1583,
+        "total_tokens": 1590,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 10.1
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "parallel_images_1",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1583,
+        "total_tokens": 1590,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 10.03
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "parallel_images_1",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1924,
+        "total_tokens": 1931,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.06
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "parallel_images_1",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1924,
+        "total_tokens": 1931,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 8.87
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "parallel_images_1",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1924,
+        "total_tokens": 1931,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.2
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "parallel_images_1",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1924,
+        "total_tokens": 1931,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.77
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "parallel_images_1",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1583,
+        "total_tokens": 1590,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 8.34
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "parallel_images_1",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1583,
+        "total_tokens": 1590,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 8.23
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "parallel_images_2",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1584,
+        "total_tokens": 1591,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.73
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "parallel_images_2",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1584,
+        "total_tokens": 1591,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.8
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "parallel_images_2",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1925,
+        "total_tokens": 1932,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.48
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "parallel_images_2",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1925,
+        "total_tokens": 1932,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.11
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "parallel_images_2",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1925,
+        "total_tokens": 1932,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.27
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "parallel_images_2",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1925,
+        "total_tokens": 1932,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.83
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "parallel_images_2",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1584,
+        "total_tokens": 1591,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.23
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "parallel_images_2",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1584,
+        "total_tokens": 1591,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.06
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "parallel_images_3",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1584,
+        "total_tokens": 1591,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.78
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "parallel_images_3",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1584,
+        "total_tokens": 1591,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.72
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "parallel_images_3",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1925,
+        "total_tokens": 1932,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.09
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "parallel_images_3",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1925,
+        "total_tokens": 1932,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 9.52
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "parallel_images_3",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1925,
+        "total_tokens": 1932,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 6.89
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "parallel_images_3",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1925,
+        "total_tokens": 1932,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.49
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "parallel_images_3",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1584,
+        "total_tokens": 1591,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.38
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "parallel_images_3",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 1584,
+        "total_tokens": 1591,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 7.22
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "parallel_long_text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 14998,
+        "total_tokens": 15006,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 37.7
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "phase": "parallel_long_text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 14998,
+        "total_tokens": 15006,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 36.24
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "parallel_long_text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 14997,
+        "total_tokens": 15004,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 41.75
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-32B",
+      "phase": "parallel_long_text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 14997,
+        "total_tokens": 15004,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 29.8
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "parallel_long_text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 14997,
+        "total_tokens": 15004,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 26.19
+    },
+    {
+      "model": "ZJU-AI4H/Hulu-Med-7B",
+      "phase": "parallel_long_text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 14997,
+        "total_tokens": 15004,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 28.99
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "parallel_long_text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 14998,
+        "total_tokens": 15005,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 16.88
+    },
+    {
+      "model": "google/medgemma-4b-it",
+      "phase": "parallel_long_text",
+      "isPassed": true,
+      "usage": {
+        "prompt_tokens": 14998,
+        "total_tokens": 15005,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "finish": "stop",
+      "seconds": 18.94
+    }
+  ],
+  "after": {
+    "MemTotal": 127598412,
+    "MemAvailable": 18059068,
+    "Cached": 1643956,
+    "SwapTotal": 16777212,
+    "SwapFree": 11587188,
+    "AnonPages": 16018676,
+    "Slab": 1288484,
+    "time": 1796590937.646904,
+    "pswpin": 2392594,
+    "pswpout": 6669436,
+    "oom_kill": 0
+  },
+  "containersAfter": [
+    {
+      "service": "backend_inference",
+      "id": "3bb8966f3364bca86dd81144865bec9300f137c3d434b532d44aee678c4c1164",
+      "image": "sha256:8336b2ecc28a2e16735439d632397a702989a0f4c3c278d30308e675332f4d4a",
+      "state": "running",
+      "health": null,
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.6"
+    },
+    {
+      "service": "vllm_medgemma_4b",
+      "id": "f3e5027933c20e74ace45c8674e7be178b973f9074a6b188e1eb4cbc21727841",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.5"
+    },
+    {
+      "service": "vllm_hulu_med_7b",
+      "id": "6aecfbe403a7d3252c81800b1cdf08e630eb58f9f316ad4997881c6cb52f31f3",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.4"
+    },
+    {
+      "service": "vllm_hulu_med_32b",
+      "id": "b174ff5d26108d5b1d627c868ba3206f2f25a40f935ba8efd9973849d7b13045",
+      "image": "sha256:a43025e228727bfac14ea75aeed1cdc086b25c778584fc7593421383de2f724d",
+      "state": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.3"
+    },
+    {
+      "service": "vllm_medgemma_27b",
+      "id": "babe279f6b669bf8b08b0e94858441a7b569947fd9e38d33b08a38c1974e20ec",
+      "image": "sha256:89154ef00dd15368d2b293c167e5cc7dbb521fcfb2fbb77510e0d4df2b820e8f",
+      "state": "running",
+      "health": "healthy",
+      "isOomKilled": false,
+      "restarts": 0,
+      "ip": "172.21.0.2"
+    }
+  ],
+  "isAborted": false,
+  "minimumAvailableGiB": 17.01750946044922,
+  "maximumSwapUsedGiB": 4.949604034423828,
+  "finished": 1796590937.692069,
+  "isPassed": true
+}

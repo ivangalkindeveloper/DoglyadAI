@@ -1,0 +1,1606 @@
+{
+  "suites": [
+    {
+      "artifact": "26b-bf16-report.jsonl",
+      "count": 14,
+      "expectedCount": 14,
+      "isComplete": true,
+      "schemaPassed": 14,
+      "applicationPassed": 14,
+      "medianSeconds": 10.49329433850653,
+      "minAvailableGiB": 58.748966217041016,
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 13.336099108011695
+        },
+        {
+          "case": "protocol-001-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 10.31760149798356
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 15.88996490900172
+        },
+        {
+          "case": "protocol-004-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 10.559020387008786
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 13.943588799011195
+        },
+        {
+          "case": "protocol-005-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 10.427568290004274
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 9.871521927998401
+        },
+        {
+          "case": "protocol-007-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 9.39476624398958
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 7.934234118001768
+        },
+        {
+          "case": "protocol-045-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.6497772309812717
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 19.256077705998905
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 11.843473993008956
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 12.346353300992632
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 10.081705266988138
+        }
+      ]
+    },
+    {
+      "artifact": "26b-nvfp4-report.jsonl",
+      "count": 14,
+      "expectedCount": 14,
+      "isComplete": true,
+      "schemaPassed": 14,
+      "applicationPassed": 14,
+      "medianSeconds": 5.377073046503938,
+      "minAvailableGiB": 90.77061080932617,
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 7.540755452995654
+        },
+        {
+          "case": "protocol-001-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.355021552997641
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.8835669420077465
+        },
+        {
+          "case": "protocol-004-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.106156038993504
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 7.155189208016964
+        },
+        {
+          "case": "protocol-005-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.2838190229958855
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 6.0065814060217235
+        },
+        {
+          "case": "protocol-007-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.486138648993801
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.289964199997485
+        },
+        {
+          "case": "protocol-045-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.1681283280195203
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 8.214890025992645
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.392651497997576
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 7.608284828980686
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.361494595010299
+        }
+      ]
+    },
+    {
+      "artifact": "26b-nvfp4-synthetic.jsonl",
+      "count": 23,
+      "expectedCount": 23,
+      "isComplete": true,
+      "schemaPassed": 23,
+      "applicationPassed": 21,
+      "medianSeconds": 3.013986298989039,
+      "minAvailableGiB": 90.79512405395508,
+      "details": [
+        {
+          "case": "report-greedy-0",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.652391238982091
+        },
+        {
+          "case": "report-sample-42",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.229530991986394
+        },
+        {
+          "case": "conflict-greedy-0",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.743721650011139
+        },
+        {
+          "case": "conflict-sample-42",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.896281098976033
+        },
+        {
+          "case": "bladder-correction-sample-42",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.3276026049861684
+        },
+        {
+          "case": "bladder-en-sample-42",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 1.4151736089843325
+        },
+        {
+          "case": "dictation-greedy-0",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.637199425982544
+        },
+        {
+          "case": "vision-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.0063039049855433
+        },
+        {
+          "case": "vision-2",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 2.048756528995
+        },
+        {
+          "case": "report_ru",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.5370034530060366
+        },
+        {
+          "case": "report_en",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 1.9626230320136528
+        },
+        {
+          "case": "vision-6",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 7.673286483972333
+        },
+        {
+          "case": "dictation-en",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.013986298989039
+        },
+        {
+          "case": "report-greedy-0-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.434111863025464
+        },
+        {
+          "case": "report-sample-42-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.045558545010863
+        },
+        {
+          "case": "conflict-greedy-0-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.660646030009957
+        },
+        {
+          "case": "conflict-sample-42-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.045742916991003
+        },
+        {
+          "case": "bladder-correction-sample-42-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.885591377998935
+        },
+        {
+          "case": "bladder-en-sample-42-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 1.453057179984171
+        },
+        {
+          "case": "dictation-greedy-0-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.460513288999209
+        },
+        {
+          "case": "report_ru-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.47182598800282
+        },
+        {
+          "case": "report_en-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.0588154589931946
+        },
+        {
+          "case": "dictation-en-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.886757041007513
+        }
+      ]
+    },
+    {
+      "artifact": "27b-report.jsonl",
+      "count": 14,
+      "expectedCount": 14,
+      "isComplete": true,
+      "schemaPassed": 14,
+      "applicationPassed": 14,
+      "medianSeconds": 12.847599772983813,
+      "minAvailableGiB": 84.90954208374023,
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 11.299667031009449
+        },
+        {
+          "case": "protocol-001-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 16.916059707000386
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 9.117357162002008
+        },
+        {
+          "case": "protocol-004-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 15.944025336008053
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 15.738159938016906
+        },
+        {
+          "case": "protocol-005-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 14.425105481001083
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 12.42217788999551
+        },
+        {
+          "case": "protocol-007-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 19.5153619319899
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 8.638949004001915
+        },
+        {
+          "case": "protocol-045-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 10.78554785499
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 13.273021655972116
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 6.204722718015546
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 15.074563766014762
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.149425670009805
+        }
+      ]
+    },
+    {
+      "artifact": "4b-report.jsonl",
+      "count": 14,
+      "expectedCount": 14,
+      "isComplete": true,
+      "schemaPassed": 11,
+      "applicationPassed": 5,
+      "medianSeconds": 7.173921883004368,
+      "minAvailableGiB": 99.6178092956543,
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 9.92055235998123
+        },
+        {
+          "case": "protocol-001-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 5.325504877982894,
+          "errorType": "InvalidPhotoRemarksError",
+          "errorCode": "invalidPhotoRemarks",
+          "diagnostic": "Report contains invalid photo references"
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 9.815685096982634,
+          "errorType": "InvalidPhotoRemarksError",
+          "errorCode": "invalidPhotoRemarks",
+          "diagnostic": "Report contains invalid photo references"
+        },
+        {
+          "case": "protocol-004-en-1",
+          "isSchemaValid": false,
+          "isApplicationValid": false,
+          "seconds": 16.02590895901085,
+          "errorType": "ValueError",
+          "errorCode": null,
+          "diagnostic": "Incomplete or failed generation"
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 5.2809996050200425,
+          "errorType": "InvalidPhotoRemarksError",
+          "errorCode": "invalidPhotoRemarks",
+          "diagnostic": "Report contains invalid photo references"
+        },
+        {
+          "case": "protocol-005-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.262082299013855
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.333857305027777
+        },
+        {
+          "case": "protocol-007-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 4.248589468013961,
+          "errorType": "InvalidPhotoRemarksError",
+          "errorCode": "invalidPhotoRemarks",
+          "diagnostic": "Report contains invalid photo references"
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 7.090535836003255,
+          "errorType": "InvalidPhotoRemarksError",
+          "errorCode": "invalidPhotoRemarks",
+          "diagnostic": "Report contains invalid photo references"
+        },
+        {
+          "case": "protocol-045-en-1",
+          "isSchemaValid": false,
+          "isApplicationValid": false,
+          "seconds": 13.931451215990819,
+          "errorType": "ValueError",
+          "errorCode": null,
+          "diagnostic": "Incomplete or failed generation"
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.712852745986311
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 7.800128834991483
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 7.2573079300054815,
+          "errorType": "InvalidPhotoRemarksError",
+          "errorCode": "invalidPhotoRemarks",
+          "diagnostic": "Report contains invalid photo references"
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "isSchemaValid": false,
+          "isApplicationValid": false,
+          "seconds": 15.019557717983844,
+          "errorType": "ValueError",
+          "errorCode": null,
+          "diagnostic": "Incomplete or failed generation"
+        }
+      ]
+    },
+    {
+      "artifact": "e4b-report.jsonl",
+      "count": 14,
+      "expectedCount": 14,
+      "isComplete": true,
+      "schemaPassed": 14,
+      "applicationPassed": 14,
+      "medianSeconds": 4.990553667987115,
+      "minAvailableGiB": 94.01177597045898,
+      "details": [
+        {
+          "case": "protocol-001-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 8.727306262007914
+        },
+        {
+          "case": "protocol-001-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.677383789996384
+        },
+        {
+          "case": "protocol-004-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.695901250990573
+        },
+        {
+          "case": "protocol-004-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.750962278980296
+        },
+        {
+          "case": "protocol-005-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.762962133012479
+        },
+        {
+          "case": "protocol-005-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.674858135986142
+        },
+        {
+          "case": "protocol-007-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 7.456210642994847
+        },
+        {
+          "case": "protocol-007-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.549343932012562
+        },
+        {
+          "case": "protocol-045-ru-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.033145327004604
+        },
+        {
+          "case": "protocol-045-en-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.463952004996827
+        },
+        {
+          "case": "protocol-004-ru-2",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.963592090003658
+        },
+        {
+          "case": "protocol-004-ru-6",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.183511442999588
+        },
+        {
+          "case": "protocol-007-ru-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.230145056993933
+        },
+        {
+          "case": "protocol-007-en-1-image-only",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.670030305016553
+        }
+      ]
+    },
+    {
+      "artifact": "e4b-synthetic.jsonl",
+      "count": 23,
+      "expectedCount": 23,
+      "isComplete": true,
+      "schemaPassed": 23,
+      "applicationPassed": 22,
+      "medianSeconds": 3.8000032079871744,
+      "minAvailableGiB": 95.04978942871094,
+      "details": [
+        {
+          "case": "report-greedy-0",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.2580063859932125
+        },
+        {
+          "case": "report-sample-42",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.430081575992517
+        },
+        {
+          "case": "conflict-greedy-0",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.811282562994165
+        },
+        {
+          "case": "conflict-sample-42",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 6.181124726019334
+        },
+        {
+          "case": "bladder-correction-sample-42",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.3150282250135206
+        },
+        {
+          "case": "bladder-en-sample-42",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 1.9503230179834645
+        },
+        {
+          "case": "dictation-greedy-0",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.205898751009954
+        },
+        {
+          "case": "vision-1",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 1.0644124549871776
+        },
+        {
+          "case": "vision-2",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 1.2555727729923092
+        },
+        {
+          "case": "report_ru",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.9189282930165064
+        },
+        {
+          "case": "report_en",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.1518928770092316
+        },
+        {
+          "case": "vision-6",
+          "isSchemaValid": true,
+          "isApplicationValid": false,
+          "seconds": 3.6007528140034992
+        },
+        {
+          "case": "dictation-en",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.9314972400025
+        },
+        {
+          "case": "report-greedy-0-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.362844493996818
+        },
+        {
+          "case": "report-sample-42-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.608150727988686
+        },
+        {
+          "case": "conflict-greedy-0-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.8065041929949075
+        },
+        {
+          "case": "conflict-sample-42-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 5.217124707996845
+        },
+        {
+          "case": "bladder-correction-sample-42-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.433900497009745
+        },
+        {
+          "case": "bladder-en-sample-42-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.0886173199978657
+        },
+        {
+          "case": "dictation-greedy-0-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 4.014565787976608
+        },
+        {
+          "case": "report_ru-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 2.9103272990032565
+        },
+        {
+          "case": "report_en-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.1393585450132377
+        },
+        {
+          "case": "dictation-en-repeat-7",
+          "isSchemaValid": true,
+          "isApplicationValid": true,
+          "seconds": 3.8000032079871744
+        }
+      ]
+    }
+  ],
+  "ultrasound": {
+    "baseline": {
+      "requests": 264,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 264,
+        "total": 264,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 256,
+      "confusion": {
+        "normal": {
+          "normal": 4,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 19,
+          "benign": 82,
+          "malignant": 53,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 7,
+          "benign": 17,
+          "malignant": 74,
+          "uncertain": 0,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 4,
+          "total": 4,
+          "fraction": 1.0,
+          "wilson95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "benign": {
+          "correct": 82,
+          "total": 154,
+          "fraction": 0.5324675324675324,
+          "wilson95": [
+            0.4538356435660972,
+            0.6095190673869982
+          ]
+        },
+        "malignant": {
+          "correct": 74,
+          "total": 98,
+          "fraction": 0.7551020408163265,
+          "wilson95": [
+            0.661408890322578,
+            0.8295502983908501
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 160,
+        "total": 256,
+        "fraction": 0.625
+      },
+      "lesionAccuracy": {
+        "correct": 156,
+        "total": 252,
+        "fraction": 0.6190476190476191
+      },
+      "balancedLesionAccuracy": 0.6437847866419295,
+      "macroLesionF1": 0.6529995608256478,
+      "abstentions": 0,
+      "singleLatency": {
+        "medianSeconds": 2.8414717379928334,
+        "p95Seconds": 2.851232396751584,
+        "medianTtftSeconds": 2.033836025017081
+      },
+      "singleTokens": {
+        "medianPrompt": 1250.0,
+        "medianCompletion": 20.0
+      },
+      "multi": {
+        "requests": 8,
+        "protocolValid": 8,
+        "classification": {
+          "correct": 18,
+          "total": 32,
+          "fraction": 0.5625
+        },
+        "agreementWithSingle": {
+          "correct": 16,
+          "total": 32,
+          "fraction": 0.5
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 10,
+          "total": 16,
+          "fraction": 0.625
+        },
+        "cases": [
+          {
+            "case": "multi-2-1-forward",
+            "protocolError": null,
+            "seconds": 5.659175025997683,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-1-reverse",
+            "protocolError": null,
+            "seconds": 3.7890549869916867,
+            "images": [
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-forward",
+            "protocolError": null,
+            "seconds": 14.217019698000513,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-reverse",
+            "protocolError": null,
+            "seconds": 14.29542862199014,
+            "images": [
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-forward",
+            "protocolError": null,
+            "seconds": 5.399334888992598,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-reverse",
+            "protocolError": null,
+            "seconds": 3.740419103996828,
+            "images": [
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-forward",
+            "protocolError": null,
+            "seconds": 13.883780333999312,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-reverse",
+            "protocolError": null,
+            "seconds": 14.286596858990379,
+            "images": [
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "uncertain",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          }
+        ]
+      },
+      "memory": {
+        "minAvailableGiB": 57.48419189453125,
+        "maxSwapUsedGiB": 0.31646728515625
+      }
+    },
+    "candidate": {
+      "requests": 264,
+      "isComplete": true,
+      "protocolValid": {
+        "correct": 264,
+        "total": 264,
+        "fraction": 1.0
+      },
+      "protocolErrors": {},
+      "singleCount": 256,
+      "confusion": {
+        "normal": {
+          "normal": 4,
+          "benign": 0,
+          "malignant": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "benign": {
+          "normal": 19,
+          "benign": 106,
+          "malignant": 29,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "malignant": {
+          "normal": 8,
+          "benign": 32,
+          "malignant": 58,
+          "uncertain": 0,
+          "invalid": 0
+        }
+      },
+      "recall": {
+        "normal": {
+          "correct": 4,
+          "total": 4,
+          "fraction": 1.0,
+          "wilson95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "benign": {
+          "correct": 106,
+          "total": 154,
+          "fraction": 0.6883116883116883,
+          "wilson95": [
+            0.6113247288863868,
+            0.7561325946415671
+          ]
+        },
+        "malignant": {
+          "correct": 58,
+          "total": 98,
+          "fraction": 0.5918367346938775,
+          "wilson95": [
+            0.4928537159343792,
+            0.683891592002455
+          ]
+        }
+      },
+      "accuracy": {
+        "correct": 168,
+        "total": 256,
+        "fraction": 0.65625
+      },
+      "lesionAccuracy": {
+        "correct": 164,
+        "total": 252,
+        "fraction": 0.6507936507936508
+      },
+      "balancedLesionAccuracy": 0.6400742115027829,
+      "macroLesionF1": 0.6765272121436505,
+      "abstentions": 0,
+      "singleLatency": {
+        "medianSeconds": 2.2716688419895945,
+        "p95Seconds": 2.2915323667548364,
+        "medianTtftSeconds": 1.8790478659793735
+      },
+      "singleTokens": {
+        "medianPrompt": 1250.0,
+        "medianCompletion": 20.0
+      },
+      "multi": {
+        "requests": 8,
+        "protocolValid": 8,
+        "classification": {
+          "correct": 15,
+          "total": 32,
+          "fraction": 0.46875
+        },
+        "agreementWithSingle": {
+          "correct": 16,
+          "total": 32,
+          "fraction": 0.5
+        },
+        "forwardReverseClassAgreement": {
+          "correct": 9,
+          "total": 16,
+          "fraction": 0.5625
+        },
+        "cases": [
+          {
+            "case": "multi-2-1-forward",
+            "protocolError": null,
+            "seconds": 4.3606799590052105,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-1-reverse",
+            "protocolError": null,
+            "seconds": 2.698522362014046,
+            "images": [
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-forward",
+            "protocolError": null,
+            "seconds": 11.361312969995197,
+            "images": [
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-1-reverse",
+            "protocolError": null,
+            "seconds": 11.64791873798822,
+            "images": [
+              {
+                "caseId": 66,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 196,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 107,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 48,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 239,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 163,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-forward",
+            "protocolError": null,
+            "seconds": 4.397771720978199,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-2-2-reverse",
+            "protocolError": null,
+            "seconds": 2.6792841000133194,
+            "images": [
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "normal",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-forward",
+            "protocolError": null,
+            "seconds": 11.309779340983368,
+            "images": [
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "benign",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "benign",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          },
+          {
+            "case": "multi-6-2-reverse",
+            "protocolError": null,
+            "seconds": 11.529583227995317,
+            "images": [
+              {
+                "caseId": 245,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 64,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 250,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 137,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              },
+              {
+                "caseId": 121,
+                "expected": "malignant",
+                "prediction": "malignant",
+                "isCorrect": true,
+                "protocolError": null
+              },
+              {
+                "caseId": 175,
+                "expected": "benign",
+                "prediction": "malignant",
+                "isCorrect": false,
+                "protocolError": null
+              }
+            ]
+          }
+        ]
+      },
+      "memory": {
+        "minAvailableGiB": 90.11111068725586,
+        "maxSwapUsedGiB": 0.3100776672363281
+      }
+    },
+    "pairedComparison": {
+      "pairedLesionCases": 252,
+      "improved": 27,
+      "regressed": 19,
+      "mcnemarExactP": 0.3019956131896606,
+      "balancedAccuracyDifference95": [
+        -0.05333951762523191,
+        0.04313543599257885
+      ],
+      "bootstrap": "10000 paired, class-stratified replicates, seed 42"
+    },
+    "balancedAccuracyDifference": -0.0037105751391466324,
+    "isWithinFivePointGate": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "createdAt": 1796671850.166395,
+  "replacement": "google/medgemma-4b-it -> google/medgemma-2-E4B-it",
+  "isAuthorizedByUser": true,
+  "isPriorImageOnlyLimitationAcceptedForRequestedReplacement": true,
+  "format": "BF16",
+  "contextLength": 16384,
+  "kvCacheGiB": 2,
+  "maxSequences": 2,
+  "maxImages": 6,
+  "speculation": "ngram8",
+  "isThinkingEnabled": false,
+  "isAudioEnabled": false,
+  "isVideoEnabled": false,
+  "requiredReserveGiB": 8,
+  "loadChecks": [
+    "eight simultaneous image reports",
+    "two near-16K context requests per model with all four models resident",
+    "eight simultaneous six-image requests",
+    "four context overflow rejections",
+    "five minutes idle"
+  ],
+  "rollback": "Stop the temporary E4B container, restore original 4B and API; retain the other three engines",
+  "limits": [
+    "Prior image-only lesion omission is known and not resolved by this model replacement",
+    "No assertion of clinical validation",
+    "Twenty-four-hour observer completion requires later inspection"
+  ]
+}

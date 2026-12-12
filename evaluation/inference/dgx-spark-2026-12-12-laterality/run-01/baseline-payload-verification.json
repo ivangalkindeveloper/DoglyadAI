@@ -1,0 +1,19 @@
+{
+  "isIdenticalToPreviousKv8": true,
+  "checks": {
+    "protocol-001-ru-1": true,
+    "protocol-001-en-1": true,
+    "protocol-004-ru-1": true,
+    "protocol-004-en-1": true,
+    "protocol-005-ru-1": true,
+    "protocol-005-en-1": true,
+    "protocol-007-ru-1": true,
+    "protocol-007-en-1": true,
+    "protocol-045-ru-1": true,
+    "protocol-045-en-1": true,
+    "protocol-004-ru-2": true,
+    "protocol-004-ru-6": true,
+    "protocol-007-ru-1-image-only": true,
+    "protocol-007-en-1-image-only": true
+  }
+}
