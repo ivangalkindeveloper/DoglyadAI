@@ -12,6 +12,7 @@
             "env": {
                 "ENVIRONMENT": "development",
                 "MODEL_SERVICE_TYPE": "mock",
+                "T_ONE_MODEL_PATH": "${workspaceFolder}/build/models/t_one",
                 "DATABASE_URL": "postgresql+asyncpg://doglyad_local:doglyad_local_only@127.0.0.1:5433/doglyad_database"
             }
         },
@@ -26,6 +27,7 @@
             "env": {
                 "ENVIRONMENT": "development",
                 "MODEL_SERVICE_TYPE": "inference",
+                "T_ONE_MODEL_PATH": "${workspaceFolder}/build/models/t_one",
                 "DATABASE_URL": "postgresql+asyncpg://doglyad_local:doglyad_local_only@127.0.0.1:5433/doglyad_database"
             }
         },
@@ -40,6 +42,7 @@
             "env": {
                 "ENVIRONMENT": "development",
                 "MODEL_SERVICE_TYPE": "mock",
+                "T_ONE_MODEL_PATH": "${workspaceFolder}/build/models/t_one",
                 "DATABASE_URL": "postgresql+asyncpg://doglyad_local:doglyad_local_only@127.0.0.1:5433/doglyad_database"
             }
         },
@@ -54,6 +57,7 @@
             "env": {
                 "ENVIRONMENT": "development",
                 "MODEL_SERVICE_TYPE": "inference",
+                "T_ONE_MODEL_PATH": "${workspaceFolder}/build/models/t_one",
                 "DATABASE_URL": "postgresql+asyncpg://doglyad_local:doglyad_local_only@127.0.0.1:5433/doglyad_database"
             }
         },

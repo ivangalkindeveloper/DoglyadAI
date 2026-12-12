@@ -8,6 +8,8 @@ public final class DSpeechControllerTOne: DSpeechControllerProtocol {
     private let locale: Locale
     private let transcribe: @MainActor (Data) async throws -> String
     private let makeCapture: (DSpeechAudioMeter, @escaping @Sendable (DSpeechCompletion) -> Void) -> any DSpeechTOneAudioCaptureProtocol
+    private let notificationCenter: NotificationCenter
+    private let getAudioInputIdentifiers: () -> [String]
     private var capture: (any DSpeechTOneAudioCaptureProtocol)?
     private var pendingAudio: Data?
     private var sessionID: UUID?
@@ -39,10 +41,18 @@ public final class DSpeechControllerTOne: DSpeechControllerProtocol {
         locale: Locale,
         transcribe: @escaping @MainActor (Data) async throws -> String,
         makeCapture: @escaping (DSpeechAudioMeter, @escaping @Sendable (DSpeechCompletion) -> Void) -> any DSpeechTOneAudioCaptureProtocol,
+        notificationCenter: NotificationCenter = .default,
+        getAudioInputIdentifiers: @escaping () -> [String] = {
+            AVAudioSession.sharedInstance().currentRoute.inputs.map(
+                \.uid,
+            )
+        },
     ) {
         self.locale = locale
         self.transcribe = transcribe
         self.makeCapture = makeCapture
+        self.notificationCenter = notificationCenter
+        self.getAudioInputIdentifiers = getAudioInputIdentifiers
     }
 
     public var isTranscriptionRetryAvailable: Bool {
@@ -83,8 +93,13 @@ public final class DSpeechControllerTOne: DSpeechControllerProtocol {
         do {
             try capture.start()
             recordingStatus = .recording
+            let session = AVAudioSession.sharedInstance()
+            let getAudioInputIdentifiers = getAudioInputIdentifiers
+            let inputIdentifiers = getAudioInputIdentifiers()
+            let sampleRate = session.sampleRate
+            let inputChannelCount = session.inputNumberOfChannels
             for name in [AVAudioSession.interruptionNotification, AVAudioSession.routeChangeNotification, UIApplication.didEnterBackgroundNotification] {
-                NotificationCenter.default.publisher(
+                notificationCenter.publisher(
                     for: name,
                 ).sink { [weak self] notification in
                     if name == AVAudioSession.routeChangeNotification {
@@ -98,6 +113,12 @@ public final class DSpeechControllerTOne: DSpeechControllerProtocol {
                                 reason,
                             )
                         else {
+                            return
+                        }
+                        if inputIdentifiers == getAudioInputIdentifiers(),
+                           sampleRate == session.sampleRate,
+                           inputChannelCount == session.inputNumberOfChannels
+                        {
                             return
                         }
                     }

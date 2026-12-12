@@ -51,7 +51,7 @@
   "reportDictatedConclusionPrompt": "Заключение, явно продиктованное врачом (отдельный источник для conclusion): {value}\n",
   "reportExaminationDescriptionPrompt": "Описание ультразвукового исследования: {value}\n",
   "reportExaminationPrompt": "Тип ультразвукового исследования: {examinationTitle}\nНомер исследования: {examinationNumber}\nИмя пациента: {patientName}\nПол пациента: {patientGender}\nДата рождения пациента: {patientDateOfBirth}\n",
-  "reportMeasurementPattern": "(?<![\\d.,])(?P<value>[+-]?\\d+(?:[.,]\\d+)?)\\s*(?:(?P<millimeter>мм)|(?P<centimeter>см)|(?P<milliliter>мл))(?!\\w)",
+  "reportMeasurementPattern": "(?<![\\d.,])(?P<value>[+-]?\\d+(?:[.,]\\d+)?)\\s*(?:(?P<milliliter>мл|миллилитр(?:а|ов)?|см(?:³|\\^3|3))|(?P<millimeter>мм)|(?P<centimeter>см))(?![\\w^])",
   "reportNoRecommendationsPrompt": "Не формируй и не включай рекомендации\n",
   "reportPatientComplaintsPrompt": "Жалобы пациента: {value}\n",
   "reportPatientHeightPrompt": "Рост пациента: {value}\n",

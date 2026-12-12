@@ -169,7 +169,7 @@
   "scanSpeechProcessDescription": "To fill out the form, click on the record button and dictate the data in the following form:",
   "scanSpeechProcessPreparingDescription": "Preparing the microphone.\nPlease wait.",
   "scanSpeechProcessSpeechDescription": "\"Examination number: ...; patient: ...; gender: male/female; date of birth: ...; height: ... centimeters; weight: ... kilograms; complaints: ...; examination description: ...; patient is prepared for the examination\"",
-  "scanSpeechProcessTranscribingDescription": "Transcribing the recording on the device",
+  "scanSpeechProcessTranscribingDescription": "Transcribing the recording",
   "scanSpeechProposalApplyButton": "Apply selected fields",
   "scanSpeechProposalBackButton": "Back to dictation",
   "scanSpeechProposalInstructionsDescription": "Check only the uncertain items below.\nSelect a field if its proposed value is correct.",

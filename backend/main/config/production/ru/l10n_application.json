@@ -169,7 +169,7 @@
   "scanSpeechProcessDescription": "Для заполнения формы нажмите на кнопку записи и продиктуйте голосом данные в следующей форме:",
   "scanSpeechProcessPreparingDescription": "Подготавливаем микрофон.\nПодождите, пожалуйста.",
   "scanSpeechProcessSpeechDescription": "«Номер исследования: …; пациент: …; пол: мужчина/женщина; дата рождения: …; рост: … сантиметров; вес: … килограммов; жалобы: …; описание исследования: …; пациент подготовлен к исследованию»",
-  "scanSpeechProcessTranscribingDescription": "Расшифровываем запись на устройстве",
+  "scanSpeechProcessTranscribingDescription": "Расшифровываем запись",
   "scanSpeechProposalApplyButton": "Применить выбранные поля",
   "scanSpeechProposalBackButton": "Вернуться к диктовке",
   "scanSpeechProposalInstructionsDescription": "Проверьте только спорные пункты ниже.\nВыберите поле, если предложенное значение верно.",

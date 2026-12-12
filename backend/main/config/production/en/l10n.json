@@ -51,7 +51,7 @@
   "reportDictatedConclusionPrompt": "Conclusion explicitly dictated by the clinician (separate source for conclusion): {value}\n",
   "reportExaminationDescriptionPrompt": "Ultrasound examination description: {value}\n",
   "reportExaminationPrompt": "Ultrasound examination type: {examinationTitle}\nExamination number: {examinationNumber}\nPatient name: {patientName}\nPatient gender: {patientGender}\nPatient date of birth: {patientDateOfBirth}\n",
-  "reportMeasurementPattern": "(?<![\\d.,])(?P<value>[+-]?\\d+(?:[.,]\\d+)?)\\s*(?:(?P<millimeter>mm|millimeters?|millimetres?)|(?P<centimeter>cm|centimeters?|centimetres?)|(?P<milliliter>ml|milliliters?|millilitres?))(?!\\w)",
+  "reportMeasurementPattern": "(?<![\\d.,])(?P<value>[+-]?\\d+(?:[.,]\\d+)?)\\s*(?:(?P<milliliter>ml|milliliters?|millilitres?|cm(?:³|\\^3|3))|(?P<millimeter>mm|millimeters?|millimetres?)|(?P<centimeter>cm|centimeters?|centimetres?))(?![\\w^])",
   "reportNoRecommendationsPrompt": "Do not generate or include recommendations\n",
   "reportPatientComplaintsPrompt": "Patient complaints: {value}\n",
   "reportPatientHeightPrompt": "Patient height: {value}\n",

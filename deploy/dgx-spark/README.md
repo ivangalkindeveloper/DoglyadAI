@@ -79,6 +79,23 @@ logs/
 В `MAIN_TAILSCALE_IPS` внесите адреса main из `tailscale ip -4` на разрешённых узлах. Перед заменой образа обновите сгенерированный Compose и проверьте [правила Tailscale](../README.md#gpu-access-policy).
 Образ vLLM и параметры моделей заданы в исходном профиле.
 
+На выделенном DGX сохраняйте исходный IP соединения при передаче в Docker:
+
+```bash
+sudo tailscale set --snat-subnet-routes=false
+```
+
+`prepare-host.sh` устанавливает эту настройку. Без неё SNAT Tailscale может
+заменить адрес main адресом Docker-шлюза. Тогда запрос с токеном получает
+`403 appCheckAccessDenied` до проверки токена. Не добавляйте Docker-шлюз
+в разрешённые узлы и не включайте доверие к заголовкам прокси.
+Проверка без токена с ответом `401 missingAppCheckToken` подтверждает только
+доступность API. Допуск узла проверяйте запросом с заведомо неверным токеном:
+для разрешённого адреса ожидается `401 invalidAppCheckToken`, а не `403`.
+После этого проверьте генерацию из приложения с действующим App Check.
+DGX в этой схеме не объявляет маршруты подсетей и не служит exit node.
+Механизм описан в [документации Tailscale](https://tailscale.com/docs/reference/troubleshooting/network-configuration/disable-subnet-route-masquerading).
+
 Для GB10 проверены ARM64, BF16 CUDA и этот образ vLLM:
 
 ```text

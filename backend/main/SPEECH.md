@@ -62,9 +62,14 @@ For a local Python launch, install `requirements.txt`, then run from `backend/ma
 PYTHONPATH=. ../../.venv311/bin/python scripts/download_t_one_models.py ../../build/models/t_one
 ```
 
-Set `T_ONE_MODEL_PATH` to that directory's absolute path in the launch environment.
-An existing verified evaluation model directory can be reused. If the variable is
-absent, other main features work and audio recognition returns `speechUnavailable`.
+The VS Code Local Mock and Local Inference profiles, including their Cold variants,
+set `T_ONE_MODEL_PATH` to `${workspaceFolder}/build/models/t_one`. Download the
+models before launching these profiles. Ordinary Local profiles preserve the
+database; Cold profiles recreate it.
+
+For other Python launches, set `T_ONE_MODEL_PATH` to the model directory's absolute
+path. An existing verified evaluation model directory can be reused. If the
+variable is absent, other main features work and audio recognition returns `speechUnavailable`.
 `MODEL_SERVICE_TYPE=mock` changes only parsing/generation, not speech recognition.
 
 Pinned upstream: `tone` commit `3c5b6c015038173840e62cea99e10cdb1c759116`.

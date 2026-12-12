@@ -156,28 +156,78 @@ struct TOneSpeechTests {
         }
     }
 
-    @Test
-    func audioCategorySetupDoesNotInterruptRecordingButDeviceRemovalDoes() async throws {
+    @Test(
+        arguments: [
+            AVAudioSession.RouteChangeReason.categoryChange,
+            .newDeviceAvailable,
+            .oldDeviceUnavailable,
+            .routeConfigurationChange,
+        ],
+    )
+    func unchangedAudioInputDoesNotStopOrUploadRecording(
+        reason: AVAudioSession.RouteChangeReason,
+    ) async throws {
+        let notificationCenter = NotificationCenter()
         let capture = TOneTestAudioCapture()
+        var uploadCount = 0
         let controller = makeController(
             capture: capture,
+            notificationCenter: notificationCenter,
+        ) { _ in
+            uploadCount += 1
+            return "вес семьдесят два"
+        }
+        controller.start()
+        notificationCenter.post(
+            name: AVAudioSession.routeChangeNotification,
+            object: nil,
+            userInfo: [
+                AVAudioSessionRouteChangeReasonKey: reason.rawValue,
+            ],
+        )
+        for _ in 0 ..< 20 {
+            await Task.yield()
+        }
+        #expect(
+            controller.recordingStatus == .recording,
+        )
+        #expect(
+            capture.stopCount == 0,
+        )
+        #expect(
+            uploadCount == 0,
+        )
+        _ = controller.cancel()
+    }
+
+    @Test(
+        arguments: [
+            AVAudioSession.RouteChangeReason.newDeviceAvailable,
+            .oldDeviceUnavailable,
+            .routeConfigurationChange,
+        ],
+    )
+    func changedAudioInputStopsRecording(
+        reason: AVAudioSession.RouteChangeReason,
+    ) async throws {
+        let notificationCenter = NotificationCenter()
+        let capture = TOneTestAudioCapture()
+        var inputIdentifiers = ["builtInMicrophone"]
+        let controller = makeController(
+            capture: capture,
+            notificationCenter: notificationCenter,
+            getAudioInputIdentifiers: {
+                inputIdentifiers
+            },
         ) { _ in
             "вес семьдесят два"
         }
         controller.start()
-        NotificationCenter.default.post(
+        inputIdentifiers = ["headsetMicrophone"]
+        notificationCenter.post(
             name: AVAudioSession.routeChangeNotification,
             object: nil,
-            userInfo: [AVAudioSessionRouteChangeReasonKey: AVAudioSession.RouteChangeReason.categoryChange.rawValue],
-        )
-        await Task.yield()
-        #expect(
-            controller.recordingStatus == .recording,
-        )
-        NotificationCenter.default.post(
-            name: AVAudioSession.routeChangeNotification,
-            object: nil,
-            userInfo: [AVAudioSessionRouteChangeReasonKey: AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue],
+            userInfo: [AVAudioSessionRouteChangeReasonKey: reason.rawValue],
         )
         for _ in 0 ..< 100 {
             if controller.lastTranscript != nil {
@@ -196,6 +246,10 @@ struct TOneSpeechTests {
 
     private func makeController(
         capture: TOneTestAudioCapture,
+        notificationCenter: NotificationCenter = NotificationCenter(),
+        getAudioInputIdentifiers: @escaping () -> [String] = {
+            ["builtInMicrophone"]
+        },
         transcribe: @escaping @MainActor (Data) async throws -> String,
     ) -> DSpeechControllerTOne {
         let locale = Locale(
@@ -207,6 +261,8 @@ struct TOneSpeechTests {
             makeCapture: { _, _ in
                 capture
             },
+            notificationCenter: notificationCenter,
+            getAudioInputIdentifiers: getAudioInputIdentifiers,
         )
     }
 }

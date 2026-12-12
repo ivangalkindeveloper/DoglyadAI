@@ -264,6 +264,85 @@ def test_report_cannot_change_or_drop_explicit_measurements(
         )
 
 
+@pytest.mark.parametrize(
+    ("language", "milliliter", "cubic_centimeter"),
+    [
+        (LanguageCode.RU, "мл", "см³"),
+        (LanguageCode.RU, "мл", "см^3"),
+        (LanguageCode.RU, "мл", "см3"),  # noqa: RUF001
+        (LanguageCode.RU, "миллилитров", "см³"),
+        (LanguageCode.EN, "ml", "cm³"),
+        (LanguageCode.EN, "ml", "cm^3"),
+        (LanguageCode.EN, "ml", "cm3"),
+    ],
+)
+@pytest.mark.parametrize(
+    "is_cubic_source",
+    [False, True],
+)
+def test_report_accepts_equivalent_cubic_centimeter_and_milliliter_volumes(
+    configuration: Configuration,
+    language: LanguageCode,
+    milliliter: str,
+    cubic_centimeter: str,
+    is_cubic_source: bool,
+) -> None:
+    source_unit = cubic_centimeter if is_cubic_source else milliliter
+    report_unit = milliliter if is_cubic_source else cubic_centimeter
+    ReportValidator(
+        configuration,
+    ).validate_content(
+        UltrasoundExaminationReport(
+            description=f"305 {report_unit}.",
+            conclusion="No additional findings.",
+        ),
+        _examination(
+            f"305 {source_unit}.",
+        ),
+        language_code=language,
+    )
+
+
+@pytest.mark.parametrize(
+    ("language", "source_unit", "description"),
+    [
+        (LanguageCode.RU, "см³", "306 мл."),
+        (LanguageCode.RU, "см^3", "306 мл."),
+        (LanguageCode.RU, "см3", "306 мл."),  # noqa: RUF001
+        (LanguageCode.RU, "миллилитров", "306 см³."),
+        (LanguageCode.RU, "миллилитров", "No measurements supplied."),
+        (LanguageCode.EN, "cm³", "306 ml."),
+        (LanguageCode.EN, "cm^3", "306 ml."),
+        (LanguageCode.EN, "cm3", "306 ml."),
+        (LanguageCode.RU, "см³", "305 см."),
+        (LanguageCode.EN, "cm³", "305 cm."),
+        (LanguageCode.RU, "см³", "No measurements supplied."),
+        (LanguageCode.EN, "cm³", "No measurements supplied."),
+    ],
+)
+def test_report_rejects_changed_or_missing_cubic_centimeter_volumes(
+    configuration: Configuration,
+    language: LanguageCode,
+    source_unit: str,
+    description: str,
+) -> None:
+    with pytest.raises(
+        ReportMeasurementsMismatchError,
+    ):
+        ReportValidator(
+            configuration,
+        ).validate_content(
+            UltrasoundExaminationReport(
+                description=description,
+                conclusion="No additional findings.",
+            ),
+            _examination(
+                f"305 {source_unit}.",
+            ),
+            language_code=language,
+        )
+
+
 def test_unverified_conclusion_is_not_silently_deleted(
     configuration: Configuration,
 ) -> None:

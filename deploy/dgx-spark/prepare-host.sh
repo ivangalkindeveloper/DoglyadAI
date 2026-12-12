@@ -38,7 +38,7 @@ fi
 systemctl enable --now docker tailscaled
 docker volume create doglyad-dgx-huggingface >/dev/null
 usermod -aG docker "$login_user"
-tailscale set --operator="$login_user"
+tailscale set --operator="$login_user" --snat-subnet-routes=false
 
 for directory in /opt/doglyad /opt/doglyad/inference; do
     [ ! -L "$directory" ] || fail "Refusing a symbolic link at $directory."
